@@ -148,6 +148,18 @@ export function TyphoonsPage() {
     else hoverTimer.current = window.setTimeout(() => { if (!overCard.current) setHover(null); }, 450);
   }, []);
 
+  /** Mouse: beside the cursor. Touch: centred on the finger, above the tap if there is room under the
+      header bar, otherwise below it, so the card never hides the line that was tapped. */
+  const cardSpot = (h: TrackHover, box: HTMLDivElement | null) => {
+    const W = box?.clientWidth ?? 9999;
+    const bar = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    const minTop = Math.max(8, bar - (box?.getBoundingClientRect().top ?? 0) + 8);
+    if (!h.touch) return { left: Math.min(h.x + 16, W - 250), top: Math.max(h.y - 86, minTop) };
+    const cardW = 234, cardH = 128;
+    const above = h.y - cardH - 16;
+    return { left: Math.max(8, Math.min(h.x - cardW / 2, W - cardW - 8)), top: above >= minTop ? above : h.y + 20 };
+  };
+
   const pick = (s: Storm) => {
     const clip = clipToWindow(s);
     setSelected(clip);
@@ -169,9 +181,9 @@ export function TyphoonsPage() {
           </MapStage>
           {hover && (
             <div className="track-card glass" role="dialog" aria-label={`${stormLabel(hover.storm)}, ${hover.storm.season}`}
-              style={{ left: Math.min(hover.x + 16, (canvasBox.current?.clientWidth ?? 9999) - 250), top: Math.max(hover.y - 86, 8) }}
-              onPointerEnter={() => { overCard.current = true; window.clearTimeout(hoverTimer.current); }}
-              onPointerLeave={() => { overCard.current = false; onTrackHover(null); }}>
+              style={cardSpot(hover, canvasBox.current)}
+              onPointerEnter={(e) => { if (e.pointerType === "touch") return; overCard.current = true; window.clearTimeout(hoverTimer.current); }}
+              onPointerLeave={(e) => { if (e.pointerType === "touch") return; overCard.current = false; onTrackHover(null); }}>
               <div className="eyebrow">{hover.storm.season}</div>
               <b>{stormLabel(hover.storm)}</b>
               <span className="faint">{CAT_LABEL[hover.storm.cat]}{hover.storm.maxWind ? ` · peak ${ktToKmh(hover.storm.maxWind)} km/h` : ""}</span>

@@ -156,13 +156,22 @@ export function TyphoonTracks({ storms, seasons, minWind = 0, selected, opacity 
     };
     const onDown = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY }; };
     const onUp = (e: PointerEvent) => {
-      if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) { down = null; return; } // a drag, not a tap
+      if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) { // a drag, not a tap
+        down = null;
+        if (e.pointerType === "touch") cb.current.onHover?.(null); // the map moved: a tapped card no longer lines up
+        return;
+      }
       down = null;
       const touch = e.pointerType === "touch";
       const i = report(e, touch);
       if (i >= 0 && !touch) cb.current.onPick?.(storms[i]);
     };
-    const onLeave = () => { hoverIdx.current = -1; el.style.cursor = ""; cb.current.onHover?.(null); };
+    // Touch pointers "leave" as the finger lifts, right after the tap that opened a card; ignoring
+    // that keeps the card up until the next tap or drag, so its Replay button can be reached.
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      hoverIdx.current = -1; el.style.cursor = ""; cb.current.onHover?.(null);
+    };
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointerup", onUp);
