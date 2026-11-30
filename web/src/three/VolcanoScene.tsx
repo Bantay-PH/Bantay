@@ -1,5 +1,5 @@
 import { CameraControls, Line } from "@react-three/drei";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Bloom, EffectComposer, SMAA, Vignette } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -116,34 +116,16 @@ function Scene({ terrain, layout, volcano, detail, xray, refs, anchors, onQuake,
   const { frame, sx, sy, sz, span } = layout;
   const controls = useRef<CameraControls>(null);
   const [tilesReady, setTilesReady] = useState(false);
-  const { camera, raycaster, pointer, gl } = useThree();
-  useEffect(() => {
-    const el = gl.domElement;
-    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -sy * 0.3);
-    const hit = new THREE.Vector3();
-    const onDbl = () => {
-      const c = controls.current;
-      if (!c) return;
-      raycaster.setFromCamera(pointer, camera);
-      if (!raycaster.ray.intersectPlane(plane, hit)) return;
-      idle.current = false;
-      c.smoothTime = 0.7;
-      const d = Math.max(c.distance * 0.45, 0.6);
-      const dir = new THREE.Vector3().subVectors(camera.position, c.getTarget(new THREE.Vector3())).normalize();
-      c.setLookAt(hit.x + dir.x * d, hit.y + dir.y * d, hit.z + dir.z * d, hit.x, hit.y, hit.z, true);
-    };
-    el.addEventListener("dblclick", onDbl);
-    return () => el.removeEventListener("dblclick", onDbl);
-  }, [gl, camera, raycaster, pointer, sy]);
-  const idle = useRef(true);
-  const timer = useRef<number | undefined>(undefined);
+  // The controls listen on a detached element, so they never attach to the page: camera-controls
+  // sets `touch-action: none` on whatever it connects to, even when disabled, which stopped touches
+  // on the hero from scrolling the page.
+  const detached = useMemo(() => document.createElement("div"), []);
   const waterLevel = WATER_LEVEL[volcano.slug] ?? 0.5;
 
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
     controlsOut.current = c;
-    c.dollyToCursor = true;
     c.setLookAt(sx + span * 0.7, sy + span * 0.7, sz + span * 1.0, sx, sy * 0.5, sz, false);
     c.smoothTime = 1.2;
     c.setLookAt(sx + span * 0.26, sy + span * 0.14, sz + span * 0.44, sx, sy * 0.55, sz, true);
@@ -163,7 +145,7 @@ function Scene({ terrain, layout, volcano, detail, xray, refs, anchors, onQuake,
   }, [xray, sx, sy, sz, span]);
 
   useFrame((_, dt) => {
-    if (controls.current && idle.current) controls.current.azimuthAngle += dt * 0.012;
+    if (controls.current) controls.current.azimuthAngle += dt * 0.012; // slow turntable
   });
 
   const plumeM = Math.max(volcano.latest?.plumeHeight ?? 0, 350);
@@ -174,17 +156,15 @@ function Scene({ terrain, layout, volcano, detail, xray, refs, anchors, onQuake,
 
   return (
     <>
+      {/* The camera is directed only by the page (intro, turntable, X-ray). User input is off so the
+          hero never captures drags, wheel or pinch: the page scrolls from anywhere, on any device. */}
       <CameraControls
         ref={controls}
+        domElement={detached}
+        enabled={false}
         minDistance={0.15}
         maxDistance={span * 2.2}
-        dollySpeed={0.8}
         maxPolarAngle={xray ? Math.PI * 0.8 : Math.PI * 0.47}
-        onStart={() => {
-          idle.current = false;
-          window.clearTimeout(timer.current);
-          timer.current = window.setTimeout(() => (idle.current = true), 12000);
-        }}
       />
       {!tilesReady && (
         <TerrainMesh
