@@ -8,6 +8,7 @@ import type { VolcanoDetail, VolcanoSummary } from "../lib/data";
 import { ALERT_LABELS, bandColor, loadVolcano, loadVolcanoes } from "../lib/data";
 import { fmtDate, fmtNum, relDays } from "../lib/format";
 import { useFocusMemory } from "../lib/navMemory";
+import { IS_PHONE, IS_TOUCH } from "../lib/device";
 import { Hud } from "../components/Hud";
 import { VolcanoScene } from "../three/VolcanoScene";
 import PAGES from "../lib/pages.json";
@@ -17,8 +18,11 @@ export function VolcanoPage() {
   const [all, setAll] = useState<VolcanoSummary[]>([]);
   const [detail, setDetail] = useState<VolcanoDetail | null>(null);
   const [xray, setXray] = useState(false);
+  const [moreGeo, setMoreGeo] = useState(false);
   const navigate = useNavigate();
   const v = all.find((x) => x.slug === slug);
+  // phones show the start of a long geology summary, with the rest a tap away
+  const longGeo = IS_PHONE && (detail?.summary?.length ?? 0) > 280;
 
   useEffect(() => {
     loadVolcanoes().then(setAll);
@@ -26,6 +30,7 @@ export function VolcanoPage() {
   useEffect(() => {
     setDetail(null);
     setXray(false);
+    setMoreGeo(false);
     window.scrollTo(0, 0);
     loadVolcano(slug).then(setDetail).catch(() => setDetail(null));
   }, [slug]);
@@ -119,8 +124,8 @@ export function VolcanoPage() {
             </div>
           </div>
           <div className="grid-tiles">
-            <Tile label="Alert level" value={v.alert ? `${v.alert.level}` : "n/a"} sub={v.alert ? ALERT_LABELS[v.alert.level] : ""} chip={<AlertChip level={v.alert?.level} compact />} />
-            <Tile label="Volcanic earthquakes" value={fmtNum(v.latest.veq)} sub={v.latest.seismicityText ?? "past 24 hours"} />
+            <Tile className="tile-alert" label="Alert level" value={v.alert ? `${v.alert.level}` : "n/a"} sub={v.alert ? ALERT_LABELS[v.alert.level] : ""} chip={<AlertChip level={v.alert?.level} compact />} />
+            <Tile label="Volcanic earthquakes" value={fmtNum(v.latest.veq)} sub={quakeNote(v.latest.seismicityText)} />
             <Tile label="Sulfur dioxide flux" value={v.latest.so2 != null ? `${fmtNum(v.latest.so2)}` : "n/a"} unit="t/day" sub={v.latest.so2Date ? `measured ${fmtDate(v.latest.so2Date)}` : ""} />
             <Tile label="Plume" value={v.latest.plumeHeight != null ? fmtNum(v.latest.plumeHeight) : "n/a"} unit={v.latest.plumeHeight != null ? "m" : ""} sub={v.latest.plumeText ?? ""} />
             <Tile label="Ground deformation" value="" sub={v.latest.deformation ?? "n/a"} wide />
@@ -135,7 +140,7 @@ export function VolcanoPage() {
           <div>
             <div className="eyebrow">Outlook</div>
             <h2>How likely is an eruption?</h2>
-            <p>
+            <p className="long">
               The index combines this volcano's long-term eruption frequency with today's monitoring signals, each measured against
               the volcano's own recent baseline. It was tuned and tested against every eruption PHIVOLCS recorded since bulletins went digital.
             </p>
@@ -150,10 +155,10 @@ export function VolcanoPage() {
             <div>
               <div className="eyebrow">Monitoring record</div>
               <h2>Every daily bulletin, on one timeline</h2>
-              <p>Hover to read any day. Eruption onsets from the PHIVOLCS eruption catalog are marked in every row.</p>
+              <p>{IS_TOUCH ? "Tap or drag across the chart" : "Hover"} to read any day. Eruption onsets from the PHIVOLCS eruption catalog are marked in every row.</p>
             </div>
           </div>
-          <div className="card" style={{ padding: "18px 18px 6px" }}>
+          <div className="card ts-card">
             <TimeSeriesStrip series={detail.series} eruptions={detail.events} />
           </div>
         </section>
@@ -179,7 +184,10 @@ export function VolcanoPage() {
             </div>
           </div>
           <div className="about-grid">
-            <p className="summary">{detail.summary}</p>
+            <div>
+              <p className={`summary ${longGeo && !moreGeo ? "clamp" : ""}`}>{detail.summary}</p>
+              {longGeo && !moreGeo && <button className="more-link" onClick={() => setMoreGeo(true)}>Read more</button>}
+            </div>
             <dl className="facts">
               {detail.landform && (<div><dt>Landform</dt><dd>{detail.landform}</dd></div>)}
               {detail.rockType && (<div><dt>Dominant rock</dt><dd>{detail.rockType}</dd></div>)}
@@ -195,9 +203,14 @@ export function VolcanoPage() {
   );
 }
 
-function Tile({ label, value, unit, sub, chip, wide }: { label: string; value: string; unit?: string; sub?: string; chip?: React.ReactNode; wide?: boolean }) {
+/** The bulletin's seismicity line, unless it only repeats the count ("7 volcanic earthquakes"). */
+function quakeNote(text?: string | null) {
+  return text && !/^\d+ volcanic earthquakes?$/i.test(text.trim()) ? text : "past 24 hours";
+}
+
+function Tile({ label, value, unit, sub, chip, wide, className = "" }: { label: string; value: string; unit?: string; sub?: string; chip?: React.ReactNode; wide?: boolean; className?: string }) {
   return (
-    <div className={`card tile ${wide ? "wide" : ""}`}>
+    <div className={`card tile ${wide ? "wide" : ""} ${className}`}>
       <div className="label">{label}</div>
       {value && (
         <div className="value">

@@ -104,6 +104,7 @@
   .vhero-card { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 1fr; column-gap: 16px; padding: 12px 14px; }
   .vhero-card .divider, .vhero-card svg { display: none; }
   .vhero-card .al-num { font-size: 38px; }
+  .vhero-card .eyebrow { font-size: 9.5px; letter-spacing: 0.12em; white-space: nowrap; }
   .vhero-card .al-row { gap: 10px; }
   .vhero-cta { align-items: stretch; }
   .vhero-cta .btn.cta { justify-content: center; width: 100%; padding: 13px 18px; }
@@ -113,6 +114,62 @@
   .vhero-tools { top: calc(112px + env(safe-area-inset-top)); bottom: auto; left: auto; right: 14px; transform: none; }
   .scroll-cue { display: none; }
   .imagery-credit { left: 14px; right: 14px; bottom: 4px; white-space: normal; text-align: left; font-size: 8px; line-height: 1.3; }
+
+  /* ------------------------------------------------------------ detail sections (volcano pages, methodology)
+     Concise on a phone: tighter rhythm, small stats side by side, long explanations a tap away. */
+  .page-section { padding: 30px 14px 8px; }
+  .section-head { margin-bottom: 14px; }
+  .section-head h2 { font-size: 25px; letter-spacing: -0.025em; }
+  .section-head p { font-size: 13.5px; line-height: 1.5; margin-top: 6px; }
+  .section-head p.long { display: none; } /* the panel below links to the full method */
+
+  /* stat tiles: two per row, dense so a wide tile never strands a gap */
+  .grid-tiles { grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: row dense; }
+  .tile { padding: 12px 12px 11px; min-width: 0; }
+  .tile .label { font-size: 9.5px; letter-spacing: 0.1em; line-height: 1.35; }
+  .tile .value { font-size: 24px; margin-top: 4px; }
+  .tile .unit { font-size: 12px; }
+  .tile .sub { font-size: 11.5px; line-height: 1.35; margin-top: 3px; }
+  .tile .sub.big { font-size: 13.5px; margin-top: 6px; }
+  .tile.wide { grid-column: 1 / -1; }
+  .tile-alert { display: none; } /* the hero card right above shows the alert level */
+
+  /* risk panel */
+  .drivers { padding: 16px 14px; }
+  .bg-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .bg-stats div { padding-top: 10px; }
+  .bg-stats b { font-size: 24px; }
+  .bg-stats span { font-size: 11.5px; line-height: 1.35; }
+  .fold summary { margin-top: 8px; font-size: 12.5px; color: var(--ink-1); cursor: pointer; list-style: none; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: " +"; color: var(--ink-3); }
+  .fold[open] summary::after { content: " \2212"; }
+
+  /* monitoring timeline */
+  .ts-card { padding: 14px 10px 4px; }
+  .ts-controls { gap: 8px; }
+  .ts-legend { flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; }
+  .ts-legend .btn { padding: 6px 10px; white-space: nowrap; }
+
+  /* eruption record: one compact list instead of a card per eruption */
+  .eruption-list { grid-template-columns: 1fr; gap: 0; padding: 0 14px; border-radius: var(--radius);
+    background: var(--surface-1); border: 1px solid var(--hairline); }
+  .eruption-list li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 12px 0;
+    border: 0; border-top: 1px solid var(--hairline); border-radius: 0; background: none; }
+  .eruption-list li:first-child { border-top: 0; }
+  .eruption-list .when { font-size: 11px; }
+  .eruption-list .src { grid-column: 2; grid-row: 1; margin: 0; font-size: 10.5px; }
+  .eruption-list .what, .eruption-list p { grid-column: 1 / -1; }
+  .eruption-list .what { font-size: 14px; margin-top: 3px; }
+  .eruption-list p { font-size: 12.5px; line-height: 1.45; margin-top: 3px; -webkit-line-clamp: 2; }
+  .more-list { justify-self: stretch; justify-content: center; }
+
+  /* geology */
+  .about-grid { gap: 18px; }
+  .about .summary { font-size: 15px; line-height: 1.6; }
+  .about .summary.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .facts div { padding: 9px 0; }
+  .facts dt, .facts dd { font-size: 13px; }
 
   /* ------------------------------------------------------------ earthquakes + typhoons: map on top, panels below */
   .vpage.quakes > .vhero, .vpage.typhoons > .vhero { height: auto; min-height: 0; overflow: visible; overflow-x: clip; }
@@ -157,6 +214,9 @@
   .search { font-size: 16px; min-width: 0; } /* 16 px stops iOS zooming into the field */
   .data-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .data-table th, .data-table td { white-space: nowrap; }
+  /* the row label stays put and wraps while the numbers scroll sideways */
+  .data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface-1);
+    white-space: normal; min-width: 10.5em; max-width: 12em; }
   .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg::-webkit-scrollbar { display: none; }
   .seg button { min-height: 36px; flex-shrink: 0; }

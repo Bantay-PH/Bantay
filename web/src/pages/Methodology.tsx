@@ -10,16 +10,19 @@ import { Term } from "../components/bits";
 import { GLOSSARY } from "../lib/glossary";
 import { fmtDate } from "../lib/format";
 import { useSize } from "../lib/useSize";
+import { IS_PHONE } from "../lib/device";
 import PAGES from "../lib/pages.json";
 
 /* Ten headline metrics fill two even rows; this one repeats what "Onsets flagged" and the High-band cards already show. */
 const HIDDEN_METRICS = new Set(["Onsets preceded by a High score (30 days)"]);
+const PHONE_ONSETS = 10;
 
 export function Methodology() {
   const [m, setM] = useState<ModelReport | null>(null);
   const [man, setMan] = useState<Manifest | null>(null);
   const [qs, setQs] = useState<QuakeSummary | null>(null);
   const [ts, setTs] = useState<TyphoonSummary | null>(null);
+  const [allOnsets, setAllOnsets] = useState(!IS_PHONE); // phones start with the most recent
   useEffect(() => {
     loadModel().then(setM).catch(() => null);
     loadManifest().then(setMan).catch(() => null);
@@ -177,7 +180,7 @@ export function Methodology() {
                   <tr><th>Volcano</th><th>Onset</th><th>Type</th><th><G k="Peak score in prior 30 days" /></th><th><G k="Alert level the day before" /></th><th><G k="Lead time" /></th><th><G k="Flagged" /></th></tr>
                 </thead>
                 <tbody>
-                  {m.events.map((e, i) => (
+                  {(allOnsets ? m.events : m.events.slice(-PHONE_ONSETS)).map((e, i) => (
                     <tr key={i}>
                       <td>{e.volcano}</td>
                       <td className="mono">{fmtDate(e.date)}</td>
@@ -191,6 +194,11 @@ export function Methodology() {
                 </tbody>
               </table>
             </div>
+            {!allOnsets && m.events.length > PHONE_ONSETS && (
+              <button className="btn more-list" style={{ marginTop: 10 }} onClick={() => setAllOnsets(true)}>
+                Show all {m.events.length} onsets
+              </button>
+            )}
           </section>
 
           {m.experiments && (

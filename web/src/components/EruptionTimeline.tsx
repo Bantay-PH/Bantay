@@ -2,13 +2,23 @@ import { scaleLinear } from "d3-scale";
 import { useMemo, useState } from "react";
 import type { Eruption } from "../lib/data";
 import { fmtDate } from "../lib/format";
+import { IS_PHONE } from "../lib/device";
 import { useSize } from "../lib/useSize";
+
+/** Catalog titles sometimes carry a long list of dates in brackets ("Phreatic (2024 Apr 12,13,…");
+    the list is shortened to the eruption type, and the dates show in the entry's date range. */
+const kindTitle = (k?: string | null) => {
+  const s = k || "Eruption";
+  return s.length > 48 && s.includes("(") ? s.slice(0, s.indexOf("(")).trim() || "Eruption" : s;
+};
+const PHONE_LIST = 5;
 
 /* Long-run eruption record: one dot per eruption on a year axis (size = VEI where
    known), plus a readable list of the most recent eruptions. */
 export function EruptionTimeline({ eruptions }: { eruptions: Eruption[] }) {
   const [ref, { width }] = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
+  const [all, setAll] = useState(!IS_PHONE);
   const items = useMemo(() => eruptions.filter((e) => e.year != null && e.year > 1000).sort((a, b) => a.year! - b.year!), [eruptions]);
   const nowY = new Date().getFullYear();
   const minY = items.length ? Math.min(items[0].year!, nowY - 120) : nowY - 200;
@@ -51,22 +61,25 @@ export function EruptionTimeline({ eruptions }: { eruptions: Eruption[] }) {
         {h && (
           <div className="tooltip" style={{ top: 22, left: Math.min(x(h.year!) + 10, width - 260) }}>
             <div className="mono" style={{ fontSize: 11, color: "var(--ink-2)" }}>{h.start ? fmtDate(h.start) : h.year}</div>
-            <div>{h.kind || "Eruption"}{h.vei != null ? ` · VEI ${h.vei}` : ""}</div>
+            <div>{kindTitle(h.kind)}{h.vei != null ? ` · VEI ${h.vei}` : ""}</div>
             <div className="faint">{h.source}</div>
           </div>
         )}
         <div className="faint" style={{ fontSize: 12 }}>Dot size scales with Volcanic Explosivity Index (VEI) where known.</div>
       </div>
       <ol className="eruption-list">
-        {list.map((e, i) => (
+        {(all ? list : list.slice(0, PHONE_LIST)).map((e, i) => (
           <li key={i}>
             <div className="mono when">{e.start ? fmtDate(e.start) : e.year}{e.ongoing ? " · ongoing" : e.end && e.end !== e.start ? ` → ${fmtDate(e.end)}` : ""}</div>
-            <div className="what">{e.kind || "Eruption"}{e.vei != null ? <span className="faint"> · VEI {e.vei}</span> : null}</div>
+            <div className="what">{kindTitle(e.kind)}{e.vei != null ? <span className="faint"> · VEI {e.vei}</span> : null}</div>
             {e.description && <p>{e.description}</p>}
             <div className="faint src">{e.source}</div>
           </li>
         ))}
       </ol>
+      {!all && list.length > PHONE_LIST && (
+        <button className="btn more-list" onClick={() => setAll(true)}>Show {list.length - PHONE_LIST} earlier eruptions</button>
+      )}
     </div>
   );
 }

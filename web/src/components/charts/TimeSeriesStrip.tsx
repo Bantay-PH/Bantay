@@ -207,8 +207,12 @@ export function TimeSeriesStrip({ series, eruptions, rows = DEFAULT_ROWS }: Prop
               <rect
                 x={M.left} y={20} width={plotW} height={totalH - 20}
                 fill="transparent"
+                // touch: a tap or a sideways drag reads a day and the reading stays after the finger
+                // lifts (pointerleave fires on lift); vertical swipes still scroll the page
+                style={{ touchAction: "pan-y" }}
+                onPointerDown={onMove}
                 onPointerMove={onMove}
-                onPointerLeave={() => setHoverT(null)}
+                onPointerLeave={(e) => { if (e.pointerType !== "touch") setHoverT(null); }}
               />
             </svg>
             {hoverIdx >= 0 && (

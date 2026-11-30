@@ -1,5 +1,6 @@
 import { scaleLinear } from "d3-scale";
 import { Link } from "react-router-dom";
+import { IS_PHONE } from "../lib/device";
 import type { Risk, TrackRecord, VolcanoSummary } from "../lib/data";
 import { GLOSSARY } from "../lib/glossary";
 import { Term } from "./bits";
@@ -144,11 +145,11 @@ function Background({ volcano, risk }: { volcano: VolcanoSummary; risk: Risk }) 
         <div><b className="tabular">{every ? `~${every}` : "n/a"}</b><span>years between eruptions, on average since 1626</span></div>
         <div><b className="tabular">{since != null ? since : "n/a"}</b><span>years since the last eruption{volcano.lastEruption?.year ? ` (${volcano.lastEruption.year})` : ""}</span></div>
       </div>
-      <p className="muted" style={{ fontSize: 13, marginTop: 18 }}>
+      <Fold label="Why only the long-term record"><p className="muted" style={{ fontSize: 13, marginTop: 18 }}>
         PHIVOLCS does not publish daily bulletins for {volcano.name}, so there is no live signal to score. The index uses only how
         often it has erupted ({(risk.baseRateP30 * 100).toFixed(2)}% chance in any 30-day window). If PHIVOLCS raises its alert level,
         daily bulletins begin and the index will start responding automatically.
-      </p>
+      </p></Fold>
     </div>
   );
 }
@@ -186,7 +187,7 @@ function Track({ t, name }: { t: TrackRecord; name: string }) {
         <div className="track-rail"><span style={{ width: `${Math.max(0, Math.min(1, (auc - 0.5) / 0.5)) * 100}%` }} /></div>
         <div className="track-scale"><span>Coin toss</span><span><Term tip={g.tip} head="Tested skill (ROC AUC)">Skill {auc.toFixed(2)}</Term></span><span>Perfect</span></div>
       </div>
-      {level === 1 ? (
+      <Fold>{level === 1 ? (
         <p>
           {name}'s score mostly reflects how often it has erupted lately: an eruption began within 30 days of {pctS(t.positiveRate)} of
           days since {since}. Its day-to-day changes have been a weak guide. Given one day that came before an eruption and one quiet
@@ -201,7 +202,18 @@ function Track({ t, name }: { t: TrackRecord; name: string }) {
           {t.highFollowed != null ? `, and when it read High or above an eruption followed within 30 days ${pctS(t.highFollowed)} of the time` : ""}.
           {level === 2 ? " Treat changes in the score as a rough guide." : ` Rises in ${name}'s score have been a useful warning.`}
         </p>
-      )}
+      )}</Fold>
     </div>
+  );
+}
+
+/** On phones a long explanation folds away behind a tap; elsewhere it is simply shown. */
+function Fold({ children, label = "How it was tested" }: { children: React.ReactNode; label?: string }) {
+  if (!IS_PHONE) return <>{children}</>;
+  return (
+    <details className="fold">
+      <summary>{label}</summary>
+      {children}
+    </details>
   );
 }
