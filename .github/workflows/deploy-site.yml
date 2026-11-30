@@ -43,8 +43,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
         run: |
           npm ci
-          npm run build
-          cp dist/index.html dist/404.html   # SPA deep links on GitHub Pages
+          npm run build   # also writes a page per route and 404.html (scripts/route-pages.mjs)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
