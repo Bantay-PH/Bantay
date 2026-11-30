@@ -39,8 +39,9 @@ jobs:
       - name: Build
         working-directory: web
         env:
-          # Project pages are served from /<repo>/
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # Served at the root of the custom domain (bantayph.app). Without a custom
+          # domain, project pages live under /<repo>/ instead.
+          BASE_PATH: /
         run: |
           npm ci
           npm run build   # also writes a page per route and 404.html (scripts/route-pages.mjs)
