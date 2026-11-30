@@ -1,0 +1,19 @@
+{
+ "width": 512,
+ "height": 512,
+ "minElevation": -11.0,
+ "maxElevation": 231.0,
+ "groundWidthM": 18000.0,
+ "groundHeightM": 18000.0,
+ "bounds": {
+  "west": 122.1164534226283,
+  "south": 18.996131921359893,
+  "east": 122.28754657737169,
+  "north": 19.157828625259484
+ },
+ "center": {
+  "lat": 19.077,
+  "lon": 122.202
+ },
+ "zoom": 12
+}

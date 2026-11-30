@@ -1,0 +1,15 @@
+{
+ "west": 115.5,
+ "east": 128.8,
+ "south": 1.5,
+ "north": 21.6,
+ "step": 0.01,
+ "width": 1330,
+ "height": 2010,
+ "bands": [
+  "share_flooded_rp10 (x200)",
+  "share_flooded_rp100 (x200)",
+  "max_depth_rp100_dm"
+ ],
+ "source": "Copernicus Emergency Management Service / JRC \u2014 Global River Flood Hazard Maps v2.1 (CC BY 4.0)"
+}

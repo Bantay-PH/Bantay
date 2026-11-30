@@ -1,0 +1,60 @@
+name: Deploy site
+
+# Builds the static site and publishes it to GitHub Pages after every code
+# change and after every successful data update. (Using another host such as
+# Vercel, Netlify or Cloudflare Pages instead? Point it at web/ with build
+# command "npm run build" and output "dist"; you can then delete this file.)
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/deploy-site.yml"]
+  workflow_run:
+    workflows: ["Update data"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build
+        working-directory: web
+        env:
+          # Project pages are served from /<repo>/
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm run build
+          cp dist/index.html dist/404.html   # SPA deep links on GitHub Pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

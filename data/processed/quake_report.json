@@ -1,0 +1,171 @@
+{
+ "params": {
+  "a_shallow": -2.0475119327345803,
+  "a_deep": -3.00041107043432,
+  "alpha": 1.1387138231448843,
+  "p": 1.0355394344498956,
+  "b": 1.2707726702606703,
+  "c": 0.05,
+  "Mc": 4.5,
+  "deepKm": 70.0
+ },
+ "backtest": {
+  "sequences": 123,
+  "window": "days 1\u20138 after the mainshock",
+  "target": "at least one M\u22655.5 aftershock",
+  "observed_rate": 0.08943089430894309,
+  "models": {
+   "Fitted to Philippine sequences (depth-aware)": {
+    "Brier score": 0.06774396892652738,
+    "ROC AUC": 0.8352272727272727,
+    "Mean forecast": 0.14297957351046334,
+    "Log-likelihood of M\u22654.5 counts": -510.08160236871163
+   },
+   "Generic global parameters (R&J 1989)": {
+    "Brier score": 0.13940241967938968,
+    "ROC AUC": 0.7946428571428572,
+    "Mean forecast": 0.31690391925955075,
+    "Log-likelihood of M\u22654.5 counts": -594.3354820338146
+   },
+   "Same probability for every sequence (climatology)": {
+    "Brier score": 0.08143300945204573,
+    "ROC AUC": 0.5,
+    "Mean forecast": 0.08943089430894309,
+    "Log-likelihood of M\u22654.5 counts": null
+   }
+  }
+ },
+ "cityBacktest": {
+  "Declustered M5+ since 1973, depth \u226470 km": {
+   "trainedOn": "1973\u20131999 earthquakes",
+   "testedOn": "2000\u20132026",
+   "cities": 529,
+   "observedShare": 0.15689981096408318,
+   "ROC AUC": 0.28883245988438055,
+   "Brier": 0.24197696289254034,
+   "Brier (same chance everywhere)": 0.13228226028351814,
+   "calibration": [
+    {
+     "predicted": 0.26600763960779567,
+     "observed": 0.4056603773584906,
+     "n": 106
+    },
+    {
+     "predicted": 0.38660302460869134,
+     "observed": 0.14150943396226415,
+     "n": 106
+    },
+    {
+     "predicted": 0.44872506448400223,
+     "observed": 0.06666666666666667,
+     "n": 105
+    },
+    {
+     "predicted": 0.5065362582750398,
+     "observed": 0.10377358490566038,
+     "n": 106
+    },
+    {
+     "predicted": 0.5743180193411486,
+     "observed": 0.0660377358490566,
+     "n": 106
+    }
+   ]
+  },
+  "Declustered M5+ since 1973, depth \u2264150 km": {
+   "trainedOn": "1973\u20131999 earthquakes",
+   "testedOn": "2000\u20132026",
+   "cities": 529,
+   "observedShare": 0.15689981096408318,
+   "ROC AUC": 0.3559079366794532,
+   "Brier": 0.2372825546837445,
+   "Brier (same chance everywhere)": 0.13228226028351814,
+   "calibration": [
+    {
+     "predicted": 0.2708768997012655,
+     "observed": 0.32075471698113206,
+     "n": 106
+    },
+    {
+     "predicted": 0.39654672774885175,
+     "observed": 0.1509433962264151,
+     "n": 106
+    },
+    {
+     "predicted": 0.4514544605157353,
+     "observed": 0.06666666666666667,
+     "n": 105
+    },
+    {
+     "predicted": 0.507753304141474,
+     "observed": 0.1509433962264151,
+     "n": 106
+    },
+    {
+     "predicted": 0.5729989255800025,
+     "observed": 0.09433962264150944,
+     "n": 106
+    }
+   ]
+  },
+  "Declustered M6+ since 1900, depth \u2264150 km": {
+   "trainedOn": "1973\u20131999 earthquakes",
+   "testedOn": "2000\u20132026",
+   "cities": 529,
+   "observedShare": 0.15689981096408318,
+   "ROC AUC": 0.2783510724512399,
+   "Brier": 0.14854753954565644,
+   "Brier (same chance everywhere)": 0.13228226028351814,
+   "calibration": [
+    {
+     "predicted": 0.152445173489421,
+     "observed": 0.4339622641509434,
+     "n": 106
+    },
+    {
+     "predicted": 0.22134596917301422,
+     "observed": 0.1320754716981132,
+     "n": 106
+    },
+    {
+     "predicted": 0.23420968819048044,
+     "observed": 0.01904761904761905,
+     "n": 105
+    },
+    {
+     "predicted": 0.25458191055865276,
+     "observed": 0.12264150943396226,
+     "n": 106
+    },
+    {
+     "predicted": 0.2939930298357346,
+     "observed": 0.07547169811320754,
+     "n": 106
+    }
+   ]
+  }
+ },
+ "live": [
+  {
+   "id": "us7000srb1",
+   "time": "2026-06-07T23:37:41.970000+00:00",
+   "mag": 7.8,
+   "place": "25 km SW of Kablalan, Philippines",
+   "lat": 5.5994,
+   "lon": 125.056,
+   "depth": 56.991,
+   "ageDays": 175.3,
+   "next7": {
+    "p_m5": 0.3207982789877156,
+    "p_m6": 0.020523912791180043,
+    "p_larger": 0.00010698956455357234,
+    "expected_m4": 7.216071046862249
+   }
+  }
+ ],
+ "catalog": {
+  "usgs_events": 17544,
+  "first": "1901-12-14",
+  "last": "2026-11-26"
+ }
+}

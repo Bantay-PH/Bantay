@@ -1,0 +1,179 @@
+{
+ "A  any eruption day (current)": {
+  "own-target": {
+   "ROC AUC": 0.869,
+   "Average precision": 0.753,
+   "Brier score": 0.129,
+   "Log loss": 0.391
+  },
+  "positive rate": 0.289,
+  "taal": {
+   "days scored": 1963,
+   "High+ days": 1553,
+   "share High+": 0.791,
+   "High+ with no eruption in 30d": 735,
+   "false-alarm share of High+": 0.473,
+   "longest false-alarm run (days)": 142,
+   "High+ days in 2023": 330,
+   "own-target AUC": 0.609
+  },
+  "kanlaon": {
+   "days scored": 1963,
+   "High+ days": 428,
+   "share High+": 0.218,
+   "High+ with no eruption in 30d": 250,
+   "false-alarm share of High+": 0.584,
+   "longest false-alarm run (days)": 79,
+   "High+ days in 2023": 0,
+   "own-target AUC": 0.827
+  },
+  "mayon": {
+   "days scored": 1579,
+   "High+ days": 574,
+   "share High+": 0.364,
+   "High+ with no eruption in 30d": 61,
+   "false-alarm share of High+": 0.106,
+   "longest false-alarm run (days)": 9,
+   "High+ days in 2023": 204,
+   "own-target AUC": 0.881
+  },
+  "bulusan": {
+   "days scored": 1129,
+   "High+ days": 0,
+   "share High+": 0.0,
+   "High+ with no eruption in 30d": 0,
+   "false-alarm share of High+": 0.0,
+   "longest false-alarm run (days)": 0,
+   "High+ days in 2023": 0,
+   "own-target AUC": 0.706
+  },
+  "new episodes": {
+   "tested": 29,
+   "Elevated within 14 days before": 27,
+   "High within 30 days before": 24
+  },
+  "taal latest": {
+   "day": "2026-11-29",
+   "score": 59.8,
+   "active (erupted in last 30 days)": false
+  }
+ },
+ "B  significant eruptions (no minor phreatic)": {
+  "own-target": {
+   "ROC AUC": 0.826,
+   "Average precision": 0.663,
+   "Brier score": 0.126,
+   "Log loss": 0.389
+  },
+  "positive rate": 0.239,
+  "taal": {
+   "days scored": 1963,
+   "High+ days": 1036,
+   "share High+": 0.528,
+   "High+ with no eruption in 30d": 471,
+   "false-alarm share of High+": 0.455,
+   "longest false-alarm run (days)": 54,
+   "High+ days in 2023": 250,
+   "own-target AUC": 0.462
+  },
+  "kanlaon": {
+   "days scored": 1963,
+   "High+ days": 460,
+   "share High+": 0.234,
+   "High+ with no eruption in 30d": 258,
+   "false-alarm share of High+": 0.561,
+   "longest false-alarm run (days)": 79,
+   "High+ days in 2023": 0,
+   "own-target AUC": 0.814
+  },
+  "mayon": {
+   "days scored": 1579,
+   "High+ days": 571,
+   "share High+": 0.362,
+   "High+ with no eruption in 30d": 59,
+   "false-alarm share of High+": 0.103,
+   "longest false-alarm run (days)": 11,
+   "High+ days in 2023": 206,
+   "own-target AUC": 0.852
+  },
+  "bulusan": {
+   "days scored": 1129,
+   "High+ days": 0,
+   "share High+": 0.0,
+   "High+ with no eruption in 30d": 0,
+   "false-alarm share of High+": 0.0,
+   "longest false-alarm run (days)": 0,
+   "High+ days in 2023": 0,
+   "own-target AUC": 0.564
+  },
+  "new episodes": {
+   "tested": 29,
+   "Elevated within 14 days before": 26,
+   "High within 30 days before": 19
+  },
+  "taal latest": {
+   "day": "2026-11-29",
+   "score": 45.0,
+   "active (erupted in last 30 days)": false
+  }
+ },
+ "C  new eruptive episodes (quiet days only)": {
+  "own-target": {
+   "ROC AUC": 0.785,
+   "Average precision": 0.316,
+   "Brier score": 0.12,
+   "Log loss": 0.39
+  },
+  "positive rate": 0.144,
+  "taal": {
+   "days scored": 1013,
+   "High+ days": 461,
+   "share High+": 0.455,
+   "High+ with no eruption in 30d": 413,
+   "false-alarm share of High+": 0.896,
+   "longest false-alarm run (days)": 135,
+   "High+ days in 2023": 335,
+   "own-target AUC": 0.252
+  },
+  "kanlaon": {
+   "days scored": 1680,
+   "High+ days": 337,
+   "share High+": 0.201,
+   "High+ with no eruption in 30d": 131,
+   "false-alarm share of High+": 0.389,
+   "longest false-alarm run (days)": 55,
+   "High+ days in 2023": 0,
+   "own-target AUC": 0.847
+  },
+  "mayon": {
+   "days scored": 940,
+   "High+ days": 100,
+   "share High+": 0.106,
+   "High+ with no eruption in 30d": 67,
+   "false-alarm share of High+": 0.67,
+   "longest false-alarm run (days)": 11,
+   "High+ days in 2023": 22,
+   "own-target AUC": 0.542
+  },
+  "bulusan": {
+   "days scored": 1061,
+   "High+ days": 0,
+   "share High+": 0.0,
+   "High+ with no eruption in 30d": 0,
+   "false-alarm share of High+": 0.0,
+   "longest false-alarm run (days)": 0,
+   "High+ days in 2023": 0,
+   "own-target AUC": null
+  },
+  "new episodes": {
+   "tested": 29,
+   "Elevated within 14 days before": 25,
+   "High within 30 days before": 20
+  },
+  "taal latest": {
+   "day": "2026-11-29",
+   "score": 51.1,
+   "active (erupted in last 30 days)": false
+  }
+ }
+}

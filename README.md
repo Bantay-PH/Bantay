@@ -1,0 +1,230 @@
+# BANTAY: Philippine Hazard Watch
+
+A 3D, satellite-view risk tracker for the Philippines across volcanoes, earthquakes,
+typhoons, floods and landslides. The product name lives in `web/src/lib/brand.ts`.
+
+- **Pipeline** (`pipeline/`, Python) that archives every PHIVOLCS volcano bulletin and
+  earthquake, parses them into tidy tables, merges external catalogs, and scores a
+  volcano risk index and aftershock outlooks that are backtested against history.
+- **Website** (`web/`, Vite + React + React Three Fiber): streaming 3D terrain with
+  Sentinel-2 imagery (zoom from the whole archipelago down to ~10 m), a page per
+  volcano, an earthquake explorer with estimated shaking zones and hypocentres at true
+  depth, a typhoon track explorer with storm replays, an **area lookup** that builds a
+  hazard dossier for any town or clicked point, and methodology.
+
+## Quick start
+
+```bash
+# Python 3.11+
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# Full history (first run: ~1 hour, polite 4 req/s to PHIVOLCS)
+.venv/bin/python -m pipeline index      # archive listing -> data/index/issuances.csv
+.venv/bin/python -m pipeline fetch      # raw HTML       -> data/raw/bulletins/ (resumable)
+.venv/bin/python -m pipeline parse      # tables         -> data/processed/
+.venv/bin/python -m pipeline eruptions  # PHIVOLCS eruption catalog
+.venv/bin/python -m pipeline gvp        # Smithsonian GVP volcanoes + eruptions
+.venv/bin/python -m pipeline usgs       # USGS regional earthquakes
+.venv/bin/python -m pipeline quakes     # located volcanic earthquakes (rolling 2 weeks)
+.venv/bin/python -m pipeline terrain    # DEM heightmaps -> web/public/terrain/
+.venv/bin/python -m pipeline model      # features, fit, backtest
+.venv/bin/python -m pipeline typhoons   # IBTrACS tracks, GDACS active storms, exposure backtest
+.venv/bin/python -m pipeline web-data   # JSON -> web/public/data/
+
+# Static hazard layers (run once; outputs are committed)
+.venv/bin/python -m pipeline noah          # UP NOAH flood/surge/landslide grids (~20 GB download, ~1 h)
+.venv/bin/python -m pipeline flood-events  # Dartmouth Flood Observatory floods, 1985-2021
+.venv/bin/python -m pipeline admin         # city/municipality boundaries + city-wide hazard shares (after noah)
+.venv/bin/python -m pipeline floods        # Copernicus/JRC river-flood fallback grid
+.venv/bin/python -m pipeline landslides    # NASA Global Landslide Catalog
+.venv/bin/python -m pipeline places        # GeoNames place search list
+.venv/bin/python -m pipeline archive       # data/archive/MANIFEST.json (sources, licences, checksums)
+
+# Website
+cd web && npm install && npm run dev    # http://localhost:5173
+```
+
+## Keeping data current
+
+`python -m pipeline update` is the incremental job: it re-reads only the most
+recent months of the archive, downloads new issuances, snapshots located
+earthquakes, refreshes the catalogs, re-scores the index and re-exports the site
+data. Each step is isolated so one flaky source doesn't block the rest.
+
+In production this runs on a schedule via GitHub Actions:
+
+| Workflow | When | What |
+|---|---|---|
+| `.github/workflows/update-data.yml` | every 3 hours + manual | runs `pipeline update`, commits changed data |
+| `.github/workflows/deploy-site.yml` | after each data update and each push to `web/` | builds the site and publishes to GitHub Pages |
+
+To enable: push the repo to GitHub, then in **Settings → Pages** choose
+*GitHub Actions* as the source. To use Vercel/Netlify/Cloudflare Pages instead,
+point it at `web/` (build `npm run build`, output `dist`) and delete
+`deploy-site.yml`; it will redeploy on every data commit.
+
+The update job also refreshes typhoon tracks (IBTrACS, including provisional
+tracks for the current season), active storms (GDACS) and GMA News hazard headlines.
+
+**Why it must run at least weekly:** the WOVOdat earthquake-location endpoint only
+serves a rolling ~2-week window, so the permanent catalog in
+`data/processed/volcanic_quakes.csv` only grows while the job keeps running.
+
+## Data sources
+
+| Source | Used for |
+|---|---|
+| [PHIVOLCS WOVOdat bulletins](https://wovodat.phivolcs.dost.gov.ph/bulletin/list-of-bulletin) | daily 24-hour bulletins, advisories, alert-level changes (2021–present) |
+| [PHIVOLCS eruption history](https://wovodat.phivolcs.dost.gov.ph/volcan/erupt-history) | ground-truth eruption dates for backtesting |
+| [PHIVOLCS located earthquakes](https://wovodat.phivolcs.dost.gov.ph/eqplotted/located) | 3D hypocentres |
+| [Smithsonian GVP](https://volcano.si.edu) | volcano metadata, geological summaries, VEI, long-term eruption rates |
+| [USGS ComCat](https://earthquake.usgs.gov/fdsnws/event/1/) | regional M4+ earthquakes |
+| [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | elevation + bathymetry, streamed in the browser (z5–z15) |
+| [Sentinel-2 cloudless 2016 by EOX](https://s2maps.eu) | satellite imagery draped on terrain (CC BY 4.0; later EOX mosaics are CC BY-NC-SA) |
+| [PHIVOLCS earthquake information](https://earthquake.phivolcs.dost.gov.ph) | located earthquakes 2018–present (~140k events) |
+| [GEM Global Active Faults](https://github.com/GEMScienceTools/gem-global-active-faults) | active fault traces (CC BY-SA 4.0) |
+| [GeoNames](https://www.geonames.org) | cities + population, place search (CC BY 4.0) |
+| [IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive) | typhoon tracks since 1980 (public domain) |
+| [GDACS](https://www.gdacs.org) | currently active tropical cyclones |
+| [UP NOAH hazard maps](https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps) (via BetterGov.ph) | flood (5- and 100-year rain), storm surge, landslide and debris-flow hazard (**ODbL**) |
+| [Copernicus/JRC river flood maps](https://data.jrc.ec.europa.eu/collection/id-0054) | fallback flood hazard where NOAH has no coverage (CC BY 4.0) |
+| [geoBoundaries](https://www.geoboundaries.org) (NAMRIA, PSA, OCHA) | 1,647 city/municipality boundaries for city-wide ratings (CC BY 3.0 IGO) |
+| [Dartmouth Flood Observatory](https://floodobservatory.colorado.edu/Archives/) | 185 large Philippine floods 1985–2021 with deaths and displaced (research use, with credit) |
+| [NASA Global Landslide Catalog](https://data.nasa.gov) | 675 recorded Philippine landslides |
+| [Open-Meteo / ERA5](https://open-meteo.com) | daily rainfall history, fetched on demand in the area lookup (free non-commercial tier) |
+| [GMA News Online](https://www.gmanetwork.com/news/) | hazard headlines from public RSS feeds: titles and links only, credited |
+
+### Licensing to keep in mind
+
+- **NOAH-derived grids are ODbL** (share-alike): the condensed grids in
+  `web/public/data/hazard/noah_*` must stay under ODbL with attribution.
+- **Imagery**: only EOX's *2016* Sentinel-2 mosaic is CC BY 4.0; later years are
+  non-commercial (CC BY-NC-SA). Keep the 2016 layer if the site will ever be commercial.
+- **Open-Meteo**'s free API is non-commercial; a commercial launch needs their paid
+  plan or precomputed ERA5 rainfall.
+- **GMA News**: headlines link to the original articles with credit. Their robots.txt
+  disallows story pages and archives, so only the RSS feeds are read.
+- **GEM faults** are CC BY-SA 4.0.
+
+### Data preservation
+
+Almost everything the site depends on is committed: raw downloads (`data/raw/`:
+bulletins, eruption pages, PHIVOLCS quake pages, GVP, GEM faults, GeoNames, NASA
+landslides, JRC flood tiles, DFO floods, IBTrACS as `.csv.xz`), processed tables
+(`data/processed/`) and the site's data (`web/public/data/`), about 190 MB in total
+with no file over 25 MB. If any upstream source disappears, the site and the models keep
+working from the repo.
+
+The one exception is the ~20 GB (299 files) of original UP NOAH province shapefiles, too large for
+git. The condensed grids built from them are committed. The originals' SHA-256
+checksums are in `data/archive/MANIFEST.json`, and
+`python -m pipeline archive --release` uploads them as assets of a `noah-archive`
+GitHub Release (needs the `gh` CLI and a pushed repo; each file is under the 2 GB asset
+limit). The Open-Meteo rainfall in the area lookup is fetched live and isn't archived.
+
+### Known gaps
+
+- **Legacy archive (2000–2020) is offline.** ~7,500 older issuances are listed in
+  the archive but `/bulletin/old-bulletin` returns HTTP 500 (database error) for
+  every one. The update job probes it each run and backfills automatically if
+  PHIVOLCS restores it. Worth reporting to PHIVOLCS (mail.vmepd@phivolcs.dost.gov.ph).
+- **English bulletins start 13 Sep 2021**; earlier modern bulletins are Filipino
+  only and are parsed in Filipino.
+- **Daily bulletins exist mostly when a volcano is at Alert Level ≥ 1**, so quiet
+  periods are under-observed. The model's limitations are listed on the site's
+  Methodology page.
+
+### TLS note
+
+`wovodat.phivolcs.dost.gov.ph` does not send its intermediate certificate. Rather
+than disabling verification, `pipeline/certs/` carries the public GlobalSign
+intermediate, which is appended to certifi's bundle (`pipeline/http.py`).
+
+## Earthquake layer (`/earthquakes`)
+
+- **3D catalog:** ~60k PHIVOLCS hypocentres (M2.5+) at true depth beneath see-through terrain, with GEM active faults.
+- **Aftershock outlook:** Reasenberg–Jones-style model with depth-dependent productivity, fitted to 123 Philippine
+  M6+ sequences since 2000 (USGS). Leave-one-sequence-out backtest beats both climatology and generic global
+  parameters (`python -m pipeline quake-model`). Live outlooks are issued for M6+ in the past 30 days and M7+ in
+  the past year.
+- **Cities:** historical strong-shaking events since 1900 and nearest active fault with a length-based magnitude
+  estimate. A smoothed-seismicity probability model was built and tested pseudo-prospectively (train ≤1999,
+  test 2000–) under three pre-specified variants; none beat a uniform forecast, so no city probabilities are
+  published. The test results are shown on the page.
+
+## Typhoon layer (`/typhoons`)
+
+- **Tracks:** every West Pacific storm since 1980 from IBTrACS (995 storms, 531 typhoons), filterable by era and
+  strength, with an animated replay of any storm. The home map shows the same tracks as a layer.
+- **Exposure:** for each city, typhoons passing within 100 km per decade and the chance of at least one in a year.
+  Backtest: rates fitted on 1980–2002 rank cities' 2003–2026 exposure with Spearman 0.84 and beat climatology on Brier
+  score (`python -m pipeline typhoons`).
+- **Active storms** come from GDACS and show as beacons with forecast tracks.
+
+## Area lookup (`/place`)
+
+Search a town (GeoNames places plus every official city/municipality name) or
+double-click the map. The camera runs a satellite "acquisition" sequence down to the
+target, then a dossier rates five hazards from Low to Very high and shows the evidence.
+
+**Scope.** A search for a city or municipality is judged across the whole municipality
+(its boundary is drawn on the map): flood and landslide ratings use the share of the
+municipality's land in each NOAH hazard class. A clicked point or a barangay is judged
+within 1 km. This matters: GeoNames puts Antipolo on its western lowland edge beside the
+Marikina River, where land floods, while 88% of the city sits above the 100-year flood
+zone. City-wide, Antipolo rates Guarded for flooding and Marikina Very high.
+
+| Hazard | Evidence |
+|---|---|
+| Flooding | NOAH flood hazard within 2 km for 5- and 100-year rain, storm-surge zone, DFO historical floods over the area, ERA5 rainfall extremes (JRC fallback outside NOAH coverage) |
+| Landslide | NOAH landslide and debris-flow zones, slope from 3×3 z13 terrain tiles, NASA recorded slides within 25 km |
+| Typhoon | storms within 100 km since 1980, by month, strongest and most recent |
+| Earthquake | estimated intensity VI+ events since 1901 (Atkinson & Wald 2007, with a finite-rupture distance correction), nearest GEM fault |
+| Volcanic | nearest volcanoes, Permanent Danger Zones, current risk index |
+
+The levels are transparent indicator thresholds (in `web/src/lib/hazards.ts`), not
+probabilities. Official assessments: PHIVOLCS HazardHunterPH, MGB geohazard maps, PAGASA.
+
+## The risk index
+
+Probability that an eruption starts within 30 days, combining the volcano's
+long-term eruption frequency with today's bulletin signals measured against its
+own trailing 6-month baseline (earthquake rate and trend, tremor, SO₂ level and
+drops, plume height, inflation, rockfalls, crater glow, recent eruptions and ash
+emissions, alert level, nearby large earthquakes).
+
+The production model averages an L2-regularised logistic regression with per-volcano
+baselines and gradient-boosted trees. It beat each alone, and simpler baselines (alert level
+only, persistence, background rate), under leave-one-(volcano, year)-out cross-validation
+(`python -m pipeline experiments`). Each volcano page shows counterfactual drivers (how the
+odds change if one signal returns to normal). Event-level lead times are reported for every
+eruption onset. Results are in `data/processed/model_report.json` and on `/methodology`.
+
+It is an independent research tool, **not an official forecast**. PHIVOLCS
+alert levels and advisories are authoritative.
+
+## Layout
+
+```
+pipeline/            Python data pipeline (python -m pipeline <command>)
+  scrape_index.py    archive listing crawler (month windows: fast on the server)
+  scrape_bulletins.py resumable, rate-limited downloader + legacy probe
+  parse_bulletins.py / normalize.py   HTML -> tables -> numeric features
+  scrape_eruptions.py PHIVOLCS eruption catalog (expands multi-event sequences)
+  scrape_quakes.py   located volcanic earthquakes snapshot
+  external_gvp.py / external_usgs.py  external catalogs
+  terrain.py         DEM heightmaps for the 3D scenes
+  risk_model.py      features, model, backtest
+  quake_hazard.py    aftershock model, city exposure, backtests
+  external_typhoons.py / typhoon_hazard.py   IBTrACS + GDACS, exposure, backtest
+  external_noah.py   UP NOAH shapefiles -> 550 m hazard-share grids
+  external_dfo.py / external_floods.py / external_landslides.py   flood + landslide catalogs
+  external_places.py / news_gma.py   place search, GMA headlines
+  archive.py         source manifest + NOAH release mirror
+  export_web.py / export_quakes.py / export_hazards.py   JSON for the site
+data/index/          archive index + fetch log
+data/raw/            original downloads (committed, except NOAH zips)
+data/processed/      analysis-ready CSV/JSON (committed)
+data/archive/        MANIFEST.json: every source, licence, size, checksums
+web/                 the website
+```

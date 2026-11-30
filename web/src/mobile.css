@@ -1,0 +1,150 @@
+/* =====================================================================
+   Phones (≤ 720 px). Loaded last; everything here is phone-only except a
+   few overflow fixes that are safe at every width.
+   ===================================================================== */
+
+/* never let a grid column or a long word push the page wider than the screen */
+.archive-grid > *, .method-grid > *, .two-charts > *, .risk-panel > *, .about-grid > * { min-width: 0; }
+.bulletin-card { overflow-wrap: anywhere; }
+
+/* phone-only pieces are hidden on larger screens */
+.nav-toggle, .sheet-handle, .panel-credit, .mnav { display: none; }
+
+@media (max-width: 720px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body.menu-open { overflow: hidden; }
+
+  /* ------------------------------------------------------------ top bar + menu */
+  .topbar {
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: rgba(7, 8, 10, 0.84);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav { display: none; }
+  .brand-name { font-size: 14px; }
+  .nav-toggle {
+    display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px;
+    border: 0; background: none; cursor: pointer; pointer-events: auto;
+  }
+  .nav-toggle span { display: block; width: 22px; height: 1.5px; border-radius: 1px; background: var(--ink-1); transition: transform .3s var(--ease-out); }
+  .topbar.open .nav-toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .topbar.open .nav-toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .mnav {
+    display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 39; overflow-y: auto;
+    padding: calc(76px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+    background: rgba(7, 8, 10, 0.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    animation: fadeIn .25s var(--ease-out) both;
+  }
+  .mnav ol { list-style: none; margin: 0; padding: 0; }
+  .mnav li { border-bottom: 1px solid var(--hairline); animation: rise .45s var(--ease-out) both; animation-delay: calc(var(--i) * 40ms); }
+  .mnav a { display: grid; grid-template-columns: 36px 1fr; column-gap: 6px; padding: 15px 2px; }
+  .mnav a .mono { grid-row: span 2; padding-top: 7px; font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+  .mnav a b { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink-1); line-height: 1.15; }
+  .mnav a small { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+  .mnav a.active b, .mnav a.active .mono { color: var(--ember-5); }
+  .mnav-note { margin-top: auto; padding-top: 24px; font-size: 12px; color: var(--ink-3); }
+
+  /* ------------------------------------------------------------ bottom sheets */
+  .sheet-handle {
+    display: block; flex-shrink: 0; width: 100%; height: 28px; margin: -4px 0 2px;
+    border: 0; background: none; cursor: grab; touch-action: none;
+  }
+  .sheet-handle i { display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--ink-3); opacity: .75; }
+
+  /* home: the hazard panel becomes a sheet over the map */
+  .home-panel.sheet {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: none;
+    height: 44svh; padding: 6px 16px calc(14px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    transition: height .45s var(--ease-out), opacity .6s var(--ease-out), transform .6s var(--ease-out);
+  }
+  .home-panel.sheet.full { height: calc(100svh - 62px - env(safe-area-inset-top)); }
+  .home-panel.leaving { transform: translateY(40px); }
+  .home-panel.returning { animation-name: sheetIn; }
+  @keyframes sheetIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .home-panel .home-title { font-size: 30px; margin: 6px 0 8px; }
+  .home-panel .lede { font-size: 13px; margin-bottom: 12px; }
+  .panel-credit { display: block; margin: 14px 0 0; font-size: 10px; line-height: 1.4; color: var(--ink-3); }
+  .map-credit { display: none; }
+  .map-legend { display: none; }
+  .map-tools { display: none; } /* mouse hints only */
+  .map-reset { top: calc(64px + env(safe-area-inset-top)); right: 10px; padding: 6px 10px; font-size: 12px; }
+
+  /* rows: keep the alert number, drop its label and the sparkline to fit */
+  .vmeta { gap: 8px; }
+  .vmeta .level-chip { display: inline-flex; }
+  .vmeta .level-chip.alert { padding: 0 4px; }
+  .vmeta .level-chip.alert .lc-text { display: none; }
+  .vmeta svg { display: none; }
+  .vname > span:last-child { max-width: 46vw; }
+
+  /* ------------------------------------------------------------ volcano hero */
+  .vpage:not(.quakes):not(.typhoons) > .vhero {
+    height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;
+    padding: 0 14px calc(30px + env(safe-area-inset-bottom));
+  }
+  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-title,
+  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-card,
+  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-cta {
+    position: relative; inset: auto; width: auto; max-width: none;
+  }
+  .vhero-title h1 { font-size: clamp(52px, 17vw, 76px); margin: 6px 0 10px; }
+  .vhero-sub { font-size: 12.5px; gap: 8px; }
+  .vhero-card { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 1fr; column-gap: 16px; padding: 12px 14px; }
+  .vhero-card .divider, .vhero-card svg { display: none; }
+  .vhero-card .al-num { font-size: 38px; }
+  .vhero-card .al-row { gap: 10px; }
+  .vhero-cta { align-items: stretch; }
+  .vhero-cta .btn.cta { justify-content: center; width: 100%; padding: 13px 18px; }
+  .vhero-top { top: calc(64px + env(safe-area-inset-top)); left: 14px; right: 14px; }
+  .vhero-top { align-items: center; gap: 8px; }
+  .vpick select { min-width: 0; max-width: 52vw; font-size: 16px; padding: 7px 32px 7px 12px; } /* 16 px: no iOS zoom */
+  .vhero-tools { top: calc(112px + env(safe-area-inset-top)); bottom: auto; left: auto; right: 14px; transform: none; }
+  .scroll-cue { display: none; }
+  .imagery-credit { left: 14px; right: 14px; bottom: 4px; white-space: normal; text-align: left; font-size: 8px; line-height: 1.3; }
+
+  /* ------------------------------------------------------------ earthquakes + typhoons: map on top, panels below */
+  .vpage.quakes > .vhero, .vpage.typhoons > .vhero { height: auto; min-height: 0; overflow: visible; overflow-x: clip; }
+  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas { overflow: hidden; }
+  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas { position: relative; height: 62svh; }
+  .vpage.quakes .vhero-shade, .vpage.typhoons .vhero-shade { bottom: auto; height: 62svh; }
+  .impact, .quake-controls, .ty-panel {
+    position: relative; inset: auto; width: auto; max-height: none; overflow: visible; margin: 12px 12px 0;
+  }
+  .scene-reset-q { top: calc(64px + env(safe-area-inset-top)) !important; left: 12px !important; }
+  .typhoons .replay {
+    display: block; position: absolute; top: calc(62svh - 128px); bottom: auto; left: 10px; right: 10px;
+    width: auto; transform: none; padding: 12px 14px;
+  }
+  .replay-name { font-size: 18px; }
+  .ty-legend { display: none; }
+
+  /* ------------------------------------------------------------ area lookup */
+  .place-search { top: calc(60px + env(safe-area-inset-top)); left: 10px; right: 10px; width: auto; padding: 16px 14px 14px; }
+  .place-search.compact { width: auto; padding: 8px; }
+  .place-title { font-size: 26px; }
+  .acq { bottom: 46svh; }
+  .acq-reticle { width: 210px; height: 210px; }
+  .dossier.sheet {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 46svh;
+    border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding-top: 6px; padding-bottom: env(safe-area-inset-bottom);
+    transition: height .45s var(--ease-out);
+  }
+  .dossier.sheet.full { height: calc(100svh - 62px - env(safe-area-inset-top)); }
+  .dz-head { padding: 4px 16px 10px; }
+  .dz-head h2 { font-size: 24px; }
+  .dz-body { padding: 4px 16px 16px; }
+  .dz-stats { gap: 8px; }
+  .dz-stats b { font-size: 18px; }
+
+  /* ------------------------------------------------------------ forms, tables, text pages */
+  .search { font-size: 16px; min-width: 0; } /* 16 px stops iOS zooming into the field */
+  .data-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table th, .data-table td { white-space: nowrap; }
+  .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { min-height: 36px; flex-shrink: 0; }
+  .method-title { font-size: 34px; }
+}

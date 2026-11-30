@@ -1,0 +1,169 @@
+{
+ "featureSets": {
+  "Background rate only": {
+   "C": 0.003,
+   "ROC AUC": 0.541,
+   "Avg precision": 0.317,
+   "Brier": 0.2076,
+   "Log loss": 0.6,
+   "Onsets flagged": "29/29",
+   "Quiet days flagged": 0.984,
+   "Precision @ Elevated": 0.292
+  },
+  "Alert level only": {
+   "C": 0.003,
+   "ROC AUC": 0.614,
+   "Avg precision": 0.522,
+   "Brier": 0.1925,
+   "Log loss": 0.5735,
+   "Onsets flagged": "29/29",
+   "Quiet days flagged": 0.984,
+   "Precision @ Elevated": 0.292
+  },
+  "Persistence (recent eruptions)": {
+   "C": 0.1,
+   "ROC AUC": 0.794,
+   "Avg precision": 0.688,
+   "Brier": 0.1472,
+   "Log loss": 0.453,
+   "Onsets flagged": "29/29",
+   "Quiet days flagged": 0.952,
+   "Precision @ Elevated": 0.299
+  },
+  "Alert level + persistence": {
+   "C": 0.03,
+   "ROC AUC": 0.787,
+   "Avg precision": 0.681,
+   "Brier": 0.149,
+   "Log loss": 0.4582,
+   "Onsets flagged": "29/29",
+   "Quiet days flagged": 0.979,
+   "Precision @ Elevated": 0.293
+  },
+  "Instrument signals only (no alert level, no eruption history)": {
+   "C": 0.003,
+   "ROC AUC": 0.693,
+   "Avg precision": 0.407,
+   "Brier": 0.1948,
+   "Log loss": 0.5665,
+   "Onsets flagged": "29/29",
+   "Quiet days flagged": 0.781,
+   "Precision @ Elevated": 0.335
+  },
+  "Full model without regional earthquakes": {
+   "C": 0.003,
+   "ROC AUC": 0.825,
+   "Avg precision": 0.681,
+   "Brier": 0.1467,
+   "Log loss": 0.4442,
+   "Onsets flagged": "28/29",
+   "Quiet days flagged": 0.672,
+   "Precision @ Elevated": 0.372
+  },
+  "Full model": {
+   "C": 0.003,
+   "ROC AUC": 0.827,
+   "Avg precision": 0.69,
+   "Brier": 0.1451,
+   "Log loss": 0.4423,
+   "Onsets flagged": "28/29",
+   "Quiet days flagged": 0.68,
+   "Precision @ Elevated": 0.366
+  }
+ },
+ "modelFamilies": {
+  "Logistic regression": {
+   "C": 0.003,
+   "ROC AUC": 0.827,
+   "Avg precision": 0.69,
+   "Brier": 0.1451,
+   "Log loss": 0.4423,
+   "Onsets flagged": "28/29",
+   "Quiet days flagged": 0.68,
+   "Precision @ Elevated": 0.366
+  },
+  "Logistic + per-volcano baselines": {
+   "ROC AUC": 0.857,
+   "Avg precision": 0.736,
+   "Brier": 0.1326,
+   "Log loss": 0.4027,
+   "Onsets flagged": "26/29",
+   "Quiet days flagged": 0.457,
+   "Precision @ Elevated": 0.456
+  },
+  "Gradient-boosted trees": {
+   "ROC AUC": 0.862,
+   "Avg precision": 0.741,
+   "Brier": 0.1359,
+   "Log loss": 0.4143,
+   "Onsets flagged": "26/29",
+   "Quiet days flagged": 0.382,
+   "Precision @ Elevated": 0.494
+  },
+  "Gradient-boosted trees + per-volcano baselines": {
+   "ROC AUC": 0.858,
+   "Avg precision": 0.743,
+   "Brier": 0.1356,
+   "Log loss": 0.4183,
+   "Onsets flagged": "25/29",
+   "Quiet days flagged": 0.367,
+   "Precision @ Elevated": 0.504
+  },
+  "Blend of both (chosen)": {
+   "ROC AUC": 0.866,
+   "Avg precision": 0.752,
+   "Brier": 0.1302,
+   "Log loss": 0.3957,
+   "Onsets flagged": "26/29",
+   "Quiet days flagged": 0.393,
+   "Precision @ Elevated": 0.488
+  }
+ },
+ "horizons": {
+  "7 days": {
+   "positive rate": 0.157,
+   "ROC AUC": 0.905,
+   "Avg precision": 0.771,
+   "Brier": 0.0656
+  },
+  "14 days": {
+   "positive rate": 0.208,
+   "ROC AUC": 0.891,
+   "Avg precision": 0.756,
+   "Brier": 0.0927
+  },
+  "30 days": {
+   "positive rate": 0.289,
+   "ROC AUC": 0.866,
+   "Avg precision": 0.752,
+   "Brier": 0.1302
+  }
+ },
+ "perVolcano": {
+  "bulusan": {
+   "days": 1129,
+   "positive rate": 0.007,
+   "ROC AUC": 0.6
+  },
+  "kanlaon": {
+   "days": 1962,
+   "positive rate": 0.149,
+   "ROC AUC": 0.822
+  },
+  "mayon": {
+   "days": 1578,
+   "positive rate": 0.424,
+   "ROC AUC": 0.872
+  },
+  "pinatubo": {
+   "days": 74,
+   "positive rate": 0.0,
+   "ROC AUC": null
+  },
+  "taal": {
+   "days": 1963,
+   "positive rate": 0.493,
+   "ROC AUC": 0.612
+  }
+ }
+}

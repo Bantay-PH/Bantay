@@ -1,0 +1,1250 @@
+time,latitude,longitude,depth,mag,magType,place,id
+1901-12-14T22:57:00.000Z,14.0,122.0,,7.0,ms,"Southeastern Luzon, Philippines",cent19011214225700000
+1903-12-28T02:56:00.000Z,7.0,127.0,,7.1,mw,"Mindanao, Philippines",cent19031228025600000
+1905-05-31T18:23:32.750Z,18.895,120.203,15.0,6.8,mw,"61 km NW of Davila, Philippines",iscgem610548604
+1905-07-16T18:46:55.430Z,9.386,124.03,35.0,6.06,mw,"25 km SSE of Alburquerque, Philippines",iscgemsup610548608
+1905-12-10T18:09:58.890Z,13.445,125.858,15.0,6.8,mw,"123 km NE of Cabatuan, Philippines",iscgem610548621
+1906-06-19T11:22:36.500Z,19.008,122.582,15.0,7.09,mw,"71 km NE of San Vicente, Philippines",iscgem16957908
+1906-10-10T12:52:37.650Z,8.825,126.695,35.0,6.59,mw,"42 km E of Aras-asan, Philippines",iscgemsup610548662
+1906-10-11T05:10:53.690Z,10.078,123.56,15.0,6.48,mw,"5 km SSW of Mantalongon, Philippines",iscgemsup610548664
+1906-10-17T09:42:05.450Z,19.564,120.159,15.0,6.86,mw,"128 km NNW of Davila, Philippines",iscgemsup16957926
+1907-04-18T20:59:53.520Z,14.39,122.72,15.0,7.52,mw,"7 km N of Luklukan, Philippines",iscgem16957953
+1907-04-18T23:52:34.580Z,14.67,123.382,15.0,7.44,mw,"70 km NE of Sabang Indan, Philippines",iscgemsup16957952
+1907-05-20T07:47:37.680Z,11.088,126.5,10.0,6.37,mw,"75 km ENE of Sulangan, Philippines",iscgemsup610548683
+1907-05-25T15:51:17.860Z,18.387,122.748,15.0,6.18,mw,"64 km E of Santa Ana, Philippines",iscgemsup610548685
+1907-07-09T18:54:58.870Z,15.152,121.796,15.0,6.82,mw,"24 km N of Panukulan, Philippines",iscgem16957967
+1907-07-20T13:38:22.960Z,8.316,126.188,35.0,7.06,mw,"10 km W of Bigaan, Philippines",iscgem16957968
+1907-11-16T22:05:33.890Z,15.02,122.802,30.0,6.43,mw,"56 km NE of Casuguran, Philippines",iscgemsup610548707
+1907-11-24T13:58:37.460Z,13.359,122.541,15.0,6.59,mw,"Luzon, Philippines",iscgem610326336
+1908-03-05T02:17:38.990Z,11.343,124.647,15.0,7.11,mw,"5 km N of Capoocan, Philippines",iscgemsup16957985
+1910-09-01T00:44:29.260Z,20.741,121.617,15.0,6.99,mw,"49 km NW of Basco, Philippines",iscgem16958104
+1910-12-16T14:44:55.850Z,4.668,126.017,15.0,7.61,mw,"101 km SE of Sarangani, Philippines",iscgem16958127
+1910-12-18T02:45:06.830Z,4.841,125.537,35.0,6.5,mw,"62 km S of Sarangani, Philippines",iscgem610643057
+1911-03-06T17:30:03.140Z,6.024,126.037,100.0,6.8,ms,"37 km E of Lamitan, Philippines",iscgemsup16958136
+1911-07-12T04:07:38.110Z,8.488,127.029,15.0,7.7,mw,"74 km ENE of Barcelona, Philippines",iscgem16958154
+1912-11-08T07:53:23.170Z,12.688,124.002,15.0,6.2,mw,"3 km WSW of Irosin, Philippines",iscgemsup610326390
+1913-01-09T02:55:05.370Z,20.933,121.1,35.0,6.61,mw,"105 km WNW of Basco, Philippines",iscgem914028
+1913-03-14T08:45:05.370Z,5.544,125.891,15.0,7.88,mw,"47 km ESE of Kalbay, Philippines",iscgem914043
+1913-04-18T13:13:21.250Z,8.21,125.725,15.0,6.27,mw,"4 km SSE of Binucayan, Philippines",iscgem914055
+1913-04-18T19:02:33.490Z,9.459,126.515,15.0,6.62,mw,"40 km ENE of Cortes, Philippines",iscgem914056
+1913-04-24T10:15:25.290Z,9.895,125.813,15.0,6.63,mw,"16 km E of Cagdianao, Philippines",iscgem914058
+1913-04-24T12:15:27.640Z,9.737,126.309,15.0,6.43,mw,"21 km E of Union, Philippines",iscgem914059
+1913-04-25T17:56:33.930Z,9.265,126.843,15.0,7.19,mw,"70 km ENE of La Paz, Philippines",iscgem914060
+1913-04-26T04:06:12.220Z,9.337,126.265,35.0,6.23,mw,"10 km NE of Cortes, Philippines",iscgem914061
+1913-04-26T04:21:05.620Z,8.698,127.845,15.0,6.45,mw,"166 km ENE of Barcelona, Philippines",iscgem914062
+1913-04-28T18:39:26.200Z,9.275,125.291,15.0,6.33,mw,"25 km WSW of Jabonga, Philippines",iscgem914063
+1913-04-29T03:08:22.960Z,9.734,127.012,15.0,6.21,mw,"98 km E of Union, Philippines",iscgem914064
+1914-10-23T06:18:45.560Z,4.206,128.022,35.0,7.48,mw,"273 km N of Tobelo, Indonesia",iscgem914014
+1915-03-12T14:48:32.480Z,11.844,122.695,15.0,6.82,mw,"29 km NNW of Roxas City, Philippines",iscgem913886
+1915-07-02T13:23:29.670Z,19.723,120.313,15.0,5.96,mw,"137 km NNW of Pagudpud, Philippines",iscgem913921
+1915-09-05T12:17:07.050Z,8.941,127.849,15.0,6.07,mw,"169 km E of Aras-asan, Philippines",iscgemsup913938
+1915-09-11T23:59:18.050Z,5.028,123.158,550.0,6.75,mB,"173 km SW of Palimbang, Philippines",iscgemsup16958289
+1915-11-18T20:19:26.590Z,17.941,119.21,15.0,6.27,mw,"125 km WNW of Puro Pinget, Philippines",iscgem913952
+1916-06-09T21:24:26.900Z,6.243,126.867,35.0,6.31,mw,"77 km E of Pondaguitan, Philippines",iscgem913812
+1916-08-08T18:53:09.370Z,18.848,120.345,15.0,6.03,mw,"48 km NNW of Davila, Philippines",iscgem913834
+1917-01-10T13:19:21.850Z,9.162,125.453,15.0,5.72,mw,"7 km W of Tubay, Philippines",iscgemsup913392
+1917-01-31T04:00:14.700Z,5.523,124.908,35.0,6.93,mw,"37 km S of Daliao, Philippines",iscgem913405
+1917-02-18T01:22:47.800Z,11.287,123.238,15.0,5.88,mw,"6 km NNE of Malangabang, Philippines",iscgem913413
+1917-02-25T05:20:22.300Z,12.998,125.666,15.0,5.88,mw,"71 km NE of Cabatuan, Philippines",iscgem913419
+1917-02-25T05:45:58.940Z,12.969,125.743,15.0,6.07,mw,"75 km NE of Cabatuan, Philippines",iscgem913420
+1917-05-28T12:01:45.480Z,12.77,123.047,15.0,5.96,mw,"24 km WSW of Mabiton, Philippines",iscgemsup913514
+1917-09-07T22:22:45.910Z,14.144,123.367,15.0,5.95,mw,"27 km NNE of Kaliliog, Philippines",iscgemsup913652
+1917-11-13T19:59:37.500Z,8.832,115.847,35.0,5.91,mw,"162 km NW of Balabac, Philippines",iscgemsup913694
+1917-11-16T22:17:03.330Z,5.409,126.594,65.0,6.62,mw,"114 km SSE of Pondaguitan, Philippines",iscgem913702
+1918-02-07T05:20:20.570Z,6.992,126.059,35.0,6.9,mw,"4 km ESE of Panikian, Philippines",iscgem913057
+1918-05-04T06:06:11.450Z,21.569,120.041,15.0,6.37,mw,"87 km WSW of Hengchun, Taiwan",iscgem913138
+1918-07-01T06:08:35.350Z,8.945,126.478,35.0,6.75,mw,"19 km ENE of Aras-asan, Philippines",iscgem913190
+1918-08-15T12:18:24.830Z,5.538,123.994,20.0,8.3,mw,"1918 Mindanao, Philippines Earthquake",iscgem913230
+1918-08-15T15:26:20.920Z,5.213,124.261,35.0,6.45,mw,"94 km SSW of Tambilil, Philippines",iscgem913231
+1918-08-15T17:30:11.210Z,5.232,125.751,15.0,6.74,mw,"37 km ESE of Sarangani, Philippines",iscgem913232
+1918-08-16T03:25:40.630Z,5.382,124.671,35.0,6.0,mw,"58 km SSW of Katubao, Philippines",iscgem913233
+1918-08-16T08:35:52.220Z,6.02,123.726,35.0,6.29,mw,"55 km WSW of Palimbang, Philippines",iscgem913235
+1918-08-18T06:04:58.070Z,4.367,123.321,15.0,6.12,mw,"225 km SSW of Malisbeng, Philippines",iscgemsup913239
+1918-09-05T07:05:34.560Z,5.501,125.465,15.0,6.11,mw,"10 km SE of Bukid, Philippines",iscgem913256
+1918-09-13T11:03:15.640Z,21.158,120.289,25.0,6.02,mw,"104 km SSW of Hengchun, Taiwan",iscgemsup913280
+1919-01-01T01:33:50.260Z,6.808,126.526,35.0,7.21,mw,"22 km ESE of Bobon, Philippines",iscgem912699
+1919-03-16T07:33:21.220Z,8.391,126.416,60.0,6.63,mw,"9 km ENE of Hinatuan, Philippines",iscgem912745
+1919-03-21T01:02:43.800Z,14.323,120.049,35.0,6.68,mw,"45 km SW of Saysain, Philippines",iscgem912747
+1919-04-27T00:21:59.930Z,12.351,120.429,15.0,6.57,mw,"46 km NNE of Coron, Philippines",iscgemsup912770
+1919-06-24T18:34:38.580Z,17.296,120.276,15.0,6.23,mw,"17 km WSW of Tamorong, Philippines",iscgemsup912816
+1919-09-26T09:06:55.910Z,17.519,119.987,35.0,6.71,mw,"40 km W of Cabittaogan, Philippines",iscgem912960
+1919-09-26T19:39:43.570Z,6.864,124.214,35.0,6.6,mw,"7 km ENE of South Upi, Philippines",iscgem912961
+1920-05-07T05:40:51.540Z,6.804,126.791,35.0,6.92,mw,"46 km SE of Tarragona, Philippines",iscgem912485
+1920-08-03T03:01:59.240Z,5.901,127.892,15.0,6.28,mw,"196 km ESE of Pondaguitan, Philippines",iscgem912572
+1920-08-05T19:01:22.570Z,19.596,122.63,15.0,5.81,mw,"116 km SE of Basco, Philippines",iscgem912574
+1921-05-21T08:42:12.610Z,12.67,125.635,35.0,6.5,mw,"44 km ENE of Anito, Philippines",iscgem912236
+1921-11-07T15:59:53.220Z,7.145,126.849,35.0,6.81,mw,"34 km ESE of Santiago, Philippines",iscgem912359
+1921-11-11T18:36:18.340Z,7.452,127.151,15.0,7.44,mw,"62 km E of Baculin, Philippines",iscgem912362
+1922-04-23T21:30:46.700Z,12.106,123.392,35.0,6.23,mw,"6 km S of Bangad, Philippines",iscgemsup911875
+1922-05-16T08:06:58.400Z,19.951,120.699,35.0,6.16,mw,"143 km WSW of Basco, Philippines",iscgemsup911901
+1922-06-02T20:11:47.930Z,7.335,127.224,15.0,6.45,mw,"71 km E of Baculin, Philippines",iscgem911911
+1922-06-27T14:29:57.860Z,7.107,126.981,35.0,6.32,mw,"49 km ESE of Santiago, Philippines",iscgem911936
+1922-07-13T04:58:06.140Z,7.668,124.569,15.0,6.42,mw,"10 km W of Wao, Philippines",iscgem911955
+1922-08-29T17:01:07.750Z,12.201,121.855,15.0,6.77,mw,"15 km WNW of Santa Fe, Philippines",iscgem911996
+1923-03-02T16:48:34.060Z,7.641,124.873,15.0,7.18,mw,"5 km NW of Kadingilan, Philippines",iscgem911301
+1923-03-14T20:44:11.880Z,6.017,126.901,35.0,6.4,mw,"88 km ESE of Pondaguitan, Philippines",iscgem911312
+1923-03-16T22:01:44.580Z,6.528,127.323,35.0,6.89,mw,"112 km ESE of Tarragona, Philippines",iscgem911315
+1923-08-11T00:54:43.210Z,5.252,118.26,35.0,6.55,mw,"26 km NNW of Lahad Datu, Malaysia",iscgem911497
+1923-09-27T07:01:23.610Z,8.369,126.738,35.0,6.12,mw,"40 km NE of Barcelona, Philippines",iscgem911658
+1924-04-14T16:20:37.490Z,6.625,126.167,15.0,8.12,mw,"1924 Mindanao, Philippines Earthquake",iscgem910911
+1924-05-06T16:09:27.890Z,15.899,119.261,15.0,6.86,mw,"54 km W of Ilioilio, Philippines",iscgem910942
+1924-05-16T12:50:57.090Z,11.025,124.917,15.0,5.95,mw,"4 km SSE of Dagami, Philippines",iscgem910955
+1924-08-30T03:04:59.860Z,8.982,126.942,15.0,7.19,mw,"70 km E of Aras-asan, Philippines",iscgem911077
+1924-09-11T03:25:42.970Z,5.795,126.771,35.0,6.48,mw,"90 km SE of Pondaguitan, Philippines",iscgem911107
+1924-09-14T14:08:08.440Z,9.9,127.467,15.0,6.51,mw,"149 km E of Union, Philippines",iscgem911120
+1924-10-27T19:57:12.370Z,7.054,124.117,20.0,6.23,mw,"3 km NNE of Rimpeso, Philippines",iscgem911174
+1925-04-07T18:05:41.520Z,7.569,126.722,25.0,6.37,mw,"17 km E of Baganga, Philippines",iscgem910439
+1925-04-16T19:52:40.380Z,21.786,121.096,15.0,7.13,mw,"43 km ESE of Hengchun, Taiwan",iscgem910450
+1925-05-05T10:06:14.190Z,9.798,123.044,15.0,6.82,mw,"5 km NNW of Nalundan, Philippines",iscgem910478
+1925-05-05T11:58:45.080Z,9.513,123.113,15.0,6.15,mw,"1 km W of Novallas, Philippines",iscgem910480
+1925-05-07T12:11:43.470Z,12.85,125.672,35.0,6.23,mw,"60 km NE of Anito, Philippines",iscgem910488
+1925-05-07T14:34:13.110Z,12.836,125.219,35.0,6.35,mw,"26 km NE of Cabodiongan, Philippines",iscgem910489
+1925-05-25T03:43:19.960Z,12.586,121.992,35.0,6.35,mw,"9 km WSW of Calatrava, Philippines",iscgem910513
+1925-10-18T08:26:01.860Z,4.8,126.408,35.0,5.97,mw,"124 km ESE of Sarangani, Philippines",iscgem910715
+1925-11-13T12:14:50.930Z,12.734,124.719,20.0,7.24,mw,"23 km NNW of Bugko, Philippines",iscgem910734
+1925-11-14T08:10:56.210Z,12.311,125.434,35.0,6.06,mw,"6 km NNE of Arteche, Philippines",iscgem910735
+1925-11-14T10:03:34.620Z,12.467,125.541,35.0,6.12,mw,"26 km NNE of Arteche, Philippines",iscgem910736
+1925-11-14T14:37:07.920Z,12.701,125.566,35.0,6.05,mw,"41 km NE of Anito, Philippines",iscgem910737
+1925-12-26T18:23:45.370Z,8.945,125.695,20.0,6.48,mw,"6 km NE of Taligaman, Philippines",iscgem910783
+1926-01-18T16:55:56.650Z,6.176,124.857,15.0,5.98,mw,"8 km SSE of Sinolon, Philippines",iscgem909714
+1926-03-04T09:30:57.900Z,4.759,127.699,15.0,6.57,mw,"244 km SE of Pondaguitan, Philippines",iscgem909755
+1926-05-20T07:02:18.530Z,5.548,124.928,35.0,6.55,mw,"34 km S of Daliao, Philippines",iscgem909845
+1926-06-13T02:03:00.540Z,19.085,115.704,15.0,5.84,mw,South China Sea,iscgem909870
+1926-07-23T05:16:55.130Z,6.166,126.338,35.0,6.07,mw,"27 km SE of Pondaguitan, Philippines",iscgem909952
+1926-08-02T05:01:34.740Z,13.438,123.99,15.0,6.74,mw,"21 km SW of Calolbon, Philippines",iscgem909963
+1926-08-02T12:41:20.080Z,13.567,123.619,35.0,6.07,mw,"8 km N of Joroan, Philippines",iscgem909964
+1926-08-03T03:41:38.090Z,21.509,121.654,15.0,6.6,mw,"108 km ESE of Hengchun, Taiwan",iscgem909966
+1926-10-11T07:26:40.470Z,7.644,124.271,15.0,5.91,mw,"9 km SSW of Butig, Philippines",iscgem910150
+1926-10-30T10:11:35.410Z,15.993,119.76,35.0,6.24,mw,"3 km N of Ilioilio, Philippines",iscgem16960027
+1926-11-27T05:19:28.310Z,11.415,124.808,15.0,6.29,mw,"4 km WSW of Babatngon, Philippines",iscgem910250
+1927-01-12T00:05:33.640Z,15.258,119.934,36.0,5.94,mw,"8 km W of Purac, Philippines",iscgem9342024
+1927-02-05T07:36:20.930Z,11.846,126.916,15.0,5.82,mw,"152 km ENE of Hernani, Philippines",iscgem909085
+1927-02-18T22:56:22.940Z,4.788,125.924,35.0,5.96,mw,"85 km SE of Sarangani, Philippines",iscgem909103
+1927-04-23T13:20:38.520Z,19.069,121.002,35.0,5.69,mw,"51 km N of Claveria, Philippines",iscgem909215
+1927-05-13T15:13:03.460Z,13.539,120.47,35.0,5.73,mw,"10 km NNE of Harrison, Philippines",iscgem909247
+1927-05-22T11:56:48.950Z,13.834,125.996,35.0,5.84,mw,"165 km NE of Cabodiongan, Philippines",iscgem909271
+1927-06-06T05:35:44.970Z,8.438,127.382,35.0,5.86,mw,Philippine Islands region,iscgem909320
+1927-06-07T09:36:34.660Z,9.928,126.642,15.0,5.62,mw,"59 km E of Pilar, Philippines",iscgem909324
+1927-06-14T09:24:10.780Z,7.046,126.552,35.0,5.79,mw,"10 km SE of San Ignacio, Philippines",iscgem909337
+1927-06-18T00:56:05.670Z,17.562,119.173,15.0,5.74,mw,"125 km W of Cabittaogan, Philippines",iscgem909342
+1927-06-28T01:42:03.930Z,12.072,119.426,15.0,5.58,mw,Philippine Islands region,iscgem909353
+1927-07-03T08:16:41.530Z,13.332,124.659,35.0,5.98,mw,"49 km SE of Bato, Philippines",iscgem909361
+1927-08-13T11:46:27.180Z,12.062,126.252,15.0,5.65,mw,"82 km E of San Policarpo, Philippines",iscgem909450
+1927-10-27T19:41:16.860Z,7.015,123.958,35.0,5.78,mw,"15 km W of Rimpeso, Philippines",iscgem909591
+1927-11-16T21:10:10.280Z,6.682,125.902,35.0,6.96,mw,"19 km W of Sigaboy, Philippines",iscgem909631
+1927-11-17T22:35:22.740Z,6.6,126.81,35.0,5.53,mw,"60 km ESE of Bobon, Philippines",iscgem909635
+1927-11-18T03:24:47.150Z,9.564,125.986,35.0,6.33,mw,"6 km SSE of Socorro, Philippines",iscgem909636
+1928-01-06T04:07:44.100Z,6.197,126.171,35.0,5.77,mw,"18 km S of Pondaguitan, Philippines",iscgem908451
+1928-01-27T22:22:32.540Z,21.53,122.075,15.0,5.91,mw,"120 km N of Basco, Philippines",iscgem908474
+1928-02-06T03:52:22.570Z,7.726,126.513,35.0,6.53,mw,"1 km SE of Taytayan, Philippines",iscgem908483
+1928-02-23T09:20:39.550Z,21.128,121.788,15.0,5.68,mw,"77 km NNW of Basco, Philippines",iscgem908507
+1928-03-12T16:55:48.280Z,10.348,124.909,15.0,5.68,mw,"3 km E of Anahawan, Philippines",iscgem908533
+1928-04-27T13:48:49.680Z,20.791,120.348,15.0,5.54,mw,"140 km SSW of Hengchun, Taiwan",iscgem908649
+1928-06-15T06:12:42.470Z,12.856,121.145,25.0,6.99,mw,"26 km WSW of Malamig, Philippines",iscgem908741
+1928-06-15T17:16:24.800Z,12.759,120.947,15.0,6.73,mw,"12 km NNE of Ligaya, Philippines",iscgem908742
+1928-06-29T19:39:52.090Z,4.351,127.133,25.0,5.97,mw,"218 km ESE of Sarangani, Philippines",iscgem908761
+1928-08-05T14:41:58.960Z,15.699,119.621,35.0,6.16,mw,"27 km W of Bolitoc, Philippines",iscgem908824
+1928-11-03T09:05:54.250Z,19.802,122.324,15.0,5.73,mw,"80 km SSE of Basco, Philippines",iscgem908953
+1928-11-21T16:59:59.510Z,14.999,120.316,15.0,5.93,mw,"11 km E of Santa Fe, Philippines",iscgem908972
+1928-12-19T11:37:19.400Z,6.707,124.245,25.0,7.42,mw,"10 km ESE of Basak, Philippines",iscgem909023
+1928-12-28T14:19:43.260Z,7.712,123.345,15.0,6.77,mw,"2 km E of Guipos, Philippines",iscgem909032
+1929-01-16T08:06:11.760Z,16.51,120.812,25.0,6.42,mw,"7 km ENE of Ambuclao, Philippines",iscgem907857
+1929-01-16T14:03:35.660Z,16.625,121.248,15.0,5.66,mw,"3 km SE of Lamut, Philippines",iscgemsup907858
+1929-02-15T05:40:46.560Z,7.005,125.993,15.0,5.94,mw,"1 km S of Linao, Philippines",iscgem907901
+1929-03-20T21:10:34.480Z,19.113,120.187,15.0,5.96,mw,"81 km NNW of Davila, Philippines",iscgem907956
+1929-04-05T08:26:48.810Z,19.866,121.176,15.0,5.64,mw,"105 km SW of Basco, Philippines",iscgem907990
+1929-06-13T09:24:43.560Z,8.053,126.0,35.0,7.21,mw,"5 km ESE of Veruela, Philippines",iscgem908140
+1929-06-13T19:47:40.510Z,8.445,126.698,35.0,6.01,mw,"40 km ENE of Hinatuan, Philippines",iscgem908141
+1929-06-13T23:00:42.320Z,8.334,126.932,35.0,6.23,mw,"58 km ENE of Barcelona, Philippines",iscgem908144
+1929-06-14T23:13:16.550Z,8.476,126.737,35.0,5.58,mw,"45 km ENE of Hinatuan, Philippines",iscgem908145
+1929-06-15T08:58:07.970Z,8.569,126.868,35.0,5.79,mw,"62 km ENE of Hinatuan, Philippines",iscgem908146
+1929-06-15T19:35:20.150Z,8.764,127.32,15.0,5.91,mw,"111 km E of Aras-asan, Philippines",iscgem908148
+1929-06-15T21:07:49.030Z,8.841,127.192,15.0,5.64,mw,"97 km E of Aras-asan, Philippines",iscgem908149
+1929-06-17T10:16:32.160Z,8.443,126.686,35.0,6.17,mw,"39 km ENE of Hinatuan, Philippines",iscgem908152
+1929-06-19T07:30:53.450Z,8.423,126.709,35.0,6.39,mw,"41 km E of Hinatuan, Philippines",iscgem908155
+1929-06-20T20:10:32.730Z,8.384,127.13,35.0,5.66,mw,"80 km ENE of Barcelona, Philippines",iscgem908159
+1929-06-21T04:40:46.730Z,8.21,128.215,35.0,5.56,mw,"192 km ENE of Kinablangan, Philippines",iscgem908160
+1929-06-23T21:47:09.000Z,8.912,127.312,15.0,5.79,mw,"110 km E of Aras-asan, Philippines",iscgem908164
+1929-06-30T02:44:52.740Z,8.813,126.896,30.0,6.44,mw,"64 km E of Aras-asan, Philippines",iscgem908176
+1929-07-02T00:37:59.510Z,8.454,127.054,35.0,5.61,mw,"75 km ENE of Barcelona, Philippines",iscgem908178
+1929-07-09T17:23:33.970Z,9.108,126.209,15.0,5.6,mw,"3 km NNE of Tandag, Philippines",iscgem908203
+1929-07-21T13:15:59.250Z,13.658,124.713,35.0,5.75,mw,"37 km ESE of Gigmoto, Philippines",iscgem908226
+1929-07-23T14:45:37.110Z,4.498,128.19,15.0,5.68,mw,"north of Halmahera, Indonesia",iscgem908227
+1929-07-24T02:34:15.150Z,4.467,128.369,15.0,5.56,mw,"north of Halmahera, Indonesia",iscgem908230
+1929-08-21T09:26:38.710Z,13.776,122.087,35.0,5.65,mw,"0 km SSW of Pitogo, Philippines",iscgem908282
+1929-09-02T11:12:42.050Z,8.181,126.981,35.0,6.13,mw,"60 km E of Barcelona, Philippines",iscgem908296
+1929-09-19T11:03:54.040Z,8.858,127.73,15.0,5.73,mw,"156 km E of Aras-asan, Philippines",iscgem908315
+1929-11-05T11:38:13.280Z,8.676,126.415,35.0,6.05,mw,"19 km SE of Marihatag, Philippines",iscgem908379
+1929-11-17T03:43:17.130Z,6.35,126.374,35.0,6.85,mw,"21 km E of Pondaguitan, Philippines",iscgem908392
+1929-11-18T05:40:55.880Z,6.462,126.943,15.0,6.07,mw,"81 km ESE of Bobon, Philippines",iscgem908393
+1930-01-25T01:38:14.000Z,7.612,126.458,35.0,6.0,mw,"6 km NW of Mahanob, Philippines",iscgem907206
+1930-03-16T04:59:35.440Z,19.527,120.421,15.0,5.75,mw,"113 km NNW of Pagudpud, Philippines",iscgem907279
+1930-04-02T19:54:50.850Z,4.398,127.083,35.0,5.84,mw,"211 km ESE of Sarangani, Philippines",iscgem907304
+1930-05-19T15:03:45.260Z,21.439,121.232,15.0,6.0,mw,"80 km SE of Hengchun, Taiwan",iscgem907410
+1930-09-24T12:06:53.010Z,9.699,127.177,15.0,6.02,mw,"117 km E of Union, Philippines",iscgem907611
+1930-10-01T02:53:13.200Z,17.14,122.277,35.0,5.91,mw,"Luzon, Philippines",iscgem907626
+1931-01-24T13:41:18.230Z,10.442,126.036,35.0,6.11,mw,Philippine Islands region,iscgem906588
+1931-03-18T20:13:41.310Z,5.822,126.276,35.0,6.65,mw,"60 km S of Pondaguitan, Philippines",iscgem906681
+1931-03-19T06:25:02.510Z,18.104,120.382,15.0,6.68,mw,"11 km WNW of Callaguip, Philippines",iscgem906682
+1931-03-22T15:07:17.310Z,15.602,122.381,15.0,5.84,mw,"78 km NNE of Karligan, Philippines",iscgem906684
+1931-03-30T13:38:08.420Z,18.602,120.76,35.0,5.75,mw,"5 km NNW of Pagudpud, Philippines",iscgem906692
+1931-05-24T00:13:06.110Z,10.267,125.616,15.0,6.1,mw,"9 km SE of Tubajon, Philippines",iscgem906789
+1931-05-29T08:26:20.380Z,13.189,120.626,35.0,5.55,mw,"4 km SE of Mamburao, Philippines",iscgem906801
+1931-07-12T16:45:29.410Z,12.71,123.889,15.0,6.47,mw,"2 km SW of San Francisco, Philippines",iscgem906870
+1931-09-22T01:25:35.390Z,15.263,122.556,15.0,5.78,mw,"63 km NNE of Casuguran, Philippines",iscgem907028
+1931-10-26T11:57:36.030Z,7.956,126.398,35.0,5.86,mw,"6 km SW of Santa Maria, Philippines",iscgem907096
+1931-10-26T14:42:12.770Z,12.188,125.719,35.0,5.67,mw,"23 km E of San Policarpo, Philippines",iscgem907097
+1931-10-28T05:35:19.440Z,18.871,120.875,25.0,6.19,mw,"35 km NNE of Pagudpud, Philippines",iscgem907099
+1932-06-08T14:54:32.810Z,8.146,125.779,35.0,5.77,mw,"5 km SSW of Santo Tomas, Philippines",iscgem906213
+1932-06-13T20:57:36.110Z,18.224,119.432,15.0,6.08,mw,"112 km WNW of Pagsanahan Norte, Philippines",iscgem906223
+1932-06-14T05:59:35.300Z,18.323,120.959,35.0,6.11,mw,"30 km NE of Piddig, Philippines",iscgem906224
+1932-06-14T11:20:14.700Z,17.632,119.674,15.0,5.94,mw,"72 km W of Puro Pinget, Philippines",iscgem906226
+1932-07-11T08:21:34.530Z,12.34,125.289,35.0,5.82,mw,"0 km NE of Patong, Philippines",iscgem906284
+1932-08-05T00:45:48.240Z,17.691,122.522,15.0,5.63,mw,"66 km E of Lapi, Philippines",iscgem906320
+1932-08-24T12:10:35.820Z,16.456,120.381,15.0,6.09,mw,"4 km NE of Caba, Philippines",iscgem906349
+1932-09-15T11:13:20.170Z,5.947,120.658,15.0,6.17,mw,"23 km W of Bawison, Philippines",iscgem906370
+1932-12-15T19:33:45.220Z,20.984,121.072,35.0,5.95,mw,"110 km WNW of Basco, Philippines",iscgem906501
+1932-12-16T07:14:20.290Z,7.193,125.974,15.0,5.86,mw,"9 km ENE of Magnaga, Philippines",iscgem906502
+1933-02-22T03:47:55.990Z,4.24,126.658,25.0,5.68,mw,"184 km SE of Sarangani, Philippines",iscgem905403
+1933-03-03T02:19:32.270Z,15.745,120.225,15.0,5.78,mw,"8 km W of Tocok, Philippines",iscgem905427
+1933-03-17T19:32:30.800Z,6.253,127.118,35.0,6.63,mw,"104 km E of Pondaguitan, Philippines",iscgem905474
+1933-06-06T02:28:26.580Z,13.248,120.46,35.0,6.17,mw,"12 km W of Tayaman, Philippines",iscgem905621
+1933-08-07T12:34:49.130Z,10.36,127.15,15.0,5.75,mw,"127 km ENE of Santa Monica, Philippines",iscgem905754
+1933-08-20T11:45:09.910Z,13.185,124.847,20.0,6.29,mw,"61 km NNW of Cabodiongan, Philippines",iscgem905767
+1933-08-22T13:12:55.780Z,12.471,125.21,35.0,5.84,mw,"5 km W of Mapanas, Philippines",iscgem905772
+1933-09-07T17:53:38.120Z,6.311,126.267,35.0,5.63,mw,"11 km ESE of Pondaguitan, Philippines",iscgem905801
+1933-09-20T23:33:37.310Z,12.921,120.851,35.0,5.82,mw,"12 km N of Tuban, Philippines",iscgem905821
+1933-09-25T13:45:53.870Z,6.002,126.135,35.0,5.95,mw,"39 km S of Pondaguitan, Philippines",iscgem905833
+1933-12-02T08:43:08.490Z,20.478,122.136,15.0,5.78,mw,"17 km E of Basco, Philippines",iscgem905940
+1934-01-16T18:39:49.270Z,5.986,124.95,35.0,6.14,mw,"13 km N of Daliao, Philippines",iscgem904747
+1934-02-14T03:59:39.100Z,17.496,119.292,15.0,7.5,mw,"113 km W of Cabittaogan, Philippines",iscgem904793
+1934-02-14T17:14:45.850Z,17.666,118.95,15.0,5.77,mw,"149 km W of Puro Pinget, Philippines",iscgem904794
+1934-02-25T16:22:58.790Z,17.395,118.995,15.0,5.77,mw,"146 km W of Cabittaogan, Philippines",iscgem904814
+1934-04-12T03:20:47.430Z,19.532,120.228,15.0,5.75,mw,"122 km NNW of Pagudpud, Philippines",iscgem904882
+1934-04-15T22:15:22.510Z,7.689,126.662,35.0,7.17,mw,"12 km E of Kinablangan, Philippines",iscgem904890
+1934-04-16T03:59:24.080Z,7.906,126.925,35.0,5.99,mw,"47 km ENE of Kinablangan, Philippines",iscgem904891
+1934-04-16T13:40:22.370Z,21.537,120.928,15.0,5.71,mw,"55 km SSE of Hengchun, Taiwan",iscgem904892
+1934-05-07T01:54:58.060Z,9.432,127.773,15.0,5.75,mw,"171 km ENE of Aras-asan, Philippines",iscgem904923
+1934-05-07T04:06:40.170Z,9.192,127.106,15.0,5.63,mw,"93 km ENE of Aras-asan, Philippines",iscgem904924
+1934-05-13T17:03:00.800Z,17.988,121.641,35.0,5.6,mw,"8 km S of Gattaran, Philippines",iscgem904934
+1934-07-21T04:37:31.580Z,16.384,120.283,15.0,5.82,mw,"7 km W of Aringay, Philippines",iscgem905064
+1934-07-31T05:58:38.940Z,14.879,120.075,35.0,5.87,mw,"7 km S of San Antonio, Philippines",iscgem905084
+1934-08-12T23:49:23.990Z,8.151,126.728,35.0,6.86,mw,"32 km E of Barcelona, Philippines",iscgem905105
+1934-09-06T02:16:37.820Z,7.149,125.905,15.0,5.69,mw,"2 km SSE of Magnaga, Philippines",iscgem905151
+1934-10-30T20:53:02.050Z,7.591,125.281,15.0,5.67,mw,"12 km SSE of Kibureau, Philippines",iscgem905242
+1934-11-26T12:09:12.570Z,13.763,120.414,35.0,6.2,mw,"18 km ENE of Looc, Philippines",iscgem905287
+1935-01-11T00:08:22.420Z,18.894,120.097,15.0,6.01,mw,"68 km NW of Davila, Philippines",iscgem904036
+1935-02-07T17:29:07.260Z,13.527,122.874,15.0,6.04,mw,"7 km S of Tinalmud, Philippines",iscgem904081
+1935-05-07T05:55:27.890Z,5.656,126.269,15.0,5.96,mw,"75 km ESE of Mangili, Philippines",iscgem904271
+1935-05-24T05:36:41.640Z,12.086,124.941,45.0,6.79,mw,"9 km WNW of San Jose de Buan, Philippines",iscgem904298
+1935-05-25T00:08:00.880Z,12.131,125.714,25.0,6.08,mw,"23 km ESE of San Policarpo, Philippines",iscgem904299
+1935-05-25T08:33:04.210Z,11.746,125.586,25.0,5.71,mw,"14 km E of San Julian, Philippines",iscgem904302
+1935-05-26T22:03:53.500Z,12.034,125.804,25.0,6.17,mw,"34 km E of Dapdap, Philippines",iscgem904303
+1935-06-01T14:39:47.530Z,7.737,126.811,35.0,5.77,mw,"29 km E of Kinablangan, Philippines",iscgem904318
+1935-06-09T06:33:59.090Z,11.61,125.692,25.0,5.7,mw,"24 km E of Lalawigan, Philippines",iscgem904338
+1935-06-18T22:27:46.690Z,12.408,125.592,25.0,5.96,mw,"24 km NNE of Alugan, Philippines",iscgem904347
+1935-07-07T13:23:19.090Z,18.195,119.504,15.0,6.12,mw,"104 km WNW of Pagsanahan Norte, Philippines",iscgem904378
+1935-08-01T14:06:38.850Z,11.732,125.821,25.0,6.19,mw,"39 km E of San Julian, Philippines",iscgem904445
+1935-08-17T20:26:23.760Z,19.023,119.882,15.0,5.67,mw,"95 km NW of Davila, Philippines",iscgem904467
+1935-10-10T20:08:10.300Z,11.4,126.6,15.0,5.77,mw,"98 km ENE of Sulangan, Philippines",iscgem904572
+1935-11-05T20:57:19.760Z,5.158,126.637,15.0,6.07,mw,"132 km ESE of Sarangani, Philippines",iscgem904633
+1935-11-16T05:50:11.390Z,11.874,125.819,15.0,6.01,mw,"40 km E of Sulat, Philippines",iscgem904654
+1935-12-22T12:24:12.030Z,9.861,126.87,15.0,5.6,mw,"84 km E of Union, Philippines",iscgem904716
+1936-01-20T16:56:18.230Z,5.827,126.633,35.0,6.66,mw,"77 km SE of Pondaguitan, Philippines",iscgem903444
+1936-04-01T02:09:27.540Z,4.264,126.379,35.0,7.75,mw,"161 km SE of Sarangani, Philippines",iscgem903538
+1936-04-10T16:53:43.510Z,6.138,124.878,25.0,5.68,mw,"13 km SSE of Sinolon, Philippines",iscgem903554
+1936-04-11T23:38:04.130Z,11.703,125.812,15.0,5.7,mw,"39 km E of San Julian, Philippines",iscgem903556
+1936-04-25T04:36:24.470Z,9.659,124.714,25.0,5.6,mw,"18 km ESE of Bacong, Philippines",iscgem903582
+1936-07-05T18:55:15.870Z,6.04,126.804,35.0,6.78,mw,"77 km ESE of Pondaguitan, Philippines",iscgem903734
+1936-08-04T14:09:43.190Z,19.187,120.943,25.0,5.98,mw,"65 km NNW of Claveria, Philippines",iscgem903773
+1936-08-09T16:07:10.920Z,19.613,120.83,25.0,5.93,mw,"114 km NNW of Claveria, Philippines",iscgem903778
+1936-08-13T20:02:46.390Z,8.842,126.373,35.0,6.56,mw,"8 km SE of Aras-asan, Philippines",iscgem903785
+1936-08-14T22:34:56.250Z,8.99,126.74,15.0,6.03,mw,"48 km ENE of Aras-asan, Philippines",iscgem903786
+1936-10-05T06:08:39.890Z,8.914,122.61,35.0,5.86,mw,"41 km WSW of Cabangahan, Philippines",iscgem903864
+1936-10-10T03:08:14.970Z,6.893,127.46,15.0,5.73,mw,"107 km ESE of Santiago, Philippines",iscgem903873
+1936-12-08T10:24:26.670Z,10.231,125.36,15.0,5.83,mw,"17 km SE of Hinundayan, Philippines",iscgem903978
+1936-12-14T04:03:41.460Z,13.81,119.976,25.0,6.11,mw,"11 km SW of Cabra, Philippines",iscgem903985
+1937-03-16T15:45:41.850Z,18.006,120.275,15.0,5.9,mw,"20 km WNW of Pagsanahan Norte, Philippines",iscgem902996
+1937-04-03T21:10:38.400Z,15.427,119.746,25.0,5.77,mw,"17 km W of Palauig, Philippines",iscgem903026
+1937-06-20T18:28:39.170Z,11.735,126.734,15.0,5.62,mw,"129 km ENE of Hernani, Philippines",iscgem903120
+1937-08-08T15:21:06.690Z,5.048,126.192,15.0,5.67,mw,"89 km ESE of Sarangani, Philippines",iscgem903195
+1937-08-15T04:27:17.430Z,19.277,120.895,35.0,6.01,mw,"76 km NNW of Claveria, Philippines",iscgem903202
+1937-08-20T11:59:21.420Z,14.569,121.675,15.0,7.64,mw,"6 km E of Tignoan, Philippines",iscgem903210
+1937-09-22T03:11:07.730Z,12.391,123.841,15.0,6.26,mw,"8 km E of Batuan, Philippines",iscgem903260
+1937-12-16T18:25:11.080Z,14.095,125.542,15.0,5.73,mw,"129 km ENE of Gigmoto, Philippines",iscgem903389
+1938-02-05T09:54:59.380Z,13.203,123.708,15.0,6.07,mw,"3 km ESE of Anuling, Philippines",iscgem902358
+1938-02-11T14:39:27.060Z,17.959,119.517,15.0,5.82,mw,"94 km WNW of Puro Pinget, Philippines",iscgem902373
+1938-03-10T16:20:53.110Z,6.571,126.436,35.0,6.03,mw,"33 km SSE of Tamisan, Philippines",iscgem902397
+1938-03-31T22:31:16.040Z,19.801,120.407,15.0,6.21,mw,"142 km NNW of Pagudpud, Philippines",iscgem902417
+1938-04-01T00:43:54.530Z,20.009,120.847,25.0,5.92,mw,"127 km WSW of Basco, Philippines",iscgem902418
+1938-04-01T21:31:17.280Z,19.941,120.368,15.0,6.02,mw,"158 km NNW of Pagudpud, Philippines",iscgem902421
+1938-05-23T08:21:51.080Z,17.987,120.058,15.0,7.07,mw,"41 km W of Pagsanahan Norte, Philippines",iscgem902499
+1938-06-21T06:43:44.200Z,21.028,121.383,25.0,5.9,mw,"88 km NW of Basco, Philippines",iscgem902547
+1938-08-29T15:22:24.870Z,12.036,124.134,15.0,6.75,mw,"14 km E of San Pedro, Philippines",iscgem902648
+1938-09-04T19:21:45.120Z,13.669,120.316,25.0,5.96,mw,"9 km SE of Looc, Philippines",iscgem902658
+1938-09-07T01:54:32.830Z,4.634,126.532,15.0,5.99,mw,"145 km SE of Sarangani, Philippines",iscgem902663
+1938-11-13T04:53:19.940Z,10.34,125.783,35.0,6.05,mw,"23 km E of Loreto, Philippines",iscgem902788
+1938-12-19T04:53:15.550Z,18.436,118.958,15.0,5.6,mw,"166 km WNW of Callaguip, Philippines",iscgem902876
+1939-02-04T11:34:05.610Z,6.215,126.514,35.0,5.73,mw,"40 km ESE of Pondaguitan, Philippines",iscgem901811
+1939-03-29T02:28:59.240Z,9.282,126.265,25.0,5.63,mw,"8 km E of Cortes, Philippines",iscgem901883
+1939-04-26T11:16:14.100Z,19.0,122.848,15.0,5.75,mw,"Babuyan Islands region, Philippines",iscgem16965231
+1939-05-06T17:00:07.450Z,13.7,121.194,10.0,6.27,mw,"3 km SSE of Mapulo, Philippines",iscgem901940
+1939-05-25T06:16:11.440Z,12.938,122.954,15.0,5.78,mw,"17 km S of San Rafael, Philippines",iscgem901989
+1939-06-02T03:33:15.980Z,4.667,126.223,35.0,6.39,mw,"117 km SE of Sarangani, Philippines",iscgem902001
+1939-06-27T23:04:23.630Z,7.223,126.911,35.0,6.69,mw,"37 km E of Santiago, Philippines",iscgem902045
+1939-08-23T21:21:05.210Z,6.967,126.61,15.0,5.76,mw,"20 km ESE of Jovellar, Philippines",iscgem902127
+1939-09-03T07:44:09.310Z,20.01,121.194,25.0,5.83,mw,"94 km WSW of Basco, Philippines",iscgem902136
+1940-02-22T13:30:53.630Z,19.753,121.447,25.0,5.96,mw,"Babuyan Islands region, Philippines",iscgem901209
+1940-04-08T02:49:22.040Z,13.158,125.214,15.0,5.84,mw,"57 km NNE of Cabodiongan, Philippines",iscgem901269
+1940-04-14T14:33:52.850Z,9.645,127.557,15.0,5.91,mw,"155 km ENE of Cortes, Philippines",iscgemsup901280
+1940-06-05T14:47:53.110Z,18.149,119.33,15.0,5.71,mw,"120 km WNW of Puro Pinget, Philippines",iscgem901403
+1940-09-01T08:13:48.650Z,8.354,125.908,35.0,5.84,mw,"11 km SW of Lapinigan, Philippines",iscgem901561
+1940-09-07T19:23:31.060Z,8.946,127.12,15.0,5.87,mw,Philippine Islands region,iscgem901573
+1940-10-03T01:03:31.880Z,19.323,120.844,25.0,5.58,mw,"83 km NNW of Claveria, Philippines",iscgem901625
+1940-10-07T06:42:52.440Z,5.475,125.763,15.0,5.96,mw,"34 km ENE of Sarangani, Philippines",iscgem901639
+1940-10-20T10:55:54.220Z,13.622,122.952,15.0,5.87,mw,"6 km E of Gambalidio, Philippines",iscgem901660
+1940-12-19T15:48:38.700Z,10.287,118.195,15.0,5.93,mw,"69 km NW of Bacungan, Philippines",iscgem901738
+1941-04-18T05:23:18.220Z,15.033,119.806,25.0,5.84,mw,"28 km W of Poblacion, San Felipe, Philippines",iscgem900770
+1941-05-09T05:32:40.490Z,13.731,122.682,15.0,6.6,mw,"11 km SSW of Liboro, Philippines",iscgem900800
+1941-06-16T11:26:58.670Z,6.231,126.256,15.0,5.92,mw,"Mindanao, Philippines",iscgemsup900847
+1941-11-05T17:38:49.030Z,12.808,123.518,15.0,6.85,mw,"13 km SW of Donsol, Philippines",iscgem901063
+1942-01-23T21:28:29.030Z,10.185,126.306,25.0,6.05,mw,"34 km ENE of Santa Monica, Philippines",iscgem900174
+1942-03-12T13:24:06.460Z,9.975,126.087,15.0,5.93,mw,"7 km SE of Santa Monica, Philippines",iscgem900228
+1942-04-08T15:40:27.780Z,13.144,120.423,15.0,7.63,mw,"18 km WSW of Tayaman, Philippines",iscgem900244
+1942-04-08T19:29:51.080Z,12.9,120.271,15.0,6.18,mw,"48 km SW of Tayaman, Philippines",iscgem900245
+1942-04-08T23:56:05.520Z,13.222,120.525,15.0,6.13,mw,"5 km W of Tayaman, Philippines",iscgem900246
+1942-04-09T04:42:28.820Z,13.571,120.327,25.0,6.15,mw,"17 km NW of Harrison, Philippines",iscgem900247
+1942-06-10T10:21:09.680Z,6.401,124.87,15.0,6.54,mw,"4 km SSW of Carpenter Hill, Philippines",iscgem900323
+1942-06-14T14:29:37.680Z,12.031,125.88,15.0,6.04,mw,"42 km E of Dapdap, Philippines",iscgem900330
+1942-07-25T06:22:35.730Z,11.777,124.98,55.0,6.31,mw,"2 km W of Motiong, Philippines",iscgem900397
+1942-09-10T04:48:42.780Z,13.173,121.883,15.0,5.86,mw,"10 km SW of Yook, Philippines",iscgem900471
+1942-10-20T23:21:53.660Z,7.95,122.47,35.0,7.27,mw,"12 km SSW of Kipit, Philippines",iscgem900504
+1942-12-03T01:12:59.290Z,10.051,125.801,15.0,6.3,mw,"20 km NE of Cagdianao, Philippines",iscgem900574
+1943-03-22T08:24:04.930Z,6.699,125.857,35.0,6.18,mw,"24 km WNW of Sigaboy, Philippines",iscgem899773
+1943-05-03T01:59:13.920Z,13.02,124.304,15.0,7.36,mw,"18 km ENE of Bagacay, Philippines",iscgem899838
+1943-05-25T23:07:39.280Z,7.371,127.277,15.0,7.76,mw,"77 km E of Baculin, Philippines",iscgem899851
+1943-08-09T16:57:57.050Z,8.447,127.651,35.0,5.91,mw,"137 km ENE of Barcelona, Philippines",iscgem899959
+1943-08-20T01:22:09.660Z,10.118,126.332,35.0,6.08,mw,"33 km ENE of Santa Monica, Philippines",iscgem899971
+1943-11-28T06:20:02.210Z,9.672,125.853,35.0,6.1,mw,"13 km WNW of Socorro, Philippines",iscgem900108
+1943-12-13T15:53:23.110Z,10.083,126.042,35.0,6.39,mw,"6 km N of Santa Monica, Philippines",iscgem900127
+1944-08-14T14:21:41.030Z,13.342,120.219,25.0,6.15,mw,"26 km WSW of Harrison, Philippines",iscgem899507
+1944-08-15T01:19:35.030Z,17.05,122.453,35.0,5.98,mw,"5 km SE of Dicabisagan, Philippines",iscgemsup899508
+1944-10-03T16:06:51.560Z,8.624,122.019,15.0,5.91,mw,"82 km NW of Kalawit, Philippines",iscgem899564
+1944-11-15T20:47:08.140Z,4.544,127.324,60.0,6.82,mw,"227 km ESE of Sarangani, Philippines",iscgem899618
+1945-01-13T11:57:11.130Z,9.681,126.679,35.0,6.06,mw,"62 km E of Union, Philippines",iscgem898755
+1945-01-27T19:05:13.840Z,9.724,126.998,15.0,5.86,mw,"97 km E of Union, Philippines",iscgem898780
+1945-01-29T21:00:49.660Z,6.308,124.256,25.0,6.07,mw,"13 km NE of Palimbang, Philippines",iscgem898782
+1945-03-31T06:45:14.790Z,7.324,126.368,15.0,6.07,mw,"16 km W of San Pedro, Philippines",iscgem898861
+1945-08-02T17:52:08.860Z,19.353,120.9,35.0,6.07,mw,"84 km NNW of Claveria, Philippines",iscgem899017
+1945-11-30T12:09:30.010Z,5.822,126.912,35.0,5.99,mw,"Mindanao, Philippines",iscgem899225
+1945-12-20T03:59:16.970Z,8.61,126.641,35.0,6.43,mw,"42 km NE of Hinatuan, Philippines",iscgem899239
+1946-02-20T03:41:56.390Z,17.899,122.261,35.0,6.4,mw,"36 km E of Awallan, Philippines",iscgem898257
+1946-11-02T14:04:02.610Z,5.528,126.229,35.0,6.24,mw,"78 km ESE of Caburan, Philippines",iscgem898645
+1947-01-08T00:04:34.200Z,9.438,126.401,35.0,6.0,mw,"28 km NE of Cortes, Philippines",iscgem897709
+1947-04-11T14:29:39.000Z,20.437,121.137,30.0,6.37,mw,"86 km W of Basco, Philippines",iscgem897814
+1947-04-26T12:44:19.310Z,6.165,124.542,35.0,5.72,mw,"Mindanao, Philippines",iscgem897828
+1947-04-26T17:25:10.910Z,6.125,124.379,35.0,5.67,mw,"2 km ENE of Malisbeng, Philippines",iscgem897829
+1947-06-07T18:47:51.450Z,11.185,124.666,15.0,6.87,mw,"5 km NE of Lim-oo, Philippines",iscgem897883
+1947-06-10T11:12:40.300Z,11.623,124.857,15.0,6.22,mw,"6 km E of Daram, Philippines",iscgem897886
+1947-12-19T16:36:30.040Z,18.888,121.149,35.0,5.65,mw,"30 km N of Namuac, Philippines",iscgem898187
+1948-01-24T17:46:43.710Z,10.714,122.235,15.0,7.8,mw,"3 km W of Buga, Philippines",iscgem897163
+1948-01-25T05:58:04.600Z,11.287,122.341,35.0,5.8,mw,"9 km WNW of Da-an Sur, Philippines",iscgem897165
+1948-01-26T14:10:45.560Z,10.698,122.205,35.0,6.83,mw,"6 km NNW of Miagao, Philippines",iscgem897166
+1948-02-06T22:18:53.870Z,11.137,121.563,35.0,6.19,mw,"52 km W of Guisijan, Philippines",iscgem897183
+1948-03-03T09:09:56.190Z,18.757,118.926,15.0,7.14,mw,"176 km W of Davila, Philippines",iscgem897220
+1948-03-16T02:40:38.420Z,20.089,120.9,35.0,5.96,mw,"118 km WSW of Basco, Philippines",iscgem897248
+1948-09-24T23:28:05.290Z,21.576,121.913,25.0,6.23,mw,"124 km N of Basco, Philippines",iscgem897567
+1949-02-14T18:42:12.440Z,13.596,120.588,35.0,6.22,mw,"22 km NW of Wawa, Philippines",iscgem896328
+1949-03-28T12:50:37.780Z,13.336,120.454,35.0,5.91,mw,"8 km S of Paluan, Philippines",iscgem896436
+1949-09-05T02:54:04.800Z,16.993,121.268,15.0,6.0,mw,"18 km ESE of Barlig, Philippines",iscgem896830
+1949-09-05T03:18:14.740Z,17.345,121.319,15.0,6.03,mw,"15 km E of Lubuagan, Philippines",iscgem896831
+1949-12-29T03:03:56.600Z,17.439,121.538,15.0,7.21,mw,"7 km N of Agbannawag, Philippines",iscgem897130
+1950-01-03T02:51:55.410Z,17.533,121.447,30.0,6.5,mw,"6 km NNW of Tabuk, Philippines",iscgem895106
+1950-03-07T02:07:52.700Z,10.487,122.49,25.0,6.82,mw,"3 km WNW of Locmayan, Philippines",iscgem895280
+1950-06-04T07:29:51.620Z,6.912,126.495,15.0,5.95,mw,"13 km SE of Lukatan, Philippines",iscgem895485
+1950-06-25T11:05:59.680Z,5.271,126.942,57.6,6.16,mw,"147 km SE of Pondaguitan, Philippines",iscgem895544
+1950-07-18T16:25:50.670Z,9.679,125.421,15.0,6.06,mw,"8 km SW of Mati, Philippines",iscgem895605
+1950-09-25T23:16:03.520Z,9.864,126.264,25.0,5.96,mw,"18 km E of Pilar, Philippines",iscgem895864
+1951-05-31T20:55:59.400Z,18.743,121.058,61.4,6.23,mw,"15 km N of Claveria, Philippines",iscgem894383
+1951-06-02T06:47:56.300Z,6.878,116.727,15.0,6.07,mw,"10 km W of Kudat, Malaysia",iscgem894388
+1951-07-02T05:06:18.820Z,5.834,124.959,25.0,5.96,mw,"3 km SSE of Daliao, Philippines",iscgem894468
+1951-07-08T05:44:23.320Z,9.967,122.386,25.0,6.47,mw,"7 km WNW of Linaon, Philippines",iscgem894490
+1951-11-04T11:09:47.180Z,11.789,125.629,25.0,6.27,mw,"19 km E of Sulat, Philippines",iscgem894884
+1951-12-29T22:04:09.750Z,20.479,119.97,15.0,5.98,mw,"186 km SSW of Hengchun, Taiwan",iscgem895090
+1952-01-29T00:55:33.800Z,9.828,122.59,15.0,5.82,mw,"1 km NW of Candoni, Philippines",iscgem892428
+1952-03-19T10:57:15.040Z,9.669,127.099,15.0,7.34,mw,"108 km ENE of Cortes, Philippines",iscgem892651
+1952-04-08T10:00:18.690Z,8.854,122.96,35.0,6.27,mw,"22 km S of Maloh, Philippines",iscgem892741
+1952-05-15T10:25:27.090Z,18.54,120.997,20.0,5.77,mw,"11 km SW of Claveria, Philippines",iscgem892900
+1952-05-16T10:08:29.770Z,18.805,120.987,20.0,5.77,mw,"24 km NNW of Claveria, Philippines",iscgem892908
+1952-12-28T15:01:25.290Z,6.244,126.938,35.0,6.49,mw,"85 km E of Pondaguitan, Philippines",iscgem893963
+1953-03-14T17:00:39.100Z,6.354,125.62,35.0,6.28,mw,"3 km NW of Lais, Philippines",iscgem891552
+1953-12-14T10:37:05.780Z,18.632,122.055,15.0,5.93,mw,"17 km NW of San Vicente, Philippines",iscgem892288
+1953-12-22T18:45:22.930Z,15.475,119.317,25.0,5.96,mw,"63 km W of Palauig, Philippines",iscgem892313
+1954-03-29T04:01:15.950Z,19.647,121.342,25.0,6.12,mw,"110 km SW of Basco, Philippines",iscgem890480
+1954-07-02T02:45:12.870Z,12.835,124.079,15.0,6.57,mw,"5 km SSE of Santa Cruz, Philippines",iscgem890805
+1954-07-03T21:15:06.990Z,19.207,121.263,35.0,5.77,mw,"66 km N of Namuac, Philippines",iscgem890810
+1954-08-21T06:38:41.580Z,7.106,126.432,35.0,5.89,mw,"5 km NNW of Jovellar, Philippines",iscgem890980
+1954-09-04T08:53:30.260Z,21.475,121.647,35.0,6.01,mw,"110 km ESE of Hengchun, Taiwan",iscgem891027
+1954-09-06T16:47:05.400Z,20.724,121.064,25.0,6.1,mw,"99 km WNW of Basco, Philippines",iscgem891037
+1954-09-07T00:08:27.580Z,20.705,120.896,25.0,6.14,mw,"115 km WNW of Basco, Philippines",iscgem891039
+1954-09-07T00:11:52.440Z,20.5,120.834,25.0,6.17,mw,"118 km W of Basco, Philippines",iscgemsup891040
+1954-09-07T00:35:17.300Z,20.473,120.964,25.0,5.98,mw,"105 km W of Basco, Philippines",iscgem891041
+1954-09-13T18:12:43.200Z,20.968,121.305,25.0,5.91,mw,"Batan Islands region, Philippines",iscgem891064
+1954-09-13T18:19:21.120Z,20.773,121.287,25.0,5.96,mw,"79 km WNW of Basco, Philippines",iscgem891065
+1955-03-06T10:55:33.200Z,9.574,122.347,15.0,6.07,mw,"14 km SW of Cayhagan, Philippines",iscgem889287
+1955-03-06T13:33:36.360Z,9.649,122.576,15.0,6.31,mw,"11 km E of Bacuyangan, Philippines",iscgem889288
+1955-03-31T18:17:13.290Z,7.658,123.157,35.0,7.37,mw,"Mindanao, Philippines",iscgem889384
+1955-03-31T20:52:49.010Z,7.674,124.081,35.0,6.34,mw,"7 km W of Marogong, Philippines",iscgem889385
+1955-04-04T11:11:27.380Z,21.779,121.0,25.0,6.5,mw,"36 km SE of Hengchun, Taiwan",iscgem889391
+1955-04-10T17:38:17.190Z,7.826,124.074,15.0,6.29,mw,"3 km W of Ganassi, Philippines",iscgem889411
+1955-05-18T05:26:07.080Z,20.67,122.188,25.0,5.83,mw,"33 km NE of Basco, Philippines",iscgem889539
+1955-07-23T13:57:08.570Z,9.737,122.313,15.0,6.09,mw,"10 km W of Sipalay, Philippines",iscgem889780
+1955-11-24T04:51:29.240Z,19.221,120.947,35.0,5.72,mw,"69 km NNW of Claveria, Philippines",iscgem890118
+1955-12-19T03:13:52.620Z,8.542,127.064,15.0,6.13,mw,"81 km ENE of Barcelona, Philippines",iscgem890180
+1956-01-29T22:20:59.270Z,20.855,120.891,35.0,6.12,mw,Philippine Islands region,iscgem887884
+1956-02-12T11:49:27.150Z,18.787,119.641,20.7,6.43,mw,"104 km WNW of Davila, Philippines",iscgem887943
+1956-02-13T14:20:56.130Z,18.691,119.612,15.0,6.08,mw,"104 km WNW of Davila, Philippines",iscgemsup887948
+1956-02-14T12:33:54.780Z,18.462,119.42,15.0,5.91,mw,"120 km WNW of Callaguip, Philippines",iscgem887956
+1956-02-14T12:35:13.020Z,19.149,119.821,15.0,6.09,mw,"109 km NW of Davila, Philippines",iscgem887957
+1956-07-19T20:41:00.180Z,14.94,120.009,35.0,6.09,mw,"7 km W of San Nicolas, Philippines",iscgem888497
+1956-10-23T08:41:25.740Z,13.498,120.713,90.4,6.68,mw,"5 km NW of Wawa, Philippines",iscgemsup888823
+1956-10-28T10:45:12.140Z,14.083,123.096,20.0,6.35,mw,"9 km ESE of Mercedes, Philippines",iscgem888842
+1956-11-10T14:39:59.370Z,15.68,120.358,15.0,5.97,mw,"2 km ENE of Bamban, Philippines",iscgem888886
+1957-02-10T22:32:21.630Z,10.336,126.191,20.0,6.56,mw,"38 km NNE of Santa Monica, Philippines",iscgem885935
+1957-02-10T22:50:58.440Z,10.317,126.216,20.0,6.67,mw,"38 km NNE of Santa Monica, Philippines",iscgem885936
+1957-02-11T01:14:49.610Z,10.127,126.153,20.0,6.58,mw,"17 km NE of Santa Monica, Philippines",iscgem885937
+1957-02-11T14:25:42.620Z,9.998,126.403,15.0,6.2,mw,"36 km ENE of Pilar, Philippines",iscgem885944
+1957-02-13T00:29:53.340Z,10.14,126.366,15.0,6.15,mw,"38 km ENE of Santa Monica, Philippines",iscgem885950
+1957-04-28T01:23:49.540Z,6.984,126.869,50.0,6.23,mw,"44 km SE of Manay, Philippines",iscgem886475
+1957-06-11T18:49:33.010Z,17.866,120.341,45.0,6.51,mw,"12 km W of Sinait, Philippines",iscgem886693
+1957-08-18T08:37:01.650Z,12.221,123.959,20.0,6.48,mw,"9 km NNE of Palanas, Philippines",iscgem887045
+1957-09-24T08:21:14.080Z,5.327,127.005,35.0,7.25,mw,"146 km SE of Pondaguitan, Philippines",iscgem887230
+1957-09-25T16:36:39.830Z,5.771,127.312,25.0,6.07,mw,"141 km ESE of Pondaguitan, Philippines",iscgem887237
+1957-09-26T18:46:50.080Z,5.868,126.914,55.0,5.77,mw,"98 km SE of Pondaguitan, Philippines",iscgem887247
+1957-12-30T13:58:32.420Z,18.476,120.296,15.0,5.71,mw,"29 km W of Davila, Philippines",iscgem887750
+1958-02-09T22:29:27.980Z,12.578,120.87,20.0,5.99,mw,"6 km W of Calintaan, Philippines",iscgem883818
+1958-02-18T19:48:46.630Z,20.643,120.317,15.0,6.07,mw,"157 km SSW of Hengchun, Taiwan",iscgem883867
+1958-02-20T03:57:45.020Z,20.738,120.388,15.0,5.67,mw,"144 km SSW of Hengchun, Taiwan",iscgem883876
+1958-02-20T04:38:37.340Z,20.755,120.445,15.0,5.68,mw,"141 km SSW of Hengchun, Taiwan",iscgem883878
+1958-02-23T10:06:26.360Z,20.565,120.388,15.0,5.64,mw,"163 km SSW of Hengchun, Taiwan",iscgem883895
+1958-02-27T23:27:57.700Z,20.923,120.184,25.0,6.31,mw,"133 km SSW of Hengchun, Taiwan",iscgem883918
+1958-03-13T23:49:29.610Z,12.658,123.092,25.0,5.84,mw,"26 km SW of Mabiton, Philippines",iscgem883999
+1958-03-23T10:14:46.750Z,18.431,120.134,15.0,5.85,mw,"46 km W of Davila, Philippines",iscgem884043
+1958-07-04T18:34:12.270Z,5.853,124.888,55.0,5.98,mw,"2 km S of Lumatil, Philippines",iscgem884676
+1958-09-11T18:01:51.670Z,7.334,126.719,35.0,6.04,mw,"16 km E of Caraga, Philippines",iscgem885121
+1958-12-03T09:48:31.100Z,19.115,121.132,30.0,6.13,mw,"55 km N of Namuac, Philippines",iscgem885627
+1959-01-21T11:08:14.580Z,18.61,119.577,25.0,5.81,mw,"106 km W of Davila, Philippines",iscgem881237
+1959-04-02T19:21:39.240Z,20.366,120.688,25.0,5.72,mw,"134 km W of Basco, Philippines",iscgem881702
+1959-06-02T02:37:49.420Z,20.897,120.818,15.0,5.91,mw,Philippine Islands region,iscgem882154
+1959-06-02T04:57:22.520Z,20.944,120.821,15.0,6.23,mw,"117 km S of Hengchun, Taiwan",iscgem882159
+1959-06-02T05:42:37.990Z,21.144,121.207,15.0,6.11,mw,"106 km SSE of Hengchun, Taiwan",iscgemsup882161
+1959-08-05T05:16:46.020Z,12.183,125.168,35.0,5.57,mw,"7 km WNW of Maslog, Philippines",iscgem882577
+1960-07-14T10:27:09.010Z,4.849,127.48,60.0,5.99,mw,"220 km SE of Pondaguitan, Philippines",iscgem879799
+1960-09-14T00:34:28.670Z,16.79,122.293,35.0,5.56,mw,"31 km E of Dicamay, Philippines",iscgem880323
+1960-09-19T03:39:39.420Z,15.724,119.709,35.0,5.89,mw,"18 km W of Bolitoc, Philippines",iscgem880356
+1960-12-18T18:20:48.950Z,8.668,125.987,35.0,5.84,mw,"3 km N of Los Arcos, Philippines",iscgem881019
+1961-06-19T01:45:24.280Z,12.52,121.886,25.0,5.99,mw,"14 km WNW of Panique, Philippines",iscgem17290472
+1961-07-15T00:17:50.540Z,13.302,120.641,25.0,5.93,mw,"4 km SSW of Cabacao, Philippines",iscgem876979
+1962-03-02T13:03:02.500Z,5.508,126.606,25.0,5.91,mw,"105 km SSE of Pondaguitan, Philippines",iscgem874313
+1962-03-11T19:19:10.750Z,8.851,126.586,44.6,6.3,mw,"30 km E of Aras-asan, Philippines",iscgem874348
+1962-06-30T19:29:53.530Z,16.313,122.221,20.0,5.88,mw,"45 km ESE of Minuri, Philippines",iscgem17292081
+1962-07-11T12:40:32.850Z,11.916,122.177,25.0,5.92,mw,"10 km N of Ibajay, Philippines",iscgem875035
+1962-07-13T03:31:54.660Z,9.811,122.553,25.0,5.89,mw,"5 km W of Candoni, Philippines",iscgem875037
+1962-07-31T05:13:07.560Z,18.805,120.82,35.0,5.93,mw,"27 km N of Pagudpud, Philippines",iscgem875110
+1962-08-17T05:04:32.640Z,10.478,121.604,20.0,5.97,mw,"37 km W of Tobias Fornier, Philippines",iscgem17292251
+1963-01-24T22:27:33.750Z,8.0,126.864,50.0,5.95,mw,"46 km E of Santa Maria, Philippines",iscgem871735
+1963-03-14T08:00:14.080Z,18.916,120.117,25.0,5.86,mw,"68 km NW of Davila, Philippines",iscgem17293446
+1963-03-24T09:43:19.500Z,8.925,125.677,35.0,5.84,mw,"3 km NE of Taligaman, Philippines",iscgem872024
+1963-05-08T15:24:00.840Z,5.274,125.555,60.0,5.69,mw,"17 km SE of Sarangani, Philippines",iscgem17293721
+1963-05-22T15:42:50.030Z,4.323,127.895,58.2,5.81,mw,"287 km N of Tobelo, Indonesia",iscgem17293778
+1963-06-06T05:18:56.310Z,19.896,120.572,24.8,6.01,mw,"149 km N of Pagudpud, Philippines",iscgem872470
+1963-06-07T15:50:00.110Z,18.903,121.798,35.0,5.77,mw,"57 km NW of San Vicente, Philippines",iscgem17293847
+1963-06-19T09:09:04.200Z,4.588,126.54,65.0,6.07,mw,"149 km SE of Sarangani, Philippines",iscgem872542
+1963-12-21T13:09:11.640Z,16.172,119.768,44.9,5.91,mw,"2 km SSW of Macabuboni, Philippines",iscgem873848
+1964-03-12T22:32:55.870Z,13.64,122.989,10.6,5.88,mw,"5 km WNW of San Ramon, Philippines",iscgem869470
+1964-04-02T15:56:48.220Z,5.634,125.696,110.0,5.68,mw,"23 km ESE of Kalbay, Philippines",iscgem868263
+1964-06-10T22:16:40.940Z,5.031,127.34,92.5,5.95,mw,"195 km SE of Pondaguitan, Philippines",iscgemsup866709
+1964-07-09T05:47:10.850Z,15.429,119.704,46.0,5.6,mw,"21 km W of Palauig, Philippines",iscgem865870
+1964-07-21T13:12:59.470Z,11.592,121.869,13.1,5.82,mw,"18 km S of Union, Philippines",iscgem866196
+1964-10-06T06:11:33.950Z,18.628,119.601,25.9,5.92,mw,"104 km W of Davila, Philippines",iscgem863301
+1964-11-04T21:02:40.060Z,7.01,125.778,70.7,5.55,mw,"Mindanao, Philippines",iscgem862472
+1964-11-09T18:43:38.400Z,19.362,121.21,15.0,5.81,mw,"83 km N of Namuac, Philippines",iscgem862580
+1964-11-24T12:41:01.460Z,13.093,124.635,50.8,6.47,mw,"54 km NNE of Biri, Philippines",iscgem863013
+1964-12-13T13:15:50.770Z,20.071,121.919,16.6,5.7,mw,"42 km S of Basco, Philippines",iscgem861839
+1964-12-27T17:43:20.240Z,12.934,125.351,11.2,5.93,mw,"44 km NE of Cabodiongan, Philippines",iscgem862253
+1965-01-09T13:32:50.090Z,11.917,126.366,15.2,5.75,mw,"96 km E of Dapdap, Philippines",iscgem860890
+1965-02-25T16:04:50.030Z,19.261,121.203,30.3,5.57,mw,"72 km N of Namuac, Philippines",iscgem860570
+1965-03-01T08:18:56.970Z,21.051,121.26,29.9,5.75,mw,"99 km NW of Basco, Philippines",iscgem858182
+1965-03-01T13:20:59.430Z,21.207,121.199,46.7,5.62,mw,"100 km SSE of Hengchun, Taiwan",iscgem858191
+1965-03-06T20:23:57.290Z,20.146,121.397,48.5,6.01,mw,"68 km WSW of Basco, Philippines",iscgem858396
+1965-03-24T22:42:12.590Z,8.47,126.542,58.7,5.7,mw,"25 km ENE of Hinatuan, Philippines",iscgem858845
+1965-04-01T07:08:37.350Z,9.986,125.896,60.0,5.86,mw,"12 km WNW of San Benito, Philippines",iscgemsup857323
+1965-04-02T13:04:01.860Z,12.734,123.951,15.0,5.55,mw,"1 km ESE of Guruyan, Philippines",iscgem857364
+1965-04-26T22:15:45.420Z,21.07,120.796,41.2,6.1,mw,"103 km S of Hengchun, Taiwan",iscgem858053
+1965-05-16T11:35:46.460Z,5.286,125.447,30.0,5.86,mw,"13 km S of Sarangani, Philippines",iscgem856902
+1965-05-24T23:21:12.840Z,13.1,124.559,33.3,5.95,mw,"47 km ENE of Bagacay, Philippines",iscgem857130
+1965-06-22T23:48:07.190Z,7.157,123.632,40.8,6.26,mw,"39 km SE of Malim, Philippines",iscgem856343
+1965-06-24T07:45:15.670Z,7.013,126.27,52.3,5.84,mw,"3 km S of Limot, Philippines",iscgem856382
+1965-06-24T23:08:40.020Z,20.279,120.701,15.0,5.63,mw,"133 km W of Basco, Philippines",iscgem856393
+1965-07-15T18:33:30.630Z,7.74,123.811,570.0,5.97,mw,"12 km ESE of Caromatan, Philippines",iscgem855394
+1965-07-20T13:18:27.780Z,7.556,124.242,25.8,5.71,mw,"3 km NNW of Bayanga, Philippines",iscgem855504
+1965-08-17T07:36:14.540Z,12.363,125.453,33.0,5.51,mw,"12 km NNE of Arteche, Philippines",iscgem854688
+1965-09-06T03:18:38.900Z,21.289,121.37,20.0,5.93,mw,"102 km SE of Hengchun, Taiwan",iscgem853638
+1965-09-14T08:27:18.950Z,8.363,126.838,42.2,5.85,mw,"49 km ENE of Barcelona, Philippines",iscgem853835
+1965-09-16T13:50:12.000Z,7.156,126.522,160.0,6.02,mw,"5 km NE of San Ignacio, Philippines",iscgem853881
+1965-09-18T22:03:10.690Z,8.247,126.946,14.0,5.96,mw,"57 km E of Barcelona, Philippines",iscgem853952
+1965-10-24T14:32:11.580Z,4.203,125.787,145.1,5.88,mw,"137 km SSE of Sarangani, Philippines",iscgem853357
+1965-11-16T06:45:59.250Z,6.553,126.903,110.0,5.62,mw,"72 km ESE of Bobon, Philippines",iscgem852478
+1966-02-03T11:58:36.430Z,16.709,119.973,61.1,5.71,mw,"32 km N of Binabalian, Philippines",iscgem849833
+1966-02-18T06:59:06.070Z,6.652,123.926,51.2,5.83,mw,"13 km WSW of Taguisa, Philippines",iscgem850284
+1966-03-16T20:38:24.240Z,9.583,122.436,22.0,5.67,mw,"6 km WNW of Alim, Philippines",iscgem849315
+1966-04-06T21:53:10.360Z,8.874,126.362,50.6,5.53,mw,"5 km ESE of Aras-asan, Philippines",iscgem848161
+1966-05-20T18:02:33.880Z,19.294,122.057,25.0,5.69,mw,"87 km N of San Vicente, Philippines",iscgem847637
+1966-06-06T20:47:10.950Z,9.491,126.453,30.0,6.05,mw,"37 km NE of Cortes, Philippines",iscgem846202
+1966-06-06T23:07:31.230Z,9.648,126.529,35.1,5.5,mw,"47 km ESE of Union, Philippines",iscgem846204
+1966-06-30T12:27:41.240Z,9.485,126.463,25.2,5.73,mw,"37 km NE of Cortes, Philippines",iscgem847030
+1966-07-30T17:39:22.010Z,9.048,126.577,49.5,5.53,mw,"34 km ENE of Bacolod, Philippines",iscgem845950
+1966-08-15T02:45:35.540Z,13.336,121.394,19.2,6.11,mw,"9 km E of Estrella, Philippines",iscgem844493
+1966-08-21T05:00:25.560Z,8.429,126.588,42.9,6.01,mw,"28 km ENE of Hinatuan, Philippines",iscgem844769
+1966-08-27T17:10:46.770Z,13.934,123.553,15.0,5.53,mw,"16 km WNW of Garchitorena, Philippines",iscgem844984
+1966-08-30T12:40:26.970Z,13.333,120.709,60.0,5.52,mw,"5 km E of Cabacao, Philippines",iscgem845068
+1966-09-13T23:45:15.210Z,9.425,126.224,45.1,5.53,mw,"16 km NNE of Cortes, Philippines",iscgem843452
+1966-10-07T04:28:29.400Z,4.402,126.062,70.0,5.58,mw,"129 km SSE of Sarangani, Philippines",iscgem842252
+1966-12-20T18:39:41.120Z,14.424,122.001,21.4,6.22,mw,"26 km NNE of Perez, Philippines",iscgem840823
+1967-01-04T03:41:36.500Z,20.343,120.149,20.2,5.72,mw,"190 km W of Basco, Philippines",iscgem839377
+1967-02-17T00:37:40.150Z,4.352,125.365,35.0,5.67,mw,"116 km S of Sarangani, Philippines",iscgem838867
+1967-03-04T05:09:25.530Z,21.398,121.823,131.1,5.85,mw,"106 km N of Basco, Philippines",iscgem837387
+1967-05-09T21:30:07.290Z,5.161,127.412,90.0,5.71,mw,"190 km SE of Pondaguitan, Philippines",iscgem835410
+1967-06-21T15:45:27.480Z,12.844,122.927,32.4,6.08,mw,"27 km S of San Rafael, Philippines",iscgem834734
+1967-07-07T13:28:41.000Z,8.571,125.941,200.0,5.7,mw,"2 km N of Patin-ay, Philippines",iscgem833078
+1967-07-10T19:18:11.060Z,4.894,126.855,75.0,5.72,mw,"164 km ESE of Sarangani, Philippines",iscgem833193
+1967-08-19T15:28:05.530Z,10.329,125.872,24.7,6.0,mw,"32 km E of Loreto, Philippines",iscgem832408
+1967-10-17T21:05:24.510Z,17.241,121.886,35.0,5.67,mw,"4 km N of San Pedro, Philippines",iscgemsup830403
+1967-12-23T17:14:30.060Z,10.938,125.322,77.6,5.52,mw,"20 km SSW of Balangiga, Philippines",iscgem828688
+1968-03-05T18:16:35.950Z,9.561,126.27,18.2,6.24,mw,"27 km SE of Union, Philippines",iscgem824679
+1968-03-05T18:31:05.770Z,9.56,126.246,70.0,5.6,mw,"26 km SE of Union, Philippines",iscgem824680
+1968-03-05T18:38:04.310Z,9.51,126.143,30.6,6.09,mw,"22 km ESE of Socorro, Philippines",iscgem824681
+1968-03-26T19:40:43.410Z,8.103,126.317,84.8,5.81,mw,"12 km S of Bislig, Philippines",iscgem825435
+1968-03-31T08:19:34.880Z,11.486,125.393,50.2,5.51,mw,"11 km W of Maydolong, Philippines",iscgem825590
+1968-04-13T18:28:31.010Z,7.213,126.679,85.0,5.5,mw,"14 km SE of Santiago, Philippines",iscgem823885
+1968-05-21T10:52:15.910Z,20.235,122.048,10.7,5.86,mw,"25 km SSE of Basco, Philippines",iscgem822448
+1968-06-06T19:44:03.410Z,14.968,119.799,29.6,5.79,mw,"29 km W of San Nicolas, Philippines",iscgem819905
+1968-07-07T16:50:33.670Z,9.698,126.375,37.8,5.59,mw,"29 km ESE of Union, Philippines",iscgem818763
+1968-07-07T21:34:05.950Z,9.626,126.257,41.9,5.6,mw,"21 km SE of Union, Philippines",iscgem818768
+1968-08-01T20:19:23.360Z,16.38,122.067,31.3,7.6,mw,"28 km SE of Minuri, Philippines",iscgem817557
+1968-08-03T06:25:05.230Z,16.51,122.221,21.9,6.5,mw,"35 km SE of Dicamay, Philippines",iscgem817612
+1968-08-03T19:19:03.540Z,16.325,122.504,23.2,5.67,mw,"71 km SE of Dicamay, Philippines",iscgem817634
+1968-08-04T11:41:25.930Z,6.498,126.777,100.0,6.06,mw,"64 km SE of Bobon, Philippines",iscgem817656
+1968-08-06T04:53:02.420Z,15.699,121.912,19.4,5.7,mw,"39 km E of Suklayin, Philippines",iscgem817723
+1968-08-10T16:41:27.000Z,15.616,121.623,31.8,5.75,mw,"17 km SSE of Suklayin, Philippines",iscgem817886
+1968-08-14T07:56:38.840Z,15.092,122.484,19.0,5.68,mw,"43 km NNE of Casuguran, Philippines",iscgem818002
+1968-08-28T20:42:19.540Z,15.508,122.012,18.1,6.42,mw,"56 km ESE of Suklayin, Philippines",iscgem818415
+1968-08-29T21:08:08.540Z,15.944,121.722,27.7,5.62,mw,"27 km NE of Suklayin, Philippines",iscgem818446
+1968-09-22T09:20:28.740Z,15.75,121.928,20.7,5.7,mw,"40 km E of Suklayin, Philippines",iscgem817265
+1968-10-15T20:09:08.690Z,8.921,126.229,55.2,5.55,mw,"6 km W of Bacolod, Philippines",iscgem815985
+1968-10-24T00:42:21.360Z,7.112,126.684,61.7,5.85,mw,"19 km SE of Manay, Philippines",iscgem816236
+1968-10-24T15:51:14.750Z,5.927,127.04,28.5,6.42,mw,"106 km ESE of Pondaguitan, Philippines",iscgem816258
+1968-11-10T17:01:59.580Z,19.946,121.35,25.0,5.95,mw,"85 km SW of Basco, Philippines",iscgem814993
+1968-11-22T08:59:25.160Z,16.238,122.23,23.8,6.08,mw,"51 km SE of Minuri, Philippines",iscgem815285
+1968-11-22T11:38:17.950Z,13.129,122.553,10.0,5.64,mw,"7 km SW of Pansoy, Philippines",iscgem815290
+1968-11-25T18:36:57.260Z,5.075,126.788,54.4,6.36,mw,"151 km ESE of Sarangani, Philippines",iscgem815369
+1968-12-12T05:25:36.450Z,9.715,125.884,97.9,5.87,mw,"13 km NW of Socorro, Philippines",iscgem814089
+1968-12-29T07:15:52.660Z,13.679,120.473,30.4,5.96,mw,"24 km SW of Calatagan, Philippines",iscgem814595
+1969-01-26T06:06:02.370Z,6.539,127.318,11.1,5.57,mw,"111 km ESE of Tarragona, Philippines",iscgem813551
+1969-01-30T10:29:41.540Z,4.662,127.34,60.8,7.6,mw,"223 km ESE of Sarangani, Philippines",iscgem813688
+1969-01-31T00:44:17.430Z,4.179,128.147,48.4,6.42,mw,"271 km N of Tobelo, Indonesia",iscgem813710
+1969-01-31T08:56:46.300Z,4.174,128.076,48.9,5.53,mw,"270 km N of Tobelo, Indonesia",iscgem813724
+1969-01-31T13:48:24.960Z,4.356,128.231,40.0,5.96,mw,"291 km N of Tobelo, Indonesia",iscgem813732
+1969-01-31T20:37:52.820Z,4.242,128.065,45.0,5.52,mw,"278 km N of Tobelo, Indonesia",iscgem813746
+1969-02-01T07:41:24.810Z,9.252,126.46,35.0,5.71,mw,"29 km E of Cortes, Philippines",iscgem811747
+1969-02-03T19:01:30.870Z,4.296,128.098,28.4,5.91,mw,"284 km N of Tobelo, Indonesia",iscgem811839
+1969-02-03T21:41:41.980Z,4.752,127.356,26.7,6.79,mw,"220 km SE of Pondaguitan, Philippines",iscgem811844
+1969-02-13T10:22:30.100Z,4.993,126.902,15.0,5.9,mw,"165 km ESE of Sarangani, Philippines",iscgem812161
+1969-02-25T01:35:04.650Z,5.255,126.512,65.0,5.73,mw,"117 km E of Sarangani, Philippines",iscgem812554
+1969-03-05T13:52:05.250Z,4.046,128.115,33.0,6.16,mw,"256 km N of Tobelo, Indonesia",iscgem810572
+1969-03-05T16:11:11.090Z,4.019,128.287,28.0,5.94,mw,"255 km N of Tobelo, Indonesia",iscgem810577
+1969-03-07T22:55:33.050Z,4.998,127.658,70.0,5.56,mw,"222 km SE of Pondaguitan, Philippines",iscgemsup810670
+1969-03-20T16:18:56.190Z,8.729,127.247,22.3,6.14,mw,"104 km E of Aras-asan, Philippines",iscgem811148
+1969-03-20T23:38:40.510Z,8.734,127.324,20.0,5.7,mw,"112 km E of Aras-asan, Philippines",iscgem811160
+1969-03-26T15:27:39.510Z,16.287,122.128,17.5,5.56,mw,"39 km SE of Minuri, Philippines",iscgem811558
+1969-03-27T12:41:41.270Z,4.602,127.597,59.8,6.73,mw,"250 km SE of Pondaguitan, Philippines",iscgem811592
+1969-03-30T07:55:06.620Z,4.421,127.989,15.0,5.73,mw,"293 km SE of Pondaguitan, Philippines",iscgem811688
+1969-05-21T02:56:51.690Z,11.697,125.819,32.6,5.93,mw,"39 km ENE of Lalawigan, Philippines",iscgem809164
+1969-05-26T15:37:21.230Z,11.788,125.806,31.6,5.98,mw,"38 km E of San Julian, Philippines",iscgem809313
+1969-05-28T03:41:06.740Z,11.765,125.681,25.6,5.53,mw,"24 km E of San Julian, Philippines",iscgem809347
+1969-06-10T17:15:28.450Z,13.099,121.49,10.0,5.65,mw,"4 km NW of Pili, Philippines",iscgem807915
+1969-06-21T06:36:41.390Z,11.223,125.483,48.0,5.53,mw,"6 km WSW of General MacArthur, Philippines",iscgem808204
+1969-06-21T07:47:25.660Z,13.423,123.055,10.0,5.64,mw,"8 km S of Balogo, Philippines",iscgem808205
+1969-06-24T10:58:06.630Z,13.42,123.145,10.0,5.84,mw,"5 km WSW of Salingogan, Philippines",iscgem808307
+1969-06-25T00:08:56.860Z,13.37,120.347,52.5,5.84,mw,"12 km SW of Harrison, Philippines",iscgem808316
+1969-09-19T01:29:38.800Z,6.031,125.36,92.8,5.74,mw,"4 km SW of Suyan, Philippines",iscgemsup804622
+1969-10-06T12:48:05.140Z,15.04,120.017,46.1,5.68,mw,"6 km WSW of Poblacion, San Felipe, Philippines",iscgem803147
+1969-10-19T12:25:45.380Z,7.73,126.057,45.7,5.53,mw,"1 km WSW of Babag, Philippines",iscgem803548
+1969-12-02T17:57:04.940Z,8.187,126.286,97.2,5.77,mw,"4 km SW of Bislig, Philippines",iscgem800626
+1969-12-23T14:08:00.630Z,13.818,120.606,103.1,5.52,mw,"3 km WSW of Calatagan, Philippines",iscgem801356
+1970-01-05T00:20:12.000Z,19.231,121.148,17.5,6.1,mw,"68 km N of Namuac, Philippines",iscgem799727
+1970-01-10T12:07:09.300Z,6.808,126.646,58.1,7.26,mw,"33 km SE of Lukatan, Philippines",iscgem799944
+1970-01-10T13:59:37.320Z,6.71,126.863,40.0,5.71,mw,"59 km SE of Lukatan, Philippines",iscgem799952
+1970-01-10T14:16:28.570Z,6.71,126.765,40.0,5.73,mw,"Mindanao, Philippines",iscgem799953
+1970-01-11T05:02:06.360Z,7.295,126.821,58.3,5.95,mw,"27 km E of Santiago, Philippines",iscgem799983
+1970-01-24T18:59:59.250Z,17.495,122.209,36.8,5.7,mw,"39 km E of Simanu Sur, Philippines",iscgem800364
+1970-02-05T22:06:00.470Z,12.617,121.985,8.8,6.72,mw,"9 km W of Calatrava, Philippines",iscgem798855
+1970-02-06T02:17:35.330Z,12.686,121.94,34.9,5.96,mw,"16 km WNW of Calatrava, Philippines",iscgem798863
+1970-02-17T05:46:02.190Z,9.846,125.912,55.0,5.58,mw,"6 km WSW of Del Carmen, Surigao del Norte, Philippines",iscgem799184
+1970-02-26T15:50:08.960Z,13.52,120.464,41.8,5.75,mw,"8 km NNE of Harrison, Philippines",iscgem799446
+1970-03-04T01:17:45.540Z,13.522,120.399,50.2,5.5,mw,"8 km NNW of Harrison, Philippines",iscgem797507
+1970-03-04T14:27:48.280Z,7.323,126.836,28.9,6.04,mw,"29 km E of Santiago, Philippines",iscgem797518
+1970-03-10T06:11:58.920Z,12.699,122.273,34.0,5.74,mw,"9 km NNE of Alad, Philippines",iscgem797751
+1970-03-20T11:07:35.700Z,5.008,125.339,50.0,5.67,mw,"45 km SSW of Sarangani, Philippines",iscgem798224
+1970-03-30T16:46:44.770Z,6.73,126.525,53.6,6.79,mw,"26 km SE of Bobon, Philippines",iscgem798643
+1970-04-07T05:34:07.450Z,15.786,121.678,30.9,7.42,mw,"14 km ENE of Suklayin, Philippines",iscgem796378
+1970-04-07T05:53:39.650Z,15.776,121.927,15.0,5.79,mw,"40 km E of Suklayin, Philippines",iscgemsup796379
+1970-04-07T06:11:54.580Z,15.662,121.852,25.0,5.62,mw,"34 km ESE of Suklayin, Philippines",iscgem796381
+1970-04-07T06:34:19.690Z,15.527,121.811,25.0,5.81,mw,"37 km SE of Suklayin, Philippines",iscgem796382
+1970-04-08T21:23:58.720Z,15.447,121.715,27.5,6.52,mw,"35 km E of Dingalan, Philippines",iscgem796476
+1970-04-12T04:01:45.050Z,15.131,122.051,14.8,7.03,mw,"17 km N of Karligan, Philippines",iscgem796629
+1970-04-12T04:16:57.380Z,15.263,122.063,19.1,5.73,mw,"31 km N of Karligan, Philippines",iscgem796632
+1970-04-12T05:18:09.260Z,15.164,122.443,22.5,5.56,mw,Philippine Islands region,iscgem796640
+1970-04-12T14:22:38.790Z,15.048,122.439,19.0,5.65,mw,"37 km N of Casuguran, Philippines",iscgem796679
+1970-04-12T23:52:07.210Z,15.223,122.359,10.7,5.53,mw,"43 km NE of Karligan, Philippines",iscgem796692
+1970-04-13T08:28:25.480Z,15.255,122.192,17.1,5.68,mw,"34 km NNE of Karligan, Philippines",iscgem796707
+1970-04-15T13:14:25.550Z,15.177,122.662,26.0,6.24,mw,"59 km NNE of Casuguran, Philippines",iscgem796759
+1970-04-24T00:17:11.580Z,10.515,125.502,85.7,5.51,mw,"18 km NNW of Loreto, Philippines",iscgem797087
+1970-05-01T03:22:16.190Z,15.706,121.743,34.0,5.88,mw,"21 km ESE of Suklayin, Philippines",iscgem795006
+1970-05-30T13:16:29.980Z,12.233,124.592,106.5,5.77,mw,"8 km SSW of Lope de Vega, Philippines",iscgem796137
+1970-06-27T13:13:02.860Z,4.131,126.215,98.4,5.62,mw,"163 km SSE of Sarangani, Philippines",iscgem794899
+1970-07-05T14:12:17.440Z,7.401,126.768,50.9,5.81,mw,"21 km ESE of Baculin, Philippines",iscgem793517
+1970-07-10T21:06:40.580Z,13.938,120.357,84.8,5.78,mw,"21 km NE of Tilik, Philippines",iscgem793665
+1970-07-12T09:18:05.500Z,10.769,125.387,78.2,5.81,mw,"30 km NE of Hingatungan, Philippines",iscgem793704
+1970-08-18T16:52:27.740Z,4.521,123.113,574.1,5.86,mw,"214 km SE of Tabiauan, Philippines",iscgem792982
+1970-08-26T15:11:55.330Z,18.034,120.464,48.7,5.88,mw,"4 km SSW of Callaguip, Philippines",iscgem793215
+1970-09-15T10:55:19.200Z,8.771,127.208,23.2,5.75,mw,"99 km E of Aras-asan, Philippines",iscgem792025
+1970-09-30T09:52:25.530Z,20.675,122.009,40.3,5.98,mw,"25 km N of Basco, Philippines",iscgem792436
+1970-11-03T15:12:12.670Z,18.333,120.792,32.5,5.64,mw,"18 km E of Pasuquin, Philippines",iscgem789840
+1970-11-07T23:18:23.310Z,18.465,120.876,33.4,5.71,mw,"14 km SE of Bangui, Philippines",iscgem789983
+1970-11-08T14:58:56.540Z,9.09,126.401,30.0,6.13,mw,"19 km NE of La Paz, Philippines",iscgem789999
+1970-11-13T14:16:23.740Z,11.935,123.95,21.7,6.58,mw,"8 km NNE of Placer, Philippines",iscgem790180
+1970-11-21T12:19:42.140Z,15.053,120.065,55.3,5.77,mw,"1 km SSW of Poblacion, San Felipe, Philippines",iscgem790430
+1970-12-18T23:50:15.090Z,5.148,123.547,527.7,5.75,mw,"137 km SSW of Palimbang, Philippines",iscgem789300
+1971-02-25T14:36:02.930Z,5.892,126.692,84.4,5.77,mw,"77 km SE of Pondaguitan, Philippines",iscgem787701
+1971-03-12T22:32:50.630Z,18.842,119.673,25.9,5.68,mw,"103 km WNW of Davila, Philippines",iscgem786328
+1971-03-16T20:35:17.060Z,8.416,127.054,22.4,6.04,mw,"73 km ENE of Barcelona, Philippines",iscgem786403
+1971-03-31T09:14:01.720Z,8.972,125.669,17.3,5.61,mw,"4 km SE of Anticala, Philippines",iscgem786765
+1971-04-02T04:16:08.510Z,9.01,125.554,11.8,5.51,mw,"4 km ESE of Magallanes, Philippines",iscgem785235
+1971-04-20T16:13:22.600Z,4.714,126.517,75.0,5.66,mw,"139 km ESE of Sarangani, Philippines",iscgem785768
+1971-04-29T00:46:46.110Z,18.064,120.724,30.9,5.5,mw,"1 km NW of Barong, Philippines",iscgem786000
+1971-04-29T19:56:14.440Z,12.715,122.293,10.0,6.03,mw,"11 km NNE of Alad, Philippines",iscgem786031
+1971-05-03T06:19:02.080Z,8.883,124.263,20.0,5.84,mw,"35 km NNW of Gitagum, Philippines",iscgem784038
+1971-05-10T11:53:55.780Z,7.994,126.909,40.1,5.77,mw,"51 km E of Santa Maria, Philippines",iscgem784296
+1971-06-05T09:20:51.150Z,6.03,126.046,27.5,5.65,mw,"38 km E of Lamitan, Philippines",iscgem783167
+1971-07-02T05:34:26.170Z,12.341,123.874,12.1,6.11,mw,"13 km NNE of Miaga, Philippines",iscgem781837
+1971-07-04T11:30:53.330Z,15.583,121.82,32.2,5.82,mw,"34 km SE of Suklayin, Philippines",iscgem781910
+1971-07-25T12:51:42.450Z,12.475,123.701,20.0,6.48,mw,"6 km W of San Fernando, Philippines",iscgem782654
+1971-08-29T03:35:11.560Z,6.476,127.33,16.1,5.5,mw,"116 km ESE of Tarragona, Philippines",iscgem781730
+1971-10-27T09:27:17.560Z,17.533,120.136,25.5,5.84,mw,"24 km WSW of Cabittaogan, Philippines",iscgem779680
+1971-11-08T22:43:02.680Z,5.737,126.433,170.0,5.62,mw,"74 km SSE of Pondaguitan, Philippines",iscgem778408
+1971-12-04T15:55:46.080Z,7.956,126.666,51.2,5.56,mw,"24 km E of Santa Maria, Philippines",iscgem777470
+1971-12-31T22:37:27.560Z,6.125,123.288,625.0,5.68,mw,"90 km WSW of Sangay, Philippines",iscgem778212
+1972-01-08T05:27:51.710Z,21.009,120.289,13.1,6.4,mw,"119 km SSW of Hengchun, Taiwan",iscgem776783
+1972-01-08T08:14:19.490Z,20.902,120.337,19.5,5.84,mw,"129 km SSW of Hengchun, Taiwan",iscgem776788
+1972-01-28T16:18:27.830Z,21.021,120.12,30.6,6.05,mw,"126 km SSW of Hengchun, Taiwan",iscgem777303
+1972-02-08T03:37:50.260Z,19.317,122.061,18.9,5.9,mw,"90 km N of San Vicente, Philippines",iscgem776064
+1972-03-24T17:17:42.030Z,7.083,123.651,30.1,5.74,mw,"47 km SSE of Malim, Philippines",iscgem775660
+1972-03-24T19:31:38.130Z,7.134,123.703,60.0,5.54,mw,"42 km WSW of Litayan, Philippines",iscgem775662
+1972-04-25T19:30:07.770Z,13.422,120.268,25.5,7.34,mw,"18 km W of Harrison, Philippines",iscgem774772
+1972-04-26T06:18:45.240Z,13.487,120.587,25.0,5.88,mw,"15 km ENE of Paluan, Philippines",iscgem774788
+1972-04-26T15:56:01.830Z,13.24,120.387,44.0,5.54,mw,"Mindoro, Philippines",iscgem774810
+1972-04-27T01:29:34.540Z,13.537,120.54,24.0,5.93,mw,"15 km NE of Harrison, Philippines",iscgem774826
+1972-04-27T06:44:32.240Z,13.433,120.608,62.3,5.76,mw,"12 km NNW of Cabacao, Philippines",iscgem774835
+1972-04-30T00:13:29.310Z,13.286,120.257,44.2,5.52,mw,"26 km SW of Harrison, Philippines",iscgem774908
+1972-04-30T15:15:33.330Z,13.563,120.437,31.9,5.93,mw,"12 km N of Harrison, Philippines",iscgem774926
+1972-05-01T19:07:24.090Z,4.656,125.214,174.6,5.57,mw,"87 km SSW of Sarangani, Philippines",iscgem773057
+1972-05-02T03:10:24.440Z,5.544,124.622,370.0,5.56,mw,"44 km SSW of Katubao, Philippines",iscgem773072
+1972-05-17T05:27:52.910Z,13.393,120.067,26.5,6.16,mw,"40 km W of Harrison, Philippines",iscgem773549
+1972-05-22T06:04:01.870Z,16.607,122.239,31.3,6.91,mw,"30 km ESE of Dicamay, Philippines",iscgem773701
+1972-05-22T06:11:12.150Z,16.663,122.353,15.0,5.65,mw,"38 km ESE of Dicamay, Philippines",iscgem773704
+1972-05-26T08:38:17.900Z,13.21,120.297,20.0,5.54,mw,"28 km SW of Paluan, Philippines",iscgem773833
+1972-06-07T05:24:22.200Z,12.449,123.734,15.0,5.7,mw,"4 km SW of San Fernando, Philippines",iscgem772276
+1972-06-08T09:14:09.290Z,21.086,120.191,24.0,5.63,mw,"116 km SSW of Hengchun, Taiwan",iscgem772321
+1972-06-12T11:19:43.840Z,16.687,122.516,15.0,5.55,mw,"44 km SSE of Dicabisagan, Philippines",iscgem772453
+1972-06-26T08:08:24.820Z,21.156,120.267,19.0,5.5,mw,"106 km SSW of Hengchun, Taiwan",iscgem772896
+1972-07-03T05:31:30.130Z,5.799,125.834,105.7,5.61,mw,"25 km ESE of Caburan, Philippines",iscgem771244
+1972-07-04T10:16:12.920Z,9.387,122.56,45.0,5.99,mw,"9 km WSW of Basay, Philippines",iscgem771290
+1972-07-07T12:36:14.340Z,11.901,126.217,19.2,5.63,mw,"81 km ESE of Dapdap, Philippines",iscgem771389
+1972-10-01T23:49:39.060Z,7.466,123.791,632.4,5.9,mw,"30 km WNW of Litayan, Philippines",iscgem767932
+1972-11-27T02:45:42.790Z,20.165,121.49,31.4,5.61,mw,"59 km WSW of Basco, Philippines",iscgem767767
+1972-12-02T00:19:51.490Z,6.43,126.665,51.3,8.0,mw,"1972 Mindanao, Philippines Earthquake",iscgem765501
+1972-12-02T01:37:45.390Z,6.185,126.97,83.0,5.55,mw,"89 km ESE of Pondaguitan, Philippines",iscgem765503
+1972-12-02T01:40:50.970Z,6.343,126.626,62.2,5.71,mw,"49 km E of Pondaguitan, Philippines",iscgem765504
+1972-12-02T03:56:58.470Z,6.148,127.492,60.0,6.05,mw,"147 km E of Pondaguitan, Philippines",iscgem765515
+1972-12-02T04:31:42.730Z,6.275,127.505,15.0,5.63,mw,"144 km SE of Lukatan, Philippines",iscgem765518
+1972-12-02T05:48:23.100Z,5.625,127.175,43.0,5.94,mw,"137 km SE of Pondaguitan, Philippines",iscgem765522
+1972-12-02T10:36:09.890Z,6.069,126.967,60.0,5.62,mw,"93 km ESE of Pondaguitan, Philippines",iscgem765534
+1972-12-03T19:25:35.170Z,5.732,127.107,60.0,5.91,mw,"124 km SE of Pondaguitan, Philippines",iscgem765596
+1972-12-08T10:18:15.580Z,5.718,127.231,60.0,5.6,mw,"136 km ESE of Pondaguitan, Philippines",iscgem765851
+1972-12-08T20:17:13.250Z,5.59,127.171,45.7,5.5,mw,"139 km SE of Pondaguitan, Philippines",iscgem765877
+1972-12-08T20:43:16.240Z,5.615,127.307,45.0,5.88,mw,"149 km ESE of Pondaguitan, Philippines",iscgem765878
+1972-12-09T13:25:32.000Z,6.177,127.25,15.0,5.55,mw,"120 km E of Pondaguitan, Philippines",iscgem765916
+1972-12-12T17:46:51.990Z,6.645,126.515,17.9,5.68,mw,"32 km SE of Bobon, Philippines",iscgem766079
+1972-12-17T00:12:06.160Z,6.072,127.361,10.4,5.56,mw,"134 km ESE of Pondaguitan, Philippines",iscgem766232
+1972-12-28T05:54:09.610Z,5.652,127.133,45.0,5.93,mw,"131 km SE of Pondaguitan, Philippines",iscgem766762
+1973-02-13T13:59:46.800Z,4.553,125.703,176.0,5.5,mb,"97 km SSE of Sarangani, Philippines",usp00000gx
+1973-03-09T10:06:37.700Z,6.274,127.336,55.0,6.0,mb,"128 km E of Pondaguitan, Philippines",usp00000vx
+1973-03-12T12:39:02.000Z,4.175,126.491,37.0,5.5,mb,"177 km SE of Sarangani, Philippines",usp00000xh
+1973-03-17T08:30:51.800Z,13.372,122.787,33.0,7.0,ms,"13 km ENE of San Andres, Philippines",usp00000z7
+1973-03-23T21:39:47.600Z,4.19,126.832,35.0,5.6,mb,"202 km SE of Sarangani, Philippines",usp000011s
+1973-06-25T07:19:46.300Z,19.105,121.153,50.0,5.7,mb,"54 km N of Namuac, Philippines",usp00002cx
+1973-07-03T06:37:34.400Z,12.271,125.433,44.0,6.0,ms,"3 km ENE of Arteche, Philippines",usp00002h0
+1973-07-03T07:03:43.900Z,12.205,125.33,33.0,6.5,ms,"Samar, Philippines",usp00002h1
+1973-07-05T22:46:16.300Z,13.225,124.699,38.0,6.0,ms,"60 km SE of Bato, Philippines",usp00002jv
+1973-08-18T08:25:44.100Z,11.511,121.389,14.0,6.1,ms,"39 km S of Jarigue, Philippines",usp0000344
+1973-09-13T06:19:45.800Z,9.159,126.135,68.0,5.8,mb,"4 km SW of Mabahin, Philippines",usp00003dx
+1973-09-20T20:43:39.800Z,9.048,123.789,560.0,6.0,mb,"19 km ESE of Lazi, Philippines",usp00003g4
+1973-09-23T12:25:52.000Z,10.348,125.293,39.0,5.7,mb,"4 km E of Hinundayan, Philippines",usp00003hg
+1973-09-24T10:41:10.500Z,9.822,126.558,45.0,5.6,mb,"49 km E of Union, Philippines",usp00003j0
+1973-10-25T06:41:11.300Z,13.797,120.239,63.0,5.6,mb,"4 km ESE of Tilik, Philippines",usp00003xh
+1974-02-03T10:08:48.400Z,18.909,120.07,30.0,5.9,mb,"72 km NW of Davila, Philippines",usp000055h
+1974-02-12T09:47:44.800Z,13.523,120.458,74.0,5.5,mb,"8 km NNE of Harrison, Philippines",usp000059q
+1974-02-19T03:30:21.800Z,13.909,122.116,17.0,6.1,ms,"1 km W of Panikihan, Philippines",usp00005bf
+1974-09-03T05:55:06.400Z,18.337,119.171,11.0,5.9,mb,"142 km WNW of Callaguip, Philippines",usp00007wt
+1974-09-03T05:59:41.000Z,18.208,119.125,33.0,5.6,mb,"143 km WNW of Puro Pinget, Philippines",usp00007wu
+1974-11-18T18:03:03.300Z,20.565,121.188,36.0,5.5,mb,"Batan Islands region, Philippines",usp00008ud
+1974-11-19T03:55:18.900Z,18.973,121.311,44.0,5.7,ms,"42 km NNE of Namuac, Philippines",usp00008uh
+1974-12-02T06:34:07.700Z,19.076,121.155,53.0,5.5,mb,"51 km N of Namuac, Philippines",usp00008z3
+1975-02-23T02:58:41.000Z,8.017,124.075,623.0,5.6,mb,"4 km NNE of Munai, Philippines",usp0000a09
+1975-04-13T01:34:36.200Z,5.677,125.384,225.0,5.7,mb,"7 km NW of Nuing, Philippines",usp0000aks
+1975-04-18T10:05:33.600Z,4.454,125.26,179.0,5.5,mb,"107 km SSW of Sarangani, Philippines",usp0000anu
+1975-06-03T05:21:06.500Z,10.244,126.498,33.0,5.7,mb,"56 km ENE of Santa Monica, Philippines",usp0000b9w
+1975-06-03T18:08:21.500Z,10.154,126.383,33.0,5.8,ms,"40 km ENE of Santa Monica, Philippines",usp0000ba4
+1975-06-13T06:08:35.400Z,12.267,125.382,36.0,5.8,ms,"2 km W of Arteche, Philippines",usp0000bgh
+1975-07-10T18:29:16.000Z,6.507,126.642,86.0,6.2,mb,"52 km SE of Bobon, Philippines",usp0000byv
+1975-08-10T17:28:42.900Z,5.951,127.126,111.0,5.6,mb,"114 km ESE of Pondaguitan, Philippines",usp0000ce6
+1975-08-23T15:06:39.000Z,10.013,125.791,40.0,6.0,mb,"16 km NE of Cagdianao, Philippines",usp0000ck1
+1975-10-05T15:31:12.800Z,6.238,127.087,66.0,5.5,mb,"101 km E of Pondaguitan, Philippines",usp0000d21
+1975-10-21T17:12:23.700Z,11.707,121.75,33.0,6.1,ms,"17 km WSW of Union, Philippines",usp0000d7q
+1975-10-21T23:06:22.800Z,11.661,121.646,33.0,6.3,ms,"29 km WSW of Union, Philippines",usp0000d7x
+1975-10-22T15:59:48.600Z,11.647,121.672,33.0,5.8,ms,"27 km WSW of Union, Philippines",usp0000d8a
+1975-10-26T10:41:31.900Z,6.578,126.834,50.0,6.1,ms,"64 km ESE of Bobon, Philippines",usp0000da1
+1975-10-27T18:26:44.600Z,8.102,126.671,33.0,5.9,ms,"26 km ESE of Barcelona, Philippines",usp0000dab
+1975-10-30T12:13:58.200Z,12.536,126.132,53.0,5.7,mb,"78 km ENE of San Policarpo, Philippines",usp0000dbf
+1975-10-31T08:28:02.600Z,12.54,125.993,50.0,7.2,ms,"66 km ENE of Alugan, Philippines",usp0000dc1
+1975-10-31T10:25:22.600Z,12.728,125.995,5.0,5.5,mb,"79 km NE of Alugan, Philippines",usp0000dc5
+1975-11-01T06:06:01.200Z,11.989,125.724,41.0,5.5,ms,"26 km ESE of Dolores, Philippines",usp0000dd1
+1975-11-06T12:36:14.500Z,12.549,126.073,11.0,6.1,mb,"73 km ENE of San Policarpo, Philippines",usp0000df9
+1975-11-08T14:53:32.500Z,6.648,126.83,97.0,5.7,mb,"60 km SE of Lukatan, Philippines",usp0000dfv
+1975-11-09T20:34:49.800Z,13.793,125.098,33.0,5.8,mb,"76 km E of Gigmoto, Philippines",usp0000dgd
+1975-11-12T17:57:26.700Z,4.129,125.344,68.0,5.6,mb,"141 km S of Sarangani, Philippines",usp0000dj8
+1975-11-15T20:39:25.900Z,12.946,125.91,11.0,6.1,mb,"87 km NE of Anito, Philippines",usp0000dkz
+1975-11-17T14:13:49.800Z,13.054,125.869,26.0,5.5,mb,"91 km NE of Cabatuan, Philippines",usp0000dmk
+1975-11-22T02:34:10.600Z,8.059,126.421,74.0,5.7,mb,"2 km NNE of Lingig, Philippines",usp0000dp6
+1975-12-01T12:06:57.400Z,12.578,126.031,30.0,5.6,mb,"71 km ENE of Alugan, Philippines",usp0000dta
+1975-12-06T05:13:11.700Z,17.416,119.682,19.0,5.8,mb,"74 km WSW of Cabittaogan, Philippines",usp0000duc
+1975-12-09T01:23:26.900Z,6.051,123.723,548.0,5.7,mb,"54 km WSW of Palimbang, Philippines",usp0000dv8
+1975-12-14T20:49:10.100Z,9.776,122.587,14.0,5.7,mb,"4 km SSW of Candoni, Philippines",usp0000dwz
+1976-02-13T08:07:32.600Z,15.67,121.703,47.0,5.5,ms,"Luzon, Philippines",usp0000f1k
+1976-02-13T10:33:42.700Z,13.916,120.123,29.0,5.8,ms,"6 km N of Lubang, Philippines",usp0000f1m
+1976-02-15T01:54:23.100Z,13.0,125.788,33.0,6.1,ms,"81 km NE of Cabatuan, Philippines",usp0000f2f
+1976-04-19T19:06:11.200Z,4.132,124.806,303.0,5.5,mb,"158 km SSW of Sarangani, Philippines",usp0000fyp
+1976-06-07T07:36:55.400Z,14.087,124.829,33.0,6.4,ms,"58 km NE of Gigmoto, Philippines",usp0000gs3
+1976-07-26T02:56:39.300Z,4.956,118.308,33.0,6.2,ms,"7 km SSW of Lahad Datu, Malaysia",usp0000hhh
+1976-08-16T16:11:07.300Z,6.262,124.023,33.0,7.9,ms,"19 km WNW of Palimbang, Philippines",usp0000hvb
+1976-08-16T16:27:44.500Z,7.199,123.615,33.0,5.8,mb,"34 km SE of Malim, Philippines",usp0000hvc
+1976-08-16T18:16:21.000Z,7.037,123.69,26.0,5.6,mb,"44 km NW of Gadung, Philippines",usp0000hvg
+1976-08-16T22:49:38.200Z,7.381,123.384,33.0,5.8,mb,"6 km SE of Panubigan, Philippines",usp0000hvv
+1976-08-17T01:11:10.200Z,10.063,125.866,34.0,6.0,mb,"19 km NW of San Benito, Philippines",usp0000hw0
+1976-08-17T04:19:27.300Z,7.249,122.939,22.0,6.8,ms,"12 km ESE of Olutanga, Philippines",usp0000hw4
+1976-08-17T05:18:49.300Z,6.476,123.937,32.0,5.5,mb,"12 km WNW of Sangay, Philippines",usp0000hw6
+1976-08-17T07:53:30.500Z,7.275,123.299,14.0,5.6,mb,"17 km SSW of Panubigan, Philippines",usp0000hwd
+1976-08-18T01:52:06.100Z,6.441,123.946,31.0,5.6,ms,"10 km W of Sangay, Philippines",usp0000hx4
+1976-08-18T20:27:31.600Z,6.923,123.691,33.0,5.7,mb,"38 km WNW of Gadung, Philippines",usp0000hxr
+1976-08-19T19:04:04.600Z,14.499,123.766,15.0,5.5,mb,"66 km NW of Pandan, Philippines",usp0000hyj
+1976-08-23T03:42:44.400Z,6.52,124.085,58.0,5.8,mb,"5 km SE of Kalamansig, Philippines",usp0000j0r
+1976-08-25T12:29:54.200Z,13.045,124.445,23.0,5.6,ms,"33 km ENE of Bagacay, Philippines",usp0000j1s
+1976-09-10T14:50:11.000Z,7.797,123.847,53.0,5.5,mb,"6 km SSE of Sapad, Philippines",usp0000jav
+1976-09-14T18:51:44.400Z,4.127,126.412,58.0,5.5,mb,"176 km SE of Sarangani, Philippines",usp0000jda
+1976-09-25T03:30:03.600Z,6.804,123.8,45.0,5.7,mb,"24 km W of Gadung, Philippines",usp0000jkk
+1976-09-29T21:02:32.700Z,6.922,124.069,41.0,6.0,mb,"11 km SSW of Rimpeso, Philippines",usp0000jpp
+1976-10-08T21:05:31.000Z,18.948,121.303,57.0,5.7,mb,"40 km NNE of Namuac, Philippines",usp0000jtj
+1976-10-09T22:08:44.400Z,4.35,124.834,35.0,5.5,mb,"135 km SSW of Sarangani, Philippines",usp0000ju1
+1976-10-22T14:51:49.400Z,7.084,123.449,33.0,5.6,mb,"39 km SSE of Panubigan, Philippines",usp0000jzu
+1976-10-26T12:51:29.700Z,6.243,126.298,85.0,5.8,mb,"18 km SE of Pondaguitan, Philippines",usp0000k21
+1976-11-07T17:09:06.100Z,8.478,126.375,60.0,6.8,ms,"12 km NNE of Hinatuan, Philippines",usp0000k85
+1976-11-07T20:49:13.300Z,6.934,123.875,30.0,5.9,mb,"21 km NW of Gadung, Philippines",usp0000k87
+1976-11-10T17:28:23.000Z,7.991,126.833,60.0,5.5,mb,"42 km E of Santa Maria, Philippines",usp0000k97
+1976-11-10T17:45:06.200Z,7.848,126.115,36.0,5.5,mb,"6 km E of Baylo, Philippines",usp0000k98
+1976-11-22T04:22:25.300Z,7.029,123.579,60.0,6.0,mb,"49 km SSE of Malim, Philippines",usp0000ke3
+1976-12-10T23:05:27.200Z,13.962,124.829,33.0,5.5,mb,"51 km ENE of Gigmoto, Philippines",usp0000kq6
+1977-01-07T19:36:46.900Z,21.173,120.276,33.0,5.7,mb,"104 km SSW of Hengchun, Taiwan",usp0000m3k
+1977-01-15T10:49:05.800Z,12.96,125.96,33.0,5.6,mb,"92 km NE of Anito, Philippines",usp0000m6a
+1977-01-15T10:55:47.200Z,12.989,125.927,33.0,5.5,mb,"91 km NE of Anito, Philippines",usp0000m6b
+1977-01-19T13:54:04.500Z,5.036,126.553,50.0,5.9,ms,"127 km ESE of Sarangani, Philippines",usp0000m8j
+1977-02-13T04:07:14.500Z,15.679,119.155,33.0,5.7,mb,"72 km WSW of Ilioilio, Philippines",usp0000mhz
+1977-02-28T01:50:31.900Z,9.215,126.12,64.0,5.7,mb,"6 km W of Tigao, Philippines",usp0000mrq
+1977-03-01T00:35:00.800Z,6.867,123.976,45.0,5.5,mb,"8 km NW of Gadung, Philippines",usp0000ms1
+1977-03-02T09:53:23.200Z,6.772,123.74,52.0,6.1,ms,"31 km W of Gadung, Philippines",usp0000mse
+1977-03-18T21:43:52.400Z,16.773,122.327,37.0,7.0,ms,"34 km E of Dicamay, Philippines",usp0000myv
+1977-03-18T22:10:21.540Z,16.704,122.38,15.0,5.55,mw,"40 km E of Dicamay, Philippines",iscgem701254
+1977-03-18T22:16:31.840Z,16.739,122.438,15.0,5.52,mw,"38 km S of Dicabisagan, Philippines",iscgem701256
+1977-03-19T13:00:24.400Z,16.743,122.458,33.0,5.5,mb,"37 km S of Dicabisagan, Philippines",usp0000mzv
+1977-03-19T19:35:08.000Z,16.814,122.354,39.0,5.8,ms,"30 km SSW of Dicabisagan, Philippines",usp0000n00
+1977-04-16T04:01:40.900Z,8.861,123.387,33.0,5.5,mb,"23 km N of Dapitan, Philippines",usp0000ne4
+1977-05-02T21:53:56.500Z,7.186,123.258,24.0,5.7,mb,"28 km SSW of Panubigan, Philippines",usp0000nr0
+1977-05-21T05:35:22.500Z,15.699,120.82,189.0,5.7,mb,"3 km NNW of Bunol, Philippines",usp0000nz9
+1977-06-13T11:47:41.400Z,13.309,124.645,35.0,5.6,mb,"49 km SE of Bato, Philippines",usp0000p9f
+1977-06-19T07:32:13.800Z,4.652,124.933,271.0,5.7,mb,"101 km SW of Sarangani, Philippines",usp0000pcc
+1977-07-09T13:29:24.300Z,5.064,127.334,128.0,5.5,mb,"192 km SE of Pondaguitan, Philippines",usp0000pnh
+1977-07-21T13:45:54.000Z,16.882,122.361,33.0,6.9,ms,"22 km SSW of Dicabisagan, Philippines",usp0000pts
+1977-08-01T05:56:11.000Z,6.537,123.769,36.0,5.6,mb,"29 km W of Bantogon, Philippines",usp0000pya
+1977-08-29T14:23:40.500Z,17.441,119.869,12.0,6.2,ms,"54 km W of Fuerte, Philippines",usp0000qcw
+1977-10-02T13:02:57.200Z,11.573,121.567,33.0,5.6,ms,"35 km SSE of Jarigue, Philippines",usp0000qvs
+1977-10-08T21:06:52.800Z,13.328,124.486,32.0,5.5,ms,"36 km SSE of Bato, Philippines",usp0000qyw
+1977-11-21T11:39:40.100Z,6.83,123.576,601.0,5.8,mb,"49 km W of Gadung, Philippines",usp0000rmz
+1977-11-27T02:19:52.300Z,11.8,125.472,33.0,5.7,ms,"2 km ESE of Sulat, Philippines",usp0000rtb
+1978-01-06T04:41:22.200Z,18.793,121.895,33.0,6.0,ms,"41 km NW of San Vicente, Philippines",usp0000scj
+1978-02-03T14:33:36.900Z,4.83,125.658,186.0,5.7,mb,"66 km SSE of Sarangani, Philippines",usp0000stv
+1978-03-14T01:57:03.700Z,6.138,126.885,82.0,5.5,mb,"82 km ESE of Pondaguitan, Philippines",usp0000tct
+1978-04-04T06:56:06.300Z,6.783,123.783,43.0,5.6,mb,"26 km W of Gadung, Philippines",usp0000tx5
+1978-04-18T17:27:30.600Z,5.142,127.41,128.0,6.0,mb,"191 km SE of Pondaguitan, Philippines",usp0000u5g
+1978-04-25T04:24:53.700Z,4.718,124.593,43.0,5.9,mb,"122 km SW of Sarangani, Philippines",usp0000u8r
+1978-06-11T10:22:05.100Z,4.695,126.613,78.0,5.6,mb,"149 km ESE of Sarangani, Philippines",usp0000uzv
+1978-06-14T12:32:33.900Z,8.249,122.403,24.0,6.9,ms,"23 km NNW of Kalawit, Philippines",usp0000v1t
+1978-06-14T13:34:09.600Z,8.238,122.381,79.0,5.9,mb,"24 km NW of Kalawit, Philippines",usp0000v1u
+1978-06-16T07:57:00.100Z,7.861,126.321,139.0,6.0,mb,"4 km WSW of Boston, Philippines",usp0000v30
+1978-06-22T06:37:51.500Z,8.514,126.635,59.0,5.5,mb,"36 km ENE of Hinatuan, Philippines",usp0000v7u
+1978-08-13T10:12:50.300Z,4.551,126.63,113.0,5.5,mb,"160 km SE of Sarangani, Philippines",usp0000w1f
+1978-08-21T05:41:43.000Z,5.57,126.232,44.0,5.7,mb,"75 km ESE of Caburan, Philippines",usp0000w55
+1978-08-23T19:34:02.400Z,4.035,126.596,71.0,5.5,mb,"196 km SE of Sarangani, Philippines",usp0000w6c
+1978-08-31T10:08:09.800Z,6.576,126.903,61.0,5.7,mb,"71 km ESE of Bobon, Philippines",usp0000w9x
+1978-09-14T19:55:42.700Z,10.839,126.122,68.0,5.5,mb,"34 km ESE of Sulangan, Philippines",usp0000wj3
+1978-10-01T13:23:50.100Z,6.682,123.982,46.0,5.6,mb,"6 km WSW of Taguisa, Philippines",usp0000wtg
+1978-10-30T13:42:14.600Z,8.05,122.286,33.0,5.7,ms,"25 km W of Kalawit, Philippines",usp0000x6q
+1978-11-22T09:32:19.900Z,8.586,126.038,33.0,5.5,mb,"7 km NNW of Amaga, Philippines",usp0000xk0
+1978-12-01T17:10:29.500Z,8.665,122.206,40.0,5.8,mb,"74 km NNW of Kalawit, Philippines",usp0000xqf
+1978-12-12T11:44:16.000Z,7.33,123.492,33.0,6.9,ms,"15 km SSE of Malim, Philippines",usp0000xwj
+1979-02-07T21:02:06.800Z,5.21,127.295,129.0,6.2,mb,"177 km SE of Pondaguitan, Philippines",usp0000yra
+1979-02-11T17:30:18.200Z,5.767,124.73,81.0,5.5,mb,"17 km SW of Katubao, Philippines",usp0000yt0
+1979-02-11T22:22:20.900Z,5.987,125.919,142.0,6.1,mb,"26 km E of Mangili, Philippines",usp0000yt3
+1979-02-19T00:35:46.300Z,5.683,124.696,61.0,5.5,mb,"27 km SSW of Katubao, Philippines",usp0000yx5
+1979-02-23T22:36:30.600Z,12.829,124.599,26.0,5.7,ms,"30 km ENE of Biri, Philippines",usp0000yzh
+1979-04-01T07:25:00.200Z,5.267,125.487,72.0,5.7,mb,"15 km S of Sarangani, Philippines",usp0000zsx
+1979-04-04T13:19:59.000Z,19.716,123.694,14.0,5.6,mb,"197 km ESE of Basco, Philippines",usp0000zuc
+1979-04-15T22:14:52.500Z,5.683,123.615,549.0,5.9,mb,"86 km SW of Palimbang, Philippines",usp000101w
+1979-05-01T00:39:30.900Z,9.33,125.614,23.0,6.0,ms,"Mindanao, Philippines",usp00010cy
+1979-05-12T00:56:57.200Z,11.921,125.591,44.0,5.5,mb,"17 km SE of Dolores, Philippines",usp00010k5
+1979-07-22T05:31:33.300Z,13.858,124.537,48.0,5.5,ms,"18 km ENE of Gigmoto, Philippines",usp0001203
+1979-08-26T14:31:22.100Z,19.066,122.096,15.0,7.1,ms,"62 km N of San Vicente, Philippines",usp00012mz
+1979-09-11T11:52:47.100Z,8.123,125.004,13.0,5.5,mb,"9 km SSW of Dalwangan, Philippines",usp00012wb
+1979-10-05T02:12:55.300Z,9.828,126.254,41.0,5.5,mb,"17 km ESE of Pilar, Philippines",usp000138j
+1979-11-19T22:17:20.200Z,5.861,125.295,85.0,6.1,mb,"3 km NW of Kiupo, Philippines",usp000143h
+1980-01-02T20:58:44.200Z,5.984,126.188,63.0,6.0,mb,"41 km S of Pondaguitan, Philippines",usp00014ud
+1980-01-02T21:48:16.500Z,5.935,126.132,76.0,5.7,mb,"47 km S of Pondaguitan, Philippines",usp00014ue
+1980-01-03T20:22:28.100Z,5.688,126.023,114.0,5.8,mb,"49 km ESE of Caburan, Philippines",usp00014v3
+1980-01-04T06:22:08.500Z,6.058,126.469,54.0,5.8,ms,"46 km SE of Pondaguitan, Philippines",usp00014vc
+1980-01-08T10:08:45.900Z,5.672,126.038,112.0,5.7,mb,"51 km ESE of Caburan, Philippines",usp00014xf
+1980-02-29T11:13:26.700Z,6.299,126.881,104.0,6.1,mb,"78 km E of Pondaguitan, Philippines",usp00015rx
+1980-03-31T12:41:47.700Z,16.129,121.962,43.0,6.3,ms,"34 km SE of Dumabato, Philippines",usp00016ce
+1980-04-03T16:34:24.600Z,5.345,125.365,212.0,5.6,mb,"12 km WSW of Sarangani, Philippines",usp00016e4
+1980-04-13T05:41:44.400Z,8.961,126.299,49.0,5.9,mb,"3 km NNE of Bacolod, Philippines",usp00016ku
+1980-06-09T12:42:02.100Z,9.614,126.611,33.0,5.9,ms,"57 km ESE of Union, Philippines",usp0001827
+1980-06-09T13:14:21.400Z,9.754,126.64,19.0,6.0,ms,"58 km E of Union, Philippines",usp0001829
+1980-06-15T08:03:45.200Z,9.752,126.527,43.0,5.6,ms,"45 km E of Union, Philippines",usp0001882
+1980-06-18T17:14:54.500Z,9.475,126.657,54.0,6.8,ms,"55 km ENE of Cortes, Philippines",usp00018ad
+1980-06-18T19:18:51.200Z,9.309,126.591,40.0,5.5,mb,"44 km E of Cortes, Philippines",usp00018am
+1980-06-18T23:50:43.800Z,9.335,126.789,53.0,5.6,ms,"65 km E of Cortes, Philippines",usp00018ay
+1980-06-19T06:40:43.400Z,9.524,126.725,45.0,5.9,ms,"64 km ENE of Cortes, Philippines",usp00018b9
+1980-06-19T14:14:52.100Z,9.353,126.55,36.0,5.5,mb,"40 km ENE of Cortes, Philippines",usp00018bn
+1980-06-19T15:29:38.000Z,9.319,126.54,47.0,5.6,ms,"38 km E of Cortes, Philippines",usp00018br
+1980-07-08T04:39:28.700Z,6.63,125.789,178.0,5.9,mb,"28 km ENE of Tubalan, Philippines",usp00018qr
+1980-09-19T08:45:46.500Z,13.892,120.725,148.0,5.7,mb,"5 km S of Balayan, Philippines",usp00019vg
+1980-10-02T19:06:55.100Z,19.942,122.422,33.0,5.5,mb,"73 km SE of Basco, Philippines",usp0001a2b
+1980-10-26T05:14:19.100Z,11.751,125.502,48.0,6.1,ms,"5 km E of San Julian, Philippines",usp0001afz
+1980-12-12T21:07:23.500Z,6.677,123.894,44.0,5.5,ms,"15 km W of Taguisa, Philippines",usp0001b8p
+1981-01-07T21:36:22.800Z,19.173,121.151,39.0,5.7,ms,"62 km N of Namuac, Philippines",usp0001bn0
+1981-02-13T11:08:34.390Z,9.563,126.588,45.0,5.6,ms,"53 km NE of Cortes, Philippines",usp0001c5c
+1981-03-13T18:21:39.840Z,13.898,120.706,143.9,5.6,mb,"5 km SSW of Balayan, Philippines",usp0001cph
+1981-04-11T05:29:33.340Z,14.275,119.194,33.0,5.7,mb,"101 km WNW of Cabra, Philippines",usp0001d3a
+1981-05-13T01:39:54.820Z,5.829,127.008,145.0,6.0,mb,"109 km ESE of Pondaguitan, Philippines",usp0001dn5
+1981-05-26T06:47:46.910Z,6.156,127.441,47.6,5.7,mb,"141 km E of Pondaguitan, Philippines",usp0001dvq
+1981-09-03T04:29:52.950Z,6.49,126.198,93.0,5.8,mb,"8 km ENE of Nangan, Philippines",usp0001fn4
+1981-09-04T11:15:13.610Z,9.964,124.035,644.5,6.0,mb,"1 km ENE of Clarin, Philippines",usp0001fp1
+1981-10-17T20:04:15.420Z,4.596,122.662,624.6,5.8,mb,"179 km SSE of Tabiauan, Philippines",usp0001ghc
+1981-11-22T15:05:20.560Z,18.752,120.839,24.0,6.5,ms,"21 km NNE of Pagudpud, Philippines",usp0001h39
+1981-11-26T22:03:26.570Z,6.477,127.384,53.0,5.5,mb,"121 km ESE of Tarragona, Philippines",usp0001h5d
+1982-01-11T06:10:06.490Z,13.752,124.358,45.7,7.1,ms,"4 km SW of Gigmoto, Philippines",usp0001hze
+1982-01-11T06:49:18.940Z,13.945,124.407,33.0,5.9,mb,"12 km ENE of Panganiban, Philippines",usp0001hzg
+1982-01-14T11:36:03.970Z,9.994,124.249,606.0,5.6,mb,"9 km NW of Mahayag, Philippines",usp0001j1a
+1982-01-24T06:08:56.660Z,14.085,124.347,37.2,6.4,ms,"19 km ENE of Pandan, Philippines",usp0001j95
+1982-03-12T05:27:42.770Z,13.913,123.571,10.0,5.7,ms,"13 km WNW of Garchitorena, Philippines",usp0001k2x
+1982-04-17T09:20:57.860Z,19.871,120.526,10.3,6.2,mb,"147 km N of Pagudpud, Philippines",usp0001ksn
+1982-04-19T14:42:14.110Z,19.888,120.518,2.1,5.8,mb,"149 km N of Pagudpud, Philippines",usp0001kug
+1982-06-04T15:21:33.100Z,4.093,124.523,328.0,5.7,mb,"178 km SW of Sarangani, Philippines",usp0001mpm
+1982-06-23T23:23:34.420Z,4.067,124.532,344.3,5.6,mb,"180 km SW of Sarangani, Philippines",usp0001n3j
+1982-09-24T22:51:52.230Z,5.979,126.617,46.4,5.5,ms,"64 km SE of Pondaguitan, Philippines",usp0001ptd
+1982-10-27T10:30:13.220Z,20.483,121.523,40.2,5.5,mb,"46 km W of Basco, Philippines",usp0001qj5
+1982-12-28T13:49:29.000Z,19.945,121.397,34.0,6.0,mb,"81 km SW of Basco, Philippines",usp0001ru1
+1983-01-05T04:28:10.330Z,9.665,122.182,33.0,5.6,ms,"26 km WSW of Sipalay, Philippines",usp0001s06
+1983-01-15T00:16:52.180Z,7.405,124.575,42.1,5.6,mb,"7 km N of Alamada, Philippines",usp0001s7t
+1983-01-24T08:43:03.300Z,4.209,122.641,607.4,5.5,mb,"217 km SSE of Tabiauan, Philippines",usp0001shx
+1983-02-12T08:47:12.740Z,5.669,126.297,51.0,6.3,mw,"77 km ESE of Mangili, Philippines",usp0001sz9
+1983-02-19T20:14:22.880Z,8.735,124.039,568.0,5.8,mb,"36 km ENE of Lopez Jaena, Philippines",usp0001t65
+1983-02-20T10:49:54.110Z,5.546,126.246,60.5,6.4,mw,"78 km ESE of Caburan, Philippines",usp0001t6s
+1983-03-10T11:58:21.750Z,5.397,126.649,48.2,5.6,ms,"118 km SSE of Pondaguitan, Philippines",usp0001thp
+1983-03-15T19:58:30.450Z,5.346,126.566,41.0,6.7,mw,"120 km SSE of Pondaguitan, Philippines",usp0001tp6
+1983-03-17T18:10:47.180Z,12.91,122.94,33.0,5.7,ms,"20 km S of San Rafael, Philippines",usp0001tqg
+1983-04-22T07:51:50.300Z,6.105,126.884,67.8,5.6,mb,"83 km ESE of Pondaguitan, Philippines",usp0001unv
+1983-05-06T18:24:18.400Z,15.439,121.711,33.0,5.6,ms,"34 km E of Dingalan, Philippines",usp0001v3x
+1983-06-01T01:36:58.170Z,13.833,120.749,236.4,5.5,mb,"5 km ESE of Hukay, Philippines",usp0001vub
+1983-07-03T02:49:27.970Z,20.161,122.379,220.3,5.9,mw,"53 km SE of Basco, Philippines",usp0001whv
+1983-07-14T19:47:46.530Z,5.557,126.452,43.0,6.3,mw,"93 km SSE of Pondaguitan, Philippines",usp0001wtb
+1983-07-15T10:45:38.520Z,5.488,126.502,49.4,5.7,mb,"103 km SSE of Pondaguitan, Philippines",usp0001wtx
+1983-07-20T22:57:18.800Z,5.957,127.44,43.0,5.7,mb,"146 km ESE of Pondaguitan, Philippines",usp0001wz6
+1983-08-02T02:17:41.030Z,20.435,122.101,157.9,6.3,mw,"13 km E of Basco, Philippines",usp0001x9n
+1983-08-11T12:02:58.890Z,18.828,120.957,14.8,5.6,mb,"27 km NNW of Claveria, Philippines",usp0001xkv
+1983-08-17T12:17:56.010Z,18.231,120.86,28.8,6.5,ms,"16 km ENE of Piddig, Philippines",usp0001xr0
+1983-08-27T18:49:48.430Z,8.171,125.946,20.5,6.0,ms,"4 km W of Bunawan, Philippines",usp0001xzd
+1983-09-13T02:03:27.110Z,7.529,126.625,46.5,5.6,mb,"8 km SE of Baganga, Philippines",usp0001yaj
+1983-09-16T23:10:47.870Z,17.974,120.766,33.0,5.6,mb,"8 km S of Padong, Philippines",usp0001ye2
+1983-10-04T03:10:01.370Z,20.126,121.392,33.0,5.5,ms,"70 km WSW of Basco, Philippines",usp0001yt8
+1983-11-10T23:33:52.050Z,4.264,123.024,576.5,5.6,mb,"231 km SSE of Tabiauan, Philippines",usp0001zqd
+1984-01-09T07:18:03.910Z,6.553,126.927,78.0,5.8,mw,"74 km ESE of Bobon, Philippines",usp0002144
+1984-01-24T16:22:21.270Z,12.364,123.875,24.4,5.9,mw,"12 km ESE of Batuan, Philippines",usp00021hf
+1984-03-05T03:33:50.990Z,8.147,123.762,649.1,7.3,mw,"4 km NNW of Tabid, Philippines",usp00022es
+1984-03-14T00:39:18.150Z,5.203,118.387,50.3,5.7,mw,"20 km NNE of Lahad Datu, Malaysia",usp00022mz
+1984-04-10T14:10:36.220Z,5.121,125.496,46.1,5.6,mw,"31 km S of Sarangani, Philippines",usp00023db
+1984-04-11T15:04:24.530Z,9.011,123.05,33.0,5.5,mw,"5 km S of Canauay, Philippines",usp00023f2
+1984-05-15T22:24:47.850Z,8.854,127.139,63.3,5.5,mw,"91 km E of Aras-asan, Philippines",usp00024dp
+1984-06-04T21:23:58.970Z,13.327,124.738,52.6,5.6,mw,"Catanduanes, Philippines",usp00024ux
+1984-06-19T18:55:54.510Z,11.82,125.693,37.5,5.5,mw,"26 km E of Sulat, Philippines",usp000254b
+1984-07-11T05:40:20.600Z,5.54,126.479,55.3,5.9,mw,"96 km SSE of Pondaguitan, Philippines",usp00025nr
+1984-08-12T16:51:19.620Z,18.394,120.811,13.1,5.6,mw,"16 km SSE of Bangui, Philippines",usp00026cn
+1984-09-22T21:18:57.980Z,18.424,120.923,46.2,5.8,mw,"20 km SE of Bangui, Philippines",usp00027m6
+1984-09-26T01:39:12.470Z,12.021,122.582,29.1,5.6,mw,"31 km S of Taclobo, Philippines",usp00027q8
+1984-10-29T23:18:05.180Z,5.731,125.543,153.2,6.6,mw,"4 km E of Kalbay, Philippines",usp00028mq
+1984-11-02T04:50:07.660Z,8.319,126.035,27.6,5.5,mw,"12 km SSE of Lapinigan, Philippines",usp00028qm
+1984-11-02T06:33:29.300Z,8.253,126.056,23.9,5.7,mw,"11 km NE of Bunawan, Philippines",usp00028qq
+1984-11-11T23:07:25.110Z,10.339,125.191,32.3,5.6,mw,"6 km WSW of Hinundayan, Philippines",usp00028zk
+1984-11-12T01:06:24.480Z,10.398,125.267,33.6,5.6,mw,"5 km NNE of Hinundayan, Philippines",usp00028zn
+1984-11-14T05:50:13.700Z,17.017,120.851,116.1,5.5,mw,"4 km NE of Tadian, Philippines",usp000291s
+1984-11-20T08:15:16.230Z,5.167,125.124,202.2,7.5,mw,"45 km SW of Sarangani, Philippines",usp000297p
+1984-11-23T21:29:26.900Z,11.987,126.51,29.8,5.5,mw,"111 km E of San Policarpo, Philippines",usp00029ck
+1984-11-27T23:34:00.630Z,7.601,124.388,11.1,5.9,mw,"9 km N of Kulempang, Philippines",usp00029hz
+1985-01-12T04:51:39.710Z,16.592,122.38,44.0,5.7,mw,"44 km ESE of Dicamay, Philippines",usp0002ayz
+1985-03-07T11:19:42.490Z,5.831,126.355,92.1,5.9,mw,"61 km SSE of Pondaguitan, Philippines",usp0002cjb
+1985-03-11T12:26:10.440Z,10.378,125.587,102.9,5.6,mw,"2 km NE of Loreto, Philippines",usp0002cr8
+1985-03-18T19:49:45.840Z,7.758,123.544,33.0,6.5,mw,"10 km SE of Muricay, Philippines",usp0002d0r
+1985-03-18T20:49:47.660Z,7.647,123.61,33.0,5.5,mb,"16 km E of San Pablo, Philippines",usp0002d0s
+1985-04-23T16:15:12.020Z,15.344,120.61,188.4,7.0,mw,"1 km ENE of Santo Cristo, Philippines",usp0002e2z
+1985-04-24T01:07:14.510Z,16.498,120.815,33.0,6.1,mw,"7 km ENE of Ambuclao, Philippines",usp0002e3e
+1985-06-04T03:56:27.060Z,4.873,127.481,94.2,6.2,mw,"218 km SE of Pondaguitan, Philippines",usp0002fgt
+1985-06-08T13:19:15.870Z,6.184,126.858,87.8,5.5,mw,"77 km ESE of Pondaguitan, Philippines",usp0002fne
+1985-07-01T07:49:29.420Z,8.272,126.516,77.9,5.5,mw,"15 km NE of Barcelona, Philippines",usp0002gab
+1985-08-04T02:36:23.870Z,7.496,123.5,35.6,6.4,mw,"9 km ENE of Malim, Philippines",usp0002hbr
+1985-08-09T19:59:44.070Z,16.9,120.186,21.7,6.1,mw,"22 km W of Rimus, Philippines",usp0002hj2
+1985-11-04T21:23:08.850Z,13.667,120.194,77.4,5.7,mw,"8 km SW of Looc, Philippines",usp0002mfd
+1986-01-16T05:08:32.420Z,5.936,126.074,83.3,5.8,mw,"43 km E of Mangili, Philippines",usp0002q3j
+1986-01-16T15:45:06.740Z,13.685,120.822,223.2,5.7,mw,"5 km WNW of Tingloy, Philippines",usp0002q4b
+1986-02-19T11:40:27.550Z,18.945,121.304,77.4,6.0,mw,"39 km NNE of Namuac, Philippines",usp0002r49
+1986-05-08T14:37:35.930Z,4.627,125.499,165.5,6.4,mw,"85 km S of Sarangani, Philippines",usp0002trj
+1986-06-03T14:40:09.770Z,10.378,125.964,67.0,6.1,mw,"40 km NNW of Santa Monica, Philippines",usp0002urh
+1986-06-17T10:38:17.260Z,5.776,126.742,33.0,6.0,mw,"89 km SE of Pondaguitan, Philippines",usp0002v4j
+1986-06-17T18:13:11.550Z,5.644,125.259,31.9,6.6,mw,"6 km SSW of Pangyan, Philippines",usp0002v4y
+1986-07-12T10:17:25.560Z,5.575,125.406,87.5,5.5,mw,"0 km N of Bukid, Philippines",usp0002vyn
+1986-08-09T00:53:12.630Z,14.099,120.335,80.0,5.5,mw,"31 km WNW of San Diego, Philippines",usp0002wzv
+1986-08-11T10:37:59.170Z,20.101,121.312,33.0,5.6,mw,"78 km WSW of Basco, Philippines",usp0002x1v
+1986-08-19T00:27:35.940Z,8.376,126.601,33.0,5.5,mw,"29 km E of Hinatuan, Philippines",usp0002x9y
+1986-10-29T15:28:56.740Z,9.271,126.784,33.0,5.6,mw,"65 km E of Cortes, Philippines",usp0002zg9
+1986-10-29T20:11:39.730Z,5.722,125.331,71.6,5.6,mw,"6 km ENE of Pangyan, Philippines",usp0002zgh
+1986-11-06T02:48:23.660Z,9.007,126.24,62.2,5.8,mw,"1 km SSE of Tago, Philippines",usp0002zqr
+1986-12-29T15:49:59.190Z,15.22,119.88,53.1,5.8,mw,"15 km WSW of Purac, Philippines",usp000318q
+1987-02-11T06:12:53.390Z,18.831,120.981,23.5,6.0,mw,"26 km NNW of Claveria, Philippines",usp00032ct
+1987-02-25T15:20:18.430Z,18.808,121.08,16.0,5.6,mw,"22 km N of Claveria, Philippines",usp00032rz
+1987-04-25T12:16:48.780Z,15.877,120.226,106.0,5.6,mb,"1 km SW of Aguilar, Philippines",usp00034f8
+1987-04-25T12:16:52.440Z,16.066,120.301,107.0,6.9,mw,"4 km N of Canaoalan, Philippines",usp00034f9
+1987-05-11T09:59:34.120Z,4.47,127.709,94.0,6.5,mw,"269 km SE of Pondaguitan, Philippines",usp00034x3
+1987-05-12T01:30:25.030Z,7.09,126.701,24.7,6.7,mw,"22 km SE of Manay, Philippines",usp00034xs
+1987-05-18T07:27:00.210Z,8.302,125.362,16.4,6.3,mw,"12 km ENE of Busdi, Philippines",usp000353c
+1987-05-23T17:09:04.450Z,8.047,125.41,32.0,5.7,mw,"12 km SE of Cabanglasan, Philippines",usp0003578
+1987-06-05T21:25:11.230Z,5.381,127.534,45.1,6.1,mw,"185 km SE of Pondaguitan, Philippines",usp00035j7
+1987-06-05T22:00:03.100Z,5.265,127.513,47.0,5.8,mw,"191 km SE of Pondaguitan, Philippines",usp00035j8
+1987-06-05T22:50:47.150Z,5.333,127.397,69.1,5.5,mw,"176 km SE of Pondaguitan, Philippines",usp00035j9
+1987-06-06T18:40:27.480Z,10.672,126.115,14.4,6.5,mw,"42 km SE of Sulangan, Philippines",usp00035k6
+1987-06-07T05:49:43.630Z,20.429,121.366,14.8,6.3,mw,"63 km W of Basco, Philippines",usp00035kr
+1987-06-14T05:07:26.870Z,10.429,126.147,13.1,6.2,mw,"46 km NNE of Santa Monica, Philippines",usp00035sc
+1987-06-14T05:26:02.520Z,10.383,126.266,41.3,5.6,ms,"47 km NNE of Santa Monica, Philippines",usp00035se
+1987-06-18T10:01:07.300Z,17.291,121.356,42.8,5.9,mw,"12 km WNW of Paracelis, Philippines",usp00035w5
+1987-07-07T10:36:03.710Z,4.403,125.028,70.4,5.7,mw,"120 km SSW of Sarangani, Philippines",usp00036ea
+1987-07-22T08:03:17.230Z,4.051,125.582,51.4,5.6,mw,"150 km S of Sarangani, Philippines",usp00036uy
+1987-08-10T09:58:02.980Z,5.888,125.66,201.6,5.7,mw,"3 km SSE of Caburan, Philippines",usp00037du
+1987-10-29T20:23:41.000Z,4.817,127.688,152.9,6.8,mw,"239 km SE of Pondaguitan, Philippines",usp00039qx
+1987-11-07T16:23:55.900Z,5.634,126.614,80.0,6.2,mw,"93 km SSE of Pondaguitan, Philippines",usp00039yn
+1987-11-16T05:59:50.170Z,6.832,126.225,67.2,5.6,mw,"8 km W of Tamisan, Philippines",usp0003a5n
+1987-11-18T16:27:05.270Z,12.845,124.77,22.2,6.4,mw,"34 km N of Bugko, Philippines",usp0003a8a
+1988-01-19T03:25:21.150Z,4.241,124.64,334.8,5.7,mw,"157 km SW of Sarangani, Philippines",usp0003c5y
+1988-01-28T11:20:08.160Z,5.327,126.369,43.6,6.1,mw,"100 km E of Sarangani, Philippines",usp0003cgy
+1988-02-24T03:52:03.290Z,13.477,124.616,24.9,7.3,mw,"37 km ESE of Bato, Philippines",usp0003da3
+1988-02-24T08:44:54.610Z,13.318,124.811,33.0,5.6,ms,"64 km ESE of Bato, Philippines",usp0003da8
+1988-02-24T17:18:00.910Z,13.453,124.632,31.3,5.6,mw,"39 km ESE of Bato, Philippines",usp0003dar
+1988-03-30T07:52:48.780Z,5.506,123.882,526.3,5.5,mb,"84 km SSW of Palimbang, Philippines",usp0003eff
+1988-04-05T15:36:56.860Z,13.295,120.393,30.1,5.8,mw,"15 km SSW of Paluan, Philippines",usp0003eq8
+1988-04-08T04:42:30.770Z,13.385,120.386,31.8,5.6,mw,"8 km SW of Harrison, Philippines",usp0003et6
+1988-05-08T19:44:55.190Z,14.942,120.135,49.7,5.9,mw,"1 km WNW of San Agustin, Philippines",usp0003fsn
+1988-06-19T20:19:52.690Z,12.376,121.067,16.7,6.2,mw,"1 km NNE of Bagong Sikat, Philippines",usp0003h43
+1988-06-20T13:35:44.760Z,12.288,121.094,33.0,5.6,mw,"4 km NNW of Santa Teresa, Philippines",usp0003h4t
+1988-06-24T02:06:26.310Z,18.606,121.013,53.4,5.7,mw,"7 km W of Claveria, Philippines",usp0003h7u
+1988-07-11T00:12:35.330Z,5.368,126.612,66.9,6.0,mw,"119 km SSE of Pondaguitan, Philippines",usp0003hs0
+1988-07-12T17:00:08.620Z,6.802,123.97,51.7,5.6,mw,"5 km W of Gadung, Philippines",usp0003htg
+1988-07-16T19:53:27.180Z,19.809,121.916,33.0,5.5,mw,"71 km S of Basco, Philippines",usp0003hxg
+1988-07-17T03:23:05.060Z,20.09,121.992,9.1,5.9,mw,"39 km S of Basco, Philippines",usp0003hxr
+1988-07-26T19:04:30.140Z,15.071,119.855,47.0,5.6,ms,"22 km WSW of Maloma, Philippines",usp0003j8k
+1988-08-08T05:04:28.010Z,13.76,120.577,93.6,5.5,mw,"9 km SW of Calatagan, Philippines",usp0003js0
+1988-08-13T05:46:15.110Z,4.777,125.74,143.1,5.8,mw,"75 km SSE of Sarangani, Philippines",usp0003jxq
+1988-08-15T09:59:24.070Z,8.757,126.341,52.0,6.1,mw,"Mindanao, Philippines",usp0003k0t
+1988-09-26T14:03:57.130Z,10.138,126.066,76.9,5.5,mw,"13 km NNE of Santa Monica, Philippines",usp0003m9t
+1988-10-08T21:32:02.810Z,4.189,126.544,31.3,5.9,mw,"Pulau-Pulau Talaud, Indonesia",usp0003mn9
+1988-11-07T07:39:29.120Z,11.422,122.073,26.9,5.7,mw,"1 km ESE of Culasi, Philippines",usp0003nne
+1988-11-17T06:55:46.060Z,12.399,124.537,19.3,6.6,mw,"10 km W of Polañge, Philippines",usp0003nxq
+1988-11-17T22:43:57.030Z,8.392,126.495,98.1,5.5,mw,"17 km E of Hinatuan, Philippines",usp0003ny7
+1988-12-04T06:14:10.430Z,20.014,121.93,10.0,5.8,mw,"48 km S of Basco, Philippines",usp0003pgp
+1989-02-13T12:15:20.040Z,4.987,126.915,88.4,5.6,mw,"167 km ESE of Sarangani, Philippines",usp0003rvc
+1989-02-24T07:33:48.940Z,14.159,124.36,23.8,5.7,mw,"24 km ENE of Pandan, Philippines",usp0003s91
+1989-03-08T05:48:15.740Z,4.581,125.874,101.3,5.7,mw,"101 km SSE of Sarangani, Philippines",usp0003sqx
+1989-03-16T13:33:37.300Z,13.673,120.815,136.5,5.5,mw,"6 km WNW of Tingloy, Philippines",usp0003szm
+1989-03-26T02:55:47.710Z,19.294,121.111,33.7,5.6,mw,"75 km N of Namuac, Philippines",usp0003ta8
+1989-08-10T01:55:57.210Z,5.898,124.424,55.8,6.1,mw,"17 km SSW of Maitum, Philippines",usp0003ya4
+1989-08-10T11:46:28.780Z,5.977,124.379,44.4,5.7,mw,"Mindanao, Philippines",usp0003yau
+1989-08-12T16:46:43.330Z,8.682,125.718,55.2,5.9,mw,"2 km ENE of Salvacion, Philippines",usp0003ydc
+1989-09-05T05:51:55.200Z,4.26,127.408,42.4,5.7,mw,"250 km ESE of Sarangani, Philippines",usp0003z83
+1989-12-08T10:23:12.560Z,10.094,126.495,43.7,6.2,mw,"50 km ENE of Pilar, Philippines",usp00042vc
+1989-12-15T18:43:45.030Z,8.337,126.729,24.4,7.6,mw,"37 km ENE of Barcelona, Philippines",usp000433j
+1989-12-15T18:53:38.220Z,8.397,126.485,33.0,6.0,mb,"16 km E of Hinatuan, Philippines",usp000433k
+1989-12-15T18:57:25.660Z,7.866,126.877,43.6,5.7,mb,"40 km ENE of Kinablangan, Philippines",usp000433m
+1989-12-15T19:25:59.910Z,8.026,126.951,33.0,5.6,mb,"55 km E of Santa Maria, Philippines",usp000433q
+1989-12-16T00:53:45.060Z,8.396,126.848,29.5,5.5,ms,"52 km ENE of Barcelona, Philippines",usp000434b
+1989-12-16T10:24:44.630Z,7.976,126.873,31.0,5.5,mw,"47 km E of Santa Maria, Philippines",usp000434s
+1989-12-16T10:40:20.280Z,7.777,126.806,34.2,5.5,mb,"29 km ENE of Kinablangan, Philippines",usp000434u
+1989-12-16T17:49:54.280Z,8.135,126.889,37.8,5.6,mw,"50 km E of Barcelona, Philippines",usp000435p
+1989-12-17T10:35:57.270Z,8.297,126.671,31.8,5.6,mw,"30 km ENE of Barcelona, Philippines",usp000436u
+1989-12-17T14:34:25.590Z,8.547,126.794,39.9,5.9,mw,"54 km ENE of Hinatuan, Philippines",usp000436z
+1989-12-19T07:03:18.060Z,7.945,126.847,39.5,5.5,mw,"43 km NE of Kinablangan, Philippines",usp000439c
+1989-12-19T07:27:55.120Z,7.985,126.92,31.9,5.5,mw,"52 km NE of Kinablangan, Philippines",usp000439d
+1989-12-20T00:08:20.610Z,8.094,126.828,21.0,6.5,mw,"43 km ENE of Santa Maria, Philippines",usp00043a9
+1989-12-20T08:35:20.380Z,8.192,126.852,39.3,5.8,mw,"46 km E of Barcelona, Philippines",usp00043b6
+1990-01-02T01:25:06.560Z,8.344,127.441,40.9,5.6,mw,Philippine Islands region,usp00043u7
+1990-01-12T15:28:14.790Z,4.979,126.508,61.9,5.7,mw,"124 km ESE of Sarangani, Philippines",usp000445p
+1990-01-24T19:33:31.110Z,14.603,119.437,23.1,5.9,mw,"78 km WSW of San Nicolas, Philippines",usp00044py
+1990-02-01T18:33:53.860Z,8.247,126.712,61.0,5.5,mw,"32 km ENE of Barcelona, Philippines",usp00044yw
+1990-02-08T07:15:32.230Z,9.755,124.694,25.9,6.8,mw,"13 km E of Bacong, Philippines",usp000456h
+1990-02-08T07:46:59.780Z,9.725,124.625,30.3,6.6,mw,"6 km ESE of Bacong, Philippines",usp000456m
+1990-03-14T03:44:49.620Z,4.575,122.62,639.4,5.7,mw,"179 km SSE of Tabiauan, Philippines",usp00046k3
+1990-03-26T22:47:16.750Z,9.253,125.606,39.2,5.9,mw,"5 km ENE of Jagupit, Philippines",usp0004741
+1990-03-30T00:42:06.960Z,20.231,122.038,123.9,5.6,mw,"25 km SSE of Basco, Philippines",usp000477r
+1990-06-13T16:41:53.600Z,6.371,126.396,77.2,5.8,mw,"24 km E of Pondaguitan, Philippines",usp0004af8
+1990-06-14T07:40:56.210Z,11.76,121.899,18.1,7.1,mw,"0 km ESE of Union, Philippines",usp0004ag6
+1990-06-14T08:31:10.010Z,11.603,121.808,17.8,5.6,ms,"19 km SSW of Union, Philippines",usp0004aga
+1990-06-14T21:56:48.190Z,11.312,122.252,22.9,5.5,mw,"8 km SSW of Manika, Philippines",usp0004ah4
+1990-07-07T15:37:24.420Z,12.217,120.662,26.7,5.7,mw,"41 km SW of Adela, Philippines",usp0004bgx
+1990-07-16T07:26:34.610Z,15.679,121.172,25.1,7.7,mw,"4 km E of Macapsing, Philippines",usp0004bxs
+1990-07-16T09:29:06.680Z,16.385,120.412,18.2,5.6,mb,"2 km N of Halog West, Philippines",usp0004byn
+1990-07-16T09:39:21.770Z,16.521,120.93,15.7,5.6,mb,"19 km NNW of Salinas, Philippines",usp0004byu
+1990-07-16T13:31:13.220Z,16.285,120.457,12.7,5.7,ms,"2 km NNE of Caronoan West, Philippines",usp0004bzn
+1990-07-17T18:06:35.330Z,16.433,120.838,18.3,6.1,mw,"10 km ESE of Ambuclao, Philippines",usp0004c30
+1990-07-17T21:14:43.860Z,16.495,120.981,23.1,6.5,mw,"14 km NNW of Salinas, Philippines",usp0004c36
+1990-07-18T08:00:12.880Z,16.511,121.007,13.5,5.6,mw,"13 km WNW of Busilak, Philippines",usp0004c4m
+1990-07-20T15:11:17.860Z,16.386,120.938,17.0,5.8,mw,"8 km WNW of Salinas, Philippines",usp0004c9m
+1990-07-21T07:23:35.820Z,16.4,120.919,26.3,5.7,mw,"11 km WNW of Salinas, Philippines",usp0004cau
+1990-07-23T00:48:58.900Z,16.488,120.658,19.5,5.6,mw,"6 km S of Loacan, Philippines",usp0004cdm
+1990-07-23T18:02:50.980Z,11.269,122.348,16.3,5.6,mw,"7 km W of Da-an Sur, Philippines",usp0004cep
+1990-09-05T07:11:05.000Z,8.461,126.506,84.2,5.8,mw,"21 km ENE of Hinatuan, Philippines",usp0004eb8
+1990-09-22T20:53:57.580Z,15.469,119.327,33.0,5.6,mw,"62 km W of Palauig, Philippines",usp0004eyz
+1990-10-25T11:01:38.720Z,8.307,126.462,44.1,6.5,mw,"13 km E of Tidman, Philippines",usp0004g51
+1990-11-07T14:36:27.790Z,5.643,125.247,77.8,5.7,mw,"7 km SSW of Pangyan, Philippines",usp0004gm7
+1990-11-23T07:41:57.960Z,5.538,125.851,125.0,5.5,mw,"44 km ESE of Kalbay, Philippines",usp0004h98
+1991-01-28T09:06:37.350Z,10.508,125.707,59.5,5.5,mw,"21 km NE of Loreto, Philippines",usp0004m8s
+1991-02-15T00:55:33.030Z,4.21,124.235,31.8,5.5,mb,"189 km SW of Sarangani, Philippines",usp0004my9
+1991-02-18T02:37:25.120Z,8.87,126.48,23.9,7.0,mw,"18 km E of Aras-asan, Philippines",usp0004n2a
+1991-02-20T11:43:25.700Z,9.047,126.551,38.1,5.5,mw,"31 km ENE of Bacolod, Philippines",usp0004n63
+1991-02-23T05:55:44.240Z,8.167,122.129,54.1,5.7,mw,"44 km WNW of Kalawit, Philippines",usp0004na8
+1991-03-26T03:58:23.260Z,21.704,121.789,17.7,6.3,mw,"113 km ESE of Hengchun, Taiwan",usp0004php
+1991-03-26T06:19:28.410Z,21.673,121.826,19.4,5.5,mw,"117 km ESE of Hengchun, Taiwan",usp0004phy
+1991-04-24T04:57:14.890Z,9.041,126.739,13.8,6.3,mw,"50 km ENE of Aras-asan, Philippines",usp0004qrk
+1991-04-24T10:06:54.950Z,9.047,126.77,33.0,5.5,mw,"53 km ENE of Aras-asan, Philippines",usp0004qrv
+1991-04-26T17:36:54.570Z,7.525,126.577,74.0,5.6,mw,"5 km SSE of Baganga, Philippines",usp0004qvn
+1991-05-06T00:10:23.420Z,10.373,125.328,25.3,5.7,mw,"8 km ENE of Hinundayan, Philippines",usp0004ra1
+1991-05-06T00:26:12.990Z,10.353,125.253,32.1,5.5,ms,"0 km ENE of Hinundayan, Philippines",usp0004ra3
+1991-05-08T18:00:27.510Z,10.352,125.325,25.8,5.5,mw,"8 km E of Hinundayan, Philippines",usp0004rdn
+1991-06-15T10:41:14.240Z,15.316,120.522,10.0,5.7,mw,"6 km WSW of Calingcuan, Philippines",usp0004syk
+1991-06-15T11:15:28.010Z,15.119,120.355,10.0,5.6,mw,"17 km WNW of Babo-Pangulo, Philippines",usp0004syr
+1991-06-15T23:02:14.370Z,10.098,125.855,71.0,6.1,mw,"21 km WNW of Santa Monica, Philippines",usp0004t09
+1991-06-16T20:37:20.310Z,15.08,120.585,10.0,5.5,mb,"2 km SE of Manibaug Pasig, Philippines",usp0004t1p
+1991-07-23T11:22:10.090Z,5.826,125.983,146.5,5.6,mw,"38 km ESE of Mangili, Philippines",usp0004uhc
+1991-09-04T22:27:21.720Z,15.204,120.404,20.9,5.5,mw,"14 km S of Santa Juliana, Philippines",usp0004w8s
+1991-10-18T19:10:10.410Z,7.817,122.127,35.5,5.6,mw,"12 km N of Siocon, Philippines",usp0004xzs
+1991-11-13T11:12:13.240Z,8.361,126.371,35.9,6.8,mwb,"4 km ESE of Hinatuan, Philippines",usp0004z3m
+1991-11-21T12:38:28.570Z,5.782,126.832,73.3,6.3,mwb,"96 km SE of Pondaguitan, Philippines",usp0004ze3
+1991-12-18T21:43:48.470Z,9.273,124.075,519.0,5.5,mw,"39 km SSE of Alburquerque, Philippines",usp00050mr
+1992-03-19T06:34:25.860Z,17.155,120.827,15.4,6.3,mwb,"7 km NNW of Besao, Philippines",usp00054g6
+1992-04-28T01:55:47.230Z,5.602,124.054,477.2,5.9,mw,"66 km SSW of Malisbeng, Philippines",usp00056kc
+1992-04-29T11:26:05.070Z,10.375,125.126,29.9,5.5,mw,"13 km W of Hinundayan, Philippines",usp00056nx
+1992-05-17T09:49:19.110Z,7.239,126.645,32.8,7.1,mw,"9 km SE of Santiago, Philippines",usp00057gu
+1992-05-17T10:15:31.310Z,7.191,126.762,33.0,7.3,mwb,"23 km ESE of Santiago, Philippines",usp00057gv
+1992-05-20T11:43:05.220Z,12.537,125.544,33.0,5.5,mw,"29 km ENE of Anito, Philippines",usp00057rs
+1992-08-09T19:49:44.130Z,4.005,126.36,73.4,6.1,mwb,"183 km SSE of Sarangani, Philippines",usp0005c7m
+1992-09-14T13:16:28.970Z,21.389,117.771,16.8,5.5,mw,"232 km SSE of Haimen, China",usp0005dze
+1992-10-29T07:29:57.640Z,6.834,124.006,33.0,6.2,mw,"3 km NNW of Gadung, Philippines",usp0005g11
+1992-12-15T12:46:06.530Z,8.638,126.581,33.2,5.6,mw,"36 km ESE of Marihatag, Philippines",usp0005jaw
+1993-02-03T16:51:46.300Z,13.619,123.072,17.9,5.6,mw,"3 km NNW of Pamplona, Philippines",usp0005mjw
+1993-03-29T03:50:53.130Z,13.387,120.484,58.1,5.9,mw,"Mindoro, Philippines",usp0005qak
+1993-04-09T11:35:38.160Z,14.937,120.51,33.7,5.6,mw,"2 km ENE of Gutad, Philippines",usp0005qx4
+1993-04-19T21:01:48.940Z,4.015,128.204,23.6,6.8,mw,"253 km N of Tobelo, Indonesia",usp0005reu
+1993-05-11T18:26:51.320Z,7.219,126.57,58.7,7.0,mwb,"3 km E of Manay, Philippines",usp0005sm4
+1993-05-15T01:55:38.800Z,7.23,126.641,31.3,5.8,mw,"9 km SE of Santiago, Philippines",usp0005std
+1993-05-17T02:08:37.090Z,11.105,124.846,33.0,5.7,mw,"5 km SW of Pastrana, Philippines",usp0005sx9
+1993-05-18T10:19:33.780Z,19.914,122.45,168.6,6.8,mwb,"77 km SE of Basco, Philippines",usp0005t13
+1993-06-03T20:16:26.710Z,9.595,126.512,55.5,5.6,mw,"47 km ESE of Union, Philippines",usp0005tyz
+1993-07-07T20:53:24.950Z,13.693,123.674,40.4,5.7,ms,"2 km SSE of Maagnas, Philippines",usp0005vsa
+1993-07-24T02:01:56.780Z,5.07,127.714,116.2,5.8,mw,"222 km SE of Pondaguitan, Philippines",usp0005x9f
+1993-08-19T15:21:38.260Z,7.197,126.807,31.0,5.9,mw,"27 km ESE of Santiago, Philippines",usp0005yv3
+1993-08-19T21:52:05.210Z,7.167,126.743,30.5,5.5,mw,"23 km ESE of Manay, Philippines",usp0005yvn
+1993-09-11T17:36:46.330Z,20.113,121.446,42.4,5.6,mw,"66 km SW of Basco, Philippines",usp000605u
+1993-10-13T00:52:33.630Z,7.576,121.484,43.5,5.5,mw,"64 km NW of Malayal, Philippines",usp00061vw
+1993-10-16T10:52:25.900Z,7.472,123.447,30.8,5.8,mw,"2 km NE of Malim, Philippines",usp0006239
+1993-10-24T05:53:29.690Z,11.327,125.396,48.6,5.6,mw,"16 km SW of Cabay, Philippines",usp00062jf
+1993-10-30T08:30:33.970Z,15.437,121.785,38.6,5.5,mw,"42 km E of Dingalan, Philippines",usp00062x6
+1993-11-22T03:00:55.820Z,5.877,126.229,38.0,5.9,mwb,"53 km S of Pondaguitan, Philippines",usp0006419
+1993-11-29T20:28:43.930Z,10.294,126.477,38.2,5.8,mw,"56 km ENE of Santa Monica, Philippines",usp00064ed
+1993-12-10T08:59:35.820Z,20.912,121.282,12.0,6.1,mwb,"88 km NW of Basco, Philippines",usp00064xw
+1993-12-12T05:15:24.520Z,13.693,123.035,21.9,5.6,mw,"3 km SSW of Mambulo, Philippines",usp0006511
+1993-12-28T03:29:43.670Z,12.519,125.267,39.8,5.9,mw,"5 km NNE of Mapanas, Philippines",usp00065qw
+1994-02-17T19:41:56.310Z,9.891,125.838,34.8,5.6,mw,"14 km W of Del Carmen, Surigao del Norte, Philippines",usp00068ng
+1994-02-20T21:48:12.530Z,13.691,120.787,206.5,5.9,mw,"9 km WNW of Tingloy, Philippines",usp00068t7
+1994-03-30T13:29:11.300Z,9.003,126.254,40.3,5.9,mwb,"2 km NNW of La Paz, Philippines",usp0006acz
+1994-04-27T14:11:45.150Z,13.074,119.545,9.7,6.0,mw,"99 km NNW of Buluang, Philippines",usp0006br0
+1994-05-10T04:06:08.670Z,20.999,120.322,32.2,5.5,mw,"119 km SSW of Hengchun, Taiwan",usp0006cbk
+1994-05-10T18:19:12.700Z,13.433,120.603,70.1,5.7,mb,"12 km NNW of Cabacao, Philippines",usp0006ccd
+1994-05-13T20:12:27.870Z,7.972,123.189,33.0,5.9,mw,"6 km SW of Balagon, Philippines",usp0006cgs
+1994-06-09T16:22:22.090Z,13.259,124.281,75.9,6.2,mw,"18 km ENE of Rapu-Rapu, Philippines",usp0006e0f
+1994-07-05T10:09:22.680Z,10.432,125.322,29.0,5.9,mw,"11 km NE of Hinundayan, Philippines",usp0006f70
+1994-07-06T09:13:10.170Z,5.983,125.929,151.0,5.9,mw,"27 km E of Mangili, Philippines",usp0006f99
+1994-08-27T16:03:56.360Z,6.802,126.729,100.1,5.5,mw,"41 km SE of Lukatan, Philippines",usp0006hjv
+1994-08-28T15:41:29.240Z,5.659,126.234,68.9,5.6,mw,"71 km ESE of Caburan, Philippines",usp0006hm4
+1994-09-10T04:54:10.490Z,7.552,126.599,79.4,5.6,mw,"4 km ESE of Baganga, Philippines",usp0006j6f
+1994-09-20T08:45:26.260Z,7.433,126.748,51.0,5.8,mw,"18 km E of Baculin, Philippines",usp0006jrd
+1994-10-12T06:02:49.900Z,13.765,124.538,27.0,5.9,mw,"16 km E of Gigmoto, Philippines",usp0006kzz
+1994-10-12T06:43:39.730Z,13.773,124.529,15.7,6.4,mwb,"15 km E of Gigmoto, Philippines",usp0006m04
+1994-11-02T01:43:55.540Z,5.099,118.643,55.2,5.7,mw,"35 km ENE of Lahad Datu, Malaysia",usp0006n10
+1994-11-06T11:52:54.590Z,7.273,126.98,41.5,5.5,mw,"44 km E of Santiago, Philippines",usp0006n6k
+1994-11-14T19:15:30.660Z,13.525,121.067,31.5,7.1,mw,"10 km E of Sabang, Philippines",usp0006nn2
+1994-11-15T06:25:09.200Z,13.136,121.184,21.3,5.5,mw,"11 km WSW of Victoria, Philippines",usp0006nnr
+1994-11-27T18:27:08.010Z,5.768,119.324,27.3,5.5,mw,"92 km NNW of Sanga-Sanga, Philippines",usp0006pb7
+1995-01-06T21:59:28.600Z,9.189,126.179,32.4,5.8,mw,"1 km ENE of Mabahin, Philippines",usp0006qyu
+1995-02-19T00:17:45.190Z,5.244,126.265,75.8,6.0,mw,"90 km ESE of Sarangani, Philippines",usp0006t5t
+1995-04-04T17:21:05.630Z,6.126,126.975,100.0,5.8,mw,"91 km ESE of Pondaguitan, Philippines",usp0006v59
+1995-04-20T08:45:11.670Z,6.279,126.777,94.1,6.6,mwb,"66 km E of Pondaguitan, Philippines",usp0006vxw
+1995-04-21T00:02:48.410Z,11.973,125.688,27.6,6.0,mw,"23 km ESE of Dolores, Philippines",usp0006vz3
+1995-04-21T00:09:54.360Z,12.011,125.656,20.1,6.9,mw,"19 km E of Dolores, Philippines",usp0006vz4
+1995-04-21T00:30:10.820Z,11.925,125.564,17.4,6.8,mw,"14 km ESE of Can-Avid, Philippines",usp0006vz8
+1995-04-21T00:34:46.090Z,12.059,125.58,20.7,7.2,mw,"10 km E of Dapdap, Philippines",usp0006vz9
+1995-04-21T05:17:01.330Z,12.047,125.92,27.4,6.8,mw,"47 km E of Dapdap, Philippines",usp0006w0m
+1995-04-22T11:18:25.200Z,11.828,125.86,30.4,5.7,mw,"44 km E of Sulat, Philippines",usp0006w47
+1995-04-23T05:08:01.970Z,12.39,125.396,24.1,6.8,mw,"10 km E of Gamay, Philippines",usp0006w5w
+1995-04-23T06:38:11.200Z,5.954,123.818,530.5,6.1,mw,"49 km SW of Palimbang, Philippines",usp0006w67
+1995-04-24T06:08:08.540Z,12.226,125.84,30.3,5.5,mw,"Samar, Philippines",usp0006w91
+1995-04-24T17:04:45.380Z,12.483,125.386,24.3,5.7,mw,"11 km ENE of Anito, Philippines",usp0006w9t
+1995-04-25T09:12:46.250Z,12.373,125.345,24.8,5.6,mw,"5 km ESE of Gamay, Philippines",usp0006way
+1995-04-29T09:43:57.770Z,11.853,125.982,15.0,6.1,mwb,"57 km E of Sulat, Philippines",usp0006whs
+1995-05-05T03:53:45.050Z,12.626,125.297,16.0,7.1,mw,"14 km NE of Cabatuan, Philippines",usp0006ww5
+1995-05-05T04:39:10.630Z,12.637,125.238,33.0,6.1,ms,"12 km N of Cabatuan, Philippines",usp0006wwb
+1995-05-08T18:05:10.010Z,11.529,126.059,35.9,5.5,mb,"52 km ENE of Hernani, Philippines",usp0006x30
+1995-05-08T18:08:06.290Z,11.465,125.962,12.0,6.4,mw,"40 km ENE of Hernani, Philippines",usp0006x32
+1995-05-17T19:33:44.260Z,12.449,125.71,27.8,5.6,mw,"35 km NE of Alugan, Philippines",usp0006xkz
+1995-05-24T20:21:24.930Z,12.263,125.701,31.5,5.9,mw,"23 km ENE of San Policarpo, Philippines",usp0006xz7
+1995-06-05T20:20:17.570Z,18.435,120.852,47.9,5.8,mwb,"14 km SE of Bangui, Philippines",usp0006ymm
+1995-06-11T19:20:50.470Z,11.742,125.859,32.6,5.6,mw,"43 km E of San Julian, Philippines",usp0006yy3
+1995-07-12T18:38:49.830Z,12.324,125.058,34.1,5.9,mw,"3 km ESE of Las Navas, Philippines",usp00070h8
+1995-07-29T08:01:26.300Z,4.278,126.656,53.7,5.7,mw,"181 km SE of Sarangani, Philippines",usp000713p
+1995-08-26T14:47:50.340Z,8.455,126.935,37.1,5.7,mw,"64 km ENE of Barcelona, Philippines",usp00072fw
+1995-11-25T20:04:30.850Z,9.708,126.187,61.5,5.6,mw,"9 km ESE of Union, Philippines",usp00077gv
+1995-12-20T16:20:50.380Z,18.588,121.103,33.0,5.5,mw,"2 km SE of Claveria, Philippines",usp00079ag
+1996-01-27T17:48:09.380Z,9.187,126.416,33.0,6.0,mw,"26 km E of Tigao, Philippines",usp0007bun
+1996-02-18T09:57:17.000Z,13.906,120.754,242.4,5.6,mw,"4 km SE of Balayan, Philippines",usp0007dav
+1996-03-29T04:59:57.040Z,10.429,126.186,33.0,5.5,mwc,"48 km NNE of Santa Monica, Philippines",usp0007ff1
+1996-04-18T06:12:57.560Z,12.816,124.982,33.0,5.8,mwc,"18 km NNW of Cabodiongan, Philippines",usp0007gaf
+1996-05-02T06:30:24.890Z,16.13,120.6,33.0,5.5,mwc,"4 km SE of Labayug, Philippines",usp0007gv8
+1996-06-11T18:22:55.730Z,12.614,125.154,33.0,7.1,mwc,"8 km NNE of Palapag, Philippines",usp0007jkw
+1996-06-12T00:30:15.030Z,12.677,125.2,33.0,5.5,mwc,"16 km E of Cabodiongan, Philippines",usp0007jmm
+1996-06-14T15:04:40.740Z,12.811,125.055,28.8,6.1,mwc,"16 km N of Cabodiongan, Philippines",usp0007jrm
+1996-07-01T04:52:11.730Z,12.479,125.541,33.0,5.5,mwc,"27 km E of Anito, Philippines",usp0007kj3
+1996-07-20T09:14:04.170Z,13.856,120.671,110.1,5.9,mwc,"3 km WNW of Hukay, Philippines",usp0007mae
+1996-07-30T17:38:30.710Z,14.509,119.954,33.0,6.1,mwb,"38 km WSW of Sabang, Philippines",usp0007mvm
+1996-08-08T23:12:35.110Z,11.977,125.677,33.0,5.8,mwc,"22 km ESE of Dolores, Philippines",usp0007n9c
+1996-08-13T10:07:08.790Z,4.97,127.397,75.4,5.7,mwc,"204 km SE of Pondaguitan, Philippines",usp0007ngr
+1996-09-18T05:29:03.650Z,9.553,126.256,33.0,5.7,mwc,"27 km SE of Union, Philippines",usp0007q32
+1996-09-20T00:03:18.370Z,9.597,126.293,33.0,6.4,mwc,"26 km SE of Union, Philippines",usp0007q4r
+1996-09-20T04:10:27.680Z,9.463,126.284,33.0,6.6,mwc,"22 km NNE of Cortes, Philippines",usp0007q50
+1996-09-20T04:11:04.550Z,9.454,126.334,33.0,6.6,mwc,"24 km NE of Cortes, Philippines",usp0007q51
+1996-09-20T12:24:42.120Z,9.446,126.544,33.0,6.1,mwb,"42 km ENE of Cortes, Philippines",usp0007q5m
+1996-09-20T19:24:57.300Z,9.57,126.643,33.0,5.8,mwc,"59 km ENE of Cortes, Philippines",usp0007q6s
+1996-09-20T21:25:20.400Z,9.552,126.529,33.0,5.7,ms,"47 km NE of Cortes, Philippines",usp0007q76
+1996-09-21T18:17:22.410Z,9.36,126.593,33.0,5.6,mwc,"45 km ENE of Cortes, Philippines",usp0007q9e
+1996-09-25T09:26:45.080Z,9.694,126.406,33.0,5.8,mwc,"33 km ESE of Union, Philippines",usp0007qeu
+1996-09-28T14:10:42.450Z,10.038,125.369,234.8,6.3,mwc,"22 km E of San Francisco, Philippines",usp0007qmz
+1996-10-02T09:48:01.560Z,11.761,125.484,33.0,6.4,mwc,"3 km ENE of San Julian, Philippines",usp0007qun
+1996-10-17T16:15:25.750Z,5.704,125.945,116.8,6.0,mwc,"41 km SE of Caburan, Philippines",usp0007rjs
+1996-10-23T11:27:53.050Z,9.953,126.195,33.0,5.6,mwc,"14 km NE of Pilar, Philippines",usp0007rtz
+1996-10-31T18:18:43.030Z,9.902,126.387,33.0,5.5,mwb,"31 km E of Pilar, Philippines",usp0007s76
+1996-10-31T18:42:40.330Z,9.848,126.396,33.0,5.6,mwc,"32 km E of Pilar, Philippines",usp0007s7d
+1996-11-01T20:31:09.800Z,9.857,126.322,33.0,5.6,mwc,"24 km E of Pilar, Philippines",usp0007s9g
+1996-11-03T07:41:36.530Z,9.825,126.399,33.0,5.7,mwc,"32 km ENE of Union, Philippines",usp0007sbt
+1996-11-04T12:53:36.340Z,9.732,126.414,33.0,5.8,mwc,"33 km E of Union, Philippines",usp0007sdu
+1996-11-04T13:21:15.850Z,9.718,126.42,33.0,5.6,ms,"34 km E of Union, Philippines",usp0007sdx
+1996-11-04T17:01:34.670Z,9.822,126.248,33.0,5.9,mwc,"16 km ENE of Union, Philippines",usp0007se8
+1996-11-05T12:29:45.960Z,9.756,126.36,33.0,6.0,mwc,"27 km E of Union, Philippines",usp0007sfq
+1996-11-05T16:31:24.270Z,9.858,126.622,33.0,5.5,mwc,"57 km E of Union, Philippines",usp0007sg7
+1996-11-07T06:10:16.710Z,9.785,126.34,33.0,6.1,mwc,"25 km E of Union, Philippines",usp0007sk7
+1996-11-07T22:53:19.260Z,9.934,126.31,33.0,5.5,mwc,"24 km ENE of Pilar, Philippines",usp0007snc
+1996-11-09T12:43:34.190Z,9.939,126.185,33.0,5.5,mwc,"12 km NE of Pilar, Philippines",usp0007srf
+1996-11-10T18:15:21.540Z,9.959,126.321,33.0,5.6,mwc,"26 km ENE of Pilar, Philippines",usp0007ste
+1996-11-15T15:29:51.900Z,10.338,127.434,33.0,5.7,mwc,"155 km ENE of Pilar, Philippines",usp0007t29
+1996-11-20T17:58:04.620Z,16.348,120.527,33.0,5.9,mwc,"3 km ENE of Taloy, Philippines",usp0007t9s
+1996-11-20T19:42:56.150Z,10.297,127.435,33.0,5.8,mwc,"153 km ENE of Pilar, Philippines",usp0007t9z
+1996-11-21T07:43:38.380Z,6.659,126.463,52.7,5.9,mwc,"27 km SE of Tamisan, Philippines",usp0007tb5
+1996-12-14T16:25:53.690Z,10.123,126.157,33.0,5.6,mwc,"17 km NE of Santa Monica, Philippines",usp0007uey
+1997-01-19T04:33:22.300Z,19.981,121.419,33.0,5.9,mwc,"77 km SW of Basco, Philippines",usp0007w22
+1997-03-11T19:21:23.010Z,8.134,126.345,88.4,5.7,mb,"9 km SSE of Bislig, Philippines",usp0007yp5
+1997-03-11T19:22:00.130Z,7.742,127.647,10.0,6.9,mwb,"121 km E of Kinablangan, Philippines",usp0007yp6
+1997-04-08T18:07:09.570Z,18.315,120.953,70.6,5.8,mwc,"29 km ENE of Piddig, Philippines",usp000806q
+1997-05-05T05:44:17.380Z,14.906,119.889,33.0,5.5,mwc,"20 km WSW of San Nicolas, Philippines",usp00081st
+1997-05-12T13:45:26.390Z,10.184,121.657,33.0,5.9,mwc,"43 km SW of Magdalena, Philippines",usp000825y
+1997-05-22T13:21:36.350Z,18.915,121.336,33.9,6.1,mwc,"38 km NNE of Namuac, Philippines",usp00082q0
+1997-08-29T19:21:56.270Z,5.436,126.431,33.0,5.5,mwc,"102 km ESE of Caburan, Philippines",usp00086va
+1997-09-15T13:05:42.700Z,8.098,126.642,50.7,6.2,mwb,"23 km ESE of Barcelona, Philippines",usp00087jx
+1997-09-17T15:26:53.900Z,19.274,121.225,33.0,5.6,mwc,"73 km N of Namuac, Philippines",usp00087n7
+1997-10-05T19:00:02.380Z,5.679,125.453,223.9,5.8,mwc,"2 km NNW of Sugal, Philippines",usp00088kt
+1997-10-06T12:30:05.820Z,9.79,125.779,105.6,6.5,mwb,"18 km E of Talisay, Philippines",usp00088mv
+1997-10-26T08:43:30.790Z,7.145,127.439,33.0,5.6,mwc,"96 km E of Santiago, Philippines",usp00089me
+1997-12-02T11:47:47.180Z,6.756,123.561,595.7,5.5,mwc,"51 km W of Gadung, Philippines",usp0008bn1
+1997-12-22T16:49:52.960Z,14.901,119.921,33.0,5.6,mwc,"Luzon, Philippines",usp0008d1n
+1998-02-11T13:14:46.250Z,10.331,124.99,56.8,5.5,mwc,"6 km S of Sogod, Philippines",usp0008fu2
+1998-03-08T00:35:42.170Z,20.585,122.142,157.5,5.8,mwb,"23 km NE of Basco, Philippines",usp0008h4x
+1998-03-11T00:37:38.100Z,6.293,126.335,33.0,5.7,mwc,"18 km ESE of Pondaguitan, Philippines",usp0008ha2
+1998-05-06T01:53:09.300Z,18.716,120.938,33.0,5.8,mwc,"19 km NW of Claveria, Philippines",usp0008mj4
+1998-05-23T17:44:47.770Z,8.138,123.726,657.8,6.0,mwc,"6 km WNW of Tabid, Philippines",usp0008nmf
+1998-07-24T18:44:04.410Z,21.254,122.019,33.0,6.1,mwc,"89 km N of Basco, Philippines",usp0008s41
+1998-08-23T05:36:12.920Z,14.697,120.046,70.1,6.1,mwb,"22 km W of Sabang, Philippines",usp0008tqv
+1998-09-02T08:37:29.910Z,5.41,126.764,50.0,6.8,mwc,"123 km SSE of Pondaguitan, Philippines",usp0008u8z
+1998-11-05T18:05:24.350Z,12.867,125.036,33.0,5.9,mwc,"22 km N of Cabodiongan, Philippines",usp0008xnq
+1998-11-19T12:03:47.460Z,5.167,126.143,88.5,5.7,mwc,"79 km ESE of Sarangani, Philippines",usp0008yem
+1999-02-06T17:45:24.470Z,19.2,121.265,33.0,6.0,mwc,"66 km N of Namuac, Philippines",usp00092ck
+1999-03-04T08:52:01.900Z,5.397,121.937,33.0,7.1,mwc,"69 km S of Tabiauan, Philippines",usp00093u0
+1999-03-05T13:01:10.950Z,5.255,122.168,33.0,5.9,mwc,"90 km SSE of Tabiauan, Philippines",usp00093wz
+1999-03-21T14:20:54.710Z,5.649,126.641,33.0,5.5,mwc,"93 km SSE of Pondaguitan, Philippines",usp00094wa
+1999-05-18T19:52:59.940Z,5.625,123.855,33.0,5.9,mwc,"74 km SSW of Palimbang, Philippines",usp0009891
+1999-06-07T07:45:49.050Z,8.586,125.854,33.0,5.7,mwc,"1 km ESE of Aurora, Philippines",usp00099ep
+1999-06-09T01:05:32.210Z,8.592,125.868,33.0,5.5,mwc,"3 km E of Aurora, Philippines",usp00099j7
+1999-06-18T10:55:25.750Z,5.514,126.639,33.0,6.4,mwc,"106 km SSE of Pondaguitan, Philippines",usp0009a3f
+1999-07-12T05:57:59.020Z,5.513,126.709,33.0,5.7,mwc,"110 km SSE of Pondaguitan, Philippines",usp0009bg1
+1999-08-26T01:24:42.600Z,10.376,126.006,62.6,5.9,mwc,"39 km N of Santa Monica, Philippines",usp0009dn8
+1999-08-26T21:38:11.900Z,19.119,121.152,33.0,5.7,mwc,"56 km N of Namuac, Philippines",usp0009dpp
+1999-09-08T00:29:00.800Z,7.138,123.678,117.9,5.5,mwc,"44 km SE of Malim, Philippines",usp0009e5b
+1999-10-21T09:15:22.350Z,13.726,125.197,42.7,5.6,mwc,"87 km E of Gigmoto, Philippines",usp0009gby
+1999-12-11T18:03:36.450Z,15.766,119.74,33.0,7.3,mwc,"14 km WNW of Bolitoc, Philippines",usp0009jr8

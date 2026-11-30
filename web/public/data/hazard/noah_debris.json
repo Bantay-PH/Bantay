@@ -1,0 +1,30 @@
+{
+ "west": 115.5,
+ "east": 128.8,
+ "south": 1.5,
+ "north": 21.6,
+ "step": 0.005,
+ "width": 2660,
+ "height": 4020,
+ "bands": [
+  ">= low (% of cell)",
+  ">= medium",
+  ">= high"
+ ],
+ "title": "Debris flow & alluvial fan zones",
+ "coverage": [
+  [
+   117.25,
+   0.0,
+   126.558,
+   18.58
+  ],
+  [
+   117.252,
+   5.653,
+   126.557,
+   18.58
+  ]
+ ],
+ "source": "UP NOAH / DOST Project NOAH hazard maps via BetterGov.ph (ODbL)"
+}

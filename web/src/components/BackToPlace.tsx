@@ -1,0 +1,12 @@
+import { Link } from "react-router-dom";
+
+/* "← Back to <place>" for pages opened from an area-lookup dossier. Only
+   follows lookup addresses (/place…), never an arbitrary URL. */
+export function BackToPlace({ from, name }: { from: string | null; name: string }) {
+  if (!from || !from.startsWith("/place")) return null;
+  return (
+    <Link to={from} state={{ returning: true }} className="btn back-to-place">
+      ← Back to {name}
+    </Link>
+  );
+}

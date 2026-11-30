@@ -1,0 +1,1648 @@
+id,name,key,province,lat,lon,areaKm2
+1,Aborlan,aborlan,Palawan,9.5426,118.4202,770.9
+2,Abra de Ilog,abra de ilog,Occidental Mindoro,13.4072,120.6664,601.3
+3,Abucay,abucay,Bataan,14.7257,120.5044,76.9
+4,Abulug,abulug,Cagayan,18.3611,121.4306,132.6
+5,Abuyog,abuyog,Leyte,10.6151,125.0755,316.4
+6,Adams,adams,Ilocos Norte,18.4366,120.9131,111.1
+7,Agdangan,agdangan,Quezon,13.8736,121.9244,35.8
+8,Aglipay,aglipay,Quirino,16.4455,121.6229,279.6
+9,Agno,agno,Pangasinan,16.1134,119.8172,165.6
+10,Agoncillo,agoncillo,Batangas,13.9817,120.9256,48.9
+11,Agoo,agoo,La Union,16.329,120.3714,48.1
+12,Aguilar,aguilar,Pangasinan,15.8519,120.2277,157.3
+13,Aguinaldo,aguinaldo,Ifugao,16.9321,121.3608,449.5
+14,Agutaya,agutaya,Palawan,11.1467,120.9568,30.8
+15,Ajuy,ajuy,Iloilo,11.1621,122.9831,171.0
+16,Akbar,akbar,Basilan,6.6516,122.1829,30.5
+17,Al-Barka,al barka,Basilan,6.5036,122.175,49.0
+18,Alabat,alabat,Quezon,14.1235,122.0242,60.4
+19,Alabel,alabel,Sarangani,6.177,125.3379,494.7
+20,Alamada,alamada,Cotabato,7.4705,124.5841,564.7
+21,Alaminos,alaminos,Laguna,14.0384,121.2471,59.8
+22,Alangalang,alangalang,Leyte,11.2155,124.8671,155.0
+23,Albuera,albuera,Leyte,10.8885,124.7297,77.0
+24,Alburquerque,alburquerque,Bohol,9.6248,123.9641,28.4
+25,Alcala,alcala,Pangasinan,15.833,120.5408,58.4
+26,Alcala,alcala,Cagayan,17.9267,121.6901,179.9
+27,Alcantara,alcantara,Cebu,9.9696,123.4164,25.6
+28,Alcantara,alcantara,Romblon,12.3201,122.053,70.4
+29,Alcoy,alcoy,Cebu,9.7109,123.4706,67.4
+30,Alegria,alegria,Cebu,9.7392,123.3796,96.5
+31,Alegria,alegria,Surigao del Norte,9.49,125.6023,79.8
+32,Aleosan,aleosan,Cotabato,7.1705,124.6331,172.9
+33,Alfonso,alfonso,Cavite,14.1192,120.845,70.2
+34,Alfonso Castaneda,alfonso castaneda,Nueva Vizcaya,15.9129,121.3265,465.5
+35,Alfonso Lista,alfonso lista,Ifugao,16.976,121.5028,358.6
+36,Aliaga,aliaga,Nueva Ecija,15.4974,120.8629,95.0
+37,Alicia,alicia,Isabela,16.82,121.6688,158.2
+38,Alicia,alicia,Bohol,9.892,124.437,81.8
+39,Alicia,alicia,Zamboanga Sibugay,7.5249,122.9633,145.9
+40,Alilem,alilem,Ilocos Sur,16.8944,120.5581,114.5
+41,Alimodian,alimodian,Iloilo,10.8176,122.4361,101.0
+42,Alitagtag,alitagtag,Batangas,13.867,121.0149,25.4
+43,Allacapan,allacapan,Cagayan,18.2144,121.5477,230.5
+44,Allen,allen,Northern Samar,12.4968,124.3059,44.7
+45,Almagro,almagro,Samar,11.9139,124.2992,24.7
+46,Almeria,almeria,Biliran,11.6347,124.4067,50.5
+47,Aloguinsan,aloguinsan,Cebu,10.1977,123.5693,63.1
+48,Aloran,aloran,Misamis Occidental,8.4116,123.8016,110.2
+49,Altavas,altavas,Aklan,11.5145,122.4462,94.7
+50,Alubijid,alubijid,Misamis Oriental,8.4431,124.4101,116.6
+51,Amadeo,amadeo,Cavite,14.2055,120.9204,36.0
+52,Ambaguio,ambaguio,Nueva Vizcaya,16.5459,121.0428,177.4
+53,Amlan,amlan,Negros Oriental,9.417,123.163,59.4
+54,Ampatuan,ampatuan,Maguindanao,6.7785,124.398,221.9
+55,Amulung,amulung,Cagayan,17.8358,121.7394,287.8
+56,Anahawan,anahawan,Southern Leyte,10.2876,125.2382,34.6
+57,Anao,anao,Tarlac,15.7229,120.6134,25.2
+58,Anda,anda,Pangasinan,16.2988,119.9763,77.5
+59,Anda,anda,Bohol,9.7639,124.5493,66.0
+60,Angadanan,angadanan,Isabela,16.7859,121.7788,194.6
+61,Angat,angat,Bulacan,14.925,121.0133,49.6
+62,Angeles City,angeles,Pampanga,15.1745,120.5431,121.0
+63,Angono,angono,Rizal,14.5439,121.1789,14.5
+64,Anilao,anilao,Iloilo,10.9892,122.739,101.5
+65,Anini-Y,anini y,Antique,10.4396,121.9584,51.0
+66,Antequera,antequera,Bohol,9.7906,123.911,65.8
+67,Antipas,antipas,Cotabato,7.2704,125.0767,109.9
+68,Apalit,apalit,Pampanga,14.9533,120.7691,57.8
+69,Aparri,aparri,Cagayan,18.3284,121.5879,260.8
+70,Araceli,araceli,Palawan,10.5841,119.8694,173.5
+71,Arakan,arakan,Cotabato,7.3412,125.1669,442.7
+72,Arayat,arayat,Pampanga,15.1772,120.7555,186.8
+73,Argao,argao,Cebu,9.9218,123.5501,195.7
+74,Aringay,aringay,La Union,16.3881,120.3548,96.7
+75,Aritao,aritao,Nueva Vizcaya,16.2574,121.0162,291.4
+76,Aroroy,aroroy,Masbate,12.3933,123.3777,455.9
+77,Arteche,arteche,Eastern Samar,12.2367,125.2743,101.1
+78,Asingan,asingan,Pangasinan,16.0034,120.6537,78.6
+79,Asipulo,asipulo,Ifugao,16.6861,121.0557,204.8
+80,Asturias,asturias,Cebu,10.5923,123.7834,140.2
+81,Asuncion,asuncion,Davao del Norte,7.5823,125.7542,223.1
+82,Atimonan,atimonan,Quezon,14.0216,121.8422,221.2
+83,Atok,atok,Benguet,16.5763,120.6935,177.8
+84,Aurora,aurora,Isabela,16.9745,121.6297,75.2
+85,Aurora,aurora,Zamboanga del Sur,7.952,123.601,160.7
+86,Ayungon,ayungon,Negros Oriental,9.8537,123.0021,248.7
+87,Baao,baao,Camarines Sur,13.4847,123.3692,107.9
+88,Babatngon,babatngon,Leyte,11.3758,124.9274,134.3
+89,Bacacay,bacacay,Albay,13.3159,123.8857,119.4
+90,Bacarra,bacarra,Ilocos Norte,18.265,120.6102,55.4
+91,Baclayon,baclayon,Bohol,9.6403,123.9252,33.8
+92,Bacnotan,bacnotan,La Union,16.7402,120.3771,76.3
+93,Baco,baco,Oriental Mindoro,13.2826,120.9638,434.8
+94,Bacolod,bacolod,Lanao del Norte,8.16,124.0221,63.3
+95,Bacolod-Kalawi,bacolod kalawi,Lanao del Sur,7.8734,124.134,22.0
+96,Bacolod City,bacolod,Negros Occidental,10.6379,122.9716,162.5
+97,Bacolor,bacolor,Pampanga,15.0387,120.6226,83.4
+98,Bacong,bacong,Negros Oriental,9.2471,123.2716,40.5
+99,Bacoor City,bacoor,Cavite,14.4498,120.9519,48.9
+100,Bacuag,bacuag,Surigao del Norte,9.5783,125.622,63.1
+101,Bacungan,bacungan,Zamboanga del Norte,8.0763,122.9337,250.7
+102,Badian,badian,Cebu,9.8723,123.4352,116.5
+103,Badiangan,badiangan,Iloilo,10.9847,122.5436,64.3
+104,Badoc,badoc,Ilocos Norte,17.9235,120.4827,80.8
+105,Bagabag,bagabag,Nueva Vizcaya,16.5998,121.2644,146.5
+106,Bagac,bagac,Bataan,14.5529,120.4293,189.1
+107,Bagamanoc,bagamanoc,Catanduanes,13.9504,124.2581,68.7
+108,Baganga,baganga,Davao Oriental,7.5701,126.427,886.7
+109,Baggao,baggao,Cagayan,17.9239,121.9626,926.1
+110,Bago City,bago,Negros Occidental,10.5241,122.924,406.4
+111,Baguio City,baguio,Benguet,16.3982,120.6023,58.3
+112,Bagulin,bagulin,La Union,16.6048,120.4786,90.5
+113,Bagumbayan,bagumbayan,Sultan Kudarat,6.4715,124.4989,557.7
+114,Bais City,bais,Negros Oriental,9.5866,123.0719,253.1
+115,Bakun,bakun,Benguet,16.8457,120.6795,315.1
+116,Balabac,balabac,Palawan,7.9354,117.0228,555.6
+117,Balabagan,balabagan,Lanao del Sur,7.5388,124.1439,86.1
+118,Balagtas,balagtas,Bulacan,14.8211,120.9089,21.4
+119,Balamban,balamban,Cebu,10.4808,123.7703,221.3
+120,Balangiga,balangiga,Eastern Samar,11.2262,125.3621,195.7
+121,Balangkayan,balangkayan,Eastern Samar,11.4284,125.4496,186.0
+122,Balaoan,balaoan,La Union,16.8058,120.4108,61.9
+123,Balasan,balasan,Iloilo,11.4664,123.0895,56.4
+124,Balatan,balatan,Camarines Sur,13.3515,123.2562,58.0
+125,Balayan,balayan,Batangas,13.9452,120.6941,93.2
+126,Balbalan,balbalan,Kalinga,17.5482,121.1996,630.8
+127,Baleno,baleno,Masbate,12.4251,123.4933,155.0
+128,Baler,baler,Aurora,15.7246,121.5854,99.6
+129,Balete,balete,Batangas,14.0084,121.1189,24.8
+130,Balete,balete,Aklan,11.5434,122.3729,118.0
+131,Baliangao,baliangao,Misamis Occidental,8.6056,123.6259,58.5
+132,Baliguian,baliguian,Zamboanga del Norte,7.8242,122.25,392.1
+133,Balilihan,balilihan,Bohol,9.7583,123.9865,104.1
+134,Balindong,balindong,Lanao del Sur,7.924,124.1816,39.3
+135,Balingasag,balingasag,Misamis Oriental,8.746,124.8542,165.5
+136,Balingoan,balingoan,Misamis Oriental,8.9083,124.8988,67.5
+137,Baliuag,baliuag,Bulacan,14.9575,120.88,45.8
+138,Ballesteros,ballesteros,Cagayan,18.3687,121.5137,129.5
+139,Baloi,baloi,Lanao del Norte,8.1229,124.2333,64.8
+140,Balud,balud,Masbate,12.0463,123.2467,209.5
+141,Balungao,balungao,Pangasinan,15.8814,120.6918,68.4
+142,Bamban,bamban,Tarlac,15.2193,120.3986,207.6
+143,Bambang,bambang,Nueva Vizcaya,16.3913,121.0536,229.4
+144,Banate,banate,Iloilo,11.0197,122.8045,55.6
+145,Banaue,banaue,Ifugao,16.9468,121.094,191.7
+146,Banaybanay,banaybanay,Davao Oriental,7.0685,126.0147,226.6
+147,Banayoyo,banayoyo,Ilocos Sur,17.242,120.4899,25.3
+148,Banga,banga,Aklan,11.6306,122.3375,64.5
+149,Banga,banga,South Cotabato,6.4269,124.7783,203.4
+150,Bangar,bangar,La Union,16.8734,120.4353,35.0
+151,Bangued,bangued,Abra,17.5891,120.6203,118.7
+152,Bangui,bangui,Ilocos Norte,18.488,120.7536,115.3
+153,Bani,bani,Pangasinan,16.1909,119.8713,181.9
+154,Banisilan,banisilan,Cotabato,7.5082,124.7322,284.4
+155,Banna,banna,Ilocos Norte,17.9728,120.6516,90.8
+156,Bansalan,bansalan,Davao del Sur,6.8181,125.2167,214.1
+157,Bansud,bansud,Oriental Mindoro,12.8272,121.3152,345.6
+158,Bantay,bantay,Ilocos Sur,17.589,120.4614,75.4
+159,Bantayan,bantayan,Cebu,11.2102,123.7357,82.5
+160,Banton,banton,Romblon,12.9413,122.0753,28.8
+161,Baras,baras,Rizal,14.6048,121.2803,53.8
+162,Baras,baras,Catanduanes,13.7144,124.3584,71.8
+163,Barbaza,barbaza,Antique,11.2806,122.1561,176.3
+164,Barcelona,barcelona,Sorsogon,12.8369,124.1166,59.2
+165,Barili,barili,Cebu,10.1016,123.5311,119.1
+166,Barira,barira,Maguindanao,7.4367,124.3271,160.6
+167,Barlig,barlig,Mountain Province,17.0714,121.1343,252.1
+168,Barobo,barobo,Surigao del Sur,8.518,126.0793,232.3
+169,Barotac Nuevo,barotac nuevo,Iloilo,10.9133,122.7245,95.9
+170,Barotac Viejo,barotac viejo,Iloilo,11.0797,122.8736,180.4
+171,Baroy,baroy,Lanao del Norte,7.953,123.8372,49.1
+172,Barugo,barugo,Leyte,11.3038,124.7739,85.2
+173,Basay,basay,Negros Oriental,9.4528,122.6669,168.5
+174,Basco,basco,Batanes,20.4667,122.003,33.4
+175,Basey,basey,Samar,11.3741,125.1597,595.6
+176,Basilisa,basilisa,Dinagat Islands,10.0997,125.5248,99.2
+177,Basista,basista,Pangasinan,15.8739,120.3923,25.7
+178,Basud,basud,Camarines Norte,14.0174,122.9624,265.5
+179,Batad,batad,Iloilo,11.4066,123.0988,44.8
+180,Batan,batan,Aklan,11.5552,122.5194,83.3
+181,Batangas City,batangas,Batangas,13.7266,121.1176,274.5
+182,Bataraza,bataraza,Palawan,8.5918,117.4669,688.0
+183,Bato,bato,Camarines Sur,13.3084,123.2937,83.7
+184,Bato,bato,Catanduanes,13.6087,124.3241,52.4
+185,Bato,bato,Leyte,10.336,124.8706,70.5
+186,Batuan,batuan,Masbate,12.418,123.7462,53.0
+187,Batuan,batuan,Bohol,9.8115,124.1165,84.8
+188,Bauan,bauan,Batangas,13.8061,120.981,53.2
+189,Bauang,bauang,La Union,16.515,120.3422,75.9
+190,Bauko,bauko,Mountain Province,16.8678,120.8873,129.5
+191,Baungon,baungon,Bukidnon,8.2447,124.6754,421.2
+192,Bautista,bautista,Pangasinan,15.8008,120.493,41.2
+193,Bay,bay,Laguna,14.1787,121.2813,38.4
+194,Bayabas,bayabas,Surigao del Sur,8.9644,126.2551,53.7
+195,Bayambang,bayambang,Pangasinan,15.8005,120.4186,136.5
+196,Bayang,bayang,Lanao del Sur,7.7775,124.1823,21.4
+197,Bayog,bayog,Zamboanga del Sur,7.8884,123.0212,264.9
+198,Bayombong,bayombong,Nueva Vizcaya,16.4806,121.1295,142.4
+199,Belison,belison,Antique,10.8528,121.9766,30.0
+200,Benito Soliven,benito soliven,Isabela,16.9033,121.9584,175.9
+201,Besao,besao,Mountain Province,17.1082,120.8324,130.6
+202,Bien Unido,bien unido,Bohol,10.1184,124.3716,26.9
+203,Bilar,bilar,Bohol,9.7242,124.1226,158.8
+204,Biliran,biliran,Biliran,11.5091,124.4887,61.9
+205,Binalbagan,binalbagan,Negros Occidental,10.1092,123.0265,185.3
+206,Binalonan,binalonan,Pangasinan,16.0616,120.593,56.4
+207,Binangonan,binangonan,Rizal,14.5079,121.1889,54.1
+208,Bindoy,bindoy,Negros Oriental,9.7584,123.0938,156.4
+209,Bingawan,bingawan,Iloilo,11.1879,122.5623,57.0
+210,Binidayan,binidayan,Lanao del Sur,7.7927,124.1534,15.3
+211,Binmaley,binmaley,Pangasinan,15.992,120.2912,63.7
+212,Binondo,binondo,"NCR, City of Manila, First District",14.6015,120.9742,0.7
+213,Binuangan,binuangan,Misamis Oriental,8.9184,124.7997,12.2
+214,Biri,biri,Northern Samar,12.6697,124.3761,25.6
+215,Boac,boac,Marinduque,13.4077,121.8989,230.9
+216,Bobon,bobon,Northern Samar,12.4968,124.5465,119.7
+217,Bocaue,bocaue,Bulacan,14.7925,120.9322,26.5
+218,Bokod,bokod,Benguet,16.4815,120.8049,391.7
+219,Bolinao,bolinao,Pangasinan,16.3062,119.8618,206.0
+220,Boliney,boliney,Abra,17.379,120.8752,178.1
+221,Boljoon,boljoon,Cebu,9.6413,123.4416,82.5
+222,Bombon,bombon,Camarines Sur,13.6809,123.2198,30.3
+223,Bongabon,bongabon,Nueva Ecija,15.6658,121.2626,215.0
+224,Bongabong,bongabong,Oriental Mindoro,12.7004,121.3426,395.3
+225,Bongao,bongao,Tawi-Tawi,5.138,119.8851,121.7
+226,Bonifacio,bonifacio,Misamis Occidental,8.084,123.5994,110.2
+227,Bontoc,bontoc,Southern Leyte,10.3499,124.9331,124.9
+228,Bontoc,bontoc,Mountain Province,17.0638,121.0004,279.5
+229,Borbon,borbon,Cebu,10.8473,123.9894,91.3
+230,Boston,boston,Davao Oriental,7.9202,126.271,376.7
+231,Botolan,botolan,Zambales,15.1805,120.2738,667.5
+232,Braulio E. Dujali,braulio e dujali,Davao del Norte,7.4401,125.6901,83.3
+233,Brooke's Point,brooke s point,Palawan,8.9198,117.8891,685.0
+234,Buadiposo-Buntong,buadiposo buntong,Lanao del Sur,7.9477,124.3934,28.6
+235,Bubong,bubong,Lanao del Sur,7.9963,124.4369,146.4
+236,Bucay,bucay,Abra,17.5494,120.7216,99.4
+237,Bucloc,bucloc,Abra,17.4406,120.8728,58.1
+238,Buenavista,buenavista,Quezon,13.7477,122.42,171.3
+239,Buenavista,buenavista,Guimaras,10.6901,122.6612,112.2
+240,Buenavista,buenavista,Bohol,10.0345,124.1802,109.4
+241,Buenavista,buenavista,Agusan del Norte,8.8253,125.404,436.4
+242,Buenavista,buenavista,Marinduque,13.2758,121.9592,76.5
+243,Bugallon,bugallon,Pangasinan,15.9192,120.1601,178.7
+244,Bugasong,bugasong,Antique,11.1512,122.1834,174.5
+245,Buguey,buguey,Cagayan,18.2597,121.8047,129.6
+246,Buguias,buguias,Benguet,16.727,120.8465,176.1
+247,Buhi,buhi,Camarines Sur,13.4175,123.5238,204.4
+248,Bula,bula,Camarines Sur,13.448,123.253,165.0
+249,Bulacan,bulacan,Bulacan,14.7712,120.8723,72.1
+250,Bulalacao,bulalacao,Oriental Mindoro,12.3909,121.3065,352.4
+251,Bulan,bulan,Sorsogon,12.6908,123.9193,200.1
+252,Buldon,buldon,Maguindanao,7.5316,124.4251,378.9
+253,Buluan,buluan,Maguindanao,6.7117,124.8022,57.9
+254,Bulusan,bulusan,Sorsogon,12.7609,124.103,88.9
+255,Bumbaran,bumbaran,Lanao del Sur,7.7855,124.6098,327.7
+256,Bunawan,bunawan,Agusan del Sur,8.1824,126.0386,464.1
+257,Burauen,burauen,Leyte,10.9314,124.8176,310.4
+258,Burdeos,burdeos,Quezon,15.0025,121.9737,264.2
+259,Burgos,burgos,Ilocos Norte,18.4773,120.6598,137.1
+260,Burgos,burgos,Ilocos Sur,17.3164,120.5112,50.9
+261,Burgos,burgos,La Union,16.5408,120.4655,36.3
+262,Burgos,burgos,Pangasinan,16.0529,119.8672,115.2
+263,Burgos,burgos,Isabela,17.0631,121.7059,76.9
+264,Burgos,burgos,Surigao del Norte,9.993,126.0761,16.7
+265,Buruanga,buruanga,Aklan,11.8391,121.9135,69.6
+266,Bustos,bustos,Bulacan,14.937,120.9293,39.8
+267,Busuanga,busuanga,Palawan,12.1958,119.9697,403.8
+268,Butig,butig,Lanao del Sur,7.6792,124.3495,471.1
+269,Butuan City,butuan,Agusan del Norte,8.9094,125.5504,648.3
+270,Buug,buug,Zamboanga Sibugay,7.7445,123.0392,153.0
+271,Caba,caba,La Union,16.4394,120.3813,47.0
+272,Cabagan,cabagan,Isabela,17.3743,122.0392,308.4
+273,Cabanatuan City,cabanatuan,Nueva Ecija,15.4967,120.9759,189.2
+274,Cabangan,cabangan,Zambales,15.1741,120.0899,205.6
+275,Cabanglasan,cabanglasan,Bukidnon,8.0729,125.3183,307.0
+276,Cabarroguis,cabarroguis,Quirino,16.404,121.4868,188.7
+277,Cabatuan,cabatuan,Isabela,16.9323,121.6672,63.8
+278,Cabatuan,cabatuan,Iloilo,10.8935,122.501,103.8
+279,Cabiao,cabiao,Nueva Ecija,15.2181,120.8629,112.4
+280,Cabucgayan,cabucgayan,Biliran,11.5016,124.5688,59.0
+281,Cabugao,cabugao,Ilocos Sur,17.7862,120.5202,112.1
+282,Cabusao,cabusao,Camarines Sur,13.7329,123.0868,37.4
+283,Cabuyao City,cabuyao,Laguna,14.2547,121.1421,47.2
+284,Cadiz City,cadiz,Negros Occidental,10.8863,123.2593,525.8
+285,Cagayan de Oro City,cagayan de oro,Misamis Oriental,8.314,124.5319,507.0
+286,Cagayancillo,cagayancillo,Palawan,9.5733,121.189,12.3
+287,Cagdianao,cagdianao,Dinagat Islands,10.0704,125.6554,198.9
+288,Cagwait,cagwait,Surigao del Sur,8.8972,126.2789,78.4
+289,Caibiran,caibiran,Biliran,11.5696,124.5473,77.2
+290,Cainta,cainta,Rizal,14.5838,121.1203,20.9
+291,Cajidiocan,cajidiocan,Romblon,12.4476,122.6279,127.5
+292,Calabanga,calabanga,Camarines Sur,13.7149,123.2873,151.5
+293,Calaca,calaca,Batangas,13.9678,120.8189,114.9
+294,Calamba,calamba,Misamis Occidental,8.5523,123.6382,64.3
+295,Calanasan,calanasan,Apayao,18.3263,121.075,1360.6
+296,Calanogas,calanogas,Lanao del Sur,7.7091,124.0865,67.1
+297,Calape,calape,Bohol,9.8706,123.8886,70.7
+298,Calasiao,calasiao,Pangasinan,15.9933,120.3519,47.6
+299,Calatagan,calatagan,Batangas,13.8897,120.6556,106.3
+300,Calatrava,calatrava,Negros Occidental,10.6371,123.43,287.4
+301,Calatrava,calatrava,Romblon,12.6041,122.0491,38.1
+302,Calauag,calauag,Quezon,14.124,122.2271,312.6
+303,Calauan,calauan,Laguna,14.1549,121.3231,74.9
+304,Calayan,calayan,Cagayan,19.3234,121.4583,502.0
+305,Calbayog City,calbayog,Samar,12.1671,124.556,875.0
+306,Calbiga,calbiga,Samar,11.5848,125.0903,195.8
+307,Calinog,calinog,Iloilo,11.1612,122.4481,134.6
+308,Calintaan,calintaan,Occidental Mindoro,12.6282,120.994,299.3
+309,Caloocan City,caloocan,"NCR, Third District",14.7614,121.0477,53.3
+310,Calubian,calubian,Leyte,11.4664,124.3893,89.4
+311,Calumpit,calumpit,Bulacan,14.9041,120.7568,46.5
+312,Caluya,caluya,Antique,12.0222,121.3952,137.9
+313,Camalaniugan,camalaniugan,Cagayan,18.2697,121.6824,89.0
+314,Camalig,camalig,Albay,13.1124,123.632,131.9
+315,Camaligan,camaligan,Camarines Sur,13.6255,123.1442,6.3
+316,Camiling,camiling,Tarlac,15.6954,120.4278,131.1
+317,Can-Avid,can avid,Eastern Samar,11.9465,125.2741,239.1
+318,Canaman,canaman,Camarines Sur,13.648,123.1289,41.7
+319,Candaba,candaba,Pampanga,15.0943,120.8593,208.2
+320,Candelaria,candelaria,Zambales,15.6316,120.119,423.8
+321,Candelaria,candelaria,Quezon,13.916,121.4173,137.1
+322,Candijay,candijay,Bohol,9.8249,124.4839,92.7
+323,Candoni,candoni,Negros Occidental,9.7765,122.6261,295.2
+324,Canlaon City,canlaon,Negros Oriental,10.3934,123.2094,147.4
+325,Cantilan,cantilan,Surigao del Sur,9.2871,125.7897,203.1
+326,Caoayan,caoayan,Ilocos Sur,17.5377,120.3927,17.6
+327,Capalonga,capalonga,Camarines Norte,14.2669,122.486,253.2
+328,Capas,capas,Tarlac,15.3496,120.4715,445.9
+329,Capoocan,capoocan,Leyte,11.2677,124.5812,110.6
+330,Capul,capul,Northern Samar,12.4216,124.164,34.0
+331,Caraga,caraga,Davao Oriental,7.3633,126.4522,570.9
+332,Caramoan,caramoan,Camarines Sur,13.7675,123.836,273.6
+333,Caramoran,caramoran,Catanduanes,13.897,124.1905,281.5
+334,Carasi,carasi,Ilocos Norte,18.2288,120.8761,172.9
+335,Cardona,cardona,Rizal,14.3398,121.2388,24.0
+336,Carigara,carigara,Leyte,11.2683,124.6951,88.7
+337,Carles,carles,Iloilo,11.5443,123.1294,103.0
+338,Carmen,carmen,Bohol,9.8456,124.208,209.6
+339,Carmen,carmen,Cebu,10.5982,123.9756,86.2
+340,Carmen,carmen,Davao del Norte,7.3722,125.7043,145.7
+341,Carmen,carmen,Cotabato,7.29,124.748,591.0
+342,Carmen,carmen,Agusan del Norte,8.9538,125.27,128.9
+343,Carmen,carmen,Surigao del Sur,9.1677,125.8728,158.1
+344,Carmona,carmona,Cavite,14.2958,121.0309,24.1
+345,Carranglan,carranglan,Nueva Ecija,16.0212,121.0225,733.4
+346,Carrascal,carrascal,Surigao del Sur,9.3835,125.8575,243.4
+347,Casiguran,casiguran,Aurora,16.2562,122.0124,420.8
+348,Casiguran,casiguran,Sorsogon,12.8464,124.0373,87.8
+349,Castilla,castilla,Sorsogon,12.9552,123.8183,194.8
+350,Castillejos,castillejos,Zambales,14.9158,120.1765,104.3
+351,Cataingan,cataingan,Masbate,11.9984,123.9482,185.2
+352,Catanauan,catanauan,Quezon,13.6568,122.3291,253.6
+353,Catarman,catarman,Northern Samar,12.4287,124.6313,302.9
+354,Catarman,catarman,Camiguin,9.163,124.6818,73.8
+355,Cateel,cateel,Davao Oriental,7.7532,126.3224,452.6
+356,Catigbian,catigbian,Bohol,9.8591,124.0272,108.5
+357,Catmon,catmon,Cebu,10.6713,123.9783,111.0
+358,Catubig,catubig,Northern Samar,12.4047,125.0912,241.6
+359,Cauayan,cauayan,Negros Occidental,9.9086,122.5285,469.6
+360,Cavinti,cavinti,Laguna,14.237,121.5669,116.4
+361,Cavite City,cavite,Cavite,14.4823,120.8976,11.9
+362,Cawayan,cawayan,Masbate,12.0417,123.755,267.9
+363,Cebu City,cebu,Cebu,10.3832,123.8556,290.7
+364,Cervantes,cervantes,Ilocos Sur,16.9919,120.7099,243.4
+365,City of Alaminos,alaminos,Pangasinan,16.1574,119.9673,161.0
+366,City of Antipolo,antipolo,Rizal,14.6807,121.2766,263.3
+367,City of Balanga,balanga,Bataan,14.662,120.4674,89.6
+368,City of Batac,batac,Ilocos Norte,18.0511,120.587,158.0
+369,City of Bayawan,bayawan,Negros Oriental,9.4701,122.8287,699.8
+370,City of Baybay,baybay,Leyte,10.6108,124.8401,378.3
+371,City of Bayugan,bayugan,Agusan del Sur,8.7414,125.7703,475.4
+372,City of Biñan,binan,Laguna,14.2979,121.0735,37.7
+373,City of Bislig,bislig,Surigao del Sur,8.2182,126.2481,413.3
+374,City of Bogo,bogo,Cebu,11.0162,123.9878,95.2
+375,City of Borongan,borongan,Eastern Samar,11.5921,125.3435,632.0
+376,City of Cabadbaran,cabadbaran,Agusan del Norte,9.1528,125.6815,334.0
+377,City of Calamba,calamba,Laguna,14.1857,121.1355,139.7
+378,City of Calapan,calapan,Oriental Mindoro,13.3581,121.18,184.9
+379,City of Candon,candon,Ilocos Sur,17.2077,120.4422,77.5
+380,City of Carcar,carcar,Cebu,10.1224,123.632,98.4
+381,City of Catbalogan,catbalogan,Samar,11.8458,124.8909,169.3
+382,City of Cauayan,cauayan,Isabela,16.9097,121.7922,336.1
+383,City of Dasmariñas,dasmarinas,Cavite,14.3225,120.9665,90.0
+384,City of Digos,digos,Davao del Sur,6.853,125.3034,265.6
+385,City of El Salvador,el salvador,Misamis Oriental,8.5277,124.5114,85.1
+386,City of Escalante,escalante,Negros Occidental,10.8163,123.4885,192.3
+387,City of Gapan,gapan,Nueva Ecija,15.2895,120.9899,171.7
+388,City of General Trias,general trias,Cavite,14.3412,120.8978,87.4
+389,City of Guihulngan,guihulngan,Negros Oriental,10.1708,123.2081,375.4
+390,City of Himamaylan,himamaylan,Negros Occidental,10.0527,122.9243,363.0
+391,City of Isabela,isabela,City of Isabela,6.6478,121.9841,219.2
+392,City of Kabankalan,kabankalan,Negros Occidental,9.9012,122.8442,658.8
+393,City of Kidapawan,kidapawan,Cotabato,7.0385,125.0055,290.4
+394,City of Koronadal,koronadal,South Cotabato,6.4835,124.8666,274.0
+395,City of Lamitan,lamitan,Basilan,6.6256,122.0978,248.3
+396,City of Las Piñas,las pinas,"NCR, Fourth District",14.4356,121.0013,32.8
+397,City of Ligao,ligao,Albay,13.1863,123.4907,246.8
+398,City of Maasin,maasin,Southern Leyte,10.1813,124.8722,204.2
+399,City of Makati,makati,"NCR, Fourth District",14.5514,121.0256,24.7
+400,City of Malabon,malabon,"NCR, Third District",14.6774,120.9535,16.0
+401,City of Malaybalay,malaybalay,Bukidnon,8.1566,125.1399,1003.0
+402,City of Malolos,malolos,Bulacan,14.85,120.827,71.2
+403,City of Mandaluyong,mandaluyong,"NCR, Second District",14.5805,121.0426,11.4
+404,City of Marikina,marikina,"NCR, Second District",14.6534,121.1113,22.9
+405,City of Masbate,masbate,Masbate,12.3079,123.5712,200.8
+406,City of Mati,mati,Davao Oriental,7.0082,126.2221,708.4
+407,City of Meycauayan,meycauayan,Bulacan,14.7381,120.9643,31.6
+408,City of Muntinlupa,muntinlupa,"NCR, Fourth District",14.3908,121.0315,39.5
+409,City of Naga,naga,Cebu,10.2512,123.7171,96.9
+410,City of Navotas,navotas,"NCR, Third District",14.7018,120.9167,10.7
+411,City of Panabo,panabo,Davao del Norte,7.3098,125.6099,251.6
+412,City of Parañaque,paranaque,"NCR, Fourth District",14.4789,121.0226,45.0
+413,City of Pasig,pasig,"NCR, Second District",14.5709,121.0795,31.2
+414,City of Passi,passi,Iloilo,11.1587,122.6441,240.6
+415,City of San Fernando,san fernando,La Union,16.6041,120.3668,99.2
+416,City of San Fernando,san fernando,Pampanga,15.0958,120.6291,70.0
+417,City of San Jose del Monte,san jose del monte,Bulacan,14.8191,121.0629,107.7
+418,City of San Juan,san juan,"NCR, Second District",14.5986,121.0382,5.8
+419,City of San Pedro,san pedro,Laguna,14.3514,121.0424,23.8
+420,City of Santa Rosa,santa rosa,Laguna,14.2604,121.0913,56.2
+421,City of Santiago,santiago,Isabela,16.6865,121.5623,151.7
+422,City of Sipalay,sipalay,Negros Occidental,9.7496,122.4822,327.0
+423,City of Sorsogon,sorsogon,Sorsogon,13.0215,123.9676,281.1
+424,City of Tabaco,tabaco,Albay,13.3083,123.6686,118.5
+425,City of Tabuk,tabuk,Kalinga,17.4193,121.4626,688.9
+426,City of Tacurong,tacurong,Sultan Kudarat,6.6624,124.673,146.4
+427,City of Tagum,tagum,Davao del Norte,7.4021,125.7975,184.1
+428,City of Talisay,talisay,Negros Occidental,10.7191,123.0324,193.5
+429,City of Talisay,talisay,Cebu,10.2569,123.8349,42.1
+430,City of Tanauan,tanauan,Batangas,14.0967,121.0972,111.8
+431,City of Tandag,tandag,Surigao del Sur,9.0594,126.1281,180.9
+432,City of Tanjay,tanjay,Negros Oriental,9.5117,122.9638,228.3
+433,City of Tarlac,tarlac,Tarlac,15.4795,120.594,262.0
+434,City of Tayabas,tayabas,Quezon,14.0162,121.5745,224.8
+435,City of Urdaneta,urdaneta,Pangasinan,15.9716,120.5802,95.1
+436,City of Valencia,valencia,Bukidnon,7.8875,125.17,668.0
+437,City of Valenzuela,valenzuela,"NCR, Third District",14.7004,120.9821,46.4
+438,City of Victorias,victorias,Negros Occidental,10.8798,123.077,105.4
+439,City of Vigan,vigan,Ilocos Sur,17.5607,120.3699,24.3
+440,Clarin,clarin,Bohol,9.9456,124.0403,45.2
+441,Clarin,clarin,Misamis Occidental,8.2173,123.7232,77.7
+442,Claver,claver,Surigao del Norte,9.4847,125.796,286.1
+443,Claveria,claveria,Cagayan,18.5832,121.1166,128.7
+444,Claveria,claveria,Masbate,12.8723,123.2338,170.5
+445,Claveria,claveria,Misamis Oriental,8.6615,124.9435,622.2
+446,Columbio,columbio,Sultan Kudarat,6.6542,124.9971,301.3
+447,Compostela,compostela,Cebu,10.4687,123.9836,47.5
+448,Compostela,compostela,Compostela Valley,7.7077,126.1828,356.1
+449,Concepcion,concepcion,Tarlac,15.3342,120.6757,212.8
+450,Concepcion,concepcion,Iloilo,11.1961,123.0946,85.8
+451,Concepcion,concepcion,Misamis Occidental,8.4099,123.5952,48.1
+452,Concepcion,concepcion,Romblon,12.9268,121.706,20.5
+453,Conner,conner,Apayao,17.7639,121.2071,703.9
+454,Consolacion,consolacion,Cebu,10.3955,123.9428,37.9
+455,Corcuera,corcuera,Romblon,12.7991,122.0509,20.6
+456,Cordon,cordon,Isabela,16.7148,121.4376,224.3
+457,Cordova,cordova,Cebu,10.2622,123.9518,9.2
+458,Corella,corella,Bohol,9.6892,123.935,34.6
+459,Coron,coron,Palawan,12.0658,120.2263,692.3
+460,Cortes,cortes,Bohol,9.7123,123.8927,33.2
+461,Cortes,cortes,Surigao del Sur,9.1813,126.1373,120.4
+462,Cotabato City,cotabato,Cotabato City,7.2201,124.2115,86.0
+463,Cuartero,cuartero,Capiz,11.3023,122.8192,104.9
+464,Cuenca,cuenca,Batangas,13.9131,121.0555,30.3
+465,Culaba,culaba,Biliran,11.6361,124.5066,84.9
+466,Culasi,culasi,Antique,11.4182,122.1094,197.3
+467,Culion,culion,Palawan,11.8504,119.9643,430.2
+468,Currimao,currimao,Ilocos Norte,17.9819,120.5074,33.6
+469,Cuyapo,cuyapo,Nueva Ecija,15.7833,120.7042,178.4
+470,Cuyo,cuyo,Palawan,10.8324,121.0175,42.5
+471,Daanbantayan,daanbantayan,Cebu,11.2091,124.0093,92.1
+472,Daet,daet,Camarines Norte,14.0983,122.9356,50.2
+473,Dagami,dagami,Leyte,11.0653,124.8722,124.5
+474,Dagohoy,dagohoy,Bohol,9.9039,124.2896,92.7
+475,Daguioman,daguioman,Abra,17.4494,120.9563,93.4
+476,Dagupan City,dagupan,Pangasinan,16.0421,120.3396,43.2
+477,Dalaguete,dalaguete,Cebu,9.7958,123.4862,143.2
+478,Damulog,damulog,Bukidnon,7.4764,124.9567,172.2
+479,Danao,danao,Bohol,9.9579,124.2245,108.6
+480,Danao City,danao,Cebu,10.5352,123.9364,168.5
+481,Dangcagan,dangcagan,Bukidnon,7.5927,125.0301,73.3
+482,Danglas,danglas,Abra,17.7413,120.6136,176.0
+483,Dao,dao,Capiz,11.377,122.7106,74.9
+484,Dapa,dapa,Surigao del Norte,9.7754,126.076,83.9
+485,Dapitan City,dapitan,Zamboanga del Norte,8.6016,123.4237,219.8
+486,Daraga,daraga,Albay,13.1592,123.6982,124.0
+487,Daram,daram,Samar,11.5839,124.8128,104.7
+488,Dasol,dasol,Pangasinan,15.9396,119.9132,177.6
+489,Datu Abdullah Sangki,datu abdullah sangki,Maguindanao,6.8189,124.5411,106.0
+490,Datu Anggal Midtimbang,datu anggal midtimbang,Maguindanao,6.9965,124.3326,33.6
+491,Datu Blah T. Sinsuat,datu blah t sinsuat,Maguindanao,6.9473,124.0093,276.0
+492,Datu Hoffer Ampatuan,datu hoffer ampatuan,Maguindanao,6.8534,124.4106,49.1
+493,Datu Odin Sinsuat,datu odin sinsuat,Maguindanao,7.0652,124.2835,387.6
+494,Datu Paglas,datu paglas,Maguindanao,6.732,124.9083,143.8
+495,Datu Piang,datu piang,Maguindanao,7.056,124.4397,55.7
+496,Datu Salibo,datu salibo,Maguindanao,6.9978,124.477,29.4
+497,Datu Saudi-Ampatuan,datu saudi ampatuan,Maguindanao,6.9649,124.444,40.5
+498,Datu Unsay,datu unsay,Maguindanao,6.9039,124.4299,59.1
+499,Dauin,dauin,Negros Oriental,9.2002,123.2301,81.1
+500,Dauis,dauis,Bohol,9.6125,123.8352,44.0
+501,Davao City,davao,Davao del Sur,7.2171,125.3991,2341.4
+502,Del Carmen,del carmen,Surigao del Norte,9.8421,126.0124,147.4
+503,Del Gallego,del gallego,Camarines Sur,13.9302,122.6462,213.8
+504,Delfin Albano,delfin albano,Isabela,17.2537,121.7474,177.7
+505,Diadi,diadi,Nueva Vizcaya,16.6619,121.348,210.4
+506,Diffun,diffun,Quirino,16.5709,121.4518,287.7
+507,Dilasag,dilasag,Aurora,16.4178,122.0945,495.3
+508,Dimasalang,dimasalang,Masbate,12.1673,123.8568,81.5
+509,Dimataling,dimataling,Zamboanga del Sur,7.5109,123.3493,110.1
+510,Dimiao,dimiao,Bohol,9.6389,124.1507,54.4
+511,Dinagat,dinagat,Dinagat Islands,9.9762,125.6222,28.3
+512,Dinalungan,dinalungan,Aurora,16.1983,121.894,326.1
+513,Dinalupihan,dinalupihan,Bataan,14.8858,120.4457,75.2
+514,Dinapigue,dinapigue,Isabela,16.5983,122.2236,951.6
+515,Dinas,dinas,Zamboanga del Sur,7.6219,123.3292,165.9
+516,Dingalan,dingalan,Aurora,15.2102,121.3599,354.4
+517,Dingle,dingle,Iloilo,11.011,122.6671,98.4
+518,Dingras,dingras,Ilocos Norte,18.1063,120.6927,107.9
+519,Dipaculao,dipaculao,Aurora,15.9047,121.5126,401.0
+520,Diplahan,diplahan,Zamboanga Sibugay,7.8373,122.9384,124.7
+521,Dipolog City,dipolog,Zamboanga del Norte,8.5806,123.3644,118.4
+522,Ditsaan-Ramain,ditsaan ramain,Lanao del Sur,8.0089,124.3506,18.6
+523,Divilacan,divilacan,Isabela,17.2323,122.3248,528.6
+524,Dolores,dolores,Quezon,14.0066,121.4053,66.0
+525,Dolores,dolores,Eastern Samar,12.0743,125.2948,308.9
+526,Dolores,dolores,Abra,17.6484,120.7089,44.6
+527,Don Carlos,don carlos,Bukidnon,7.6891,124.8835,216.5
+528,Don Marcelino,don marcelino,Davao Occidental,6.1616,125.6497,364.8
+529,Don Victoriano Chiongbian,don victoriano chiongbian,Misamis Occidental,8.2389,123.611,281.5
+530,Doña Remedios Trinidad,dona remedios trinidad,Bulacan,15.0479,121.2043,990.3
+531,Donsol,donsol,Sorsogon,12.9758,123.5873,153.1
+532,Dueñas,duenas,Iloilo,11.0546,122.5823,92.2
+533,Duero,duero,Bohol,9.7304,124.3909,64.8
+534,Dulag,dulag,Leyte,10.9538,125.0027,78.1
+535,Dumaguete City,dumaguete,Negros Oriental,9.3032,123.2844,34.1
+536,Dumalag,dumalag,Capiz,11.3096,122.6161,92.1
+537,Dumalinao,dumalinao,Zamboanga del Sur,7.8024,123.3595,127.2
+538,Dumalneg,dumalneg,Ilocos Norte,18.4549,120.8531,66.7
+539,Dumangas,dumangas,Iloilo,10.8291,122.7111,119.1
+540,Dumanjug,dumanjug,Cebu,10.0395,123.477,85.8
+541,Dumaran,dumaran,Palawan,10.5574,119.5964,525.7
+542,Dumarao,dumarao,Capiz,11.258,122.6929,222.2
+543,Dumingag,dumingag,Zamboanga del Sur,8.1677,123.2829,303.5
+544,Dupax del Norte,dupax del norte,Nueva Vizcaya,16.2255,121.2468,297.6
+545,Dupax del Sur,dupax del sur,Nueva Vizcaya,16.1472,121.1713,412.2
+546,Echague,echague,Isabela,16.6658,121.6917,443.1
+547,El Nido,el nido,Palawan,11.2622,119.4895,561.6
+548,Enrile,enrile,Cagayan,17.5438,121.7245,152.2
+549,Enrique B. Magalona,enrique b magalona,Negros Occidental,10.8689,123.0004,139.2
+550,Enrique Villanueva,enrique villanueva,Siquijor,9.2505,123.6389,26.5
+551,Ermita,ermita,"NCR, City of Manila, First District",14.5796,120.9809,2.5
+552,Esperanza,esperanza,Masbate,11.8294,124.0048,70.4
+553,Esperanza,esperanza,Sultan Kudarat,6.726,124.5542,222.2
+554,Esperanza,esperanza,Agusan del Sur,8.6188,125.3791,1330.5
+555,Estancia,estancia,Iloilo,11.4563,123.1333,28.7
+556,Famy,famy,Laguna,14.4955,121.4793,33.5
+557,Ferrol,ferrol,Romblon,12.3248,121.9568,34.9
+558,Flora,flora,Apayao,18.1592,121.4193,243.6
+559,Floridablanca,floridablanca,Pampanga,14.9811,120.4891,135.2
+560,Gabaldon,gabaldon,Nueva Ecija,15.4861,121.2955,367.4
+561,Gainza,gainza,Camarines Sur,13.5905,123.1349,16.0
+562,Galimuyod,galimuyod,Ilocos Sur,17.1872,120.5301,34.3
+563,Gamay,gamay,Northern Samar,12.3778,125.2386,84.9
+564,Gamu,gamu,Isabela,17.0678,121.805,96.7
+565,Ganassi,ganassi,Lanao del Sur,7.8147,124.0966,21.4
+566,Gandara,gandara,Samar,12.0947,124.814,305.4
+567,Garchitorena,garchitorena,Camarines Sur,13.8324,123.6376,245.2
+568,Garcia Hernandez,garcia hernandez,Bohol,9.6465,124.2923,96.6
+569,Gasan,gasan,Marinduque,13.3141,121.892,99.2
+570,Gattaran,gattaran,Cagayan,18.0503,121.6952,637.6
+571,Gen. Mariano Alvarez,gen mariano alvarez,Cavite,14.3156,121.0175,8.8
+572,Gen. S.K. Pendatun,gen s k pendatun,Maguindanao,6.8399,124.7487,140.1
+573,General Emilio Aguinaldo,general emilio aguinaldo,Cavite,14.1713,120.8032,40.6
+574,General Luna,general luna,Quezon,13.6863,122.2096,100.1
+575,General Luna,general luna,Surigao del Norte,9.7965,126.1264,46.5
+576,General Macarthur,general macarthur,Eastern Samar,11.2706,125.4968,183.4
+577,General Mamerto Natividad,general mamerto natividad,Nueva Ecija,15.5868,121.0454,108.5
+578,General Nakar,general nakar,Quezon,14.8126,121.4693,1320.6
+579,General Santos City,general santos,South Cotabato,6.0927,125.0886,521.6
+580,General Tinio,general tinio,Nueva Ecija,15.327,121.2495,562.0
+581,Gerona,gerona,Tarlac,15.5937,120.5894,122.6
+582,Getafe,getafe,Bohol,10.1119,124.1877,93.7
+583,Gigaquit,gigaquit,Surigao del Norte,9.4994,125.6822,141.5
+584,Gigmoto,gigmoto,Catanduanes,13.7813,124.3548,105.9
+585,Ginatilan,ginatilan,Cebu,9.5812,123.3457,50.6
+586,Gingoog City,gingoog,Misamis Oriental,8.7543,125.1295,577.5
+587,Giporlos,giporlos,Eastern Samar,11.155,125.4529,93.1
+588,Gitagum,gitagum,Misamis Oriental,8.5683,124.3923,39.5
+589,Glan,glan,Sarangani,5.7688,125.3447,709.3
+590,Gloria,gloria,Oriental Mindoro,12.9254,121.4435,255.2
+591,Goa,goa,Camarines Sur,13.7004,123.4412,185.3
+592,Godod,godod,Zamboanga del Norte,7.9951,122.8557,237.5
+593,Gonzaga,gonzaga,Cagayan,18.266,122.1188,526.8
+594,Governor Generoso,governor generoso,Davao Oriental,6.5337,126.1328,297.3
+595,Gregorio del Pilar,gregorio del pilar,Ilocos Sur,17.1445,120.6128,54.1
+596,Guagua,guagua,Pampanga,14.977,120.6206,44.4
+597,Gubat,gubat,Sorsogon,12.9399,124.0999,103.6
+598,Guiguinto,guiguinto,Bulacan,14.8427,120.8795,22.1
+599,Guimba,guimba,Nueva Ecija,15.6616,120.7743,215.1
+600,Guimbal,guimbal,Iloilo,10.6814,122.3119,43.2
+601,Guinayangan,guinayangan,Quezon,13.8449,122.4385,225.6
+602,Guindulman,guindulman,Bohol,9.7703,124.4488,97.6
+603,Guindulungan,guindulungan,Maguindanao,6.9383,124.3652,113.0
+604,Guinobatan,guinobatan,Albay,13.1614,123.569,175.4
+605,Guinsiliban,guinsiliban,Camiguin,9.1144,124.7757,29.9
+606,Guipos,guipos,Zamboanga del Sur,7.7467,123.3101,96.8
+607,Guiuan,guiuan,Eastern Samar,10.7823,125.6878,176.0
+608,Gumaca,gumaca,Quezon,13.8586,122.1642,184.8
+609,Gutalac,gutalac,Zamboanga del Norte,7.9293,122.3611,398.4
+610,Hadji Mohammad Ajul,hadji mohammad ajul,Basilan,6.6194,122.295,63.3
+611,Hadji Muhtamad,hadji muhtamad,Basilan,6.6463,121.6148,52.5
+612,Hadji Panglima Tahil,hadji panglima tahil,Sulu,6.3266,120.8621,29.4
+613,Hagonoy,hagonoy,Bulacan,14.8114,120.7301,83.3
+614,Hagonoy,hagonoy,Davao del Sur,6.6901,125.3276,121.4
+615,Hamtic,hamtic,Antique,10.6732,122.02,135.6
+616,Hermosa,hermosa,Bataan,14.8022,120.402,148.9
+617,Hernani,hernani,Eastern Samar,11.3167,125.5829,49.2
+618,Hilongos,hilongos,Leyte,10.4095,124.8253,193.3
+619,Hinabangan,hinabangan,Samar,11.7152,125.1995,400.2
+620,Hinatuan,hinatuan,Surigao del Sur,8.4049,126.3039,323.4
+621,Hindang,hindang,Leyte,10.4533,124.7524,46.2
+622,Hingyon,hingyon,Ifugao,16.8619,121.1055,57.0
+623,Hinigaran,hinigaran,Negros Occidental,10.2676,122.9004,152.7
+624,Hinoba-An,hinoba an,Negros Occidental,9.5849,122.5903,402.1
+625,Hinunangan,hinunangan,Southern Leyte,10.3644,125.1754,168.4
+626,Hinundayan,hinundayan,Southern Leyte,10.3382,125.2369,41.7
+627,Hungduan,hungduan,Ifugao,16.8489,120.976,241.4
+628,Iba,iba,Zambales,15.362,120.0008,141.1
+629,Ibaan,ibaan,Batangas,13.8255,121.1357,70.2
+630,Ibajay,ibajay,Aklan,11.7826,122.1752,148.4
+631,Igbaras,igbaras,Iloilo,10.7488,122.2499,131.9
+632,Iguig,iguig,Cagayan,17.7584,121.7574,77.8
+633,Ilagan City,ilagan,Isabela,17.1353,121.9916,961.6
+634,Iligan City,iligan,Lanao del Norte,8.2318,124.4244,532.2
+635,Ilog,ilog,Negros Occidental,9.9893,122.7416,294.4
+636,Iloilo City,iloilo,Iloilo,10.7238,122.5601,72.8
+637,Imelda,imelda,Zamboanga Sibugay,7.6608,122.9336,84.8
+638,Impasug-Ong,impasug ong,Bukidnon,8.4081,125.1716,954.4
+639,Imus City,imus,Cavite,14.393,120.9357,50.3
+640,Inabanga,inabanga,Bohol,10.0006,124.0975,108.1
+641,Indanan,indanan,Sulu,5.9923,120.9521,102.9
+642,Indang,indang,Cavite,14.2005,120.8632,88.9
+643,Infanta,infanta,Pangasinan,15.8486,119.9634,192.4
+644,Infanta,infanta,Quezon,14.7184,121.644,172.1
+645,Initao,initao,Misamis Oriental,8.4878,124.3367,91.0
+646,Inopacan,inopacan,Leyte,10.5106,124.7966,122.0
+647,Intramuros,intramuros,"NCR, City of Manila, First District",14.5903,120.9751,1.2
+648,Ipil,ipil,Zamboanga Sibugay,7.7916,122.5908,158.4
+649,Iriga City,iriga,Camarines Sur,13.3955,123.4335,138.8
+650,Irosin,irosin,Sorsogon,12.7139,124.0286,134.3
+651,Isabel,isabel,Leyte,10.9371,124.4585,64.5
+652,Isabela,isabela,Negros Occidental,10.2021,123.0176,191.5
+653,Island Garden City of Samal,samal,Davao del Norte,7.1132,125.739,280.0
+654,Isulan,isulan,Sultan Kudarat,6.6013,124.3613,524.7
+655,Itbayat,itbayat,Batanes,20.7337,121.8273,89.2
+656,Itogon,itogon,Benguet,16.3097,120.7242,437.5
+657,Ivana,ivana,Batanes,20.3817,121.9322,14.6
+658,Ivisan,ivisan,Capiz,11.5135,122.6992,57.8
+659,Jabonga,jabonga,Agusan del Norte,9.3355,125.5842,272.3
+660,Jaen,jaen,Nueva Ecija,15.3807,120.884,98.0
+661,Jagna,jagna,Bohol,9.6989,124.3372,96.8
+662,Jala-Jala,jala jala,Rizal,14.3518,121.3432,43.8
+663,Jamindan,jamindan,Capiz,11.4125,122.4517,471.9
+664,Janiuay,janiuay,Iloilo,11.0149,122.378,182.8
+665,Jaro,jaro,Leyte,11.1565,124.7696,187.0
+666,Jasaan,jasaan,Misamis Oriental,8.672,124.772,64.9
+667,Javier,javier,Leyte,10.7626,124.9149,177.3
+668,Jiabong,jiabong,Samar,11.8909,124.9945,121.5
+669,Jimalalud,jimalalud,Negros Oriental,9.9987,123.1498,155.0
+670,Jimenez,jimenez,Misamis Occidental,8.3276,123.7564,83.8
+671,Jipapad,jipapad,Eastern Samar,12.2925,125.2253,116.4
+672,Jolo,jolo,Sulu,6.0526,121.0035,2.9
+673,Jomalig,jomalig,Quezon,14.7063,122.3952,51.3
+674,Jones,jones,Isabela,16.5457,121.898,465.2
+675,Jordan,jordan,Guimaras,10.6131,122.5849,103.7
+676,Jose Abad Santos,jose abad santos,Davao Occidental,5.9624,125.5817,687.8
+677,Jose Dalman,jose dalman,Zamboanga del Norte,8.4035,123.0386,134.6
+678,Jose Panganiban,jose panganiban,Camarines Norte,14.2432,122.6502,176.1
+679,Josefina,josefina,Zamboanga del Sur,8.1891,123.5367,52.2
+680,Jovellar,jovellar,Albay,13.0524,123.6003,80.6
+681,Juban,juban,Sorsogon,12.8173,123.973,122.6
+682,Julita,julita,Leyte,10.9753,124.9597,35.8
+683,Kabacan,kabacan,Cotabato,7.1987,124.8643,255.5
+684,Kabasalan,kabasalan,Zamboanga Sibugay,7.8764,122.8268,320.9
+685,Kabayan,kabayan,Benguet,16.6175,120.8461,190.3
+686,Kabugao,kabugao,Apayao,17.9798,121.1618,988.1
+687,Kabuntalan,kabuntalan,Maguindanao,7.1225,124.3611,87.8
+688,Kadingilan,kadingilan,Bukidnon,7.5037,124.8622,167.0
+689,Kalamansig,kalamansig,Sultan Kudarat,6.5104,124.1587,475.5
+690,Kalawit,kalawit,Zamboanga del Norte,7.9367,122.52,248.5
+691,Kalayaan,kalayaan,Laguna,14.3312,121.5518,53.4
+692,Kalayaan,kalayaan,,,,0.0
+693,Kalibo,kalibo,Aklan,11.6951,122.3733,39.8
+694,Kalilangan,kalilangan,Bukidnon,7.7852,124.7412,218.0
+695,Kalingalan Caluang,kalingalan caluang,Sulu,5.9123,121.2827,65.2
+696,Kananga,kananga,Leyte,11.1753,124.6051,232.7
+697,Kapai,kapai,Lanao del Sur,8.0624,124.3656,81.9
+698,Kapalong,kapalong,Davao del Norte,7.902,125.565,776.0
+699,Kapangan,kapangan,Benguet,16.6035,120.5866,180.9
+700,Kapatagan,kapatagan,Lanao del Norte,7.8706,123.7739,133.9
+701,Kapatagan,kapatagan,Lanao del Sur,7.4736,124.1698,87.6
+702,Kasibu,kasibu,Nueva Vizcaya,16.3156,121.359,616.2
+703,Katipunan,katipunan,Zamboanga del Norte,8.3771,123.2787,232.9
+704,Kauswagan,kauswagan,Lanao del Norte,8.1602,124.0823,70.2
+705,Kawayan,kawayan,Biliran,11.6756,124.45,70.4
+706,Kawit,kawit,Cavite,14.4309,120.9011,15.7
+707,Kayapa,kayapa,Nueva Vizcaya,16.4507,120.951,517.3
+708,Kiamba,kiamba,Sarangani,5.9931,124.7419,429.3
+709,Kiangan,kiangan,Ifugao,16.7779,121.0836,118.8
+710,Kibawe,kibawe,Bukidnon,7.4939,125.0465,174.4
+711,Kiblawan,kiblawan,Davao del Sur,6.5434,125.1951,315.4
+712,Kibungan,kibungan,Benguet,16.6986,120.6802,166.9
+713,Kinoguitan,kinoguitan,Misamis Oriental,8.9753,124.8117,44.4
+714,Kitaotao,kitaotao,Bukidnon,7.5456,125.2167,386.9
+715,Kitcharao,kitcharao,Agusan del Norte,9.416,125.5955,142.8
+716,Kolambugan,kolambugan,Lanao del Norte,8.0937,123.911,66.6
+717,Kumalarang,kumalarang,Zamboanga del Sur,7.7794,123.1466,134.5
+718,La Carlota City,la carlota,Negros Occidental,10.4111,122.9582,127.1
+719,La Castellana,la castellana,Negros Occidental,10.3553,123.1198,216.0
+720,La Libertad,la libertad,Negros Oriental,10.0876,123.1194,151.4
+721,La Libertad,la libertad,Zamboanga del Norte,8.4405,123.5338,55.2
+722,La Paz,la paz,Tarlac,15.4254,120.7149,115.5
+723,La Paz,la paz,Leyte,10.887,124.919,94.8
+724,La Paz,la paz,Abra,17.6512,120.6235,52.6
+725,La Paz,la paz,Agusan del Sur,8.2603,125.6553,971.3
+726,La Trinidad,la trinidad,Benguet,16.4657,120.5887,70.6
+727,Laak,laak,Compostela Valley,7.8518,125.8186,707.9
+728,Labangan,labangan,Zamboanga del Sur,7.8677,123.507,159.5
+729,Labason,labason,Zamboanga del Norte,8.0236,122.5015,159.3
+730,Labo,labo,Camarines Norte,14.1169,122.7615,628.1
+731,Labrador,labrador,Pangasinan,16.0049,120.114,103.2
+732,Lacub,lacub,Abra,17.6938,120.9094,248.2
+733,Lagangilang,lagangilang,Abra,17.667,120.8056,90.8
+734,Lagawe,lagawe,Ifugao,16.8088,121.1872,228.9
+735,Lagayan,lagayan,Abra,17.7864,120.7219,133.1
+736,Lagonglong,lagonglong,Misamis Oriental,8.8051,124.8103,47.4
+737,Lagonoy,lagonoy,Camarines Sur,13.8586,123.4818,383.8
+738,Laguindingan,laguindingan,Misamis Oriental,8.5892,124.4377,36.8
+739,Lake Sebu,lake sebu,South Cotabato,6.2723,124.5223,850.3
+740,Lakewood,lakewood,Zamboanga del Sur,7.8801,123.1507,202.8
+741,Lal-Lo,lal lo,Cagayan,18.1738,121.706,640.9
+742,Lala,lala,Lanao del Norte,7.9571,123.7424,123.1
+743,Lambayong,lambayong,Sultan Kudarat,6.7939,124.637,188.4
+744,Lambunao,lambunao,Iloilo,11.1289,122.339,406.0
+745,Lamut,lamut,Ifugao,16.6951,121.1939,150.6
+746,Langiden,langiden,Abra,17.6118,120.533,89.6
+747,Languyan,languyan,Tawi-Tawi,5.2047,119.9905,229.7
+748,Lantapan,lantapan,Bukidnon,8.0711,124.938,355.9
+749,Lantawan,lantawan,Basilan,6.6314,121.8425,149.6
+750,Lanuza,lanuza,Surigao del Sur,9.1415,125.9803,317.0
+751,Laoac,laoac,Pangasinan,16.0478,120.538,41.6
+752,Laoag City,laoag,Ilocos Norte,18.2089,120.5702,110.3
+753,Laoang,laoang,Northern Samar,12.5043,125.0001,204.9
+754,Lapinig,lapinig,Northern Samar,12.3251,125.2735,47.9
+755,Lapu-Lapu City,lapu lapu,Cebu,10.3008,123.9792,67.4
+756,Lapuyan,lapuyan,Zamboanga del Sur,7.6997,123.1886,156.4
+757,Larena,larena,Siquijor,9.2319,123.6035,41.1
+758,Las Navas,las navas,Northern Samar,12.3039,125.0105,282.6
+759,Las Nieves,las nieves,Agusan del Norte,8.7278,125.6399,192.8
+760,Lasam,lasam,Cagayan,18.0629,121.5115,206.9
+761,Laua-An,laua an,Antique,11.1206,122.0827,159.9
+762,Laur,laur,Nueva Ecija,15.5635,121.1853,155.6
+763,Laurel,laurel,Batangas,14.0459,120.9086,73.9
+764,Lavezares,lavezares,Northern Samar,12.5087,124.3745,103.2
+765,Lawaan,lawaan,Eastern Samar,11.1856,125.2885,144.9
+766,Lazi,lazi,Siquijor,9.1407,123.6078,70.6
+767,Lebak,lebak,Sultan Kudarat,6.6685,124.1291,464.7
+768,Leganes,leganes,Iloilo,10.7921,122.5896,31.4
+769,Legazpi City,legazpi,Albay,13.026,123.7625,158.0
+770,Lemery,lemery,Batangas,13.9289,120.8818,72.1
+771,Lemery,lemery,Iloilo,11.2316,122.9192,149.2
+772,Leon,leon,Iloilo,10.799,122.3672,139.1
+773,Leyte,leyte,Leyte,11.3586,124.5065,180.2
+774,Lezo,lezo,Aklan,11.6767,122.3217,19.8
+775,Lian,lian,Batangas,14.0121,120.6552,83.6
+776,Lianga,lianga,Surigao del Sur,8.7064,126.0692,313.4
+777,Libacao,libacao,Aklan,11.4302,122.3012,177.5
+778,Libagon,libagon,Southern Leyte,10.3537,125.061,105.3
+779,Libertad,libertad,Antique,11.7898,121.9701,94.7
+780,Libertad,libertad,Misamis Oriental,8.5396,124.3574,35.9
+781,Libjo,libjo,Dinagat Islands,10.164,125.5635,186.1
+782,Libmanan,libmanan,Camarines Sur,13.6644,122.9912,367.8
+783,Libon,libon,Albay,13.2445,123.365,223.4
+784,Libona,libona,Bukidnon,8.3588,124.7458,269.8
+785,Libungan,libungan,Cotabato,7.291,124.5379,167.9
+786,Licab,licab,Nueva Ecija,15.5318,120.768,64.4
+787,Licuan-Baay,licuan baay,Abra,17.5718,120.8609,274.9
+788,Lidlidda,lidlidda,Ilocos Sur,17.2633,120.5313,33.9
+789,Lila,lila,Bohol,9.6086,124.1241,17.7
+790,Liliw,liliw,Laguna,14.143,121.4348,42.9
+791,Liloan,liloan,Cebu,10.4169,123.976,53.1
+792,Liloan,liloan,Southern Leyte,10.1045,125.1949,86.7
+793,Liloy,liloy,Zamboanga del Norte,8.077,122.6784,122.7
+794,Limasawa,limasawa,Southern Leyte,9.9323,125.0745,6.8
+795,Limay,limay,Bataan,14.5359,120.5705,60.6
+796,Linamon,linamon,Lanao del Norte,8.1686,124.1534,18.6
+797,Linapacan,linapacan,Palawan,11.4404,119.8345,159.8
+798,Lingayen,lingayen,Pangasinan,16.015,120.2309,71.5
+799,Lingig,lingig,Surigao del Sur,8.1186,126.3882,297.5
+800,Lipa City,lipa,Batangas,13.9434,121.1758,191.5
+801,Llanera,llanera,Nueva Ecija,15.6995,121.0198,100.1
+802,Llorente,llorente,Eastern Samar,11.3753,125.5197,285.4
+803,Loay,loay,Bohol,9.6176,123.9955,26.0
+804,Lobo,lobo,Batangas,13.6482,121.2766,192.4
+805,Loboc,loboc,Bohol,9.6421,124.0417,57.9
+806,Looc,looc,Occidental Mindoro,13.7564,120.2299,129.9
+807,Looc,looc,Romblon,12.2897,121.9953,81.7
+808,Loon,loon,Bohol,9.8286,123.8455,98.2
+809,Lope de Vega,lope de vega,Northern Samar,12.298,124.6424,243.6
+810,Lopez,lopez,Quezon,13.8215,122.3049,376.8
+811,Lopez Jaena,lopez jaena,Misamis Occidental,8.5404,123.7392,112.4
+812,Loreto,loreto,Agusan del Sur,8.0845,125.7616,1098.6
+813,Loreto,loreto,Dinagat Islands,10.3433,125.6261,172.5
+814,Los Baños,los banos,Laguna,14.1487,121.2195,55.5
+815,Luba,luba,Abra,17.3199,120.6795,136.8
+816,Lubang,lubang,Occidental Mindoro,13.8155,120.1288,125.0
+817,Lubao,lubao,Pampanga,14.8956,120.5546,164.7
+818,Lubuagan,lubuagan,Kalinga,17.3491,121.1835,62.2
+819,Lucban,lucban,Quezon,14.112,121.5639,138.2
+820,Lucena City,lucena,Quezon,13.9348,121.6054,83.8
+821,Lugait,lugait,Misamis Oriental,8.3381,124.3053,38.7
+822,Lugus,lugus,Sulu,5.6869,120.8444,36.6
+823,Luisiana,luisiana,Laguna,14.1899,121.5082,74.7
+824,Lumba-Bayabao,lumba bayabao,Lanao del Sur,7.7867,124.4876,256.6
+825,Lumbaca-Unayan,lumbaca unayan,Lanao del Sur,7.725,124.2122,21.0
+826,Lumban,lumban,Laguna,14.2958,121.4744,82.4
+827,Lumbatan,lumbatan,Lanao del Sur,7.7592,124.2313,27.8
+828,Lumbayanague,lumbayanague,Lanao del Sur,7.7721,124.2794,17.1
+829,Luna,luna,La Union,16.8269,120.3572,40.4
+830,Luna,luna,Isabela,16.9587,121.723,45.6
+831,Luna,luna,Apayao,18.3133,121.2918,321.4
+832,Lupao,lupao,Nueva Ecija,15.8574,120.916,116.6
+833,Lupi,lupi,Camarines Sur,13.846,122.9034,198.2
+834,Lupon,lupon,Davao Oriental,7.1272,126.1616,539.4
+835,Lutayan,lutayan,Sultan Kudarat,6.6167,124.9128,166.8
+836,Luuk,luuk,Sulu,5.9789,121.3073,85.1
+837,M'Lang,m lang,Cotabato,6.946,124.9034,360.1
+838,Ma-Ayon,ma ayon,Capiz,11.3385,122.8891,189.0
+839,Maasim,maasim,Sarangani,5.936,124.9546,446.4
+840,Maasin,maasin,Iloilo,10.9215,122.4094,150.7
+841,Mabalacat City,mabalacat,Pampanga,15.2364,120.5923,97.4
+842,Mabinay,mabinay,Negros Oriental,9.6787,122.9294,344.9
+843,Mabini,mabini,Pangasinan,15.9966,119.9856,256.3
+844,Mabini,mabini,Batangas,13.7175,120.9021,39.7
+845,Mabini,mabini,Bohol,9.8948,124.5223,96.5
+846,Mabini,mabini,Compostela Valley,7.2944,125.8953,214.6
+847,Mabitac,mabitac,Laguna,14.4358,121.3937,47.8
+848,Mabuhay,mabuhay,Zamboanga Sibugay,7.4051,122.912,79.7
+849,Macabebe,macabebe,Pampanga,14.8149,120.6398,89.9
+850,Macalelon,macalelon,Quezon,13.7655,122.1823,104.0
+851,Macarthur,macarthur,Leyte,10.821,124.9816,71.2
+852,Maco,maco,Compostela Valley,7.4042,125.9048,316.8
+853,Maconacon,maconacon,Isabela,17.3936,122.1611,464.2
+854,Macrohon,macrohon,Southern Leyte,10.1126,124.9324,66.4
+855,Madalag,madalag,Aklan,11.4847,122.2063,291.1
+856,Madalum,madalum,Lanao del Sur,7.9305,124.0684,80.5
+857,Madamba,madamba,Lanao del Sur,7.88,124.0237,99.8
+858,Maddela,maddela,Quirino,16.3202,121.7932,769.2
+859,Madrid,madrid,Surigao del Sur,9.2414,125.8748,143.2
+860,Madridejos,madridejos,Cebu,11.2646,123.735,24.1
+861,Magalang,magalang,Pampanga,15.2357,120.6655,97.0
+862,Magallanes,magallanes,Cavite,14.1672,120.7476,66.0
+863,Magallanes,magallanes,Sorsogon,12.8027,123.8884,111.2
+864,Magallanes,magallanes,Agusan del Norte,9.0192,125.5468,36.9
+865,Magarao,magarao,Camarines Sur,13.681,123.1313,37.6
+866,Magdalena,magdalena,Laguna,14.2073,121.4344,32.5
+867,Magdiwang,magdiwang,Romblon,12.4709,122.5645,79.2
+868,Magpet,magpet,Cotabato,7.1204,125.1882,384.5
+869,Magsaysay,magsaysay,Lanao del Norte,8.0375,123.8864,89.6
+870,Magsaysay,magsaysay,Misamis Oriental,9.0049,125.2032,112.1
+871,Magsaysay,magsaysay,Davao del Sur,6.7586,125.1262,234.7
+872,Magsaysay,magsaysay,Occidental Mindoro,12.2922,121.1973,260.9
+873,Magsaysay,magsaysay,Palawan,10.8589,121.0555,47.2
+874,Magsingal,magsingal,Ilocos Sur,17.6862,120.4534,82.3
+875,Maguing,maguing,Lanao del Sur,7.9097,124.4967,286.7
+876,Mahaplag,mahaplag,Leyte,10.5552,124.9735,188.9
+877,Mahatao,mahatao,Batanes,20.4066,121.9514,11.6
+878,Mahayag,mahayag,Zamboanga del Sur,8.15,123.4295,185.3
+879,Mahinog,mahinog,Camiguin,9.1718,124.7672,30.4
+880,Maigo,maigo,Lanao del Norte,8.1067,123.975,90.8
+881,Maimbung,maimbung,Sulu,5.9512,121.008,44.8
+882,Mainit,mainit,Surigao del Norte,9.5768,125.495,107.6
+883,Maitum,maitum,Sarangani,6.1102,124.4918,286.4
+884,Majayjay,majayjay,Laguna,14.1332,121.4877,60.1
+885,Makato,makato,Aklan,11.7055,122.2716,60.2
+886,Makilala,makilala,Cotabato,6.9276,125.1125,344.3
+887,Malabang,malabang,Lanao del Sur,7.6147,124.0747,86.6
+888,Malabuyoc,malabuyoc,Cebu,9.6573,123.3637,82.0
+889,Malalag,malalag,Davao del Sur,6.5589,125.3911,135.4
+890,Malangas,malangas,Zamboanga Sibugay,7.5839,123.0007,120.2
+891,Malapatan,malapatan,Sarangani,5.9972,125.3768,567.9
+892,Malasiqui,malasiqui,Pangasinan,15.9056,120.4561,138.2
+893,Malate,malate,"NCR, City of Manila, First District",14.5681,120.9901,2.8
+894,Malay,malay,Aklan,11.8857,121.9483,72.5
+895,Malibcong,malibcong,Abra,17.5806,121.0103,259.0
+896,Malilipot,malilipot,Albay,13.3038,123.7289,43.4
+897,Malimono,malimono,Surigao del Norte,9.626,125.4236,98.6
+898,Malinao,malinao,Albay,13.3792,123.6468,109.4
+899,Malinao,malinao,Aklan,11.6189,122.2586,209.6
+900,Malita,malita,Davao Occidental,6.3557,125.5381,605.9
+901,Malitbog,malitbog,Southern Leyte,10.1548,124.9727,85.1
+902,Malitbog,malitbog,Bukidnon,8.521,124.9258,381.4
+903,Mallig,mallig,Isabela,17.211,121.6255,116.0
+904,Malungon,malungon,Sarangani,6.3669,125.328,767.5
+905,Maluso,maluso,Basilan,6.5238,121.9082,86.1
+906,Malvar,malvar,Batangas,14.0345,121.154,34.3
+907,Mamasapano,mamasapano,Maguindanao,6.9139,124.5259,36.1
+908,Mambajao,mambajao,Camiguin,9.2222,124.7139,72.9
+909,Mamburao,mamburao,Occidental Mindoro,13.2363,120.7007,320.5
+910,Mambusao,mambusao,Capiz,11.4292,122.5865,103.0
+911,Manabo,manabo,Abra,17.4159,120.7098,77.3
+912,Manaoag,manaoag,Pangasinan,16.0471,120.4884,51.9
+913,Manapla,manapla,Negros Occidental,10.9229,123.1348,100.2
+914,Manay,manay,Davao Oriental,7.2084,126.4631,415.7
+915,Mandaon,mandaon,Masbate,12.2786,123.2867,321.4
+916,Mandaue City,mandaue,Cebu,10.3443,123.9407,31.0
+917,Mangaldan,mangaldan,Pangasinan,16.0675,120.397,48.4
+918,Mangatarem,mangatarem,Pangasinan,15.7316,120.2729,308.2
+919,Mangudadatu,mangudadatu,Maguindanao,6.6674,124.8671,92.4
+920,Manito,manito,Albay,13.0795,123.8817,94.0
+921,Manjuyod,manjuyod,Negros Oriental,9.6799,123.0941,127.6
+922,Mankayan,mankayan,Benguet,16.853,120.7916,145.8
+923,Manolo Fortich,manolo fortich,Bukidnon,8.3929,124.8587,436.7
+924,Mansalay,mansalay,Oriental Mindoro,12.5584,121.3185,453.9
+925,Manticao,manticao,Misamis Oriental,8.3527,124.3807,105.7
+926,Manukan,manukan,Zamboanga del Norte,8.4782,123.0996,146.7
+927,Mapanas,mapanas,Northern Samar,12.4293,125.1856,131.7
+928,Mapandan,mapandan,Pangasinan,16.0226,120.4565,20.5
+929,Mapun,mapun,Tawi-Tawi,7.0085,118.4546,70.6
+930,Marabut,marabut,Samar,11.2482,125.2103,137.3
+931,Maragondon,maragondon,Cavite,14.2365,120.728,141.6
+932,Maragusan,maragusan,Compostela Valley,7.3399,126.1502,426.4
+933,Maramag,maramag,Bukidnon,7.8083,124.9509,320.2
+934,Marantao,marantao,Lanao del Sur,7.9527,124.2151,34.6
+935,Marawi City,marawi,Lanao del Sur,8.0254,124.3092,55.7
+936,Marcos,marcos,Ilocos Norte,17.9999,120.7227,79.5
+937,Margosatubig,margosatubig,Zamboanga del Sur,7.5793,123.2213,84.2
+938,Maria,maria,Siquijor,9.1933,123.6362,56.9
+939,Maria Aurora,maria aurora,Aurora,15.7798,121.4255,335.0
+940,Maribojoc,maribojoc,Bohol,9.7578,123.8607,55.2
+941,Marihatag,marihatag,Surigao del Sur,8.8228,126.2627,195.4
+942,Marilao,marilao,Bulacan,14.7655,120.9545,28.1
+943,Maripipi,maripipi,Biliran,11.7877,124.3241,28.9
+944,Mariveles,mariveles,Bataan,14.4841,120.4855,194.4
+945,Marogong,marogong,Lanao del Sur,7.6289,124.1914,231.5
+946,Masantol,masantol,Pampanga,14.8637,120.686,67.5
+947,Masinloc,masinloc,Zambales,15.5292,120.0137,248.3
+948,Masiu,masiu,Lanao del Sur,7.7894,124.3802,59.7
+949,Maslog,maslog,Eastern Samar,12.1528,125.1883,304.1
+950,Mataasnakahoy,mataasnakahoy,Batangas,13.9773,121.1009,19.2
+951,Matag-Ob,matag ob,Leyte,11.1402,124.4552,70.2
+952,Matalam,matalam,Cotabato,7.2459,124.9698,419.4
+953,Matalom,matalom,Leyte,10.2693,124.8212,130.4
+954,Matanao,matanao,Davao del Sur,6.611,125.1186,250.2
+955,Matanog,matanog,Maguindanao,7.4689,124.2421,112.1
+956,Matnog,matnog,Sorsogon,12.5906,124.0269,138.1
+957,Matuguinao,matuguinao,Samar,12.172,124.938,375.0
+958,Matungao,matungao,Lanao del Norte,8.1228,124.1698,34.8
+959,Mauban,mauban,Quezon,14.2285,121.7004,409.3
+960,Mawab,mawab,Compostela Valley,7.5002,125.9511,125.3
+961,Mayantoc,mayantoc,Tarlac,15.5691,120.3495,240.2
+962,Maydolong,maydolong,Eastern Samar,11.4416,125.3137,189.2
+963,Mayorga,mayorga,Leyte,10.8885,124.9883,41.4
+964,Mayoyao,mayoyao,Ifugao,16.9491,121.2178,273.1
+965,Medellin,medellin,Cebu,11.1424,123.9841,75.7
+966,Medina,medina,Misamis Oriental,8.8934,124.9745,101.8
+967,Mendez,mendez,Cavite,14.1278,120.8949,14.8
+968,Mercedes,mercedes,Camarines Norte,13.8766,123.0452,117.8
+969,Mercedes,mercedes,Eastern Samar,11.0915,125.7095,19.9
+970,Merida,merida,Leyte,10.9502,124.5136,106.7
+971,Mexico,mexico,Pampanga,15.0875,120.7075,124.1
+972,Miagao,miagao,Iloilo,10.6997,122.1699,169.8
+973,Midsalip,midsalip,Zamboanga del Sur,8.0307,123.2454,280.1
+974,Midsayap,midsayap,Cotabato,7.1032,124.5061,292.9
+975,Milagros,milagros,Masbate,12.2675,123.4488,478.8
+976,Milaor,milaor,Camarines Sur,13.5935,123.1705,32.9
+977,Mina,mina,Iloilo,10.9211,122.5762,39.2
+978,Minalabac,minalabac,Camarines Sur,13.5332,123.1983,127.2
+979,Minalin,minalin,Pampanga,14.9481,120.6683,52.1
+980,Minglanilla,minglanilla,Cebu,10.2865,123.7752,51.3
+981,Moalboal,moalboal,Cebu,9.9262,123.4622,68.4
+982,Mobo,mobo,Masbate,12.2719,123.6668,150.2
+983,Mogpog,mogpog,Marinduque,13.4935,121.8971,99.3
+984,Moises Padilla,moises padilla,Negros Occidental,10.2767,123.0758,140.2
+985,Molave,molave,Zamboanga del Sur,8.2276,123.4845,106.6
+986,Moncada,moncada,Tarlac,15.7245,120.5369,102.1
+987,Mondragon,mondragon,Northern Samar,12.4648,124.7707,301.8
+988,Monkayo,monkayo,Compostela Valley,7.8552,126.0905,565.9
+989,Monreal,monreal,Masbate,12.6223,123.6423,89.2
+990,Montevista,montevista,Compostela Valley,7.7255,125.9883,262.4
+991,Morong,morong,Bataan,14.7005,120.3258,173.5
+992,Morong,morong,Rizal,14.5217,121.2352,34.6
+993,Motiong,motiong,Samar,11.9481,125.024,125.3
+994,Mulanay,mulanay,Quezon,13.5108,122.4616,276.0
+995,Mulondo,mulondo,Lanao del Sur,7.9164,124.3647,12.4
+996,Munai,munai,Lanao del Norte,8.0249,124.0571,140.3
+997,Murcia,murcia,Negros Occidental,10.5968,123.1079,279.4
+998,Mutia,mutia,Zamboanga del Norte,8.3824,123.5269,88.1
+999,Naawan,naawan,Misamis Oriental,8.4184,124.3332,65.6
+1000,Nabas,nabas,Aklan,11.8387,122.033,87.5
+1001,Nabua,nabua,Camarines Sur,13.397,123.3672,85.9
+1002,Nabunturan,nabunturan,Compostela Valley,7.605,125.9869,271.6
+1003,Naga,naga,Zamboanga Sibugay,7.8492,122.6994,151.3
+1004,Naga City,naga,Camarines Sur,13.6352,123.2269,79.9
+1005,Nagbukel,nagbukel,Ilocos Sur,17.4328,120.5525,42.1
+1006,Nagcarlan,nagcarlan,Laguna,14.1594,121.3894,75.3
+1007,Nagtipunan,nagtipunan,Quirino,16.1019,121.486,1188.7
+1008,Naguilian,naguilian,La Union,16.5317,120.4074,102.2
+1009,Naguilian,naguilian,Isabela,16.998,121.8765,163.6
+1010,Naic,naic,Cavite,14.3075,120.7838,70.7
+1011,Nampicuan,nampicuan,Nueva Ecija,15.7128,120.668,46.3
+1012,Narra,narra,Palawan,9.2676,118.2988,753.2
+1013,Narvacan,narvacan,Ilocos Sur,17.4482,120.4792,103.1
+1014,Nasipit,nasipit,Agusan del Norte,8.9001,125.3281,108.0
+1015,Nasugbu,nasugbu,Batangas,14.098,120.6699,266.3
+1016,Natividad,natividad,Pangasinan,16.0521,120.8465,93.8
+1017,Natonin,natonin,Mountain Province,17.1242,121.2854,359.3
+1018,Naujan,naujan,Oriental Mindoro,13.2005,121.1125,574.0
+1019,Naval,naval,Biliran,11.5692,124.4453,98.6
+1020,New Bataan,new bataan,Compostela Valley,7.5339,126.1722,563.5
+1021,New Corella,new corella,Davao del Norte,7.584,125.8442,244.9
+1022,New Lucena,new lucena,Iloilo,10.8704,122.583,39.6
+1023,New Washington,new washington,Aklan,11.6431,122.3803,55.2
+1024,Norala,norala,South Cotabato,6.528,124.6898,129.0
+1025,Northern Kabuntalan,northern kabuntalan,Maguindanao,7.1723,124.4243,112.7
+1026,Norzagaray,norzagaray,Bulacan,14.8658,121.193,297.7
+1027,Noveleta,noveleta,Cavite,14.4296,120.8792,5.3
+1028,Nueva Era,nueva era,Ilocos Norte,18.0215,120.8691,608.3
+1029,Nueva Valencia,nueva valencia,Guimaras,10.4632,122.5416,127.9
+1030,Numancia,numancia,Aklan,11.7146,122.3325,24.0
+1031,Nunungan,nunungan,Lanao del Norte,7.786,123.9361,219.1
+1032,Oas,oas,Albay,13.1044,123.3338,245.5
+1033,Obando,obando,Bulacan,14.7315,120.9142,16.3
+1034,Ocampo,ocampo,Camarines Sur,13.5847,123.3834,118.4
+1035,Odiongan,odiongan,Romblon,12.3759,122.0108,136.5
+1036,Old Panamao,old panamao,Sulu,5.9713,121.2361,64.3
+1037,Olongapo City,olongapo,Zambales,14.8564,120.3035,140.8
+1038,Olutanga,olutanga,Zamboanga Sibugay,7.3271,122.8329,65.0
+1039,Omar,omar,Sulu,5.9741,121.3943,86.0
+1040,Opol,opol,Misamis Oriental,8.4397,124.497,192.2
+1041,Orani,orani,Bataan,14.7884,120.4647,53.9
+1042,Oras,oras,Eastern Samar,12.1674,125.3802,236.8
+1043,Orion,orion,Bataan,14.6028,120.556,89.5
+1044,Ormoc City,ormoc,Leyte,11.0685,124.6805,540.9
+1045,Oroquieta City,oroquieta,Misamis Occidental,8.4642,123.7417,153.5
+1046,Oslob,oslob,Cebu,9.5661,123.415,127.2
+1047,Oton,oton,Iloilo,10.7271,122.4646,85.4
+1048,Ozamis City,ozamis,Misamis Occidental,8.1514,123.7795,149.9
+1049,Paco,paco,"NCR, City of Manila, First District",14.5854,120.9947,2.8
+1050,Padada,padada,Davao del Sur,6.6404,125.365,34.7
+1051,Padre Burgos,padre burgos,Quezon,13.9242,121.8418,75.8
+1052,Padre Burgos,padre burgos,Southern Leyte,10.0816,125.0045,27.9
+1053,Padre Garcia,padre garcia,Batangas,13.8773,121.2196,39.1
+1054,Paete,paete,Laguna,14.3794,121.551,48.5
+1055,Pagadian City,pagadian,Zamboanga del Sur,7.8647,123.4197,274.6
+1056,Pagagawan,pagagawan,Maguindanao,7.0406,124.7851,159.5
+1057,Pagalungan,pagalungan,Maguindanao,6.9295,124.7547,198.7
+1058,Pagayawan,pagayawan,Lanao del Sur,7.7619,124.1155,48.4
+1059,Pagbilao,pagbilao,Quezon,14.0062,121.7372,175.0
+1060,Paglat,paglat,Maguindanao,6.801,124.8004,33.7
+1061,Pagsanghan,pagsanghan,Samar,11.9624,124.7422,33.2
+1062,Pagsanjan,pagsanjan,Laguna,14.2575,121.4477,28.4
+1063,Pagudpud,pagudpud,Ilocos Norte,18.5822,120.8327,192.9
+1064,Pakil,pakil,Laguna,14.4085,121.5196,47.6
+1065,Palanan,palanan,Isabela,16.9583,122.4004,374.2
+1066,Palanas,palanas,Masbate,12.1061,123.908,130.8
+1067,Palapag,palapag,Northern Samar,12.5163,125.141,178.0
+1068,Palauig,palauig,Zambales,15.4514,120.1192,307.6
+1069,Palayan City,palayan,Nueva Ecija,15.4342,121.1187,131.1
+1070,Palimbang,palimbang,Sultan Kudarat,6.2472,124.3109,796.6
+1071,Palo,palo,Leyte,11.1532,124.9757,80.9
+1072,Palompon,palompon,Leyte,11.0212,124.4448,151.7
+1073,Paluan,paluan,Occidental Mindoro,13.4408,120.5193,529.6
+1074,Pambujan,pambujan,Northern Samar,12.3928,124.9357,162.0
+1075,Pamplona,pamplona,Cagayan,18.4492,121.3184,212.8
+1076,Pamplona,pamplona,Camarines Sur,13.5824,123.0727,65.7
+1077,Pamplona,pamplona,Negros Oriental,9.4165,123.0309,222.1
+1078,Panaon,panaon,Misamis Occidental,8.366,123.8275,34.6
+1079,Panay,panay,Capiz,11.5337,122.8258,132.7
+1080,Pandacan,pandacan,"NCR, City of Manila, First District",14.5917,121.0094,1.6
+1081,Pandag,pandag,Maguindanao,6.7532,124.7955,44.8
+1082,Pandami,pandami,Sulu,5.5383,120.7788,67.7
+1083,Pandan,pandan,Catanduanes,14.0242,124.1973,106.5
+1084,Pandan,pandan,Antique,11.7155,122.1335,146.9
+1085,Pandi,pandi,Bulacan,14.8766,120.9416,50.3
+1086,Panganiban,panganiban,Catanduanes,13.897,124.2726,50.2
+1087,Pangantucan,pangantucan,Bukidnon,7.8769,124.8058,430.9
+1088,Pangil,pangil,Laguna,14.4436,121.5172,50.1
+1089,Panglao,panglao,Bohol,9.5807,123.7762,47.1
+1090,Panglima Estino,panglima estino,Sulu,5.9726,121.179,32.9
+1091,Panglima Sugala,panglima sugala,Tawi-Tawi,5.1179,119.9467,231.8
+1092,Pangutaran,pangutaran,Sulu,6.2766,120.553,188.0
+1093,Paniqui,paniqui,Tarlac,15.6608,120.5578,106.3
+1094,Panitan,panitan,Capiz,11.4456,122.7786,90.2
+1095,Pantabangan,pantabangan,Nueva Ecija,15.7602,121.1876,419.4
+1096,Pantao Ragat,pantao ragat,Lanao del Norte,8.0463,124.1794,50.0
+1097,Pantar,pantar,Lanao del Norte,8.0864,124.2832,60.2
+1098,Pantukan,pantukan,Compostela Valley,7.1846,125.9688,540.4
+1099,Panukulan,panukulan,Quezon,14.9793,121.8889,179.1
+1100,Paoay,paoay,Ilocos Norte,18.0887,120.5112,69.4
+1101,Paombong,paombong,Bulacan,14.8243,120.782,44.8
+1102,Paracale,paracale,Camarines Norte,14.2417,122.7699,157.8
+1103,Paracelis,paracelis,Mountain Province,17.1909,121.4521,470.2
+1104,Paranas,paranas,Samar,11.8946,125.1407,511.9
+1105,Parang,parang,Maguindanao,7.3507,124.2945,144.3
+1106,Parang,parang,Sulu,5.9175,120.9352,69.1
+1107,Pasacao,pasacao,Camarines Sur,13.5533,122.9933,134.9
+1108,Pasay City,pasay,"NCR, Fourth District",14.5185,121.0151,17.7
+1109,Pasil,pasil,Kalinga,17.327,121.0048,336.7
+1110,Pastrana,pastrana,Leyte,11.1221,124.9019,45.9
+1111,Pasuquin,pasuquin,Ilocos Norte,18.3597,120.6504,176.6
+1112,Pata,pata,Sulu,5.8129,121.1635,57.6
+1113,Pateros,pateros,"NCR, Fourth District",14.5464,121.0706,1.6
+1114,Patikul,patikul,Sulu,6.053,121.1073,140.8
+1115,Patnanungan,patnanungan,Quezon,14.8104,122.1655,95.4
+1116,Patnongon,patnongon,Antique,10.9227,122.0382,133.7
+1117,Pavia,pavia,Iloilo,10.7785,122.5412,25.3
+1118,Payao,payao,Zamboanga Sibugay,7.5965,122.8541,191.7
+1119,Peñablanca,penablanca,Cagayan,17.6805,121.9205,1136.6
+1120,Peñaranda,penaranda,Nueva Ecija,15.3706,121.0106,63.4
+1121,Peñarrubia,penarrubia,Abra,17.5418,120.661,39.3
+1122,Perez,perez,Quezon,14.1783,121.9608,52.4
+1123,Piagapo,piagapo,Lanao del Sur,7.983,124.1525,119.5
+1124,Piat,piat,Cagayan,17.759,121.5376,131.5
+1125,Picong,picong,Lanao del Sur,7.6989,124.004,153.2
+1126,Piddig,piddig,Ilocos Norte,18.1745,120.7512,123.5
+1127,Pidigan,pidigan,Abra,17.5421,120.5752,54.8
+1128,Pigkawayan,pigkawayan,Cotabato,7.3374,124.447,247.2
+1129,Pikit,pikit,Cotabato,7.0266,124.6428,294.9
+1130,Pila,pila,Laguna,14.2291,121.3662,25.6
+1131,Pilar,pilar,Bataan,14.6126,120.4971,45.2
+1132,Pilar,pilar,Sorsogon,12.9859,123.6997,201.3
+1133,Pilar,pilar,Capiz,11.4553,123.0097,117.8
+1134,Pilar,pilar,Bohol,9.8292,124.3576,114.3
+1135,Pilar,pilar,Cebu,10.7594,124.5231,33.6
+1136,Pilar,pilar,Abra,17.3881,120.5907,84.8
+1137,Pilar,pilar,Surigao del Norte,9.8253,126.0786,74.3
+1138,Pili,pili,Camarines Sur,13.5801,123.2827,123.5
+1139,Pililla,pililla,Rizal,14.4782,121.3396,66.6
+1140,Pinabacdao,pinabacdao,Samar,11.5345,125.0376,99.6
+1141,Pinamalayan,pinamalayan,Oriental Mindoro,13.02,121.45,168.6
+1142,Pinamungahan,pinamungahan,Cebu,10.2626,123.625,105.6
+1143,Piñan,pinan,Zamboanga del Norte,8.4511,123.4401,123.5
+1144,Pinili,pinili,Ilocos Norte,17.9474,120.5406,63.6
+1145,Pintuyan,pintuyan,Southern Leyte,9.9955,125.2254,44.6
+1146,Pinukpuk,pinukpuk,Kalinga,17.6041,121.4266,365.5
+1147,Pio Duran,pio duran,Albay,13.0638,123.4743,140.4
+1148,Pio V. Corpuz,pio v corpuz,Masbate,11.8852,124.0177,90.9
+1149,Pitogo,pitogo,Quezon,13.8164,122.1008,79.6
+1150,Pitogo,pitogo,Zamboanga del Sur,7.4785,123.311,74.1
+1151,Placer,placer,Masbate,11.9471,123.8607,198.8
+1152,Placer,placer,Surigao del Norte,9.6324,125.5767,64.1
+1153,Plaridel,plaridel,Bulacan,14.8806,120.8861,35.9
+1154,Plaridel,plaridel,Quezon,13.9353,122.0162,18.5
+1155,Plaridel,plaridel,Misamis Occidental,8.5852,123.6991,81.6
+1156,Pola,pola,Oriental Mindoro,13.1332,121.4107,168.2
+1157,Polanco,polanco,Zamboanga del Norte,8.514,123.384,160.9
+1158,Polangui,polangui,Albay,13.3149,123.5242,123.1
+1159,Polillo,polillo,Quezon,14.734,121.9826,234.7
+1160,Polomolok,polomolok,South Cotabato,6.2559,125.0656,311.8
+1161,Pontevedra,pontevedra,Capiz,11.4667,122.8509,104.5
+1162,Pontevedra,pontevedra,Negros Occidental,10.3561,122.9121,111.3
+1163,Poona Bayabao,poona bayabao,Lanao del Sur,7.8337,124.35,19.1
+1164,Poona Piagapo,poona piagapo,Lanao del Norte,8.0943,124.1192,65.3
+1165,Porac,porac,Pampanga,15.087,120.4635,297.1
+1166,Poro,poro,Cebu,10.6736,124.4286,65.7
+1167,Port Area,port area,"NCR, City of Manila, First District",14.5901,120.9588,1.6
+1168,Pototan,pototan,Iloilo,10.9154,122.6434,98.6
+1169,Pozorrubio,pozorrubio,Pangasinan,16.1118,120.5234,70.4
+1170,Pres. Carlos P. Garcia,pres carlos p garcia,Bohol,10.099,124.5478,46.3
+1171,Pres. Manuel A. Roxas,pres manuel a roxas,Zamboanga del Norte,8.4192,123.1813,233.3
+1172,Presentacion,presentacion,Camarines Sur,13.7439,123.7443,154.0
+1173,President Quirino,president quirino,Sultan Kudarat,6.6995,124.7425,108.4
+1174,President Roxas,president roxas,Capiz,11.4036,122.9566,68.6
+1175,President Roxas,president roxas,Cotabato,7.3658,125.0372,346.0
+1176,Prieto Diaz,prieto diaz,Sorsogon,13.0383,124.1513,56.0
+1177,Prosperidad,prosperidad,Agusan del Sur,8.6529,125.9063,491.7
+1178,Pualas,pualas,Lanao del Sur,7.795,124.0453,66.5
+1179,Pudtol,pudtol,Apayao,18.1648,121.2943,301.7
+1180,Puerto Galera,puerto galera,Oriental Mindoro,13.4547,120.9315,109.7
+1181,Puerto Princesa City,puerto princesa,Palawan,10.117,119.0089,2167.8
+1182,Pugo,pugo,La Union,16.3152,120.477,52.0
+1183,Pulilan,pulilan,Bulacan,14.9295,120.8303,42.6
+1184,Pulupandan,pulupandan,Negros Occidental,10.5196,122.8194,16.9
+1185,Pura,pura,Tarlac,15.6347,120.6524,32.0
+1186,Quezon,quezon,Isabela,17.3062,121.6128,216.5
+1187,Quezon,quezon,Nueva Vizcaya,16.4712,121.2976,212.0
+1188,Quezon,quezon,Nueva Ecija,15.559,120.8308,64.1
+1189,Quezon,quezon,Quezon,14.0667,122.1106,75.4
+1190,Quezon,quezon,Bukidnon,7.6965,125.176,646.9
+1191,Quezon,quezon,Palawan,9.1186,117.852,934.7
+1192,Quezon City,quezon,"NCR, Second District",14.6983,121.0653,162.3
+1193,Quiapo,quiapo,"NCR, City of Manila, First District",14.5986,120.9859,0.9
+1194,Quinapondan,quinapondan,Eastern Samar,11.1748,125.511,85.2
+1195,Quirino,quirino,Ilocos Sur,17.1199,120.703,182.0
+1196,Quirino,quirino,Isabela,17.1552,121.7246,125.4
+1197,Ragay,ragay,Camarines Sur,13.8722,122.7857,378.8
+1198,Rajah Buayan,rajah buayan,Maguindanao,6.9357,124.5604,68.0
+1199,Ramon,ramon,Isabela,16.7864,121.5162,126.2
+1200,Ramon Magsaysay,ramon magsaysay,Zamboanga del Sur,8.0172,123.456,97.3
+1201,Ramos,ramos,Tarlac,15.6706,120.6339,25.7
+1202,Rapu-Rapu,rapu rapu,Albay,13.2587,123.9605,154.3
+1203,Real,real,Quezon,14.5711,121.5651,350.3
+1204,Reina Mercedes,reina mercedes,Isabela,17.0007,121.7787,51.7
+1205,Remedios T. Romualdez,remedios t romualdez,Agusan del Norte,9.0662,125.6838,82.7
+1206,Rizal,rizal,Cagayan,17.9762,121.3927,339.2
+1207,Rizal,rizal,Nueva Ecija,15.67,121.0884,134.5
+1208,Rizal,rizal,Laguna,14.0913,121.4076,23.6
+1209,Rizal,rizal,Zamboanga del Norte,8.5524,123.5341,67.2
+1210,Rizal,rizal,Kalinga,17.5016,121.5915,185.0
+1211,Rizal,rizal,Occidental Mindoro,12.6029,121.1056,303.6
+1212,Rizal,rizal,Palawan,8.8734,117.6132,1270.9
+1213,Rodriguez,rodriguez,Rizal,14.7582,121.1843,234.7
+1214,Romblon,romblon,Romblon,12.5275,122.2941,88.8
+1215,Ronda,ronda,Cebu,10.0,123.4311,44.3
+1216,Rosales,rosales,Pangasinan,15.8611,120.6361,72.1
+1217,Rosario,rosario,La Union,16.2355,120.4671,78.3
+1218,Rosario,rosario,Batangas,13.8164,121.2882,198.9
+1219,Rosario,rosario,Cavite,14.4144,120.8675,8.0
+1220,Rosario,rosario,Northern Samar,12.4985,124.4304,59.9
+1221,Rosario,rosario,Agusan del Sur,8.3421,126.0461,391.1
+1222,Roseller Lim,roseller lim,Zamboanga Sibugay,7.7019,122.4387,210.9
+1223,Roxas,roxas,Isabela,17.1268,121.6116,118.7
+1224,Roxas,roxas,Oriental Mindoro,12.6021,121.5034,104.0
+1225,Roxas,roxas,Palawan,10.2572,119.1715,1128.9
+1226,Roxas City,roxas,Capiz,11.5744,122.7474,103.3
+1227,Sabangan,sabangan,Mountain Province,16.9756,120.9329,113.0
+1228,Sablan,sablan,Benguet,16.4952,120.5136,101.6
+1229,Sablayan,sablayan,Occidental Mindoro,12.8733,121.0656,2101.6
+1230,Sabtang,sabtang,Batanes,20.3059,121.8658,40.8
+1231,Sadanga,sadanga,Mountain Province,17.1869,121.0417,175.8
+1232,Sagada,sagada,Mountain Province,17.0793,120.906,64.9
+1233,Sagay,sagay,Camiguin,9.1264,124.7286,35.2
+1234,Sagay City,sagay,Negros Occidental,10.8873,123.41,292.1
+1235,Sagbayan,sagbayan,Bohol,9.9051,124.0898,76.2
+1236,Sagñay,sagnay,Camarines Sur,13.5662,123.4998,103.0
+1237,Saguday,saguday,Quirino,16.5492,121.5804,50.0
+1238,Saguiaran,saguiaran,Lanao del Sur,8.0351,124.2512,33.4
+1239,Saint Bernard,saint bernard,Southern Leyte,10.3042,125.126,86.6
+1240,Salay,salay,Misamis Oriental,8.8644,124.8231,78.5
+1241,Salcedo,salcedo,Ilocos Sur,17.1376,120.5506,82.6
+1242,Salcedo,salcedo,Eastern Samar,11.1709,125.6447,118.0
+1243,Sallapadan,sallapadan,Abra,17.4901,120.7789,132.3
+1244,Salug,salug,Zamboanga del Norte,8.0887,122.8111,144.7
+1245,Salvador,salvador,Lanao del Norte,7.9056,123.8946,91.9
+1246,Salvador Benedicto,salvador benedicto,Negros Occidental,10.5821,123.2471,217.3
+1247,Samal,samal,Bataan,14.7689,120.5323,47.4
+1248,Samboan,samboan,Cebu,9.5157,123.329,51.6
+1249,Sampaloc,sampaloc,Quezon,14.1663,121.6378,81.3
+1250,Sampaloc,sampaloc,"NCR, City of Manila, First District",14.6085,120.9966,7.8
+1251,San Agustin,san agustin,Isabela,16.4569,121.7625,188.8
+1252,San Agustin,san agustin,Surigao del Sur,8.7614,126.1897,90.5
+1253,San Agustin,san agustin,Romblon,12.5482,122.1107,102.4
+1254,San Andres,san andres,Quezon,13.3876,122.6269,175.3
+1255,San Andres,san andres,Catanduanes,13.6498,124.0965,179.5
+1256,San Andres,san andres,Romblon,12.5484,122.0454,102.2
+1257,San Antonio,san antonio,Nueva Ecija,15.3274,120.8093,181.0
+1258,San Antonio,san antonio,Zambales,14.9353,120.0959,168.0
+1259,San Antonio,san antonio,Quezon,13.8958,121.3088,62.5
+1260,San Antonio,san antonio,Northern Samar,12.4117,124.264,28.2
+1261,San Benito,san benito,Surigao del Norte,9.9451,126.0212,49.1
+1262,San Carlos City,san carlos,Pangasinan,15.9119,120.3271,147.8
+1263,San Carlos City,san carlos,Negros Occidental,10.4697,123.3001,407.4
+1264,San Clemente,san clemente,Tarlac,15.6196,120.2811,71.1
+1265,San Dionisio,san dionisio,Iloilo,11.3083,123.0686,118.7
+1266,San Emilio,san emilio,Ilocos Sur,17.2358,120.6068,151.3
+1267,San Enrique,san enrique,Iloilo,11.1129,122.7288,105.6
+1268,San Enrique,san enrique,Negros Occidental,10.4176,122.8754,28.2
+1269,San Esteban,san esteban,Ilocos Sur,17.3263,120.4511,17.2
+1270,San Fabian,san fabian,Pangasinan,16.1291,120.4345,75.7
+1271,San Felipe,san felipe,Zambales,15.073,120.0953,114.1
+1272,San Fernando,san fernando,Camarines Sur,13.5157,123.1187,84.0
+1273,San Fernando,san fernando,Masbate,12.473,123.7209,78.4
+1274,San Fernando,san fernando,Cebu,10.1838,123.6799,74.9
+1275,San Fernando,san fernando,Bukidnon,7.8903,125.337,604.7
+1276,San Fernando,san fernando,Romblon,12.4005,122.5612,244.3
+1277,San Francisco,san francisco,Quezon,13.2542,122.5864,316.2
+1278,San Francisco,san francisco,Cebu,10.6507,124.343,97.0
+1279,San Francisco,san francisco,Southern Leyte,10.08,125.1527,55.4
+1280,San Francisco,san francisco,Agusan del Sur,8.4553,125.9425,352.5
+1281,San Francisco,san francisco,Surigao del Norte,9.7231,125.416,55.5
+1282,San Gabriel,san gabriel,La Union,16.692,120.4364,122.1
+1283,San Guillermo,san guillermo,Isabela,16.6447,122.0248,385.4
+1284,San Ildefonso,san ildefonso,Ilocos Sur,17.6184,120.3885,11.9
+1285,San Ildefonso,san ildefonso,Bulacan,15.0594,121.0242,166.6
+1286,San Isidro,san isidro,Isabela,16.7476,121.6199,64.4
+1287,San Isidro,san isidro,Nueva Ecija,15.2529,120.919,47.7
+1288,San Isidro,san isidro,Bohol,9.8452,123.9483,59.1
+1289,San Isidro,san isidro,Leyte,11.3967,124.3773,127.0
+1290,San Isidro,san isidro,Northern Samar,12.3426,124.3985,181.8
+1291,San Isidro,san isidro,Davao del Norte,7.7168,125.7181,163.5
+1292,San Isidro,san isidro,Davao Oriental,6.7762,126.132,237.7
+1293,San Isidro,san isidro,Abra,17.4866,120.6074,45.4
+1294,San Isidro,san isidro,Surigao del Norte,9.9349,126.0707,52.0
+1295,San Jacinto,san jacinto,Pangasinan,16.0807,120.4631,42.3
+1296,San Jacinto,san jacinto,Masbate,12.5587,123.6825,107.5
+1297,San Joaquin,san joaquin,Iloilo,10.63,122.0972,199.3
+1298,San Jorge,san jorge,Samar,11.9659,124.9019,268.6
+1299,San Jose,san jose,Tarlac,15.4158,120.2569,595.0
+1300,San Jose,san jose,Batangas,13.8792,121.0932,58.0
+1301,San Jose,san jose,Camarines Sur,13.6904,123.5313,52.1
+1302,San Jose,san jose,Antique,10.7662,121.9524,45.1
+1303,San Jose,san jose,Negros Oriental,9.405,123.2146,51.7
+1304,San Jose,san jose,Northern Samar,12.4963,124.4854,81.1
+1305,San Jose,san jose,Dinagat Islands,10.0181,125.6127,31.9
+1306,San Jose,san jose,Occidental Mindoro,12.4162,121.0888,609.9
+1307,San Jose,san jose,Romblon,12.0651,121.9335,28.3
+1308,San Jose City,san jose,Nueva Ecija,15.8055,121.002,192.0
+1309,San Jose de Buan,san jose de buan,Samar,12.0662,125.0506,297.0
+1310,San Juan,san juan,Ilocos Sur,17.7402,120.4667,68.3
+1311,San Juan,san juan,La Union,16.6711,120.3706,50.7
+1312,San Juan,san juan,Batangas,13.7896,121.3834,237.0
+1313,San Juan,san juan,Siquijor,9.1521,123.5281,40.0
+1314,San Juan,san juan,Southern Leyte,10.274,125.1832,30.6
+1315,San Juan,san juan,Abra,17.695,120.7417,68.2
+1316,San Julian,san julian,Eastern Samar,11.7386,125.3796,140.2
+1317,San Leonardo,san leonardo,Nueva Ecija,15.3783,120.9574,50.6
+1318,San Lorenzo,san lorenzo,Guimaras,10.5945,122.6708,114.7
+1319,San Lorenzo Ruiz,san lorenzo ruiz,Camarines Norte,14.0137,122.8436,90.1
+1320,San Luis,san luis,Pampanga,15.0454,120.8022,47.9
+1321,San Luis,san luis,Aurora,15.6016,121.439,598.2
+1322,San Luis,san luis,Batangas,13.8331,120.9421,37.7
+1323,San Luis,san luis,Agusan del Sur,8.3951,125.3687,1020.2
+1324,San Manuel,san manuel,Pangasinan,16.0799,120.6669,137.5
+1325,San Manuel,san manuel,Isabela,17.0436,121.6382,103.6
+1326,San Manuel,san manuel,Tarlac,15.8159,120.5957,32.9
+1327,San Marcelino,san marcelino,Zambales,15.0204,120.3403,425.1
+1328,San Mariano,san mariano,Isabela,16.9273,122.1348,1396.5
+1329,San Mateo,san mateo,Isabela,16.8747,121.5942,110.2
+1330,San Mateo,san mateo,Rizal,14.6817,121.1539,57.4
+1331,San Miguel,san miguel,Bulacan,15.1742,121.0167,231.7
+1332,San Miguel,san miguel,Catanduanes,13.7075,124.2569,242.8
+1333,San Miguel,san miguel,Iloilo,10.7903,122.4738,33.1
+1334,San Miguel,san miguel,Bohol,9.9744,124.3171,107.3
+1335,San Miguel,san miguel,Leyte,11.3003,124.8569,112.2
+1336,San Miguel,san miguel,Zamboanga del Sur,7.6745,123.2659,92.5
+1337,San Miguel,san miguel,"NCR, City of Manila, First District",14.5969,120.994,0.9
+1338,San Miguel,san miguel,Surigao del Sur,8.9369,125.9841,652.3
+1339,San Narciso,san narciso,Zambales,15.0072,120.1173,73.3
+1340,San Narciso,san narciso,Quezon,13.4662,122.5867,242.1
+1341,San Nicolas,san nicolas,Ilocos Norte,18.1469,120.5957,42.0
+1342,San Nicolas,san nicolas,Pangasinan,16.1292,120.7655,224.9
+1343,San Nicolas,san nicolas,Batangas,13.9973,120.9861,21.5
+1344,San Nicolas,san nicolas,"NCR, City of Manila, First District",14.5994,120.9689,0.9
+1345,San Pablo,san pablo,Isabela,17.4787,121.9964,449.7
+1346,San Pablo,san pablo,Zamboanga del Sur,7.6704,123.4368,102.9
+1347,San Pablo City,san pablo,Laguna,14.0624,121.3388,185.9
+1348,San Pascual,san pascual,Batangas,13.8244,121.0337,35.2
+1349,San Pascual,san pascual,Masbate,13.0662,123.0163,256.8
+1350,San Policarpo,san policarpo,Eastern Samar,12.23,125.4308,69.7
+1351,San Quintin,san quintin,Pangasinan,15.9825,120.7992,85.8
+1352,San Quintin,san quintin,Abra,17.5271,120.509,57.2
+1353,San Rafael,san rafael,Bulacan,14.9971,120.9441,101.5
+1354,San Rafael,san rafael,Iloilo,11.1554,122.8213,83.8
+1355,San Remigio,san remigio,Antique,10.9139,122.1922,394.4
+1356,San Remigio,san remigio,Cebu,10.9151,123.9311,97.4
+1357,San Ricardo,san ricardo,Southern Leyte,9.9906,125.2648,38.3
+1358,San Roque,san roque,Northern Samar,12.4839,124.8699,169.0
+1359,San Sebastian,san sebastian,Samar,11.6914,125.0293,32.4
+1360,San Simon,san simon,Pampanga,15.0043,120.7674,55.2
+1361,San Teodoro,san teodoro,Oriental Mindoro,13.3761,120.9006,156.0
+1362,San Vicente,san vicente,Ilocos Sur,17.6169,120.3648,13.2
+1363,San Vicente,san vicente,Camarines Norte,14.0848,122.8678,52.0
+1364,San Vicente,san vicente,Northern Samar,12.2756,124.1056,18.3
+1365,San Vicente,san vicente,Palawan,10.5148,119.3133,604.8
+1366,Sanchez-Mira,sanchez mira,Cagayan,18.5496,121.2086,137.7
+1367,Santa,santa,Ilocos Sur,17.5308,120.4442,58.6
+1368,Santa Ana,santa ana,Cagayan,18.3948,122.2017,435.2
+1369,Santa Ana,santa ana,Pampanga,15.0941,120.7783,37.2
+1370,Santa Ana,santa ana,"NCR, City of Manila, First District",14.5819,121.0123,3.5
+1371,Santa Barbara,santa barbara,Pangasinan,15.9897,120.4179,62.2
+1372,Santa Barbara,santa barbara,Iloilo,10.83,122.5447,69.7
+1373,Santa Catalina,santa catalina,Ilocos Sur,17.5842,120.3569,8.9
+1374,Santa Catalina,santa catalina,Negros Oriental,9.2815,122.9519,414.8
+1375,Santa Cruz,santa cruz,Ilocos Sur,17.0656,120.483,91.7
+1376,Santa Cruz,santa cruz,Zambales,15.7663,120.0491,459.1
+1377,Santa Cruz,santa cruz,Laguna,14.2599,121.4002,37.2
+1378,Santa Cruz,santa cruz,Davao del Sur,6.9169,125.4094,220.2
+1379,Santa Cruz,santa cruz,"NCR, City of Manila, First District",14.617,120.9834,3.8
+1380,Santa Cruz,santa cruz,Marinduque,13.4397,122.025,241.7
+1381,Santa Cruz,santa cruz,Occidental Mindoro,13.1167,120.8361,688.6
+1382,Santa Elena,santa elena,Camarines Norte,14.1627,122.4005,202.5
+1383,Santa Fe,santa fe,Nueva Vizcaya,16.1791,120.8945,247.2
+1384,Santa Fe,santa fe,Cebu,11.1632,123.782,28.9
+1385,Santa Fe,santa fe,Leyte,11.1836,124.9318,41.4
+1386,Santa Fe,santa fe,Romblon,12.1711,122.0113,56.9
+1387,Santa Ignacia,santa ignacia,Tarlac,15.5897,120.452,130.9
+1388,Santa Josefa,santa josefa,Agusan del Sur,7.9854,126.0255,110.6
+1389,Santa Lucia,santa lucia,Ilocos Sur,17.1257,120.4592,44.3
+1390,Santa Magdalena,santa magdalena,Sorsogon,12.6504,124.073,52.5
+1391,Santa Marcela,santa marcela,Apayao,18.2899,121.4377,64.4
+1392,Santa Margarita,santa margarita,Samar,12.0503,124.7078,125.5
+1393,Santa Maria,santa maria,Ilocos Sur,17.3689,120.5138,56.4
+1394,Santa Maria,santa maria,Pangasinan,15.9652,120.7005,46.7
+1395,Santa Maria,santa maria,Isabela,17.4649,121.6884,119.0
+1396,Santa Maria,santa maria,Bulacan,14.828,120.9848,79.0
+1397,Santa Maria,santa maria,Laguna,14.5005,121.4184,108.4
+1398,Santa Maria,santa maria,Davao Occidental,6.4738,125.4613,212.7
+1399,Santa Maria,santa maria,Romblon,12.4158,122.0819,50.3
+1400,Santa Monica,santa monica,Surigao del Norte,9.9927,126.0492,30.1
+1401,Santa Praxedes,santa praxedes,Cagayan,18.516,120.9998,86.3
+1402,Santa Rita,santa rita,Pampanga,15.0225,120.5865,21.8
+1403,Santa Rita,santa rita,Samar,11.446,125.0379,243.7
+1404,Santa Rosa,santa rosa,Nueva Ecija,15.424,120.9811,107.1
+1405,Santa Teresita,santa teresita,Cagayan,18.2178,121.8977,127.3
+1406,Santa Teresita,santa teresita,Batangas,13.8748,120.9754,15.5
+1407,Santander,santander,Cebu,9.4392,123.3274,33.3
+1408,Santiago,santiago,Ilocos Sur,17.2615,120.442,47.8
+1409,Santiago,santiago,Agusan del Norte,9.2565,125.7126,197.0
+1410,Santo Domingo,santo domingo,Ilocos Sur,17.6402,120.4496,48.5
+1411,Santo Domingo,santo domingo,Nueva Ecija,15.6307,120.8694,86.1
+1412,Santo Domingo,santo domingo,Albay,13.2419,123.7545,54.9
+1413,Santo Niño,santo nino,Cagayan,17.9321,121.5361,361.3
+1414,Santo Niño,santo nino,Samar,11.9046,124.4408,30.1
+1415,Santo Niño,santo nino,South Cotabato,6.4544,124.6808,77.2
+1416,Santo Tomas,santo tomas,La Union,16.2757,120.4054,41.3
+1417,Santo Tomas,santo tomas,Pangasinan,15.8612,120.5739,12.4
+1418,Santo Tomas,santo tomas,Isabela,17.361,121.7234,76.8
+1419,Santo Tomas,santo tomas,Pampanga,14.9998,120.7161,13.8
+1420,Santo Tomas,santo tomas,Batangas,14.1086,121.1745,88.9
+1421,Santo Tomas,santo tomas,Davao del Norte,7.5144,125.6627,239.4
+1422,Santol,santol,La Union,16.7521,120.4884,113.8
+1423,Sapa-Sapa,sapa sapa,Tawi-Tawi,5.1489,120.1976,50.9
+1424,Sapad,sapad,Lanao del Norte,7.835,123.8408,118.0
+1425,Sapang Dalaga,sapang dalaga,Misamis Occidental,8.4738,123.5948,121.4
+1426,Sapi-An,sapi an,Capiz,11.4943,122.5568,87.7
+1427,Sara,sara,Iloilo,11.337,122.9871,184.8
+1428,Sarangani,sarangani,Davao Occidental,5.4034,125.3871,89.2
+1429,Sariaya,sariaya,Quezon,13.913,121.5109,213.9
+1430,Sarrat,sarrat,Ilocos Norte,18.155,120.6555,56.7
+1431,Sasmuan,sasmuan,Pampanga,14.9206,120.6241,40.1
+1432,Science City of Muñoz,munoz,Nueva Ecija,15.7469,120.9012,129.1
+1433,Sebaste,sebaste,Antique,11.5472,122.1128,106.6
+1434,Sen. Ninoy Aquino,sen ninoy aquino,Sultan Kudarat,6.413,124.3479,270.0
+1435,Sergio Osmeña Sr.,sergio osmena sr,Zamboanga del Norte,8.2908,123.3811,370.7
+1436,Sevilla,sevilla,Bohol,9.7207,124.0472,56.0
+1437,Shariff Aguak,shariff aguak,Maguindanao,6.8985,124.4609,36.1
+1438,Shariff Saydona Mustapha,shariff saydona mustapha,Maguindanao,6.976,124.5384,56.3
+1439,Siasi,siasi,Sulu,5.5342,120.8594,81.7
+1440,Siaton,siaton,Negros Oriental,9.1366,123.0421,427.1
+1441,Siay,siay,Zamboanga Sibugay,7.7458,122.8807,227.9
+1442,Siayan,siayan,Zamboanga del Norte,8.2489,123.16,481.6
+1443,Sibagat,sibagat,Agusan del Sur,8.9615,125.7949,728.8
+1444,Sibalom,sibalom,Antique,10.7582,122.0725,234.4
+1445,Sibonga,sibonga,Cebu,10.0209,123.5758,105.4
+1446,Sibuco,sibuco,Zamboanga del Norte,7.2117,122.0419,598.8
+1447,Sibulan,sibulan,Negros Oriental,9.3516,123.2443,160.0
+1448,Sibunag,sibunag,Guimaras,10.5384,122.5968,136.1
+1449,Sibutad,sibutad,Zamboanga del Norte,8.5825,123.4868,68.6
+1450,Sibutu,sibutu,Tawi-Tawi,4.7798,119.4852,104.5
+1451,Sierra Bullones,sierra bullones,Bohol,9.7796,124.2841,99.3
+1452,Sigay,sigay,Ilocos Sur,17.0472,120.6027,91.7
+1453,Sigma,sigma,Capiz,11.4381,122.6722,106.7
+1454,Sikatuna,sikatuna,Bohol,9.6905,123.9994,42.1
+1455,Silago,silago,Southern Leyte,10.5004,125.1208,168.9
+1456,Silang,silang,Cavite,14.2109,120.9842,143.1
+1457,Silay City,silay,Negros Occidental,10.7671,123.0993,209.4
+1458,Silvino Lobos,silvino lobos,Northern Samar,12.2783,124.8465,255.1
+1459,Simunul,simunul,Tawi-Tawi,4.8788,119.8191,56.3
+1460,Sinacaban,sinacaban,Misamis Occidental,8.2988,123.7157,89.3
+1461,Sinait,sinait,Ilocos Sur,17.8607,120.4832,68.7
+1462,Sindangan,sindangan,Zamboanga del Norte,8.1852,123.0501,445.1
+1463,Siniloan,siniloan,Laguna,14.5148,121.5131,54.5
+1464,Siocon,siocon,Zamboanga del Norte,7.6751,122.251,372.3
+1465,Sipocot,sipocot,Camarines Sur,13.8146,122.9955,253.0
+1466,Siquijor,siquijor,Siquijor,9.1949,123.5521,84.8
+1467,Sirawai,sirawai,Zamboanga del Norte,7.5413,122.2029,269.7
+1468,Siruma,siruma,Camarines Sur,13.9786,123.2885,129.0
+1469,Sison,sison,Pangasinan,16.1479,120.6015,154.4
+1470,Sison,sison,Surigao del Norte,9.6407,125.4736,65.0
+1471,Sitangkai,sitangkai,Tawi-Tawi,4.7493,119.4108,27.5
+1472,Socorro,socorro,Surigao del Norte,9.6562,125.9571,125.8
+1473,Socorro,socorro,Oriental Mindoro,13.0558,121.3473,204.8
+1474,Sofronio Española,sofronio espanola,Palawan,9.0603,117.9939,441.2
+1475,Sogod,sogod,Cebu,10.7689,123.9652,112.1
+1476,Sogod,sogod,Southern Leyte,10.4449,124.9998,219.6
+1477,Solana,solana,Cagayan,17.6676,121.6379,272.6
+1478,Solano,solano,Nueva Vizcaya,16.5378,121.1933,88.5
+1479,Solsona,solsona,Ilocos Norte,18.0916,120.7977,90.2
+1480,Sominot,sominot,Zamboanga del Sur,8.0719,123.364,113.1
+1481,South Ubian,south ubian,Tawi-Tawi,5.4087,120.5865,30.3
+1482,South Upi,south upi,Maguindanao,6.8264,124.2047,441.1
+1483,Sual,sual,Pangasinan,16.0773,120.0535,132.6
+1484,Subic,subic,Zambales,14.841,120.1757,247.2
+1485,Sudipen,sudipen,La Union,16.8383,120.4799,89.9
+1486,Sugbongcogon,sugbongcogon,Misamis Oriental,8.9461,124.7853,27.2
+1487,Sugpon,sugpon,Ilocos Sur,16.8131,120.5607,106.1
+1488,Sulat,sulat,Eastern Samar,11.8262,125.4057,127.5
+1489,Sulop,sulop,Davao del Sur,6.5986,125.3071,128.8
+1490,Sultan Dumalondong,sultan dumalondong,Lanao del Sur,7.7076,124.2502,25.4
+1491,Sultan Kudarat,sultan kudarat,Maguindanao,7.2367,124.3116,184.1
+1492,Sultan Mastura,sultan mastura,Maguindanao,7.2961,124.2587,55.9
+1493,Sultan Naga Dimaporo,sultan naga dimaporo,Lanao del Norte,7.7411,123.8037,209.6
+1494,Sultan Sa Barongis,sultan sa barongis,Maguindanao,6.9028,124.6573,107.1
+1495,Sumilao,sumilao,Bukidnon,8.2818,124.9349,168.1
+1496,Sumisip,sumisip,Basilan,6.4838,122.0146,264.9
+1497,Surallah,surallah,South Cotabato,6.3439,124.7094,263.8
+1498,Surigao City,surigao,Surigao del Norte,9.7225,125.4864,282.4
+1499,Suyo,suyo,Ilocos Sur,16.9824,120.5225,163.3
+1500,T'Boli,t boli,South Cotabato,6.1177,124.8852,810.2
+1501,Taal,taal,Batangas,13.8827,120.9374,26.8
+1502,Tabango,tabango,Leyte,11.3182,124.4252,130.0
+1503,Tabina,tabina,Zamboanga del Sur,7.4297,123.4112,67.3
+1504,Tabogon,tabogon,Cebu,10.9265,123.9921,88.2
+1505,Tabontabon,tabontabon,Leyte,11.0354,124.9521,25.6
+1506,Tabuan-Lasa,tabuan lasa,Basilan,6.3015,121.9656,27.1
+1507,Tabuelan,tabuelan,Cebu,10.8296,123.9055,83.4
+1508,Tacloban City,tacloban,Leyte,11.3105,124.9343,105.7
+1509,Tadian,tadian,Mountain Province,17.0228,120.8159,134.9
+1510,Taft,taft,Eastern Samar,11.8908,125.3607,242.9
+1511,Tagana-An,tagana an,Surigao del Norte,9.6906,125.5678,63.6
+1512,Tagapul-An,tagapul an,Samar,12.062,124.1823,29.0
+1513,Tagaytay City,tagaytay,Cavite,14.1029,120.9269,54.8
+1514,Tagbilaran City,tagbilaran,Bohol,9.6615,123.8663,32.2
+1515,Tagbina,tagbina,Surigao del Sur,8.4372,126.1704,357.9
+1516,Tagkawayan,tagkawayan,Quezon,14.0398,122.5185,551.1
+1517,Tago,tago,Surigao del Sur,8.9256,126.1558,320.7
+1518,Tagoloan,tagoloan,Lanao del Norte,8.1489,124.3326,108.0
+1519,Tagoloan,tagoloan,Misamis Oriental,8.5361,124.7726,50.3
+1520,Tagoloan II,tagoloan ii,Lanao del Sur,8.0877,124.4751,172.3
+1521,Tagudin,tagudin,Ilocos Sur,16.9387,120.4548,58.8
+1522,Taguig City,taguig,"NCR, Fourth District",14.5183,121.049,35.6
+1523,Talacogon,talacogon,Agusan del Sur,8.4023,125.7967,351.2
+1524,Talaingod,talaingod,Davao del Norte,7.7026,125.5275,653.9
+1525,Talakag,talakag,Bukidnon,8.0441,124.6727,978.2
+1526,Talalora,talalora,Samar,11.5172,124.8505,27.1
+1527,Talavera,talavera,Nueva Ecija,15.5874,120.9458,131.6
+1528,Talayan,talayan,Maguindanao,6.9564,124.3017,136.2
+1529,Talibon,talibon,Bohol,10.1086,124.2708,147.8
+1530,Talipao,talipao,Sulu,5.9611,121.095,169.7
+1531,Talisay,talisay,Batangas,14.1123,121.0339,59.2
+1532,Talisay,talisay,Camarines Norte,14.1503,122.9406,32.0
+1533,Talisayan,talisayan,Misamis Oriental,8.9551,124.9063,56.2
+1534,Talitay,talitay,Maguindanao,7.0299,124.3656,33.8
+1535,Talugtug,talugtug,Nueva Ecija,15.753,120.8168,106.5
+1536,Talusan,talusan,Zamboanga Sibugay,7.3339,122.8849,46.2
+1537,Tambulig,tambulig,Zamboanga del Sur,8.0557,123.531,138.2
+1538,Tampakan,tampakan,South Cotabato,6.4724,125.0242,253.3
+1539,Tamparan,tamparan,Lanao del Sur,7.8657,124.334,8.4
+1540,Tampilisan,tampilisan,Zamboanga del Norte,7.9522,122.6731,144.6
+1541,Tanauan,tanauan,Leyte,11.0819,124.9892,67.2
+1542,Tanay,tanay,Rizal,14.5926,121.3735,283.6
+1543,Tandubas,tandubas,Tawi-Tawi,5.2486,120.2077,218.0
+1544,Tangalan,tangalan,Aklan,11.7583,122.2351,67.7
+1545,Tangcal,tangcal,Lanao del Norte,8.0394,123.985,69.3
+1546,Tangub City,tangub,Misamis Occidental,8.1021,123.6882,178.7
+1547,Tantangan,tantangan,South Cotabato,6.5387,124.7809,129.7
+1548,Tanudan,tanudan,Kalinga,17.299,121.2666,338.5
+1549,Tanza,tanza,Cavite,14.354,120.8369,74.7
+1550,Tapaz,tapaz,Capiz,11.2697,122.4814,522.7
+1551,Tapul,tapul,Sulu,5.7289,120.9097,55.6
+1552,Taraka,taraka,Lanao del Sur,7.9003,124.3396,9.6
+1553,Tarangnan,tarangnan,Samar,11.9306,124.7677,86.5
+1554,Tarragona,tarragona,Davao Oriental,7.0882,126.384,278.0
+1555,Tayasan,tayasan,Negros Oriental,9.9521,123.0486,176.9
+1556,Taysan,taysan,Batangas,13.7507,121.2183,92.6
+1557,Taytay,taytay,Rizal,14.5595,121.1404,28.3
+1558,Taytay,taytay,Palawan,10.6364,119.4594,1296.7
+1559,Tayug,tayug,Pangasinan,16.0137,120.7446,43.9
+1560,Tayum,tayum,Abra,17.6026,120.6864,48.3
+1561,Teresa,teresa,Rizal,14.5561,121.2159,19.8
+1562,Ternate,ternate,Cavite,14.2516,120.6561,46.5
+1563,Tiaong,tiaong,Quezon,13.9522,121.3502,119.0
+1564,Tibiao,tibiao,Antique,11.3012,122.0712,99.0
+1565,Tigaon,tigaon,Camarines Sur,13.6194,123.4628,78.1
+1566,Tigbao,tigbao,Zamboanga del Sur,7.8298,123.2579,124.3
+1567,Tigbauan,tigbauan,Iloilo,10.7111,122.3746,90.1
+1568,Tinambac,tinambac,Camarines Sur,13.8851,123.3492,328.8
+1569,Tineg,tineg,Abra,17.8553,120.8692,743.2
+1570,Tinglayan,tinglayan,Kalinga,17.2585,121.1135,213.9
+1571,Tingloy,tingloy,Batangas,13.642,120.91,32.7
+1572,Tinoc,tinoc,Ifugao,16.7338,120.9497,228.2
+1573,Tipo-Tipo,tipo tipo,Basilan,6.5381,122.1863,44.7
+1574,Titay,titay,Zamboanga Sibugay,7.8138,122.4613,297.4
+1575,Tiwi,tiwi,Albay,13.4506,123.6216,126.9
+1576,Tobias Fornier,tobias fornier,Antique,10.5062,121.976,111.1
+1577,Toboso,toboso,Negros Occidental,10.7186,123.4753,118.2
+1578,Toledo City,toledo,Cebu,10.3587,123.7008,232.8
+1579,Tolosa,tolosa,Leyte,11.0364,125.0229,22.7
+1580,Tomas Oppus,tomas oppus,Southern Leyte,10.269,124.9543,59.3
+1581,Tondo I / II,tondo i ii,"NCR, City of Manila, First District",14.6219,120.9689,11.1
+1582,Tongkil,tongkil,Sulu,6.0167,121.8824,127.3
+1583,Torrijos,torrijos,Marinduque,13.3387,122.0458,173.9
+1584,Trece Martires City,trece martires,Cavite,14.2834,120.8674,46.0
+1585,Trento,trento,Agusan del Sur,8.0725,126.1599,399.7
+1586,Trinidad,trinidad,Bohol,10.0599,124.3641,142.4
+1587,Tuao,tuao,Cagayan,17.6659,121.5269,187.8
+1588,Tuba,tuba,Benguet,16.3022,120.5733,341.4
+1589,Tubajon,tubajon,Dinagat Islands,10.2931,125.571,88.5
+1590,Tubao,tubao,La Union,16.3513,120.4255,54.2
+1591,Tubaran,tubaran,Lanao del Sur,7.7292,124.1727,45.1
+1592,Tubay,tubay,Agusan del Norte,9.1667,125.5454,94.4
+1593,Tubigon,tubigon,Bohol,9.9295,123.9779,66.0
+1594,Tublay,tublay,Benguet,16.5178,120.6231,76.2
+1595,Tubo,tubo,Abra,17.2554,120.7927,430.5
+1596,Tubod,tubod,Lanao del Norte,7.9772,123.8992,166.8
+1597,Tubod,tubod,Surigao del Norte,9.5761,125.5676,37.3
+1598,Tubungan,tubungan,Iloilo,10.8031,122.291,90.2
+1599,Tuburan,tuburan,Cebu,10.6746,123.8465,243.9
+1600,Tuburan,tuburan,Basilan,6.5979,122.1977,44.1
+1601,Tudela,tudela,Cebu,10.6636,124.485,33.2
+1602,Tudela,tudela,Misamis Occidental,8.2577,123.6905,114.6
+1603,Tugaya,tugaya,Lanao del Sur,7.8895,124.1589,30.9
+1604,Tuguegarao City,tuguegarao,Cagayan,17.6336,121.7307,119.8
+1605,Tukuran,tukuran,Zamboanga del Sur,7.8806,123.5743,129.8
+1606,Tulunan,tulunan,Cotabato,6.8095,125.0005,290.5
+1607,Tumauini,tumauini,Isabela,17.2865,121.8618,399.5
+1608,Tunga,tunga,Leyte,11.2547,124.7634,8.8
+1609,Tungawan,tungawan,Zamboanga Sibugay,7.5578,122.3625,344.0
+1610,Tupi,tupi,South Cotabato,6.334,124.9651,294.1
+1611,Turtle Islands,turtle islands,Tawi-Tawi,6.0759,118.3135,3.2
+1612,Tuy,tuy,Batangas,14.0199,120.7258,93.2
+1613,Ubay,ubay,Bohol,9.9986,124.4633,264.0
+1614,Umingan,umingan,Pangasinan,15.8821,120.8089,258.4
+1615,Ungkaya Pukan,ungkaya pukan,Basilan,6.5384,122.1,70.1
+1616,Unisan,unisan,Quezon,13.8697,122.0009,107.4
+1617,Upi,upi,Maguindanao,7.0261,124.1401,530.3
+1618,Urbiztondo,urbiztondo,Pangasinan,15.8184,120.3536,40.4
+1619,Uson,uson,Masbate,12.1633,123.7478,234.9
+1620,Uyugan,uyugan,Batanes,20.3758,121.9558,11.4
+1621,Valderrama,valderrama,Antique,11.0646,122.2213,307.9
+1622,Valencia,valencia,Bohol,9.6602,124.2202,98.9
+1623,Valencia,valencia,Negros Oriental,9.2904,123.1629,162.5
+1624,Valladolid,valladolid,Negros Occidental,10.4603,122.8475,40.1
+1625,Vallehermoso,vallehermoso,Negros Oriental,10.3372,123.2905,92.6
+1626,Veruela,veruela,Agusan del Sur,8.061,125.9295,265.1
+1627,Victoria,victoria,Tarlac,15.5647,120.6817,109.4
+1628,Victoria,victoria,Laguna,14.207,121.3291,29.3
+1629,Victoria,victoria,Northern Samar,12.4455,124.3603,134.8
+1630,Victoria,victoria,Oriental Mindoro,13.1328,121.2308,207.0
+1631,Viga,viga,Catanduanes,13.8316,124.275,168.4
+1632,Villaba,villaba,Leyte,11.2119,124.4407,151.3
+1633,Villanueva,villanueva,Misamis Oriental,8.5776,124.7975,36.8
+1634,Villareal,villareal,Samar,11.5361,124.9679,130.1
+1635,Villasis,villasis,Pangasinan,15.9016,120.5546,80.7
+1636,Villaverde,villaverde,Nueva Vizcaya,16.6049,121.1551,67.9
+1637,Villaviciosa,villaviciosa,Abra,17.4073,120.6468,88.4
+1638,Vincenzo A. Sagun,vincenzo a sagun,Zamboanga del Sur,7.5261,123.175,61.9
+1639,Vintar,vintar,Ilocos Norte,18.3516,120.8012,529.7
+1640,Vinzons,vinzons,Camarines Norte,14.1721,122.8938,94.7
+1641,Virac,virac,Catanduanes,13.6065,124.1975,134.0
+1642,Wao,wao,Lanao del Sur,7.6636,124.6787,314.7
+1643,Zamboanga City,zamboanga,Zamboanga del Sur,7.0312,122.0735,1496.1
+1644,Zamboanguita,zamboanguita,Negros Oriental,9.1416,123.1715,153.5
+1645,Zaragoza,zaragoza,Nueva Ecija,15.4477,120.7912,77.6
+1646,Zarraga,zarraga,Iloilo,10.8421,122.6249,38.2
+1647,Zumarraga,zumarraga,Samar,11.6576,124.8561,35.3
