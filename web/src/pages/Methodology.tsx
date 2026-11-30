@@ -1,4 +1,3 @@
-import { BRAND } from "../lib/brand";
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { useEffect, useState } from "react";
@@ -11,6 +10,7 @@ import { Term } from "../components/bits";
 import { GLOSSARY } from "../lib/glossary";
 import { fmtDate } from "../lib/format";
 import { useSize } from "../lib/useSize";
+import PAGES from "../lib/pages.json";
 
 /* Ten headline metrics fill two even rows; this one repeats what "Onsets flagged" and the High-band cards already show. */
 const HIDDEN_METRICS = new Set(["Onsets preceded by a High score (30 days)"]);
@@ -25,7 +25,7 @@ export function Methodology() {
     loadManifest().then(setMan).catch(() => null);
     loadQuakeSummary().then(setQs).catch(() => null);
     loadTyphoonSummary().then(setTs).catch(() => null);
-    document.title = `Methodology · ${BRAND.name}`;
+    document.title = PAGES.methodology.title;
     window.scrollTo(0, 0);
   }, []);
 

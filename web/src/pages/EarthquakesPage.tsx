@@ -1,4 +1,3 @@
-import { BRAND } from "../lib/brand";
 import { useFocusMemory } from "../lib/navMemory";
 import { BackToPlace } from "../components/BackToPlace";
 import type { QuakeHistory } from "../lib/hazards";
@@ -16,6 +15,7 @@ import type { Place } from "../lib/hazards";
 import { loadPlaces } from "../lib/hazards";
 import { EMBER } from "../lib/data";
 import { MMI_EFFECT, MMI_LABEL, impactedPlaces, kmBetween, mmi, roman } from "../lib/shaking";
+import PAGES from "../lib/pages.json";
 
 interface Candidate extends QuakeTarget { time: string; place: string; key: string }
 
@@ -118,7 +118,7 @@ export function EarthquakesPage() {
   const impacted = useMemo(() => (selected && places.length ? impactedPlaces(selected, places, 4) : []), [selected, places]);
 
   useEffect(() => {
-    document.title = `Earthquakes · ${BRAND.name}`;
+    document.title = PAGES.earthquakes.title;
     window.scrollTo(0, 0);
     loadQuakeSummary().then(setSummary);
     loadQuakeCatalog().then(setCatalog);

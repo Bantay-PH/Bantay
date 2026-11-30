@@ -2,7 +2,6 @@ import { scaleBand, scaleLinear } from "d3-scale";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Hud } from "../components/Hud";
-import { BRAND } from "../lib/brand";
 import { useFocusMemory } from "../lib/navMemory";
 import { EMBER } from "../lib/data";
 import { fmtPct } from "../lib/format";
@@ -13,6 +12,7 @@ import { MapStage, type MapApi } from "../three/MapStage";
 import { PlaceRing } from "../three/PlaceRing";
 import { BackToPlace } from "../components/BackToPlace";
 import { ActiveStorms, TyphoonTracks, windColor, type ReplayState, type TrackHover } from "../three/TyphoonTracks";
+import PAGES from "../lib/pages.json";
 
 const ERAS = [
   { label: "All", s: [1980, 2100] as [number, number] },
@@ -66,7 +66,7 @@ export function TyphoonsPage() {
   const [params] = useSearchParams();
 
   useEffect(() => {
-    document.title = `Typhoons · ${BRAND.name}`;
+    document.title = PAGES.typhoons.title;
     window.scrollTo(0, 0);
     loadTyphoonTracks().then(setTracks);
     loadTyphoonSummary().then(setSum);

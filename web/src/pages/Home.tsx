@@ -13,6 +13,7 @@ import { loadTyphoonSummary, stormInfo } from "../lib/hazards";
 import { ArchipelagoScene, type Layers } from "../three/ArchipelagoScene";
 import { windColor } from "../three/TyphoonTracks";
 import { IMAGERY } from "../three/tiles/TiledTerrain";
+import PAGES from "../lib/pages.json";
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" });
 export const seqTitle = (s: AftershockOutlook) => s.near ? (s.near.province ?? s.near.name) : s.place.replace(/^.* of /, "").replace(/, Philippines$/, "");
@@ -37,7 +38,7 @@ export function Home() {
     loadQuakeSummary().then(setQuakes).catch(() => null);
     loadQuakeCatalog().then(setCatalog).catch(() => null);
     loadTyphoonSummary().then(setTySum).catch(() => null);
-    document.title = `${BRAND.name} · ${BRAND.tagline}`;
+    document.title = PAGES.home.title;
   }, []);
 
   const monitored = useMemo(() => volcanoes.filter((v) => v.monitored).sort((a, b) => b.risk.score - a.risk.score), [volcanoes]);

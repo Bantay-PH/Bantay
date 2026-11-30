@@ -6,7 +6,6 @@ import { Hud } from "../components/Hud";
 import { SheetHandle, useSheet } from "../components/Sheet";
 import { IS_PHONE } from "../lib/device";
 import { hasNavigated } from "../lib/navMemory";
-import { BRAND } from "../lib/brand";
 import { EMBER, NEUTRAL } from "../lib/data";
 import { fmtPct } from "../lib/format";
 import type { Muni, Place, PlaceReport, Shares } from "../lib/hazards";
@@ -18,6 +17,7 @@ import { GroundAnchor } from "../three/GroundAnchor";
 import { useExag } from "../three/exag";
 import { MapStage, useMap, type MapApi } from "../three/MapStage";
 import { TargetMarker } from "../three/TargetMarker";
+import PAGES from "../lib/pages.json";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -139,7 +139,7 @@ export function PlacePage() {
   const sheet = useSheet("peek");
 
   useEffect(() => {
-    document.title = `Area lookup · ${BRAND.name}`;
+    document.title = PAGES.place.title;
     loadPlaces().then(setPlaces);
     loadMunis().then(setMunis);
   }, []);

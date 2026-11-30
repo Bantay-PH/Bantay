@@ -44,6 +44,7 @@
   .mnav a small { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
   .mnav a.active b, .mnav a.active .mono { color: var(--ember-5); }
   .mnav-note { margin-top: auto; padding-top: 24px; font-size: 12px; color: var(--ink-3); }
+  .mnav-note a { color: var(--ink-2); border-bottom: 1px solid var(--hairline-strong); }
 
   /* ------------------------------------------------------------ bottom sheets */
   .sheet-handle {

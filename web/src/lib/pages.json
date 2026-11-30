@@ -1,0 +1,39 @@
+{
+  "site": "https://bantayph.app",
+  "image": "/og.jpg",
+  "imageAlt": "BANTAY, Philippine Hazard Watch: a 3D satellite map of the Philippines with volcano beacons",
+  "home": {
+    "title": "BANTAY · Philippine Hazard Watch: volcanoes, earthquakes, typhoons",
+    "heading": "BANTAY: Philippine Hazard Watch",
+    "description": "Live 3D risk tracking for the Philippines: volcano alert levels and eruption risk, earthquake aftershocks, typhoon tracks, and flood and landslide hazard for every town."
+  },
+  "earthquakes": {
+    "title": "Latest Philippine earthquakes and aftershocks · BANTAY",
+    "heading": "Philippine earthquakes and aftershock sequences",
+    "description": "Active aftershock sequences in the Philippines with aftershock outlooks, estimated shaking and the towns likely affected, plus every PHIVOLCS-located earthquake since 2018."
+  },
+  "typhoons": {
+    "title": "Philippine typhoon tracker and storm history since 1980 · BANTAY",
+    "heading": "Philippine typhoon tracker and storm history",
+    "description": "Active tropical cyclones near the Philippines and every storm track since 1980, with replays, PAGASA categories and typhoon exposure by place."
+  },
+  "place": {
+    "title": "Flood, landslide and typhoon risk for any Philippine town · BANTAY",
+    "heading": "Hazard lookup for any Philippine city, town or point",
+    "description": "Look up any Philippine city, town or point: flood and landslide hazard from UP NOAH maps, typhoon passes, past earthquake shaking and nearby volcanoes."
+  },
+  "methodology": {
+    "title": "Methodology: how BANTAY measures and tests hazard risk",
+    "heading": "How each hazard is measured, and how well it holds up",
+    "description": "How each hazard is measured, where the data comes from, and how well the models hold up when tested on history they had not seen."
+  },
+  "privacy": {
+    "title": "Privacy · BANTAY",
+    "heading": "Privacy",
+    "description": "What BANTAY collects (anonymous visit statistics through Google Analytics), what it does not, which services your browser contacts, and how to opt out."
+  },
+  "volcano": {
+    "title": "{name} Volcano: alert level and eruption risk · BANTAY",
+    "titleOther": "{name} Volcano: eruption history and risk · BANTAY"
+  }
+}

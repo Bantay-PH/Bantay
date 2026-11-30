@@ -1,4 +1,3 @@
-import { BRAND } from "../lib/brand";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AlertChip, Sparkline } from "../components/bits";
@@ -11,6 +10,7 @@ import { fmtDate, fmtNum, relDays } from "../lib/format";
 import { useFocusMemory } from "../lib/navMemory";
 import { Hud } from "../components/Hud";
 import { VolcanoScene } from "../three/VolcanoScene";
+import PAGES from "../lib/pages.json";
 
 export function VolcanoPage() {
   const { slug = "" } = useParams();
@@ -30,7 +30,7 @@ export function VolcanoPage() {
     loadVolcano(slug).then(setDetail).catch(() => setDetail(null));
   }, [slug]);
   useEffect(() => {
-    if (v) document.title = `${v.name} Volcano · ${BRAND.name}`;
+    if (v) document.title = (v.monitored ? PAGES.volcano.title : PAGES.volcano.titleOther).replace("{name}", v.name);
   }, [v]);
   useFocusMemory("volcano", slug);
 

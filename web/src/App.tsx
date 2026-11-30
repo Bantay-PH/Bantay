@@ -7,6 +7,7 @@ import { EarthquakesPage } from "./pages/EarthquakesPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
 import { PlacePage } from "./pages/PlacePage";
+import { Privacy } from "./pages/Privacy";
 import { TyphoonsPage } from "./pages/TyphoonsPage";
 import { VolcanoPage } from "./pages/VolcanoPage";
 
@@ -77,7 +78,7 @@ export default function App() {
               </li>
             ))}
           </ol>
-          <p className="mnav-note">Independent project. Official advisories: PHIVOLCS and PAGASA.</p>
+          <p className="mnav-note">Independent project. Official advisories: PHIVOLCS and PAGASA. <NavLink to="/privacy">Privacy</NavLink></p>
         </nav>
       )}
       <TooltipLayer />
@@ -88,6 +89,7 @@ export default function App() {
         <Route path="/typhoons" element={<TyphoonsPage />} />
         <Route path="/place" element={<PlacePage />} />
         <Route path="/methodology" element={<Methodology />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Home />} />
       </Routes>
       {loc.pathname !== "/" && loc.pathname !== "/place" && (
@@ -99,6 +101,7 @@ export default function App() {
             <a href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">PHIVOLCS ↗</a> and{" "}
             <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">PAGASA ↗</a> for official advisories.
           </p>
+          <p className="footer-links"><NavLink to="/methodology">Methodology</NavLink> · <NavLink to="/privacy">Privacy</NavLink></p>
         </footer>
       )}
     </>
