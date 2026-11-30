@@ -11,13 +11,22 @@
 .nav-toggle, .sheet-handle, .panel-credit, .mnav { display: none; }
 
 @media (max-width: 720px) {
+  /* Readability over the map. On a phone the panels cover bright satellite imagery and are read
+     at arm's length, often outdoors: glass becomes nearly opaque (the blur still softens what
+     little shows through) and the faintest text is lifted to at least 4.5:1 contrast. */
+  :root {
+    --surface-glass: rgba(10, 12, 15, 0.94);
+    --ink-3: #868b91;
+  }
+  .map-label { background: rgba(10, 12, 15, 0.86); }
+
   html { -webkit-text-size-adjust: 100%; }
   body.menu-open { overflow: hidden; }
 
   /* ------------------------------------------------------------ top bar + menu */
   .topbar {
     padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
-    background: rgba(7, 8, 10, 0.84);
+    background: rgba(7, 8, 10, 0.94);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--hairline);
   }
@@ -125,8 +134,12 @@
   .place-search { top: calc(60px + env(safe-area-inset-top)); left: 10px; right: 10px; width: auto; padding: 16px 14px 14px; }
   .place-search.compact { width: auto; padding: 8px; }
   .place-title { font-size: 26px; }
-  .acq { bottom: 46svh; }
-  .acq-reticle { width: 210px; height: 210px; }
+  /* The reticle marks where the camera puts the place: the middle of the strip between the
+     search box (140 px + safe area) and the dossier sheet (46% + 20 px), as in PlacePage. */
+  .acq-reticle { width: 210px; height: 210px; top: calc(60px + 27% + env(safe-area-inset-top) / 2); }
+  .acq-text { top: calc(60px + 27% + env(safe-area-inset-top) / 2 + 124px);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7); }
+  .acq.locked .acq-text { top: calc(136px + env(safe-area-inset-top)); } /* below the compact search box */
   .dossier.sheet {
     top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 46svh;
     border-radius: 18px 18px 0 0; border-left: 0; border-right: 0; border-bottom: 0;

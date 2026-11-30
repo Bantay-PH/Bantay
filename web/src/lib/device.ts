@@ -22,3 +22,16 @@ export function mapTouch(c: CameraControls | null) {
   c.touches.three = A.TOUCH_TRUCK;
   c.verticalDragToForward = true;
 }
+
+/** The top safe-area inset (notch or status bar) in CSS pixels, measured once. */
+let safeTopPx: number | null = null;
+export function safeTop(): number {
+  if (safeTopPx == null) {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;height:0;padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    safeTopPx = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+    probe.remove();
+  }
+  return safeTopPx;
+}

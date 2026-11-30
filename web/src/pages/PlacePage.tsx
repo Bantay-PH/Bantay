@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigationType, useSearchParams } from "react-rou
 import * as THREE from "three";
 import { Hud } from "../components/Hud";
 import { SheetHandle, useSheet } from "../components/Sheet";
-import { IS_PHONE } from "../lib/device";
+import { IS_PHONE, safeTop } from "../lib/device";
 import { hasNavigated } from "../lib/navMemory";
 import { EMBER, NEUTRAL } from "../lib/data";
 import { fmtPct } from "../lib/format";
@@ -161,22 +161,26 @@ export function PlacePage() {
     const m = map.current;
     if (!m) return;
     const alive = () => run.current === id;
+    // On a phone the place is framed in the strip between the search box and the dossier sheet.
+    // Every step of the descent aims at the middle of that strip, where the reticle is drawn
+    // (mobile.css), so the place holds still on screen instead of sliding over at the end.
+    const pad = IS_PHONE
+      ? { top: 140 + safeTop(), bottom: Math.round(window.innerHeight * 0.46) + 20, left: 24, right: 24 }
+      : undefined;
     if (!quick) {
-      await m.flyTo(t.lon, t.lat, 1800, { tiltDeg: 4, azimuthDeg: 0, seconds: 1.6 });
+      await m.flyTo(t.lon, t.lat, 1800, { tiltDeg: 4, azimuthDeg: 0, seconds: 1.6, padding: pad });
       if (!alive()) return;
       setPhase("descending");
       setResolve(0.35);
-      await m.flyTo(t.lon, t.lat, 320, { tiltDeg: 12, azimuthDeg: 8, seconds: 1.4 });
+      await m.flyTo(t.lon, t.lat, 320, { tiltDeg: 12, azimuthDeg: 8, seconds: 1.4, padding: pad });
       if (!alive()) return;
     }
     setResolve(0.75);
-    if (IS_PHONE) {
-      // frame the area in the strip between the search box and the dossier sheet
+    if (pad) {
       const half = t.scope === "muni" && t.areaKm2 ? Math.sqrt(t.areaKm2) / 2 : 2.5;
       const dLat = half / 110.6, dLon = half / (111.3 * Math.cos((t.lat * Math.PI) / 180));
       const box = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ lat: t.lat + a * dLat, lon: t.lon + b * dLon }));
-      await m.fitPoints(box, { tiltDeg: 45, azimuthDeg: 28, seconds: quick ? 1.2 : 1.7,
-        padding: { top: 140, bottom: Math.round(window.innerHeight * 0.46) + 20, left: 24, right: 24 } });
+      await m.fitPoints(box, { tiltDeg: 45, azimuthDeg: 28, seconds: quick ? 1.2 : 1.7, padding: pad });
     } else {
       await m.flyTo(t.lon, t.lat, finalKm, { tiltDeg: 48, azimuthDeg: 28, seconds: quick ? 1.2 : 1.7 });
     }

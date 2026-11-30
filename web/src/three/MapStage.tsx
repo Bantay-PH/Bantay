@@ -30,8 +30,9 @@ export const useMap = () => useContext(MapContext)!;
 
 export interface Padding { left?: number; right?: number; top?: number; bottom?: number }
 export interface MapApi {
-  /** fly so `lon,lat` is centred, `distanceKm` from the camera, at `tiltDeg` from vertical */
-  flyTo: (lon: number, lat: number, distanceKm: number, opts?: { tiltDeg?: number; azimuthDeg?: number; seconds?: number }) => Promise<void>;
+  /** fly so `lon,lat` is centred, `distanceKm` from the camera, at `tiltDeg` from vertical;
+      with `padding` (px) it is centred in the area the padding leaves free, as in fitPoints */
+  flyTo: (lon: number, lat: number, distanceKm: number, opts?: { tiltDeg?: number; azimuthDeg?: number; seconds?: number; padding?: Padding }) => Promise<void>;
   /** fly so every point is on screen inside the padded area (px), at `tiltDeg` from vertical */
   fitPoints: (pts: { lon: number; lat: number }[], opts?: { tiltDeg?: number; azimuthDeg?: number; seconds?: number; padding?: Padding }) => Promise<void>;
   home: (seconds?: number) => Promise<void>;
@@ -88,6 +89,10 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
     const c = controls.current;
     if (!c) return;
     const wait = (s: number) => new Promise<void>((r) => window.setTimeout(r, s * 1000));
+    // A move is done once its time is up (about 96% of the way with smoothTime = 0.4 × seconds).
+    // Waiting for full rest instead adds seconds of imperceptible creep, so a following move
+    // would start after a visible pause; starting it now blends the two.
+    const settle = (move: Promise<unknown>, seconds: number) => Promise.race([move, wait(seconds)]).then(() => undefined);
     apiRef.current = {
       controls: () => controls.current,
       home: async (seconds = 1.6) => {
@@ -109,7 +114,23 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
         k.smoothTime = seconds * 0.4;
         const y = Math.cos(tilt) * d;
         const h = Math.sin(tilt) * d;
-        await k.setLookAt(p.x + Math.sin(az) * h, y, p.z + Math.cos(az) * h, p.x, 0, p.z, true);
+        let cx = p.x + Math.sin(az) * h, cz = p.z + Math.cos(az) * h, tx = p.x, tz = p.z;
+        if (opts.padding) {
+          // Put the point in the middle of the unpadded area instead of the middle of the screen:
+          // sliding the camera along the ground moves the spot under any pixel by the same amount.
+          const pad = { left: 0, right: 0, top: 0, bottom: 0, ...opts.padding };
+          const cam = (camera as THREE.PerspectiveCamera).clone();
+          cam.aspect = size.width / size.height;
+          cam.updateProjectionMatrix();
+          cam.position.set(cx, y, cz);
+          cam.lookAt(p.x, 0, p.z);
+          cam.updateMatrixWorld();
+          const ray = new THREE.Raycaster();
+          ray.setFromCamera(new THREE.Vector2((pad.left - pad.right) / size.width, (pad.bottom - pad.top) / size.height), cam);
+          const hit = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
+          if (hit) { const dx = p.x - hit.x, dz = p.z - hit.z; cx += dx; cz += dz; tx += dx; tz += dz; }
+        }
+        await settle(k.setLookAt(cx, y, cz, tx, 0, tz, true), seconds);
       },
       fitPoints: async (pts, opts = {}) => {
         const k = controls.current;
@@ -121,7 +142,7 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
           padding: opts.padding, maxDistance: MAX_DISTANCE,
         });
         k.smoothTime = (opts.seconds ?? 1.6) * 0.4;
-        await k.setLookAt(v.pos.x, v.pos.y, v.pos.z, v.target.x, 0, v.target.z, true);
+        await settle(k.setLookAt(v.pos.x, v.pos.y, v.pos.z, v.target.x, 0, v.target.z, true), opts.seconds ?? 1.6);
       },
     };
     readyCb.current?.();
