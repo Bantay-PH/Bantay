@@ -8,6 +8,7 @@ try them again.
 from __future__ import annotations
 
 import gzip
+import random
 import json
 import re
 import threading
@@ -21,25 +22,45 @@ from .config import FETCH_LOG, RAW_BULLETINS, ensure_dirs
 from .http import PoliteSession
 from .scrape_index import load_index
 
-OK_STATUSES = {"ok", "english_unavailable"}
+# Saved to disk. Only "ok" documents are parsed into the dataset (see parse_bulletins):
+#   pdf          the legacy endpoint redirects some issuances to the original PDF
+#   legacy_html  an HTML page from the legacy endpoint. Kept for the archive but not parsed: while
+#                PHIVOLCS restores that archive it has served pages that do not match the index
+#                (a 2009 Mayon entry returning a 2017 Bulusan bulletin, or the words "testing testing")
+OK_STATUSES = {"ok", "english_unavailable", "pdf", "legacy_html"}
+# A definite answer, so the URL is not asked for again on every run. "not_found" is the legacy
+# endpoint's placeholder page; probe_legacy() rechecks a few each run in case they are restored.
+FINAL_STATUSES = OK_STATUSES | {"not_found"}
 
 
-def raw_path(url: str, lang: str) -> Path:
+def raw_path(url: str, lang: str, ext: str = "html.gz") -> Path:
     m = re.search(r"/bulletin/([\w-]+)\?bid=(\d+)", url)
     if not m:
         raise ValueError(f"unrecognised bulletin url: {url}")
     endpoint, bid = m.groups()
-    return RAW_BULLETINS / endpoint / f"{bid}_{lang}.html.gz"
+    return RAW_BULLETINS / endpoint / f"{bid}_{lang}.{ext}"
 
 
-def classify(status_code: int, text: str) -> str:
+def classify(status_code: int, text: str, legacy: bool = False) -> str:
     if status_code != 200:
         return f"http_{status_code}"
     if "English version available starting" in text:
         return "english_unavailable"
     if "Database Exception" in text or "An internal server error occurred" in text:
         return "server_error"
-    return "ok"
+    # The legacy endpoint answers HTTP 200 with the site's page shell and "FIle not Found" (sic)
+    # for issuances it does not have. No genuine bulletin contains the phrase.
+    if re.search(r"file not found", text, re.I):
+        return "not_found"
+    return "legacy_html" if legacy else "ok"
+
+
+def judge(url: str, resp) -> tuple[str, str]:
+    """(status, text) for a response. A PDF is recognised from its first bytes and never decoded as text."""
+    if resp.status_code == 200 and resp.content[:5] == b"%PDF-":
+        return "pdf", ""
+    text = resp.text
+    return classify(resp.status_code, text, legacy="old-bulletin" in url), text
 
 
 def load_log() -> dict[str, dict]:
@@ -72,6 +93,7 @@ def fetch_all(
     force: bool = False,
     endpoint_filter: str | None = None,
     limit: int | None = None,
+    recheck_missing: bool = False,
 ) -> dict[str, int]:
     ensure_dirs()
     http = PoliteSession(rate_per_sec=rate)
@@ -90,7 +112,10 @@ def fetch_all(
             # fetched it; parsed results are committed), so don't re-fetch.
             if prev["status"] in OK_STATUSES:
                 continue
-            if prev["status"] not in OK_STATUSES and not retry_failed:
+            if prev["status"] == "not_found":
+                if not recheck_missing:
+                    continue
+            elif not retry_failed:
                 continue
         todo.append((url, lang))
     # Modern bulletins first (they work); legacy endpoint last.
@@ -106,27 +131,30 @@ def fetch_all(
     def work(url: str, lang: str) -> str:
         try:
             resp = http.get(url)
-            text = resp.text
-            status = classify(resp.status_code, text)
+            status, text = judge(url, resp)
             code = resp.status_code
+            size = len(resp.content)
         except Exception as e:  # network failure after retries
-            status, code, text = "network_error", 0, ""
+            status, code, text, size = "network_error", 0, "", 0
             err = repr(e)[:300]
         else:
             err = ""
-        path = raw_path(url, lang)
+        path = raw_path(url, lang, "pdf" if status == "pdf" else "html.gz")
         if status in OK_STATUSES:
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(".tmp")
-            with gzip.open(tmp, "wt", encoding="utf-8") as g:
-                g.write(text)
+            if status == "pdf":
+                tmp.write_bytes(resp.content)  # byte for byte: decoding a PDF as text corrupts it
+            else:
+                with gzip.open(tmp, "wt", encoding="utf-8") as g:
+                    g.write(text)
             tmp.replace(path)
         rec = {
             "url": url,
             "lang": lang,
             "status": status,
             "http": code,
-            "bytes": len(text),
+            "bytes": size,
             "file": str(path.relative_to(RAW_BULLETINS)) if status in OK_STATUSES else "",
             "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
         }
@@ -158,22 +186,41 @@ def fetch_summary() -> dict[str, int]:
     return dict(sorted(out.items()))
 
 
-def probe_legacy(n: int = 3) -> bool:
-    """The 2000-2020 archive (/bulletin/old-bulletin) currently returns HTTP 500.
-    Try a few legacy URLs; if any now works, backfill the whole legacy archive."""
+def probe_legacy(n: int = 3, per_run: int = 2500) -> bool:
+    """Keep trying the 2000-2020 archive (/bulletin/old-bulletin), which PHIVOLCS is restoring.
+
+    It returned HTTP 500 for everything until December 2026; since then it answers each
+    issuance with a PDF, a page, or a "File not Found" placeholder. Each run:
+      - issuances with no definite answer yet are probed, and fetched if the endpoint answers;
+      - a few "not found" ones are rechecked, and all of them refetched if any has come back.
+    At most `per_run` documents are fetched per run (about 14 minutes), so a large backfill is
+    spread over several runs instead of outlasting the job's time limit."""
     legacy = [(u, l) for u, l in targets_from_index() if "old-bulletin" in u]
     if not legacy:
         return False
+    log = load_log()
+    status = lambda u: (log.get(u) or {}).get("status")  # noqa: E731
+    pending = [t for t in legacy if status(t[0]) not in FINAL_STATUSES]
+    missing = [t for t in legacy if status(t[0]) == "not_found"]
     http = PoliteSession(rate_per_sec=1)
-    step = max(1, len(legacy) // n)
-    for url, _ in legacy[::step][:n]:
-        try:
-            r = http.get(url)
-        except Exception:
-            continue
-        if classify(r.status_code, r.text) == "ok":
-            print("legacy archive is reachable again - backfilling 2000-2020 bulletins")
-            fetch_all(retry_failed=True, endpoint_filter="old-bulletin")
-            return True
-    print(f"legacy archive still unavailable ({n} probes)")
+
+    def answers(sample: list[tuple[str, str]], want: set[str]) -> bool:
+        for url, _ in sample:
+            try:
+                if judge(url, http.get(url))[0] in want:
+                    return True
+            except Exception:
+                continue
+        return False
+
+    if pending and answers(pending[::max(1, len(pending) // n)][:n], FINAL_STATUSES):
+        print(f"legacy archive is answering - fetching up to {per_run} of {len(pending)} unanswered issuances")
+        fetch_all(retry_failed=True, endpoint_filter="old-bulletin", limit=per_run)
+        return True
+    if missing and answers(random.sample(missing, min(n, len(missing))), OK_STATUSES):
+        print(f"legacy archive: issuances that were missing are being served again - rechecking up to {per_run} of {len(missing)}")
+        fetch_all(recheck_missing=True, endpoint_filter="old-bulletin", limit=per_run)
+        return True
+    held = sum(1 for u, _ in legacy if status(u) in OK_STATUSES)
+    print(f"legacy archive: {held} documents archived, {len(missing)} not found, {len(pending)} unanswered; nothing new")
     return False
