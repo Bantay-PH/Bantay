@@ -54,7 +54,10 @@ export function VolcanoPage() {
         <div className="vhero-shade" />
         <Hud label={`${v.name.toUpperCase()} · ${v.lat.toFixed(3)}°N ${v.lon.toFixed(3)}°E`} />
         <div className="vhero-top">
-          <Link to="/" className="btn back">{t("← All volcanoes")}</Link>
+          <Link to="/" className="btn back" aria-label={t("All volcanoes")}>
+            <span className="back-icon" aria-hidden>←</span>
+            <span className="back-text">{t("← All volcanoes")}</span>
+          </Link>
           <div className="vhero-top-right">
           <ShareButton kind="volcano" compact get={() => ({ title: document.title, url: viewUrl(`/volcano/${v.slug}`),
             text: v.monitored && v.alert
@@ -115,7 +118,7 @@ export function VolcanoPage() {
         <div className="vhero-tools">
           {nQuakes > 0 && (
             <button className={`btn ${xray ? "on" : ""}`} onClick={() => setXray((x) => !x)}>
-              {xray ? t("Show surface") : t("X-ray · {n} located earthquakes", { n: nQuakes })}
+              {xray ? t("Show surface") : nQuakes === 1 ? t("X-ray · {n} located earthquake", { n: nQuakes }) : t("X-ray · {n} located earthquakes", { n: nQuakes })}
             </button>
           )}
         </div>

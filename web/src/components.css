@@ -586,6 +586,7 @@ a.more { display: inline-block; text-decoration: none; }
 .fl-card-share .share-btn { padding: 4px 9px; }
 .home-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .vhero-top-right { display: flex; align-items: center; gap: 8px; }
+.btn.back .back-icon { display: none; }
 .vhero-top-right .share-btn { padding: 9px 11px; background: var(--surface-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
 /* Tagalog and Bisaya run longer than English. Where English is kept to one line and cut off if it

@@ -110,10 +110,26 @@
   .vhero-card .al-row { gap: 10px; }
   .vhero-cta { align-items: stretch; }
   .vhero-cta .btn.cta { justify-content: center; width: 100%; padding: 13px 18px; }
-  .vhero-top { top: calc(64px + env(safe-area-inset-top)); left: 14px; right: 14px; }
-  .vhero-top { align-items: center; gap: 8px; }
-  .vpick select { min-width: 0; max-width: 52vw; font-size: 16px; padding: 7px 32px 7px 12px; } /* 16 px: no iOS zoom */
-  .vhero-tools { top: calc(112px + env(safe-area-inset-top)); bottom: auto; left: auto; right: 14px; transform: none; }
+  /* One toolbar row, every control 40 px high: back (arrow only), the volcano picker taking the
+     room that is left, share at the far end. The X-ray view switch sits on its own line below. */
+  .vhero-top { top: calc(64px + env(safe-area-inset-top)); left: 14px; right: 14px; align-items: center; gap: 8px; }
+  .vhero-top .btn.back, .vhero-top-right .share-btn {
+    flex: none; width: 40px; height: 40px; padding: 0; justify-content: center;
+    background: var(--surface-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: var(--hairline-strong);
+  }
+  .btn.back .back-text { display: none; }
+  .btn.back .back-icon { display: inline; font-size: 17px; line-height: 1; }
+  .vhero-top-right { flex: 1; min-width: 0; }
+  .vhero-top-right .share { order: 2; flex: none; }
+  .vhero-top-right .share-btn svg { width: 16px; height: 16px; }
+  .vpick { flex: 1; min-width: 0; }
+  .vpick select { width: 100%; min-width: 0; height: 40px; font-size: 16px; padding: 0 34px 0 14px; text-overflow: ellipsis; } /* 16 px: no iOS zoom */
+  .vhero-tools { top: calc(112px + env(safe-area-inset-top)); bottom: auto; left: 14px; right: auto; transform: none; }
+  .vhero-tools .btn {
+    height: 34px; padding: 0 12px; font-size: 12.5px; white-space: nowrap;
+    background: var(--surface-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: var(--hairline-strong);
+  }
+  .vhero-tools .btn.on { background: rgba(244, 122, 46, 0.22); border-color: rgba(244, 122, 46, 0.5); }
   .scroll-cue { display: none; }
   .imagery-credit { left: 14px; right: 14px; bottom: 4px; white-space: normal; text-align: left; font-size: 8px; line-height: 1.3; }
 
