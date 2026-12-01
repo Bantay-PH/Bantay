@@ -71,6 +71,19 @@ const fragment = /* glsl */ `
   uniform vec4 uMerc;       // mercator bounds of the scene: x0, y0, x1, y1
   uniform vec2 uSize;       // scene size (x, z)
   uniform float uGrid;      // graticule spacing in degrees (0 = off)
+  // Two optional data overlays draped on the ground (flood hazard, forecast rain, ...). Each is a
+  // single-channel texture laid over a box in scene x,z; its value picks a colour along a 4-step ramp.
+  uniform sampler2D uOvA;
+  uniform vec4 uOvBoxA;     // x0, z0 (north-west), x1, z1 (south-east)
+  uniform float uOvAmtA;    // 0 = off
+  uniform vec3 uOvRampA[4];
+  uniform sampler2D uOvB;
+  uniform vec4 uOvBoxB;
+  uniform float uOvAmtB;
+  uniform vec3 uOvRampB[4];
+  uniform vec4 uOvEdgesB;   // layer B's class edges, in texture units
+  uniform float uOvDim;     // how far the ground is muted under the overlays
+  uniform float uOvPx;      // device pixel ratio, so strokes keep their size on dense screens
   varying vec2 vUv;
   varying float vElev;
   varying vec3 vNormalW;
@@ -164,6 +177,49 @@ const fragment = /* glsl */ `
       lit += uRingColor * (ring * 1.6 * pulse + inside) * uRingStrength;
     }
 
+    float ovOn = max(uOvAmtA, uOvAmtB);
+    if (ovOn > 0.001) {
+      // mute the ground under data layers (darker, greyer, cooler) so their colours stay clean
+      float g = dot(lit, vec3(0.299, 0.587, 0.114));
+      lit = mix(lit, vec3(g) * vec3(0.78, 0.87, 1.0) * 0.62, uOvDim * ovOn);
+    }
+    // A: a filled layer (flood-prone land). Faint values stay faint instead of smearing.
+    if (uOvAmtA > 0.001) {
+      vec2 q = (vWorld.xz - uOvBoxA.xy) / (uOvBoxA.zw - uOvBoxA.xy);
+      if (q.x >= 0.0 && q.x <= 1.0 && q.y >= 0.0 && q.y <= 1.0) {
+        float v = texture2D(uOvA, q).r;
+        // four bands with crisp, anti-aliased edges, like a printed hazard map: zoomed in, the
+        // coarse grid reads as clean shapes instead of a blur
+        float w = fwidth(v) * 1.2 + 0.004;
+        float b1 = smoothstep(0.10 - w, 0.10 + w, v), b2 = smoothstep(0.33 - w, 0.33 + w, v);
+        float b3 = smoothstep(0.58 - w, 0.58 + w, v), b4 = smoothstep(0.82 - w, 0.82 + w, v);
+        vec3 c = mix(mix(mix(uOvRampA[0], uOvRampA[1], b2), uOvRampA[2], b3), uOvRampA[3], b4);
+        lit = mix(lit, c * (0.82 + 0.28 * diff), uOvAmtA * b1 * mix(0.6, 0.95, b3));
+      }
+    }
+    // B: a classed layer (forecast rain) drawn as slanted strokes with a contour at each class edge,
+    // so it sits over layer A without blending into it. Strokes keep one size on screen at any zoom.
+    if (uOvAmtB > 0.001) {
+      vec2 q = (vWorld.xz - uOvBoxB.xy) / (uOvBoxB.zw - uOvBoxB.xy);
+      if (q.x >= 0.0 && q.x <= 1.0 && q.y >= 0.0 && q.y <= 1.0) {
+        float v = texture2D(uOvB, q).r;
+        vec4 E = uOvEdgesB;
+        if (v > E.x * 0.6) {
+          float cls = step(E.x, v) + step(E.y, v) + step(E.z, v) + step(E.w, v); // 0 below the first edge .. 4
+          float k = clamp((cls - 1.0) / 3.0, 0.0, 1.0);
+          vec3 c = cls < 1.5 ? uOvRampB[0] : cls < 2.5 ? uOvRampB[1] : cls < 3.5 ? uOvRampB[2] : uOvRampB[3];
+          float s = fract((gl_FragCoord.x + gl_FragCoord.y) / (mix(13.0, 7.0, k) * uOvPx));
+          float wd = mix(0.16, 0.4, k);
+          float stroke = smoothstep(0.0, 0.07, s) * (1.0 - smoothstep(wd, wd + 0.07, s));
+          float fw = fwidth(v) * 1.5 + 0.00001;
+          float edge = max(max(1.0 - smoothstep(0.0, fw, abs(v - E.x)), 1.0 - smoothstep(0.0, fw, abs(v - E.y))),
+                           max(1.0 - smoothstep(0.0, fw, abs(v - E.z)), 1.0 - smoothstep(0.0, fw, abs(v - E.w))));
+          float a = step(0.5, cls) * (0.03 + 0.03 * cls + stroke * (0.2 + 0.13 * cls)) + edge * (0.5 + 0.1 * cls);
+          lit = mix(lit, c, uOvAmtB * clamp(a, 0.0, 0.95));
+        }
+      }
+    }
+
     if (uGrid > 0.0) {
       float mx = mix(uMerc.x, uMerc.z, vWorld.x / uSize.x + 0.5);
       float my = mix(uMerc.w, uMerc.y, vWorld.z / uSize.y + 0.5);
@@ -251,6 +307,17 @@ export function createTerrainMaterial(o: TerrainMaterialOptions, mode: "static" 
       uMerc: { value: new THREE.Vector4(...(o.merc ?? [0, 0, 1, 1])) },
       uSize: { value: new THREE.Vector2(...(o.size ?? [1, 1])) },
       uGrid: { value: 0 },
+      uOvA: { value: BLANK },
+      uOvBoxA: { value: new THREE.Vector4(0, 0, 1, 1) },
+      uOvAmtA: { value: 0 },
+      uOvRampA: { value: [c("#000"), c("#000"), c("#000"), c("#000")] },
+      uOvB: { value: BLANK },
+      uOvBoxB: { value: new THREE.Vector4(0, 0, 1, 1) },
+      uOvAmtB: { value: 0 },
+      uOvRampB: { value: [c("#000"), c("#000"), c("#000"), c("#000")] },
+      uOvEdgesB: { value: new THREE.Vector4(0.25, 0.5, 0.75, 1) },
+      uOvDim: { value: 0.75 },
+      uOvPx: { value: 1 },
     },
   });
 }

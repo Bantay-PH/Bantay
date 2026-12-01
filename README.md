@@ -38,6 +38,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pipeline floods        # Copernicus/JRC river-flood fallback grid
 .venv/bin/python -m pipeline landslides    # NASA Global Landslide Catalog
 .venv/bin/python -m pipeline places        # GeoNames place search list
+.venv/bin/python -m pipeline flood-test    # check the flood watch's rain thresholds against DFO floods (ERA5; ~10 min)
+
+# Live flood watch (also part of `update`)
+.venv/bin/python -m pipeline flood-watch   # rain fallen and forecast for every town + GDACS flood alerts (~4 min; --force to refetch early)
 .venv/bin/python -m pipeline archive       # data/archive/MANIFEST.json (sources, licences, checksums)
 
 # Website
@@ -64,7 +68,13 @@ point it at `web/` (build `npm run build`, output `dist`) and delete
 `deploy-site.yml`; it will redeploy on every data commit.
 
 The update job also refreshes typhoon tracks (IBTrACS, including provisional
-tracks for the current season), active storms (GDACS) and GMA News hazard headlines.
+tracks for the current season), active storms (GDACS), the flood watch (rain fallen
+yesterday and forecast for the next 3 days at every town, from Open-Meteo, plus GDACS
+flood alerts) and GMA News hazard headlines. The flood watch refetches at most every
+5.5 hours (the weather models refresh every 6) to stay inside the free API allowance.
+Each run appends its wetter towns to `data/raw/floodwatch/<year-month>.jsonl`, so the
+forecasts can later be scored against what happened. If a run cannot reach the
+forecast, the last one stays in place and the site hides it once it is 18 hours old.
 
 **Why it must run at least weekly:** the WOVOdat earthquake-location endpoint only
 serves a rolling ~2-week window, so the permanent catalog in
@@ -91,7 +101,7 @@ serves a rolling ~2-week window, so the permanent catalog in
 | [geoBoundaries](https://www.geoboundaries.org) (NAMRIA, PSA, OCHA) | 1,647 city/municipality boundaries for city-wide ratings (CC BY 3.0 IGO) |
 | [Dartmouth Flood Observatory](https://floodobservatory.colorado.edu/Archives/) | 185 large Philippine floods 1985–2021 with deaths and displaced (research use, with credit) |
 | [NASA Global Landslide Catalog](https://data.nasa.gov) | 675 recorded Philippine landslides |
-| [Open-Meteo / ERA5](https://open-meteo.com) | daily rainfall history, fetched on demand in the area lookup (free non-commercial tier) |
+| [Open-Meteo](https://open-meteo.com) | rain forecast for the flood watch; ERA5 rainfall history for the area lookup and the flood threshold check (data CC BY 4.0; **free API tier is non-commercial**) |
 | [GMA News Online](https://www.gmanetwork.com/news/) | hazard headlines from public RSS feeds: titles and links only, credited |
 
 ### Licensing to keep in mind

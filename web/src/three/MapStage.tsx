@@ -24,6 +24,8 @@ export interface MapCtx {
   exag: Exag;
   /** lon/lat -> scene x,z (+ ground elevation in metres) */
   project: (lon: number, lat: number) => { x: number; z: number; elev: number };
+  /** the terrain's shared shader uniforms (null until the tiles exist): see TerrainOverlay */
+  terrainUniforms: React.RefObject<Record<string, THREE.IUniform> | null>;
 }
 export const MapContext = createContext<MapCtx | null>(null);
 export const useMap = () => useContext(MapContext)!;
@@ -156,7 +158,8 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
   });
   void camera;
 
-  const ctx = useMemo<MapCtx>(() => ({ terrain, frame, exag, project }), [terrain, frame, exag, project]);
+  const terrainUniforms = useRef<Record<string, THREE.IUniform> | null>(null);
+  const ctx = useMemo<MapCtx>(() => ({ terrain, frame, exag, project, terrainUniforms }), [terrain, frame, exag, project]);
   return (
     <MapContext.Provider value={ctx}>
       <ExagContext.Provider value={exag}>
@@ -172,6 +175,7 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
           contour={(h) => contourFor(h, UNIT_M)}
           imagery /* satellite everywhere */
           onReady={() => setTilesReady(true)}
+          uniformsOut={terrainUniforms}
         />
         <HudProbe terrain={terrain} frame={frame} />
         <DynamicClip />

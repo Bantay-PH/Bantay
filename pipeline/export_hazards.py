@@ -185,8 +185,16 @@ def flood_events() -> None:
         export_dfo()
 
 
+def flood_watch() -> None:
+    from .external_floodwatch import export as export_watch
+    from .floodwatch_backtest import OUT as test_out, export as export_test
+    export_watch()
+    if test_out.exists():  # one-off check of the rain thresholds; rerun with `pipeline flood-test`
+        export_test()
+
+
 def export() -> None:
-    for f in (typhoons, floods, flood_events, landslides, places, news, quake_history):
+    for f in (typhoons, floods, flood_events, flood_watch, landslides, places, news, quake_history):
         try:
             f()
         except FileNotFoundError as e:

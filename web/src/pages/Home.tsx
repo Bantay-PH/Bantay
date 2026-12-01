@@ -8,8 +8,9 @@ import type { AftershockOutlook, Manifest, QuakeCatalog, QuakeSummary, VolcanoSu
 import { EMBER, loadManifest, loadQuakeCatalog, loadQuakeSummary, loadVolcanoes, magColor, probColor } from "../lib/data";
 import { fmtDate, fmtPct, timeAgo } from "../lib/format";
 import { focusKey, takeReturnFrom } from "../lib/navMemory";
-import type { ActiveStorm, TyphoonSummary } from "../lib/hazards";
-import { loadTyphoonSummary, stormInfo } from "../lib/hazards";
+import type { ActiveStorm, FloodWatch, Muni, TyphoonSummary, WatchProvince } from "../lib/hazards";
+import { RAIN_CLASS, WATCH_STALE_HOURS, loadFloodWatch, loadMunis, loadTyphoonSummary, rainClass, stormInfo, watchAgeHours, watchByProvince } from "../lib/hazards";
+import { RAIN_TINT } from "../three/RainLayer";
 import { ArchipelagoScene, type Layers } from "../three/ArchipelagoScene";
 import { windColor } from "../three/TyphoonTracks";
 import { IMAGERY } from "../three/tiles/TiledTerrain";
@@ -28,7 +29,9 @@ export function Home() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [layers, setLayers] = useState<Layers>({ volcanoes: true, quakes: true, typhoons: true });
+  const [layers, setLayers] = useState<Layers>({ volcanoes: true, quakes: true, typhoons: true, floods: true });
+  const [watch, setWatch] = useState<FloodWatch | null>(null);
+  const [munis, setMunis] = useState<Map<number, Muni> | null>(null);
   const [returnFrom] = useState(() => takeReturnFrom());
   const navigate = useNavigate();
   const sheet = useSheet("peek");
@@ -39,6 +42,7 @@ export function Home() {
     loadQuakeSummary().then(setQuakes).catch(() => null);
     loadQuakeCatalog().then(setCatalog).catch(() => null);
     loadTyphoonSummary().then(setTySum).catch(() => null);
+    loadFloodWatch().then((w) => { if (watchAgeHours(w) <= WATCH_STALE_HOURS) { setWatch(w); loadMunis().then(setMunis); } }).catch(() => null);
     document.title = PAGES.home.title;
   }, []);
 
@@ -47,6 +51,10 @@ export function Home() {
   const sequences = useMemo(() => [...(quakes?.aftershock.live ?? [])].sort((a, b) => b.next7.p_m5 - a.next7.p_m5), [quakes]);
   const storms = tySum?.active ?? [];
   const season = tySum?.season ?? null;
+  const rainProvinces = useMemo(() => (watch && munis ? watchByProvince(watch, munis) : []), [watch, munis]);
+  // the home page lists only provinces with heavy rain (50 mm or more in a day, fallen or forecast)
+  const heavyProvinces = useMemo(() => rainProvinces.filter((p) => p.heavy.length), [rainProvinces]);
+  const floodSpots = useMemo(() => heavyProvinces.slice(0, 3).map((p) => ({ key: `f:${p.province}`, lat: p.lat, lon: p.lon })), [heavyProvinces]);
 
   // Same gesture for every hazard: zoom in on the map, then open its page.
   const go = (key: string, to: string) => {
@@ -60,6 +68,7 @@ export function Home() {
   const selectStorm = (a: ActiveStorm) => {
     go(`t:${a.id}`, `/typhoons?active=${a.id}`);
   };
+  const selectRain = (p: WatchProvince) => go(`f:${p.province}`, `/floods?province=${encodeURIComponent(p.province)}`);
   const onSelect = (key: string) => {
     if (key.startsWith("q:")) { const s = sequences.find((x) => `q:${x.id}` === key); if (s) selectSequence(s); }
     else if (key.startsWith("t:")) { const a = storms.find((x) => `t:${x.id}` === key); if (a) selectStorm(a); }
@@ -72,7 +81,7 @@ export function Home() {
       <Hud fixed />
       <ArchipelagoScene volcanoes={volcanoes} hovered={hovered} focused={focused} onHover={setHovered} onSelect={onSelect}
         returnFrom={returnFrom ? focusKey(returnFrom) : null} layers={layers} quakeCatalog={catalog}
-        sequences={sequences} storms={storms} />
+        sequences={sequences} storms={storms} rain={watch} floodSpots={floodSpots} />
 
       <aside className={`home-panel glass sheet ${sheet.state} ${focused ? "leaving" : ""} ${returnFrom ? "returning" : ""}`}>
         <SheetHandle sheet={sheet} label="hazard panel" />
@@ -150,6 +159,30 @@ export function Home() {
           <Link to="/typhoons" className="more">Typhoon tracks since 1980 →</Link>
         </section>
 
+        <section className="hz">
+          <header className="hz-head">
+            <button className={`layer ${layers.floods ? "on" : ""}`} onClick={() => toggle("floods")} aria-pressed={layers.floods}>
+              <i style={{ background: RAIN_TINT[2] }} />Floods
+            </button>
+            <span className="faint mono">Rain watch</span>
+          </header>
+          {watch ? (heavyProvinces.length ? (
+            <ul className="vlist">
+              {heavyProvinces.slice(0, 3).map((p) => (
+                <RainRow key={p.province} p={p} hovered={hovered === `f:${p.province}`} onHover={setHovered} onSelect={selectRain} />
+              ))}
+            </ul>
+          ) : (
+            <div className="hz-empty">
+              <b>No heavy rain</b>
+              <span>No town has had or expects 50 mm or more in a day, from yesterday through the next 2 days. Checked every 6 hours. Official warnings: PAGASA.</span>
+            </div>
+          )) : (
+            <div className="hz-empty"><b>Rain watch unavailable</b><span>Flood maps and history are on the floods page. Official warnings: PAGASA.</span></div>
+          )}
+          <Link to="/floods" className="more">{heavyProvinces.length > 3 ? `${heavyProvinces.length - 3} more provinces, flood maps and history →` : "Flood maps, history and rain watch →"}</Link>
+        </section>
+
         <p className="panel-credit">{IMAGERY.attribution} · Elevation: AWS Terrain Tiles</p>
       </aside>
 
@@ -181,6 +214,16 @@ export function Home() {
                 <span key={l}><i className="line" style={{ background: windColor(w) }} />{l}</span>
               ))}
               <span><i className="line dashed" />Forecast</span>
+            </div>
+          </>
+        )}
+        {layers.floods && watch && heavyProvinces.length > 0 && (
+          <>
+            <div className="eyebrow" style={{ margin: "12px 0 8px" }}>Rain · fallen or forecast, wettest day</div>
+            <div className="legend-ramp">
+              {([["50 mm heavy", 2], ["100 intense", 3], ["200 torrential", 4]] as const).map(([l, c]) => (
+                <span key={l}><i className="rain-swatch" style={{ ["--c" as string]: RAIN_TINT[c] }} />{l}</span>
+              ))}
             </div>
           </>
         )}
@@ -240,6 +283,34 @@ function SequenceRow({ s, hovered, onHover, onSelect, tested }: {
         <span className="vnote" data-tip-head="Aftershocks so far" data-tip={s.aftershocks != null ? `${s.aftershocks.toLocaleString()} of M3 or larger since the mainshock${s.largestAftershock ? `; the largest was M${s.largestAftershock}` : ""}.` : undefined}>
           M{s.mag.toFixed(1)} earthquake on {longDate(s.time)}.{" "}
           {s.lastWeek != null ? (s.lastWeek > 0 ? `Aftershocks continue: ${s.lastWeek} of M3 or larger last week.` : "No M3 or larger aftershock last week.") : "Aftershocks continue."}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function RainRow({ p, hovered, onHover, onSelect }: {
+  p: WatchProvince; hovered: boolean; onHover: (k: string | null) => void; onSelect: (p: WatchProvince) => void;
+}) {
+  const key = `f:${p.province}`;
+  const c = rainClass(p.mm);
+  const day = new Date(`${p.day}T12:00:00+08:00`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Manila" });
+  const n = p.heavy.length;
+  return (
+    <li>
+      <button className={`vrow has-note ${hovered ? "on" : ""}`} onPointerEnter={() => onHover(key)} onPointerLeave={() => onHover(null)}
+        onFocus={() => onHover(key)} onClick={() => onSelect(p)}>
+        <div className="vname">
+          <span>{p.province}</span>
+          <span className="faint">{p.fell ? `fell on ${day}` : `forecast ${day}`}</span>
+        </div>
+        <div className="vmeta">
+          <ValueChip value={`${p.mm} mm`} color={RAIN_TINT[c]} text={RAIN_CLASS[c]} tipHead="Rain in a day"
+            tip={`Up to ${p.mm} mm on the wettest day, ${p.fell ? "already fallen" : "still forecast"}. Classes: 30 mm moderate, 50 mm heavy, 100 mm intense, 200 mm torrential. A rain watch, not a flood forecast.`} />
+        </div>
+        <span className="vnote">
+          {n} {n === 1 ? "town has" : "towns have"} 50 mm or more in a day
+          {p.prone.length ? `; ${p.prone.length} ${p.prone.length === 1 ? "is" : "are"} flood-prone.` : "."}
         </span>
       </button>
     </li>

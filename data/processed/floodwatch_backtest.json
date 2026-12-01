@@ -1,0 +1,39 @@
+{
+ "events": 185,
+ "eventsInArchive": 185,
+ "controls": 740,
+ "source": "ERA5 reanalysis via Open-Meteo archive; floods from the Dartmouth Flood Observatory, 1985-2021",
+ "window": "each flood's dates (two days before to one day after, at most 14 days), at up to three points in its affected region",
+ "control": "the same points and calendar days in the years two before, one before, one after and two after",
+ "medianWettestDay": {
+  "flood": 54.9,
+  "control": 21.5
+ },
+ "medianWettest3Days": {
+  "flood": 95.3,
+  "control": 41.2
+ },
+ "thresholds": [
+  {
+   "mm": 20,
+   "floods": 0.849,
+   "controls": 0.531
+  },
+  {
+   "mm": 30,
+   "floods": 0.703,
+   "controls": 0.335
+  },
+  {
+   "mm": 50,
+   "floods": 0.519,
+   "controls": 0.157
+  },
+  {
+   "mm": 100,
+   "floods": 0.2,
+   "controls": 0.039
+  }
+ ],
+ "complete": true
+}

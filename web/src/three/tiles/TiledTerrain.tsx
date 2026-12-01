@@ -52,6 +52,8 @@ interface Props {
   imagery?: boolean;
   grid?: boolean;
   onReady?: () => void;
+  /** receives the uniforms every tile shares, so a caller can drive the data overlays (uOvA, uOvB) */
+  uniformsOut?: React.RefObject<Record<string, THREE.IUniform> | null>;
 }
 
 function tileRange(z: number, w: number, s: number, e: number, n: number) {
@@ -80,6 +82,11 @@ export function TiledTerrain(p: Props) {
     [p.terrain], // eslint-disable-line react-hooks/exhaustive-deps
   );
   useEffect(() => () => material.dispose(), [material]);
+  useEffect(() => {
+    if (!p.uniformsOut) return;
+    p.uniformsOut.current = material.uniforms;
+    return () => { if (p.uniformsOut) p.uniformsOut.current = null; };
+  }, [material, p.uniformsOut]);
 
   const state = useMemo(() => {
     const nodes = new Map<string, Node>();

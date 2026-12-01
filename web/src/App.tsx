@@ -4,6 +4,7 @@ import { TooltipLayer } from "./components/Tooltips";
 import { BRAND } from "./lib/brand";
 import { markNavigated } from "./lib/navMemory";
 import { EarthquakesPage } from "./pages/EarthquakesPage";
+import { FloodsPage } from "./pages/FloodsPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
 import { PlacePage } from "./pages/PlacePage";
@@ -26,6 +27,7 @@ const SECTIONS = [
   { to: "/volcano/mayon", label: "Volcanoes", note: "Alert levels and eruption risk index", match: "/volcano" },
   { to: "/earthquakes", label: "Earthquakes", note: "Aftershock outlooks and shaking estimates" },
   { to: "/typhoons", label: "Typhoons", note: "Active storms and every track since 1980" },
+  { to: "/floods", label: "Floods", note: "Flood-prone land, past floods and rain watch" },
   { to: "/place", label: "Area lookup", note: "Hazard dossier for any town or point" },
   { to: "/methodology", label: "Method", note: "How each hazard is measured and tested" },
 ];
@@ -56,6 +58,7 @@ export default function App() {
           <NavLink to="/volcano/mayon" className={loc.pathname.startsWith("/volcano") ? "active" : ""}>Volcanoes</NavLink>
           <NavLink to="/earthquakes">Earthquakes</NavLink>
           <NavLink to="/typhoons">Typhoons</NavLink>
+          <NavLink to="/floods">Floods</NavLink>
           <NavLink to="/place" className="nav-lookup">⌖ Area lookup</NavLink>
           <NavLink to="/methodology">Method</NavLink>
         </nav>
@@ -87,6 +90,7 @@ export default function App() {
         <Route path="/volcano/:slug" element={<VolcanoPage />} />
         <Route path="/earthquakes" element={<EarthquakesPage />} />
         <Route path="/typhoons" element={<TyphoonsPage />} />
+        <Route path="/floods" element={<FloodsPage />} />
         <Route path="/place" element={<PlacePage />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />
@@ -96,7 +100,7 @@ export default function App() {
         <footer className="site-footer">
           <p>
             {BRAND.name} is an independent project built on public data from DOST-PHIVOLCS, the Smithsonian Global Volcanism Program,
-            USGS, GEM, NOAA IBTrACS, GDACS, UP NOAH (ODbL), Copernicus/JRC, the Dartmouth Flood Observatory, NASA, GeoNames,
+            USGS, GEM, NOAA IBTrACS, GDACS, UP NOAH (ODbL), Copernicus/JRC, the Dartmouth Flood Observatory, Open-Meteo, NASA, GeoNames,
             geoBoundaries, EOX Sentinel-2 cloudless and AWS Terrain Tiles. It is not an official warning service. Follow{" "}
             <a href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">PHIVOLCS ↗</a> and{" "}
             <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">PAGASA ↗</a> for official advisories.

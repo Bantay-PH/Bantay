@@ -32,7 +32,7 @@ const monitored = volcanoes.filter((v) => v.monitored)
   .sort((a, b) => (b.alert?.level ?? 0) - (a.alert?.level ?? 0) || a.name.localeCompare(b.name));
 const others = volcanoes.filter((v) => !v.monitored).sort((a, b) => a.name.localeCompare(b.name));
 
-const SECTIONS = [["/", "Overview"], ["/earthquakes", "Earthquakes"], ["/typhoons", "Typhoons"],
+const SECTIONS = [["/", "Overview"], ["/earthquakes", "Earthquakes"], ["/typhoons", "Typhoons"], ["/floods", "Floods"],
   ["/place", "Area lookup"], ["/methodology", "Methodology"], ["/privacy", "Privacy"]];
 
 // Readable copy for crawlers and link previews that do not run JavaScript. React replaces the
@@ -90,6 +90,7 @@ write("/", home, { lastmod: today });
 writeFileSync(join(dist, "404.html"), page({ path: "/", ...P.home, noindex: true }));
 write("/earthquakes", P.earthquakes, { lastmod: today });
 write("/typhoons", P.typhoons, { lastmod: today });
+write("/floods", P.floods, { lastmod: today });
 write("/place", P.place);
 write("/methodology", P.methodology);
 write("/privacy", P.privacy);

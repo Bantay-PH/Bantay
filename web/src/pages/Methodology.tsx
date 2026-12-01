@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Manifest, ModelReport, QuakeSummary } from "../lib/data";
 import { loadManifest, loadModel, loadQuakeSummary } from "../lib/data";
-import type { TyphoonSummary } from "../lib/hazards";
-import { loadTyphoonSummary } from "../lib/hazards";
+import type { FloodBacktest, TyphoonSummary } from "../lib/hazards";
+import { loadFloodBacktest, loadTyphoonSummary } from "../lib/hazards";
 import { Term } from "../components/bits";
 import { GLOSSARY } from "../lib/glossary";
 import { fmtDate } from "../lib/format";
@@ -22,12 +22,14 @@ export function Methodology() {
   const [man, setMan] = useState<Manifest | null>(null);
   const [qs, setQs] = useState<QuakeSummary | null>(null);
   const [ts, setTs] = useState<TyphoonSummary | null>(null);
+  const [fb, setFb] = useState<FloodBacktest | null>(null);
   const [allOnsets, setAllOnsets] = useState(!IS_PHONE); // phones start with the most recent
   useEffect(() => {
     loadModel().then(setM).catch(() => null);
     loadManifest().then(setMan).catch(() => null);
     loadQuakeSummary().then(setQs).catch(() => null);
     loadTyphoonSummary().then(setTs).catch(() => null);
+    loadFloodBacktest().then(setFb).catch(() => null);
     document.title = PAGES.methodology.title;
     window.scrollTo(0, 0);
   }, []);
@@ -63,6 +65,13 @@ export function Methodology() {
             <p>Typhoons passing within {ts?.radiusKm ?? 100} km of each place, per decade, from <G inLink k="IBTrACS" /> best tracks.</p>
             <span className="mono">{ts ? <>Rates from {ts.backtest.train} ranked {ts.backtest.test} exposure at <G inLink k="ρ" /> = {ts.backtest.spearman.toFixed(2)}</> : "Backtested"} →</span>
           </Link>
+          <a href="#floods" className="card">
+            <div className="eyebrow">Floods</div>
+            <b>Hazard maps plus a rain watch</b>
+            <p>Flood-prone land from <G inLink k="UP NOAH">UP NOAH hazard maps</G>, and rain fallen or forecast, read against PAGASA's rainfall classes.
+              A watch on rain, not a forecast of floods.</p>
+            <span className="mono">{fb ? `Thresholds checked on ${fb.events} recorded floods` : "Checked on recorded floods"} · details below ↓</span>
+          </a>
           <Link to="/place" className="card">
             <div className="eyebrow">Area lookup</div>
             <b>Five indicator levels for any place</b>
@@ -239,6 +248,64 @@ export function Methodology() {
         </>
       )}
 
+      <section className="page-section" id="floods">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">Floods</div>
+            <h2>Flood maps and the rain watch</h2>
+            <p>
+              Two different things are shown, and they answer different questions. The hazard maps say where water can reach. The
+              rain watch says where heavy rain is forecast. Neither is a flood forecast.
+            </p>
+          </div>
+        </div>
+        <div className="method-grid">
+          <div>
+            <h3>Hazard maps: where water can reach</h3>
+            <p>
+              The UP NOAH maps simulate floods from a 5-year and a 100-year rain, and a storm surge above 4 m, over detailed terrain.
+              For each city and municipality we measure the share of land flooded to medium depth or worse. A town counts as
+              flood-prone when its rating on the area lookup's scale is High or Very high. Provinces without a map stay blank.
+            </p>
+          </div>
+          <div>
+            <h3>Rain watch: where heavy rain has fallen or is forecast</h3>
+            <p>
+              Every 6 hours we read a global weather-model forecast (Open-Meteo) at every city and municipality, and take each
+              town's wettest day from yesterday through the day after tomorrow: floods follow rain that has already fallen as well
+              as rain to come. It is graded with PAGASA's 24-hour rainfall classes (50 mm heavy, 100 mm intense, 200 mm torrential)
+              plus a lower 30 mm tier, because weather models smooth out local downpours. "Fallen" rain is still the model's
+              estimate, not a gauge reading. Each run is archived so it can be scored against what happened.
+            </p>
+          </div>
+        </div>
+        {fb && (
+          <>
+            <h3 style={{ margin: "28px 0 6px", fontSize: 17, fontWeight: 600 }}>Do those rain amounts line up with real floods?</h3>
+            <p className="muted" style={{ maxWidth: "80ch", margin: 0 }}>
+              For {fb.events} floods in the Dartmouth Flood Observatory archive (1985 to 2021) we took the rain that reanalysis (ERA5)
+              places at the flood's location during the flood, and compared it with the same place and calendar days in four other
+              years ({fb.controls} comparison periods). Reanalysis averages rain over tens of kilometres, as the forecast models do.
+            </p>
+            <div className="card" style={{ padding: 6, overflowX: "auto", marginTop: 14, maxWidth: 760 }}>
+              <table className="data-table">
+                <thead><tr><th>Wettest day reached</th><th>During recorded floods</th><th>Same place and season, other years</th><th>Times more often</th></tr></thead>
+                <tbody>
+                  {fb.thresholds.map((t) => (
+                    <tr key={t.mm}><td>{t.mm} mm or more</td><td className="tabular">{Math.round(t.floods * 100)}%</td><td className="tabular">{Math.round(t.controls * 100)}%</td>
+                      <td className="tabular">{t.controls > 0 ? `${(t.floods / t.controls).toFixed(1)}×` : "n/a"}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted" style={{ maxWidth: "80ch", marginTop: 12 }}>
+              The typical wettest day was {fb.medianWettestDay.flood} mm during floods against {fb.medianWettestDay.control} mm otherwise.
+              {" "}{floodVerdict(fb)}
+            </p>
+          </>
+        )}
+      </section>
+
       <section className="page-section">
         <div className="section-head"><div><div className="eyebrow">Data</div><h2>Sources</h2></div></div>
         <ul className="sources">
@@ -250,6 +317,21 @@ export function Methodology() {
       </section>
     </div>
   );
+}
+
+/** A plain reading of the threshold check, written from the numbers so it cannot drift from them. */
+function floodVerdict(fb: FloodBacktest): string {
+  const t50 = fb.thresholds.find((t) => t.mm === 50), t100 = fb.thresholds.find((t) => t.mm === 100);
+  if (!t50 || !t100) return "";
+  const lift = t50.controls > 0 ? t50.floods / t50.controls : Infinity;
+  const p = (x: number) => `${Math.round(x * 100)}%`;
+  if (lift < 1.5) {
+    return `In this check a 50 mm day was barely more common during floods than otherwise (${lift.toFixed(1)} times), so the rain classes are shown as context only.`;
+  }
+  return `So heavy modelled rain is a real signal: a 50 mm day was ${lift.toFixed(1)} times more common during floods. It is not a flood forecast, though. `
+    + `${p(1 - t50.floods)} of recorded floods never reached 50 mm in the model (floods also follow days of lesser rain, rain upstream, and downpours `
+    + `too local for the model to see), only ${p(t100.floods)} reached 100 mm, and ${p(t50.controls)} of ordinary periods reached 50 mm with no major flood on record. `
+    + `That is why the page shows the rain and the flood-prone land side by side instead of a flood probability.`;
 }
 
 function XYChart({ points, xLabel, yLabel, kind }: { points: { x: number; y: number; n?: number }[]; xLabel: string; yLabel: string; kind: "line" | "dots" }) {

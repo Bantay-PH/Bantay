@@ -19,6 +19,8 @@ Commands
   landslides   NASA landslide catalog (static)
   noah         UP NOAH flood / surge / landslide hazard grids (static; ~19 GB download)
   flood-events Dartmouth Flood Observatory historical floods, 1985-2021 (static)
+  flood-watch  Forecast rain over every town + GDACS flood alerts (live)
+  flood-test   Check the rain thresholds against recorded floods (ERA5 vs DFO; run once)
   admin        City/municipality boundaries + city-wide hazard shares (re-run after `noah`)
   places       GeoNames place search list (static)
   news         GMA News hazard headlines (RSS)
@@ -71,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("layers", nargs="*", help="flood100 flood5 surge4 debris landslide (default: all)")
     s.add_argument("--export-only", action="store_true", help="re-export grids from saved build state")
     sub.add_parser("flood-events")
+    s = sub.add_parser("flood-watch")
+    s.add_argument("--force", action="store_true", help="fetch even if the last run is still fresh")
+    sub.add_parser("flood-test")
     s = sub.add_parser("admin")
     s.add_argument("--download", action="store_true", help="re-download the boundaries")
     sub.add_parser("places")
@@ -148,6 +153,14 @@ def main(argv: list[str] | None = None) -> int:
         from .external_dfo import download as dl_dfo, export as export_dfo
         dl_dfo()
         export_dfo()
+    elif a.cmd == "flood-test":
+        from .floodwatch_backtest import export as export_test, run as run_test
+        run_test()
+        export_test()
+    elif a.cmd == "flood-watch":
+        from .external_floodwatch import export as export_watch, fetch as fetch_watch
+        fetch_watch(force=a.force)
+        export_watch()
     elif a.cmd == "places":
         from .external_places import download as dl_places
         dl_places()
@@ -196,12 +209,16 @@ def main(argv: list[str] | None = None) -> int:
             ("typhoon tracks (IBTrACS)", lambda: __import__("pipeline.external_typhoons", fromlist=["download"]).download()),
             ("active typhoons (GDACS)", lambda: __import__("pipeline.external_typhoons", fromlist=["active"]).active()),
             ("typhoon exposure", lambda: __import__("pipeline.typhoon_hazard", fromlist=["run"]).run()),
+            ("flood watch (rain forecast)", lambda: __import__("pipeline.external_floodwatch", fromlist=["fetch"]).fetch()),
             ("GMA hazard headlines", lambda: __import__("pipeline.news_gma", fromlist=["fetch"]).fetch()),
             ("risk model", run),
             ("export web data", export),
             ("export earthquake data", lambda: __import__("pipeline.export_quakes", fromlist=["export"]).export()),
             ("export hazard data", lambda: __import__("pipeline.export_hazards", fromlist=["export"]).export()),
         ]
+        # Steps whose failure is reported on the run page but does not fail the run: the site keeps
+        # their last good data (and hides it once stale), so they must not block everything else.
+        optional = {"flood watch (rain forecast)"}
         failed = []
         for name, fn in steps:
             print(f"\n=== {name}")
@@ -209,6 +226,9 @@ def main(argv: list[str] | None = None) -> int:
                 fn()
             except Exception as e:  # keep going: a flaky source shouldn't block the rest
                 print(f"!!! {name} failed: {e!r}")
+                if name in optional:
+                    print(f"::warning title={name}::{e!r}")  # GitHub Actions annotation
+                    continue
                 failed.append(name)
                 if name in ("parse", "risk model"):
                     break

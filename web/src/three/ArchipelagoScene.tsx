@@ -4,7 +4,8 @@ import { Bloom, EffectComposer, SMAA, Vignette } from "@react-three/postprocessi
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { AftershockOutlook, QuakeCatalog, VolcanoSummary } from "../lib/data";
-import type { ActiveStorm } from "../lib/hazards";
+import type { ActiveStorm, FloodWatch } from "../lib/hazards";
+import { RainLayer } from "./RainLayer";
 import { stormInfo } from "../lib/hazards";
 import { MapContext, type MapCtx } from "./MapStage";
 import { ActiveStorms, windColor } from "./TyphoonTracks";
@@ -23,7 +24,7 @@ import { IMAGERY, TiledTerrain } from "./tiles/TiledTerrain";
 
 const NOFX = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("nofx");
 
-export interface Layers { volcanoes: boolean; quakes: boolean; typhoons: boolean }
+export interface Layers { volcanoes: boolean; quakes: boolean; typhoons: boolean; floods: boolean }
 
 /* Keys shared with the side panel: a volcano slug, `q:<sequence id>` or `t:<storm id>`. */
 interface Props {
@@ -34,6 +35,9 @@ interface Props {
   sequences: AftershockOutlook[];
   /** active tropical cyclones (GDACS) */
   storms: ActiveStorm[];
+  /** forecast rain for the floods layer, and the provinces under watch (keys `f:<province>`) */
+  rain?: FloodWatch | null;
+  floodSpots?: { key: string; lat: number; lon: number }[];
   volcanoes: VolcanoSummary[];
   hovered: string | null;
   focused: string | null;
@@ -65,7 +69,7 @@ function usePoints(terrain: Terrain | null, volcanoes: VolcanoSummary[]) {
   }, [terrain, volcanoes]);
 }
 
-function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, exag, controlsOut, homeOut, returnFrom, layers, quakeCatalog, sequences, storms }: Props & {
+function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, exag, controlsOut, homeOut, returnFrom, layers, quakeCatalog, sequences, storms, rain, floodSpots }: Props & {
   terrain: Terrain; refs: LabelRefs; exag: Exag; controlsOut: React.RefObject<CameraControls | null>;
   homeOut: React.RefObject<{ pos: V3; target: V3 } | null>;
 }) {
@@ -95,8 +99,10 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
     if (q) { const d = Math.max(4, ((q.s.radiusKm ?? 60) * 1000) / UNIT_M) * 1.9; return [q.x + d * 0.3, d * 0.75, q.z + d * 0.75, q.x, 0, q.z]; }
     const t = stormPts.find((p) => p.key === key);
     if (t) return [t.x + 9, 26, t.z + 30, t.x, 0, t.z];
+    const f = floodSpots?.find((p) => p.key === key);
+    if (f) { const p = place(f.lon, f.lat); return [p.x + 5, 17, p.z + 20, p.x, 0, p.z]; }
     return null;
-  }, [points, seqPts, stormPts]);
+  }, [points, seqPts, stormPts, floodSpots, place]);
   const controls = useRef<CameraControls>(null);
   const idle = useRef(true);
   const idleTimer = useRef<number | undefined>(undefined);
@@ -182,8 +188,9 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
     return a;
   }, [points, seqPts, stormPts]);
 
+  const terrainUniforms = useRef<Record<string, THREE.IUniform> | null>(null);
   const mapCtx = useMemo<MapCtx | null>(() => frame ? ({
-    terrain, frame, exag,
+    terrain, frame, exag, terrainUniforms,
     project: (lon: number, lat: number) => {
       const [u, w] = lonLatToUV(terrain, lon, lat);
       return { x: (u - 0.5) * frame.sizeX, z: (w - 0.5) * frame.sizeZ, elev: Math.max(sampleElevation(terrain, u, w), 0) };
@@ -208,6 +215,7 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
         contour={(h) => contourFor(h, UNIT_M)}
         imagery /* the home map is always satellite */
         onReady={() => setTilesReady(true)}
+        uniformsOut={terrainUniforms}
       />
       {layers.quakes && seqPts.map((q) => (
         <group key={q.key}>
@@ -236,6 +244,7 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
         </GroundAnchor>
       ))}
       <HudProbe terrain={terrain} frame={frame} />
+      {rain && <RainLayer watch={rain} on={layers.floods} from="heavy" dim={0.12} />}
       <DynamicClip />
       <LabelProjector anchors={anchors} refs={refs} />
     </MapContext.Provider>

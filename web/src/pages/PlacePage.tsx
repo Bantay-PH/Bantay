@@ -208,11 +208,15 @@ export function PlacePage() {
   const navType = useNavigationType();
   const quickReturn = (navType === "POP" && hasNavigated()) || !!(loc.state as { returning?: boolean } | null)?.returning;
 
-  // deep links: /place?q=Name or /place?lat=..&lon=..
+  // deep links: /place?q=Name, /place?muni=<id> (exact city or municipality) or /place?lat=..&lon=..
   useEffect(() => {
     if (!ready || !places.length || !munis) return;
     const lat = Number(params.get("lat")), lon = Number(params.get("lon")), name = params.get("q");
-    if (params.has("lat") && Number.isFinite(lat) && Number.isFinite(lon)) {
+    const m = munis.get(Number(params.get("muni")));
+    if (m && m.lat != null) {
+      const p = places.find((x) => x.isMuni && x.muni === m.id);
+      acquire(p ? placeTarget(p) : { name: m.name, sub: m.province ?? "", lat: m.lat, lon: m.lon, province: m.province ?? undefined, muni: m.id, scope: "muni", areaKm2: m.areaKm2 }, quickReturn);
+    } else if (params.has("lat") && Number.isFinite(lat) && Number.isFinite(lon)) {
       acquire({ name: params.get("name") || "Selected point", sub: "", lat, lon, scope: "local" }, quickReturn);
     } else if (name) {
       const p = searchPlaces(places, name, 1)[0];
@@ -416,6 +420,7 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
             <p className="faint" style={{ fontSize: 11 }}>Dartmouth Flood Observatory archive. Outlines show the wider region affected, not street-level inundation.</p>
           </>
         )}
+        <Link to={r.muni ? `/floods?town=${r.muni.id}` : "/floods"} className="dz-link">{r.muni ? `${r.muni.name} on the flood map` : "Flood maps"} and rain watch →</Link>
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 3 }}>

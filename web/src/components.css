@@ -433,7 +433,7 @@ html { scroll-behavior: smooth; }
 .imp-list li.empty { display: block; }
 
 /* methodology: cross-hazard overview */
-.method-hz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.method-hz { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .method-hz .card { display: flex; flex-direction: column; gap: 8px; padding: 18px; color: inherit; text-decoration: none; transition: border-color 0.2s, transform 0.2s var(--ease-out); }
 .method-hz .card:hover { border-color: var(--hairline-strong); transform: translateY(-2px); }
 .method-hz b { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
@@ -476,6 +476,53 @@ a.more { display: inline-block; text-decoration: none; }
 .imp-at b { color: var(--ink-1); font-weight: 500; }
 .place-label { border-color: rgba(61, 220, 132, 0.5) !important; color: #3ddc84; }
 
+/* =============================================================== floods */
+.fl-toggles { margin-top: 10px; }
+.fl-toggles label { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.fl-ramp { display: inline-flex; margin: 0 6px 0 10px; border-radius: 3px; overflow: hidden; }
+.fl-ramp i { width: 11px; height: 8px; }
+/* rain is drawn as slanted strokes on the map, so its swatches are too */
+.fl-ramp.rain { gap: 2px; border-radius: 0; }
+.fl-ramp.rain i, .rain-swatch { background: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 4px); outline: 1px solid var(--c); outline-offset: -1px; border-radius: 2px; }
+.fl-ramp.rain i { width: 12px; height: 9px; }
+.fl-toggles .faint { font-size: 11px; }
+.fl-tabs { margin-top: 16px; }
+.fl-note { margin: 10px 0 2px; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.fl-note a { color: var(--ink-1); border-bottom: 1px solid var(--hairline-strong); }
+.qrow.fl-row { grid-template-columns: 58px 1fr auto; align-items: center; }
+.fl-mm { font-size: 15px !important; }
+.fl-mm small { font-size: 10px; font-weight: 400; color: var(--ink-3); }
+.fl-row small { font-size: 11.5px; }
+.fl-bar { display: block; width: 54px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.fl-bar i { display: block; height: 100%; border-radius: 2px; background: var(--ember-4); }
+/* details card for a town, a past flood or a province under watch */
+.fl-card { width: 400px; }
+.fl-close { position: absolute; top: 10px; right: 10px; padding: 4px 10px; }
+.fl-rating { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.fl-rating i { width: 9px; height: 9px; border-radius: 2px; }
+.fl-rating b { color: var(--ink-1); font-weight: 550; }
+.fl-shares { display: grid; gap: 5px; margin-top: 10px; }
+.fl-share { display: grid; grid-template-columns: 96px 1fr 40px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); }
+.fl-share .fl-bar { width: auto; }
+.fl-share b { text-align: right; color: var(--ink-1); font-weight: 500; }
+.fl-share .faint { grid-column: 2 / -1; font-size: 12px; }
+.fl-forecast { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.fl-forecast b { font-weight: 550; }
+.fl-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; margin: 10px 0 0; }
+.fl-facts div { display: flex; flex-direction: column; gap: 2px; }
+.fl-facts dt { font-size: 11.5px; color: var(--ink-2); }
+.fl-facts dd { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.fl-towns { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.fl-towns button { width: 100%; display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 8px; padding: 5px 6px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--ink-1); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.fl-towns button:hover { background: rgba(255, 255, 255, 0.06); }
+.fl-towns i { width: 8px; height: 8px; border-radius: 2px; }
+.fl-towns small { font-size: 11.5px; }
+.map-label.rain-label { background: rgba(10, 12, 15, 0.86); }
+.map-label.rain-label b.wide { color: #0b0b0b; }
+.row-link { cursor: pointer; }
+.row-link:hover td { background: rgba(255, 255, 255, 0.04); }
+
 /* typhoons: hover card for a track */
 .track-card { position: absolute; z-index: 4; width: 234px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; animation: tipIn .16s var(--ease-out) both; }
 .track-card b { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
@@ -509,3 +556,4 @@ a.more { display: inline-block; text-decoration: none; }
 .track.lvl-3 .track-rail span { background: var(--ink-1); }
 .track-scale { display: flex; justify-content: space-between; margin-top: 5px; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
 .track p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 980px) { .floods .fl-card { display: block; left: 12px; right: 12px; width: auto; transform: none; bottom: auto; top: 96px; } }

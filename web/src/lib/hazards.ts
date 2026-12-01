@@ -140,7 +140,7 @@ export const muniLabel = (m: Muni) => m.name;
 
 /* Shared thresholds so a city and a spot are judged on the same scale.
    Inputs are shares of land (0-1) at >= low / medium / high hazard. */
-function floodLevelFrom(f100: Shares | null, f5: Shares | null, surge: Shares | null) {
+export function floodLevelFrom(f100: Shares | null, f5: Shares | null, surge: Shares | null) {
   let l = 0;
   if (f100) {
     l = f100.med >= 0.45 ? 4 : f100.med >= 0.25 ? 3 : f100.med >= 0.15 ? 2 : f100.med >= 0.03 || f100.low >= 0.08 ? 1 : 0;
@@ -154,6 +154,75 @@ function slideLevelFrom(s: Shares | null) {
   return s.high >= 0.35 || s.med >= 0.75 ? 4 : s.med >= 0.4 || s.high >= 0.15 ? 3 : s.med >= 0.15 ? 2 : s.low >= 0.03 ? 1 : 0;
 }
 const tri = (t: Tri | null): Shares | null => (t ? { low: t[0], med: t[1], high: t[2] } : null);
+/** A town's flood rating (0 Low .. 4 Very high) from its UP NOAH shares, on the scale the area lookup uses. */
+export const muniFloodLevel = (m: Muni) => floodLevelFrom(tri(m.flood100), tri(m.flood5), tri(m.surge4));
+
+/* ------------------------------------------------------------ live flood watch */
+export interface FloodWatch {
+  generatedAt: string; source: string;
+  /** the watch window, yesterday first; `today` is the index of today; plus the three days before today */
+  days: string[]; today: number; pastDays: string[];
+  /** PAGASA 24-hour rainfall classes, mm, and the lower "moderate" tier */
+  classes: number[]; watchMm: number;
+  /** [town id, wettest day in the window mm, index of that day, forecast mm from today on, mm fallen in the past 3 days] */
+  towns: [number, number, number, number, number][];
+  townsSampled: number; counts: number[];
+  grid: { west: number; east: number; south: number; north: number; step: number; width: number; height: number; wettest: number[] };
+  alerts: { id: number; name: string; alert: string | null; from: string | null; to: string | null; lat: number | null; lon: number | null; severity: string | null; url: string | null }[];
+}
+export const loadFloodWatch = () => get<FloodWatch>("floods/watch.json");
+/** How the rain thresholds fared against recorded floods (pipeline/floodwatch_backtest.py). */
+export interface FloodBacktest {
+  events: number; eventsInArchive: number; controls: number; source: string; window: string; control: string;
+  medianWettestDay: { flood: number; control: number }; medianWettest3Days: { flood: number; control: number };
+  thresholds: { mm: number; floods: number; controls: number }[]; complete: boolean;
+}
+export const loadFloodBacktest = () => get<FloodBacktest>("floods/backtest.json");
+/** Rain in a day: PAGASA's classes (50 mm heavy, 100 mm intense, 200 mm torrential) plus a lower
+    "moderate" tier at 30 mm, because weather models smooth out local downpours. */
+export const RAIN_CLASS = ["Light", "Moderate", "Heavy", "Intense", "Torrential"] as const;
+export const rainClass = (mm: number) => (mm >= 200 ? 4 : mm >= 100 ? 3 : mm >= 50 ? 2 : mm >= 30 ? 1 : 0);
+/** Hours since the watch was generated; past half a day it is treated as stale and hidden. */
+export const watchAgeHours = (w: FloodWatch) => (Date.now() - new Date(w.generatedAt).getTime()) / 3600e3;
+export const WATCH_STALE_HOURS = 18;
+
+export interface WatchTown {
+  muni: Muni; mm: number; day: string;
+  /** the wettest day is already past: the rain has fallen */
+  fell: boolean; forecast: number; past: number; floodLevel: number;
+  /** km2 of the town flooded to medium depth or worse in a 100-year rain */
+  floodKm2: number;
+}
+export interface WatchProvince {
+  province: string; mm: number; day: string; fell: boolean;
+  /** every town at 30 mm or more; `heavy` at 50 mm or more; `prone` are the heavy ones rated High or Very high for flooding */
+  towns: WatchTown[]; heavy: WatchTown[]; prone: WatchTown[]; lat: number; lon: number;
+}
+export const floodKm2 = (m: Muni) => (m.flood100 ? m.flood100[1] * m.areaKm2 : 0);
+export function watchTown(w: FloodWatch, row: FloodWatch["towns"][number], muni: Muni): WatchTown {
+  const [, mm, k, forecast, past] = row;
+  return { muni, mm, day: w.days[k], fell: k < w.today, forecast, past, floodLevel: muniFloodLevel(muni), floodKm2: floodKm2(muni) };
+}
+/** Towns with 30 mm or more on their wettest day (fallen yesterday or forecast), grouped by province
+    and ranked by rain. */
+export function watchByProvince(w: FloodWatch, munis: Map<number, Muni>): WatchProvince[] {
+  const by = new Map<string, WatchTown[]>();
+  for (const row of w.towns) {
+    if (row[1] < w.watchMm) continue;
+    const muni = munis.get(row[0]);
+    if (!muni) continue;
+    const key = (muni.province ?? "").replace(/^NCR,.*$/, "Metro Manila") || muni.name;
+    const list = by.get(key);
+    if (list) list.push(watchTown(w, row, muni)); else by.set(key, [watchTown(w, row, muni)]);
+  }
+  return [...by].map(([province, towns]) => {
+    towns.sort((a, b) => b.mm - a.mm || b.floodKm2 - a.floodKm2);
+    const heavy = towns.filter((t) => t.mm >= w.classes[0]);
+    const lead = heavy.length ? heavy : towns;
+    return { province, mm: towns[0].mm, day: towns[0].day, fell: towns[0].fell, towns, heavy, prone: heavy.filter((t) => t.floodLevel >= 3),
+      lat: lead.reduce((s, t) => s + t.muni.lat, 0) / lead.length, lon: lead.reduce((s, t) => s + t.muni.lon, 0) / lead.length };
+  }).sort((a, b) => b.mm - a.mm || b.prone.length - a.prone.length || b.heavy.length - a.heavy.length);
+}
 
 let floodP: Promise<{ meta: FloodMeta; data: Uint8Array }> | null = null;
 export function loadFlood() {

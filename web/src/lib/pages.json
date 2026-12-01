@@ -17,6 +17,11 @@
     "heading": "Philippine typhoon tracker and storm history",
     "description": "Active tropical cyclones near the Philippines and every storm track since 1980, with replays, PAGASA categories and typhoon exposure by place."
   },
+  "floods": {
+    "title": "Philippine flood maps, flood history and rain watch · BANTAY",
+    "heading": "Flood hazard maps, flood history and rain watch for the Philippines",
+    "description": "Flood-prone land for every Philippine city and municipality from the UP NOAH hazard maps, major floods since 1985, and a rain watch showing where heavy rain is forecast on flood-prone land."
+  },
   "place": {
     "title": "Flood, landslide and typhoon risk for any Philippine town · BANTAY",
     "heading": "Hazard lookup for any Philippine city, town or point",

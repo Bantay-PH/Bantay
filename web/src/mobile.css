@@ -90,13 +90,13 @@
   .vname > span:last-child { max-width: 46vw; }
 
   /* ------------------------------------------------------------ volcano hero */
-  .vpage:not(.quakes):not(.typhoons) > .vhero {
+  .vpage:not(.quakes):not(.typhoons):not(.floods) > .vhero {
     height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;
     padding: 0 14px calc(30px + env(safe-area-inset-bottom));
   }
-  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-title,
-  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-card,
-  .vpage:not(.quakes):not(.typhoons) > .vhero > .vhero-cta {
+  .vpage:not(.quakes):not(.typhoons):not(.floods) > .vhero > .vhero-title,
+  .vpage:not(.quakes):not(.typhoons):not(.floods) > .vhero > .vhero-card,
+  .vpage:not(.quakes):not(.typhoons):not(.floods) > .vhero > .vhero-cta {
     position: relative; inset: auto; width: auto; max-width: none;
   }
   .vhero-title h1 { font-size: clamp(52px, 17vw, 76px); margin: 6px 0 10px; }
@@ -172,14 +172,20 @@
   .facts dt, .facts dd { font-size: 13px; }
 
   /* ------------------------------------------------------------ earthquakes + typhoons: map on top, panels below */
-  .vpage.quakes > .vhero, .vpage.typhoons > .vhero { height: auto; min-height: 0; overflow: visible; overflow-x: clip; }
-  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas { overflow: hidden; }
-  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas { position: relative; height: 62svh; }
-  .vpage.quakes .vhero-shade, .vpage.typhoons .vhero-shade { bottom: auto; height: 62svh; }
+  .vpage.quakes > .vhero, .vpage.typhoons > .vhero, .vpage.floods > .vhero { height: auto; min-height: 0; overflow: visible; overflow-x: clip; }
+  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas, .vpage.floods .vhero-canvas { overflow: hidden; }
+  .vpage.quakes .vhero-canvas, .vpage.typhoons .vhero-canvas, .vpage.floods .vhero-canvas { position: relative; height: 62svh; }
+  .vpage.quakes .vhero-shade, .vpage.typhoons .vhero-shade, .vpage.floods .vhero-shade { bottom: auto; height: 62svh; }
   .impact, .quake-controls, .ty-panel {
     position: relative; inset: auto; width: auto; max-height: none; overflow: visible; margin: 12px 12px 0;
   }
   .scene-reset-q { top: calc(64px + env(safe-area-inset-top)) !important; left: 12px !important; }
+  .floods .fl-card {
+    display: block; position: absolute; bottom: auto; left: 10px; right: 10px; width: auto; transform: none; padding: 12px 14px;
+    top: calc(62svh - 12px); translate: 0 -100%; max-height: 46svh; overflow-y: auto;
+  }
+  .fl-tabs { display: flex; }
+  .fl-tabs button { flex: 1; padding: 6px 4px; font-size: 11.5px; white-space: nowrap; }
   .typhoons .replay {
     display: block; position: absolute; top: calc(62svh - 128px); bottom: auto; left: 10px; right: 10px;
     width: auto; transform: none; padding: 12px 14px;
