@@ -16219,7 +16219,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-10-09T15:08:43.482Z,7.8151,126.7484,63.258,4.3,mb,"25 km ENE of Kinablangan, Philippines",us6000u2sv
 2026-10-11T02:35:36.251Z,5.4795,126.5841,121.676,4.5,mb,"107 km SSE of Pondaguitan, Philippines",us6000u1i0
 2026-10-13T06:01:23.183Z,19.3182,120.9643,28.784,5.0,mww,"79 km N of Claveria, Philippines",us6000u1zc
-2026-10-13T12:00:10.090Z,17.0449,121.9647,72.04,4.6,mb,"3 km NE of Yeban Norte, Philippines",us6000u441
+2026-10-13T12:00:09.901Z,17.0469,121.9004,69.293,4.4,mb,"5 km WNW of Yeban Norte, Philippines",us6000u441
 2026-10-13T15:21:44.766Z,5.3454,125.4983,70.389,4.7,mb,"7 km SSE of Sarangani, Philippines",us6000u21y
 2026-10-14T07:02:45.659Z,5.2204,125.2316,10.0,4.4,mb,"32 km SW of Sarangani, Philippines",us6000u45x
 2026-10-15T00:32:01.714Z,13.3562,120.3717,10.0,4.4,mb,"11 km SW of Paluan, Philippines",us6000u4ch
@@ -16229,13 +16229,13 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-10-16T20:28:48.098Z,4.3305,125.8404,119.885,4.3,mb,"125 km SSE of Sarangani, Philippines",us6000u4eq
 2026-10-20T06:04:19.044Z,11.7549,125.5282,10.0,4.6,mb,"7 km E of San Julian, Philippines",us6000u3k7
 2026-10-20T12:32:20.013Z,5.5139,125.0497,10.0,4.5,mb,"31 km SW of Burias, Philippines",us6000u3ln
-2026-10-21T08:37:40.876Z,13.0045,125.5407,10.0,5.2,mb,"63 km NNE of Cabatuan, Philippines",us6000u3t6
+2026-10-21T08:37:45.354Z,13.0415,125.4611,42.601,5.1,mb,"61 km NE of Cabodiongan, Philippines",us6000u3t6
 2026-10-23T02:41:08.983Z,7.9747,126.2216,116.682,4.1,mb,"9 km SE of Santa Maria, Philippines",us7000tu9e
 2026-10-23T09:09:35.943Z,6.6043,123.8752,576.907,4.5,mb,"19 km WNW of Bantogon, Philippines",us6000u4b3
 2026-10-23T09:29:45.117Z,8.9449,127.1525,10.0,4.5,mb,"92 km E of Aras-asan, Philippines",us7000tu9w
 2026-10-23T21:41:04.655Z,7.9347,127.1536,10.0,4.6,mb,"71 km ENE of Kinablangan, Philippines",us6000u4h0
 2026-10-24T11:48:09.216Z,19.9013,121.9925,10.0,4.7,mb,"60 km S of Basco, Philippines",us6000u4m9
-2026-10-26T06:43:24.131Z,5.7119,126.6806,72.262,4.4,mb,"90 km SE of Pondaguitan, Philippines",us7000tw1k
+2026-10-26T06:43:16.297Z,5.7221,126.7727,10.0,4.5,mb,"96 km SE of Pondaguitan, Philippines",us7000tw1k
 2026-10-26T20:41:17.068Z,5.6867,126.6918,10.0,4.6,mb,"93 km SE of Pondaguitan, Philippines",us7000ttc6
 2026-10-26T21:26:34.234Z,6.0624,127.3994,10.0,4.2,mb,"139 km ESE of Pondaguitan, Philippines",us7000tw27
 2026-10-27T03:15:44.839Z,7.9225,127.2869,10.0,4.2,mb,"85 km ENE of Kinablangan, Philippines",us7000tw90
@@ -16270,6 +16270,8 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-05T03:48:57.095Z,8.2216,127.1613,10.0,4.3,mb,"80 km E of Barcelona, Philippines",us7000txzj
 2026-11-05T06:20:24.699Z,5.3181,124.9383,10.0,4.4,mb,"54 km WSW of Balangonan, Philippines",us7000txzp
 2026-11-06T06:28:26.156Z,5.2999,125.0977,35.0,4.9,mb,"41 km SW of Balangonan, Philippines",us7000twfk
+2026-11-07T19:34:32.891Z,5.6489,125.4094,69.486,4.2,mb,"3 km WNW of Nuing, Philippines",us7000ty2x
+2026-11-07T19:45:00.502Z,9.3493,126.8569,10.0,4.5,mb,"73 km E of Cortes, Philippines",us7000ty2y
 2026-11-07T23:25:35.955Z,6.7311,123.5892,605.59,4.8,mb,"48 km W of Gadung, Philippines",us7000twur
 2026-11-09T11:25:06.307Z,4.1806,127.8171,88.455,4.7,mb,"272 km N of Tobelo, Indonesia",us7000tx3c
 2026-11-10T19:23:45.792Z,9.6943,126.29,78.212,4.3,mb,"20 km ESE of Union, Philippines",us7000tz2h
