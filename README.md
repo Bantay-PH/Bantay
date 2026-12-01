@@ -68,12 +68,17 @@ In production this runs every 3 hours on GitHub Actions:
 | Workflow | When | What |
 |---|---|---|
 | `.github/workflows/update-data.yml` | every 3 hours (started by the timer below) + manual | runs `pipeline update`, commits changed data |
-| `.github/workflows/deploy-site.yml` | after each successful data update and each push to `web/` | builds the site and publishes to GitHub Pages |
+| `.github/workflows/deploy-site.yml` | after each successful data update and each push to `web/` | builds the site and publishes it to GitHub Pages and to Cloudflare Pages |
 
-To enable: push the repo to GitHub, then in **Settings → Pages** choose
-*GitHub Actions* as the source. To use Vercel/Netlify/Cloudflare Pages instead,
-point it at `web/` (build `npm run build`, output `dist`) and delete
-`deploy-site.yml`; it will redeploy on every data commit.
+The site is moving from GitHub Pages to Cloudflare Pages, because GitHub Pages
+allows about 100 GB of traffic a month and Cloudflare Pages lists no such limit. For
+now the workflow publishes to both. GitHub Pages still serves bantayph.app (in
+**Settings → Pages** the source is *GitHub Actions*), and the Cloudflare copy lives
+at the project's `pages.dev` address until the domain is switched over. The
+Cloudflare half needs two repository secrets, `CLOUDFLARE_API_TOKEN` (a token with
+the account permission *Cloudflare Pages: Edit*) and `CLOUDFLARE_ACCOUNT_ID`, and it
+creates the Pages project (`bantayph`) on its first run. Any other static host works
+too: point it at `web/` (build `npm run build`, output `dist`).
 
 ### The timer
 
