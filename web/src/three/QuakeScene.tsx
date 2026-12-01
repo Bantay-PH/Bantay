@@ -13,8 +13,8 @@ import { DynamicClip } from "./DynamicClip";
 import { GroundAnchor } from "./GroundAnchor";
 import { HudProbe } from "./HudProbe";
 import { TiledTerrain } from "./tiles/TiledTerrain";
-import { RING_LEVELS, ShakingRings } from "./ShakingRings";
-import { MMI_LABEL, ROMAN, radiusFor } from "../lib/shaking";
+import { RING_LEVELS, ShakingRings, ringColor } from "./ShakingRings";
+import { MMI_LABEL, ROMAN, kmBetween, zoneRadius } from "../lib/shaking";
 import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor } from "./ScreenLabels";
 import { TerrainMesh } from "./TerrainMesh";
 
@@ -34,12 +34,31 @@ interface Props {
   xray: boolean;
   /** a place carried over from the area lookup, marked on the map */
   place?: { lat: number; lon: number; name: string } | null;
+  /** per catalog event: 1 when someone in a mapped town likely felt it (null until computed) */
+  felt?: Uint8Array | null;
+  /** hide the events nobody felt */
+  feltOnly?: boolean;
+  /** short tag over the selected earthquake, e.g. "24 Nov 2026" */
+  focusLabel?: string;
+  /** towns to name on the map for the selected earthquake, most important first; the map shows
+      the first few whose labels fit without covering the earthquake's own tags */
+  towns?: { name: string; lat: number; lon: number; mmi: number }[];
 }
+
+/** The selected earthquake's marker keeps a steady size on screen at any zoom. */
+const FOCUS_SCALE = { ref: 22, min: 0.05, max: 6 };
+/** How wide a view to frame around a selected earthquake: its felt zone, but no wider than its
+    moderate-shaking zone needs (a great earthquake is felt across half the country). */
+const frameKm = (mag: number, depth: number) =>
+  Math.max(30, Math.min(zoneRadius(mag, depth, 3) || 30, Math.max(zoneRadius(mag, depth, 5), 120)));
 
 const vertex = /* glsl */ `
   attribute float aMag;
   attribute float aT;
   attribute float aDepth;
+  attribute float aFelt;
+  uniform float uFeltOnly;
+  uniform float uDim;
   uniform float uNow;
   uniform float uWindow;
   uniform float uMinMag;
@@ -60,7 +79,7 @@ const vertex = /* glsl */ `
   }
   void main() {
     float age = uNow - aT;
-    bool on = age <= uWindow && aMag >= uMinMag;
+    bool on = age <= uWindow && aMag >= uMinMag && (uFeltOnly < 0.5 || aFelt > 0.5);
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mv;
     float recent = 1.0 - smoothstep(0.0, 7.0, age);
@@ -71,7 +90,7 @@ const vertex = /* glsl */ `
     atten = atten > 3.0 ? 3.0 + log(atten - 2.0) : atten;
     gl_PointSize = on ? clamp(size * uPixelRatio * atten, 1.0, 16.0 * uPixelRatio) : 0.0;
     vColor = mix(depthColor(aDepth), uRecent * 1.8, recent);
-    vAlpha = on ? (0.55 + 0.4 * smoothstep(3.0, 6.0, aMag)) : 0.0;
+    vAlpha = on ? (0.55 + 0.4 * smoothstep(3.0, 6.0, aMag)) * uDim : 0.0;
   }
 `;
 
@@ -90,8 +109,11 @@ const fragment = /* glsl */ `
 
 export interface PickedQuake { index: number; lat: number; lon: number; depth: number; mag: number; time: string }
 
-export function Hypocenters({ catalog, terrain, frame, windowDays, minMag, surface = false, onPick }: {
+export function Hypocenters({ catalog, terrain, frame, windowDays, minMag, surface = false, onPick, felt = null, feltOnly = false, dim = 1 }: {
   catalog: QuakeCatalog; terrain: Terrain; frame: SceneFrame; windowDays: number; minMag: number;
+  felt?: Uint8Array | null; feltOnly?: boolean;
+  /** opacity multiplier, to let a selected earthquake stand out */
+  dim?: number;
   /** draw epicentres on top of the map instead of hypocentres at depth */
   surface?: boolean;
   /** called with the visible earthquake nearest the click */
@@ -118,9 +140,16 @@ export function Hypocenters({ catalog, terrain, frame, windowDays, minMag, surfa
     g.setAttribute("aMag", new THREE.BufferAttribute(mag, 1));
     g.setAttribute("aT", new THREE.BufferAttribute(t, 1));
     g.setAttribute("aDepth", new THREE.BufferAttribute(dep, 1));
+    g.setAttribute("aFelt", new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
     g.computeBoundingSphere();
     return g;
   }, [catalog, terrain, frame, surface]);
+  useEffect(() => {
+    const a = geometry.getAttribute("aFelt") as THREE.BufferAttribute;
+    const arr = a.array as Float32Array;
+    if (felt && felt.length === arr.length) arr.set(felt); else arr.fill(1); // everything shows until the felt test is ready
+    a.needsUpdate = true;
+  }, [geometry, felt]);
 
   const now = catalog.t[catalog.t.length - 1] ?? 0;
   const mat = useMemo(
@@ -141,6 +170,8 @@ export function Hypocenters({ catalog, terrain, frame, windowDays, minMag, surfa
           uStops: { value: DEPTH_STOPS },
           uRecent: { value: new THREE.Color(EMBER[4]) },
           uSizeMul: { value: surface ? 2.4 : 1 },
+          uFeltOnly: { value: 0 },
+          uDim: { value: 1 },
         },
       }),
     [now, surface], // eslint-disable-line react-hooks/exhaustive-deps
@@ -150,9 +181,11 @@ export function Hypocenters({ catalog, terrain, frame, windowDays, minMag, surfa
     mat.uniforms.uTime.value = s.clock.elapsedTime;
     mat.uniforms.uWindow.value = windowDays;
     mat.uniforms.uMinMag.value = minMag;
+    mat.uniforms.uFeltOnly.value = feltOnly && felt ? 1 : 0;
+    mat.uniforms.uDim.value = dim;
     if (onPick) raycaster.params.Points = { threshold: Math.max(0.02, camera.position.length() * 0.006) };
   });
-  const visible = (i: number) => now - catalog.t[i] <= windowDays && catalog.mag[i] >= minMag;
+  const visible = (i: number) => now - catalog.t[i] <= windowDays && catalog.mag[i] >= minMag && (!feltOnly || !felt || felt[i] === 1);
   const pick = (e: { intersections: { object: unknown; index?: number; distanceToRay?: number }[]; stopPropagation: () => void }) => {
     if (!onPick) return;
     let best: { i: number; d: number } | null = null;
@@ -240,7 +273,7 @@ function Faults({ faults, terrain, frame }: { faults: FaultCollection; terrain: 
   return <lineSegments geometry={geometry} material={mat} renderOrder={3} />;
 }
 
-function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults, xray, refs, anchors, exag, controlsOut, focus, place }: Props & {
+function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults, xray, refs, anchors, exag, controlsOut, focus, place, felt, feltOnly }: Props & {
   terrain: Terrain; refs: ReturnType<typeof useLabelRefs>; anchors: LabelAnchor[]; exag: Exag;
   controlsOut: React.RefObject<CameraControls | null>;
 }) {
@@ -274,9 +307,8 @@ function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults,
         // oblique view of the hypocentre at depth
         c.setLookAt(x + 4.5, Math.max(2.5, -y * 0.4 + 2), z + 9, x, y * 0.6, z, true);
       } else {
-        // surface view framing the estimated "moderate shaking" (V) zone
-        // framed to the free space between the two side panels, not the full width
-        const r = Math.max(radiusFor(focus.mag, focus.depth, 5) / 10, 3);
+        // surface view framing the zone where the earthquake was felt (see frameKm)
+        const r = frameKm(focus.mag, focus.depth) / 10;
         const d = r * 3.5 * (IS_PHONE ? 1.3 : 1); // portrait phones: a little wider so the outer ring fits
         c.setLookAt(x + d * 0.25, d * 0.75, z + d * 0.62, x, 0, z, true);
       }
@@ -336,7 +368,8 @@ function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults,
         imagery /* satellite everywhere */
         onReady={() => setTilesReady(true)}
       />
-      {catalog && <Hypocenters catalog={catalog} terrain={terrain} frame={frame} windowDays={windowDays} minMag={minMag} />}
+      {catalog && <Hypocenters catalog={catalog} terrain={terrain} frame={frame} windowDays={windowDays} minMag={minMag}
+        felt={felt} feltOnly={feltOnly} dim={focus && !xray ? 0.6 : 1} />}
       {faults && showFaults && <Faults faults={faults} terrain={terrain} frame={frame} />}
       {place && (() => {
         const [x, , z] = lonLatToScene(terrain, frame, place.lon, place.lat);
@@ -363,7 +396,16 @@ function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults,
             <sphereGeometry args={[0.06 + (focus?.mag ?? 4) * 0.015, 24, 16]} />
             <meshBasicMaterial color={[3, 1.4, 0.5]} toneMapped={false} />
           </mesh>
-          <GroundAnchor x={focusPos[0]} z={focusPos[2]} elevM={0} scaleWithDistance={{ ref: 120, min: 0.04, max: 1 }}>
+          {focus && !xray && <ShockWaves x={focusPos[0]} z={focusPos[2]} radius={frameKm(focus.mag, focus.depth) / 10} />}
+          <GroundAnchor x={focusPos[0]} z={focusPos[2]} elevM={0} scaleWithDistance={FOCUS_SCALE}>
+            <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 0]} renderOrder={9}>
+              <ringGeometry args={[0.52, 0.6, 64]} />
+              <meshBasicMaterial color={EMBER[4]} transparent opacity={0.95} depthTest={false} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+            </mesh>
+            <mesh rotation-x={-Math.PI / 2} position={[0, 0.04, 0]} renderOrder={10}>
+              <circleGeometry args={[0.2, 40]} />
+              <meshBasicMaterial color={[3, 1.7, 0.7]} depthTest={false} depthWrite={false} toneMapped={false} />
+            </mesh>
             <Beacon position={[0, 0.02, 0]} color={EMBER[4]} height={2.6} width={0.3} intensity={1} />
           </GroundAnchor>
         </>
@@ -373,6 +415,41 @@ function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults,
       <DynamicClip />
       <LabelProjector anchors={anchors} refs={refs} />
     </>
+  );
+}
+
+/* Wavefronts spreading from the epicentre across the felt zone, fading as they go. */
+const waveFragment = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uTime;
+  varying vec2 vUv;
+  void main() {
+    float r = length(vUv - 0.5) * 2.0;
+    if (r > 1.0) discard;
+    float a = 0.0;
+    for (int k = 0; k < 3; k++) {
+      float ph = fract(uTime * 0.2 + float(k) / 3.0);
+      float front = smoothstep(0.03, 0.0, abs(r - ph)) + 0.35 * smoothstep(0.12, 0.0, ph - r) * step(r, ph);
+      a += front * (1.0 - ph) * (1.0 - ph);
+    }
+    gl_FragColor = vec4(uColor * 1.5, a * 0.7);
+    #include <colorspace_fragment>
+  }
+`;
+const waveVertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+function ShockWaves({ x, z, radius }: { x: number; z: number; radius: number }) {
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: waveVertex, fragmentShader: waveFragment, transparent: true, depthTest: false, depthWrite: false,
+    uniforms: { uColor: { value: new THREE.Color(EMBER[4]) }, uTime: { value: 0 } },
+  }), []);
+  useFrame((s) => { mat.uniforms.uTime.value = s.clock.elapsedTime; });
+  return (
+    <mesh position={[x, 0.08, z]} rotation-x={-Math.PI / 2} scale={radius * 2} renderOrder={7} material={mat}>
+      <planeGeometry args={[1, 1]} />
+    </mesh>
   );
 }
 
@@ -406,7 +483,7 @@ export function QuakeScene(props: Props) {
     const frame = makeFrame(terrain, UNIT_M, 14, 3);
     const a: LabelAnchor[] = props.live.map((s) => {
       const [x, , z] = lonLatToScene(terrain, frame, s.lon, s.lat);
-      return { id: s.id, pos: [x, 0, z], elevM: 0, lift: 8.8, scaleLift: true };
+      return { id: s.id, pos: [x, 0, z], elevM: 0, lift: 8.8, scaleLift: true, box: "above" };
     });
     if (props.place) {
       const [x, , z] = lonLatToScene(terrain, frame, props.place.lon, props.place.lat);
@@ -416,14 +493,29 @@ export function QuakeScene(props: Props) {
     for (const km of DEPTH_TICKS) a.push({ id: `d${km}`, pos: [ax + 1.2, (-km * 1000 * DEPTH_EXAG) / UNIT_M, az] });
     if (props.focus) {
       const [x, , z] = lonLatToScene(terrain, frame, props.focus.lon, props.focus.lat);
-      for (const L of RING_LEVELS) {
-        const r = radiusFor(props.focus.mag, props.focus.depth, L) / 10;
-        // labels sit NE of the epicentre so they never collide with the beacon tag above it
-        if (r > 0.3) a.push({ id: `ring${L}`, pos: [x + r * 0.574, 0.1, z - r * 0.819] });
-      }
+      a.push({ id: "focus", pos: [x, 0, z], elevM: 0, lift: 2.9, scale: FOCUS_SCALE, box: "above" });
+      a.push({ id: "core", pos: [x, 0.1, z], box: "center" }); // keeps town labels off the epicentre mark itself
+      const townPos = (props.towns ?? []).map((t) => { const [tx, , tz] = lonLatToScene(terrain, frame, t.lon, t.lat); return [tx, tz] as const; });
+      const radii = RING_LEVELS.map((L) => zoneRadius(props.focus!.mag, props.focus!.depth, L) / 10);
+      // Ring tags sit along one bearing from the epicentre: the one with the fewest of the main
+      // towns nearby, so tags and town names do not fight. Never north or north-west, where the
+      // earthquake's own tag stands above its beacon (the view is turned slightly to the west).
+      const reach = (frameKm(props.focus.mag, props.focus.depth) / 10) * 0.32;
+      const side = [[0.574, -0.819], [1, 0], [0.574, 0.819], [-0.574, 0.819], [-1, 0]] // NE, E, SE, SW, W
+        .map(([dx, dz]) => ({ dx, dz, hits: townPos.slice(0, 5).filter(([tx, tz]) => radii.some((r) => r > 0.3 && Math.hypot(tx - (x + r * dx), tz - (z + r * dz)) < reach)).length }))
+        .reduce((best, c) => (c.hits < best.hits ? c : best));
+      RING_LEVELS.forEach((L, i) => {
+        const r = radii[i];
+        if (r > 0.3) a.push({ id: `ring${L}`, pos: [x + r * side.dx, 0.1, z + r * side.dz], box: "center" });
+      });
+      townPos.forEach(([tx, tz], i) => {
+        a.push({ id: `town${i}`, pos: [tx, 0.1, tz], box: "above", yields: true, maxShown: IS_PHONE ? 3 : 4 });
+      });
     }
     return a;
-  }, [terrain, props.live, props.focus, props.place]);
+  }, [terrain, props.live, props.focus, props.place, props.towns]);
+  // a sequence's own tag steps aside when its mainshock is the selected earthquake
+  const nearFocus = (s: AftershockOutlook) => !!props.focus && kmBetween(s.lat, s.lon, props.focus.lat, props.focus.lon) < 60;
 
   return (
     <>
@@ -447,9 +539,26 @@ export function QuakeScene(props: Props) {
           )}
           {props.live.map((s) => (
             <div key={s.id} ref={labelRef(refs, s.id)} className="label-anchor">
-              <div className="map-label" style={{ pointerEvents: "none" }}><span>M{s.mag.toFixed(1)} sequence</span></div>
+              <div className={`map-label ${nearFocus(s) ? "hidden" : ""}`} style={{ pointerEvents: "none" }}><span>M{s.mag.toFixed(1)} sequence</span></div>
             </div>
           ))}
+          {props.focus && !props.xray && (props.towns ?? []).map((t, i) => (
+            <div key={`${t.name}${i}`} ref={labelRef(refs, `town${i}`)} className="label-anchor">
+              <div className="map-label town-label" style={{ pointerEvents: "none" }}>
+                <i style={{ background: ringColor(Math.round(t.mmi)), color: "#0b0b0b" }}>{ROMAN[Math.max(1, Math.min(10, Math.round(t.mmi)))]}</i>
+                <span>{t.name}</span>
+              </div>
+            </div>
+          ))}
+          {props.focus && <div ref={labelRef(refs, "core")} className="label-anchor"><span className="core-box" /></div>}
+          {props.focus && (
+            <div ref={labelRef(refs, "focus")} className="label-anchor">
+              <div className="map-label focus-label" style={{ pointerEvents: "none" }}>
+                <b className="wide" style={{ background: EMBER[4] }}>M{props.focus.mag.toFixed(1)}</b>
+                {props.focusLabel && <span>{props.focusLabel}</span>}
+              </div>
+            </div>
+          )}
           <button className="btn scene-reset-q" onClick={() => {
             const c = controls.current;
             if (!c) return;
@@ -458,7 +567,7 @@ export function QuakeScene(props: Props) {
           }}>⟲ Reset view</button>
           {props.focus && RING_LEVELS.map((L) => (
             <div key={L} ref={labelRef(refs, `ring${L}`)} className="label-anchor">
-              <span className="scene-tag ring-tag mono" style={{ opacity: radiusFor(props.focus!.mag, props.focus!.depth, L) > 3 ? 1 : 0 }}>{ROMAN[L]} · {MMI_LABEL[L]}</span>
+              <span className="scene-tag ring-tag mono" style={{ opacity: zoneRadius(props.focus!.mag, props.focus!.depth, L) > 3 ? 1 : 0 }}>{ROMAN[L]} · {MMI_LABEL[L]}</span>
             </div>
           ))}
           {DEPTH_TICKS.map((km) => (

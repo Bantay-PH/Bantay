@@ -6,7 +6,7 @@ import { SheetHandle, useSheet } from "../components/Sheet";
 import { BRAND } from "../lib/brand";
 import type { AftershockOutlook, Manifest, QuakeCatalog, QuakeSummary, VolcanoSummary } from "../lib/data";
 import { EMBER, loadManifest, loadQuakeCatalog, loadQuakeSummary, loadVolcanoes, magColor, probColor } from "../lib/data";
-import { fmtDate, fmtPct } from "../lib/format";
+import { fmtDate, fmtPct, timeAgo } from "../lib/format";
 import { focusKey, takeReturnFrom } from "../lib/navMemory";
 import type { ActiveStorm, TyphoonSummary } from "../lib/hazards";
 import { loadTyphoonSummary, stormInfo } from "../lib/hazards";
@@ -16,6 +16,7 @@ import { IMAGERY } from "../three/tiles/TiledTerrain";
 import PAGES from "../lib/pages.json";
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" });
+const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" });
 export const seqTitle = (s: AftershockOutlook) => s.near ? (s.near.province ?? s.near.name) : s.place.replace(/^.* of /, "").replace(/, Philippines$/, "");
 
 export function Home() {
@@ -108,7 +109,7 @@ export function Home() {
             <button className={`layer ${layers.quakes ? "on" : ""}`} onClick={() => toggle("quakes")} aria-pressed={layers.quakes}>
               <i style={{ background: EMBER[2] }} />Earthquakes
             </button>
-            <span className="faint mono">Next 7 days</span>
+            <span className="faint mono">Aftershock outlook</span>
           </header>
           {quakes && (sequences.length ? (
             <ul className="vlist">
@@ -222,11 +223,11 @@ function SequenceRow({ s, hovered, onHover, onSelect, tested }: {
   const weekly = s.weekly ?? [];
   return (
     <li>
-      <button className={`vrow ${hovered ? "on" : ""}`} onPointerEnter={() => onHover(key)} onPointerLeave={() => onHover(null)}
+      <button className={`vrow has-note ${hovered ? "on" : ""}`} onPointerEnter={() => onHover(key)} onPointerLeave={() => onHover(null)}
         onFocus={() => onHover(key)} onClick={() => onSelect(s)}>
         <div className="vname">
           <span>{seqTitle(s)}</span>
-          <span className="faint" data-tip-head="Aftershocks so far" data-tip={s.aftershocks != null ? `${s.aftershocks.toLocaleString()} of M3 or larger since the mainshock${s.largestAftershock ? `; the largest was M${s.largestAftershock}` : ""}.` : undefined}>Since {shortDate(s.time)}</span>
+          <span className="faint">{timeAgo(s.time).replace(/^about /, "")}</span>
         </div>
         <div className="vmeta">
           <BadgeChip badge="M" color={magColor(s.mag)} dark={s.mag >= 7} text={s.mag.toFixed(1)}
@@ -234,8 +235,12 @@ function SequenceRow({ s, hovered, onHover, onSelect, tested }: {
           {weekly.length > 1 && <Sparkline values={weekly} max={Math.max(...weekly)} width={64} height={22} tipHead="Aftershocks per week"
             label={`M3 or larger: ${weekly[0]} in the first week, ${weekly[weekly.length - 1]} in the latest full week.`} />}
           <ValueChip value={fmtPct(s.next7.p_m5)} color={probColor(s.next7.p_m5)} text="M5+" tipHead="Aftershock outlook · 7 days"
-            tip={`${fmtPct(s.next7.p_m5)} chance of an M5 or larger aftershock; ${fmtPct(s.next7.p_m6)} for M6+.${tested ? ` From a model tested on ${tested} Philippine sequences.` : ""}`} />
+            tip={`${fmtPct(s.next7.p_m5)} chance of an M5 or larger aftershock in the next 7 days; ${fmtPct(s.next7.p_m6)} for M6+.${tested ? ` From a model tested on ${tested} Philippine sequences.` : ""}`} />
         </div>
+        <span className="vnote" data-tip-head="Aftershocks so far" data-tip={s.aftershocks != null ? `${s.aftershocks.toLocaleString()} of M3 or larger since the mainshock${s.largestAftershock ? `; the largest was M${s.largestAftershock}` : ""}.` : undefined}>
+          M{s.mag.toFixed(1)} earthquake on {longDate(s.time)}.{" "}
+          {s.lastWeek != null ? (s.lastWeek > 0 ? `Aftershocks continue: ${s.lastWeek} of M3 or larger last week.` : "No M3 or larger aftershock last week.") : "Aftershocks continue."}
+        </span>
       </button>
     </li>
   );

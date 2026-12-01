@@ -7,17 +7,28 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { FaultCollection, QuakeCatalog, QuakeSummary } from "../lib/data";
 import { DEPTH_RAMP, DEPTH_STOPS, loadFaults, loadQuakeCatalog, loadQuakeSummary } from "../lib/data";
-import { fmtNum, fmtPct } from "../lib/format";
+import { fmtNum, fmtPct, timeAgo } from "../lib/format";
 import { useSize } from "../lib/useSize";
 import { Hud } from "../components/Hud";
 import { QuakeScene, type QuakeTarget } from "../three/QuakeScene";
 import type { Place } from "../lib/hazards";
 import { loadPlaces } from "../lib/hazards";
 import { EMBER } from "../lib/data";
-import { MMI_EFFECT, MMI_LABEL, impactedPlaces, kmBetween, mmi, roman } from "../lib/shaking";
+import { FELT_MMI, MMI_EFFECT, MMI_LABEL, impactedPlaces, kmBetween, mmi, nearestPlaceFinder, roman } from "../lib/shaking";
 import PAGES from "../lib/pages.json";
 
-interface Candidate extends QuakeTarget { time: string; place: string; key: string }
+/** peak: estimated intensity at the nearest mapped town (the strongest anyone felt) */
+interface Candidate extends QuakeTarget { time: string; place: string; key: string; peak?: number }
+
+/** III and IV (felt, harmless) share the pale tint of their rings on the map; V and up use the ember ramp. */
+const FELT_TINT = "#b9c7d6";
+/** dd/mm in Philippine time, with the year when it is not this year */
+const listDate = (iso: string) => {
+  const [d, m, y] = new Date(iso).toLocaleDateString("en-GB", { timeZone: "Asia/Manila" }).split("/");
+  return `${d}/${m}${y !== String(new Date().getFullYear()) ? `/${y.slice(2)}` : ""}`;
+};
+const dayMonthYear = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" });
+
 
 const WINDOWS = [
   { label: "7 days", days: 7 },
@@ -39,7 +50,28 @@ export function EarthquakesPage() {
   const [xray, setXray] = useState(false);
   const [places, setPlaces] = useState<Place[]>([]);
   const [selKey, setSelKey] = useState<string | null>(null);
+  const [feltOnly, setFeltOnly] = useState(true);
   const [params] = useSearchParams();
+
+  // Which earthquakes anyone felt: the estimated intensity at the nearest mapped town (shaking is
+  // strongest there). Worked out once for the whole catalog, in slices so the map never stalls.
+  const finder = useMemo(() => (places.length ? nearestPlaceFinder(places) : null), [places]);
+  const [feltData, setFeltData] = useState<{ flag: Uint8Array; peak: Float32Array } | null>(null);
+  useEffect(() => {
+    if (!catalog || !finder) return;
+    const n = catalog.count, flag = new Uint8Array(n), peak = new Float32Array(n);
+    let i = 0, timer = 0;
+    const step = () => {
+      for (const end = Math.min(n, i + 6000); i < end; i++) {
+        peak[i] = mmi(catalog.mag[i], finder(catalog.lat[i], catalog.lon[i]).km, catalog.depth[i]);
+        flag[i] = peak[i] >= FELT_MMI ? 1 : 0;
+      }
+      if (i < n) timer = window.setTimeout(step, 0); else setFeltData({ flag, peak });
+    };
+    timer = window.setTimeout(step, 0);
+    return () => window.clearTimeout(timer);
+  }, [catalog, finder]);
+  const peakAt = (q: { lat: number; lon: number; depth: number; mag: number }) => (finder ? mmi(q.mag, finder(q.lat, q.lon).km, q.depth) : undefined);
   const linked = useMemo<Candidate | null>(() => {
     // /earthquakes?seq=<id>: an active aftershock sequence (from the home page)
     const seq = params.get("seq");
@@ -55,24 +87,27 @@ export function EarthquakesPage() {
   // back on the home map, zoom out from this sequence
   useFocusMemory("quake", params.get("seq"));
 
-  // Candidates: M4.5+ in the last 30 days (PHIVOLCS) + M6+ since 2018.
+  // Candidates from the last 30 days (PHIVOLCS) + M6+ since 2018. With "felt only" on, the recent
+  // list is the earthquakes people felt most (M3.5+); with it off, the largest M4.5+ wherever they were.
+  const feltList = feltOnly && !!feltData;
   const candidates = useMemo<{ recent: Candidate[]; major: Candidate[] }>(() => {
     if (!catalog || !summary) return { recent: [], major: [] };
     const near = (lat: number, lon: number) => {
-      let best: Place | null = null, bd = Infinity;
-      for (const p of places.length ? places : []) { const d = kmBetween(lat, lon, p.lat, p.lon); if (d < bd) { bd = d; best = p; } }
-      return best ? `${Math.round(bd)} km from ${best.name}${best.province ? `, ${best.province}` : ""}` : `${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
+      const n = finder?.(lat, lon);
+      return n?.place ? `${Math.round(n.km)} km from ${n.place.name}${n.place.province ? `, ${n.place.province}` : ""}` : `${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
     };
     const now = catalog.t[catalog.t.length - 1];
     const recent: Candidate[] = [];
     for (let i = catalog.count - 1; i >= 0 && now - catalog.t[i] <= 30; i--) {
-      if (catalog.mag[i] < 4.5) continue;
+      if (feltList ? catalog.mag[i] < 3.5 || !feltData!.flag[i] : catalog.mag[i] < 4.5) continue;
       const t = new Date(new Date(catalog.epoch).getTime() + catalog.t[i] * 86400e3).toISOString();
-      recent.push({ lat: catalog.lat[i], lon: catalog.lon[i], depth: catalog.depth[i], mag: catalog.mag[i], time: t, place: near(catalog.lat[i], catalog.lon[i]), key: `r${i}` });
+      recent.push({ lat: catalog.lat[i], lon: catalog.lon[i], depth: catalog.depth[i], mag: catalog.mag[i], time: t, place: near(catalog.lat[i], catalog.lon[i]), key: `r${i}`, peak: feltData?.peak[i] });
     }
-    const major = summary.significant.map((e, i) => ({ lat: e.lat, lon: e.lon, depth: e.depth, mag: e.mag, time: e.time, place: e.place, key: `m${i}` }));
-    return { recent: recent.sort((a, b) => b.mag - a.mag).slice(0, 12), major: major.slice(0, 24) };
-  }, [catalog, summary, places]);
+    recent.sort(feltList ? (a, b) => Math.round(b.peak!) - Math.round(a.peak!) || b.mag - a.mag : (a, b) => b.mag - a.mag);
+    const major = summary.significant.map((e, i) => ({ lat: e.lat, lon: e.lon, depth: e.depth, mag: e.mag, time: e.time, place: e.place, key: `m${i}`, peak: peakAt(e) }))
+      .filter((c) => !feltList || c.peak == null || c.peak >= FELT_MMI);
+    return { recent: recent.slice(0, 12), major: major.slice(0, 24) };
+  }, [catalog, summary, finder, feltData, feltList]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // /earthquakes?near=lat,lon&name=X (from the area lookup)
   const nearParam = params.get("near"), nearName = params.get("name");
@@ -115,7 +150,23 @@ export function EarthquakesPage() {
   const all = useMemo(() => [...(linked ? [linked] : []), ...feltCands, ...candidates.recent, ...candidates.major], [linked, feltCands, candidates]);
   const selected = all.find((c) => c.key === (selKey ?? seqKey ?? (linked ? "linked" : feltCands[0]?.key ?? defaultKey))) ?? null;
   const focus: QuakeTarget | null = selected;
-  const impacted = useMemo(() => (selected && places.length ? impactedPlaces(selected, places, 4) : []), [selected, places]);
+  const impacted = useMemo(() => (selected && places.length ? impactedPlaces(selected, places, FELT_MMI) : []), [selected, places]);
+  // towns to name on the map: the largest among the hardest hit, kept apart so their labels do not pile up
+  const towns = useMemo(() => {
+    if (!selected || !impacted.length) return [];
+    const top = Math.round(impacted[0].mmi);
+    const byPeople = (a: (typeof impacted)[0], b: (typeof impacted)[0]) => b.place.population - a.place.population || b.mmi - a.mmi;
+    // the largest town among the hardest hit comes first, then the largest in the next band down
+    const pool = [...impacted.filter((x) => Math.round(x.mmi) === top).sort(byPeople).slice(0, 1),
+      ...impacted.filter((x) => Math.round(x.mmi) >= Math.max(3, top - 1)).sort(byPeople)];
+    const out: typeof impacted = [];
+    const apart = Math.max(8, (impacted[Math.min(impacted.length - 1, 40)].km || 20) * 0.35);
+    for (const x of pool) {
+      if (out.length >= 10) break; // candidates; the map shows the first few that fit
+      if (out.every((o) => kmBetween(o.place.lat, o.place.lon, x.place.lat, x.place.lon) > apart)) out.push(x);
+    }
+    return out.map((x) => ({ name: x.place.name, lat: x.place.lat, lon: x.place.lon, mmi: x.mmi }));
+  }, [selected, impacted]);
 
   useEffect(() => {
     document.title = PAGES.earthquakes.title;
@@ -130,19 +181,31 @@ export function EarthquakesPage() {
     if (!catalog) return 0;
     const now = catalog.t[catalog.t.length - 1];
     let n = 0;
-    for (let i = 0; i < catalog.count; i++) if (now - catalog.t[i] <= win && catalog.mag[i] >= minMag) n++;
+    for (let i = 0; i < catalog.count; i++) if (now - catalog.t[i] <= win && catalog.mag[i] >= minMag && (!feltList || feltData!.flag[i])) n++;
     return n;
-  }, [catalog, win, minMag]);
+  }, [catalog, win, minMag, feltList, feltData]);
+  // how many the felt filter is hiding at the current window and magnitude
+  const unfelt = useMemo(() => {
+    if (!catalog || !feltData) return null;
+    const now = catalog.t[catalog.t.length - 1];
+    let all = 0, hidden = 0;
+    for (let i = 0; i < catalog.count; i++) if (now - catalog.t[i] <= win && catalog.mag[i] >= minMag) { all++; if (!feltData.flag[i]) hidden++; }
+    return { all, hidden };
+  }, [catalog, win, minMag, feltData]);
+
+  // this week's M4+ table, with the strongest shaking anyone is estimated to have felt
+  const recentRows = (summary?.recent ?? []).map((e) => ({ e, peak: peakAt(e) })).filter((r) => !feltList || r.peak == null || r.peak >= FELT_MMI);
 
   return (
     <div className="vpage quakes">
       <section className="vhero">
         <div className="vhero-canvas">
           <QuakeScene focus={focus} catalog={catalog} faults={faults} live={summary?.aftershock.live ?? []}
-            windowDays={win} minMag={minMag} showFaults={showFaults} xray={xray} place={place} />
+            windowDays={win} minMag={minMag} showFaults={showFaults} xray={xray} place={place}
+            felt={feltData?.flag ?? null} feltOnly={feltOnly} towns={towns} focusLabel={selected?.time ? dayMonthYear(selected.time) : undefined} />
         </div>
         <div className="vhero-shade" />
-        <Hud label={`SEISMIC · PHIVOLCS CATALOG · ${shown.toLocaleString()} EVENTS SHOWN`} />
+        <Hud label={`SEISMIC · PHIVOLCS CATALOG · ${shown.toLocaleString()} ${feltList ? "FELT EVENTS" : "EVENTS"} SHOWN`} />
         <aside className="impact glass fade-in">
           {place && (
             <div className="near-box" style={{ margin: "0 0 14px" }}>
@@ -174,30 +237,31 @@ export function EarthquakesPage() {
                 <b className="imp-mag">M{selected.mag.toFixed(1)}</b>
                 <div>
                   <div className="imp-place">{selected.place}</div>
-                  <div className="faint mono" style={{ fontSize: 11 }}>{selected.time ? new Date(selected.time).toUTCString().slice(5, 22) + " UTC" : ""} · depth {Math.round(selected.depth)} km</div>
+                  <div className="faint mono" style={{ fontSize: 11 }}>{selected.time ? `${dayMonthYear(selected.time)} · ${timeAgo(selected.time)} · ` : ""}depth {Math.round(selected.depth)} km</div>
                 </div>
               </div>
               {place && (
                 <p className="imp-at">Estimated at {place.name}: <b>intensity {roman(mmi(selected.mag, kmBetween(place.lat, place.lon, selected.lat, selected.lon), selected.depth))}</b>
                   {" "}({MMI_LABEL[Math.round(mmi(selected.mag, kmBetween(place.lat, place.lon, selected.lat, selected.lon), selected.depth))]})</p>
               )}
+              <FeltLine q={selected} impacted={impacted} nearest={finder?.(selected.lat, selected.lon) ?? null} />
               <ImpactSummary impacted={impacted} />
               <ul className="imp-list">
-                {impacted.slice(0, 8).map((x, i) => (
+                {impacted.slice(0, 6).map((x, i) => (
                   <li key={i}>
-                    <i style={{ background: x.mmi >= 5 ? EMBER[Math.min(4, Math.round(x.mmi) - 5)] : "var(--neutral-level)" }}>{roman(x.mmi)}</i>
+                    <i style={{ background: x.mmi >= 5 ? EMBER[Math.min(4, Math.round(x.mmi) - 5)] : FELT_TINT }}>{roman(x.mmi)}</i>
                     <span><b>{x.place.name}</b><span className="faint"> · {x.place.province || x.place.region} · {Math.round(x.km)} km</span></span>
-                    <span className="mono faint">{x.place.population.toLocaleString()}</span>
+                    <span className="mono faint">{x.place.population ? x.place.population.toLocaleString() : ""}</span>
                   </li>
                 ))}
-                {!impacted.length && <li className="faint empty" style={{ fontSize: 12 }}>No town is likely to have felt more than light shaking (offshore or deep).</li>}
               </ul>
               <p className="imp-note">Estimated from magnitude, depth and distance (Atkinson &amp; Wald 2007) for {places.length.toLocaleString()} places of 1,000+ people.
                 Local soil can amplify shaking; see PHIVOLCS intensity reports.</p>
             </>
           ) : <div className="faint" style={{ padding: "12px 0" }}>Loading…</div>}
-          <div className="eyebrow" style={{ marginTop: 12 }}>Last 30 days · M4.5+</div>
-          <QuakeList items={candidates.recent} sel={selected?.key} onPick={(k) => setSelKey(k)} />
+          <div className="eyebrow" style={{ marginTop: 12 }}>{feltList ? "Last 30 days · most strongly felt" : "Last 30 days · M4.5+"}</div>
+          <QuakeList items={candidates.recent} sel={selected?.key} onPick={(k) => setSelKey(k)}
+            empty={feltList ? "No earthquake in the last 30 days is likely to have been felt." : "None"} />
           <div className="eyebrow" style={{ marginTop: 12 }}>M6+ since 2018 · newest first</div>
           <QuakeList items={candidates.major.slice(0, 8)} sel={selected?.key} onPick={(k) => setSelKey(k)} />
         </aside>
@@ -207,6 +271,12 @@ export function EarthquakesPage() {
           <div className="eyebrow" style={{ marginTop: 12 }}>Minimum magnitude</div>
           <div className="seg">{MAGS.map((m) => <button key={m} className={minMag === m ? "on" : ""} onClick={() => setMinMag(m)}>M{m}+</button>)}</div>
           <div className="toggles">
+            <label data-tip-head="Likely felt" data-tip="Estimated shaking of intensity III (weak) or more in at least one town: enough to be noticed indoors. Earthquakes too small, too deep or too far offshore for that are hidden.">
+              <input type="checkbox" checked={feltOnly} onChange={(e) => setFeltOnly(e.target.checked)} /> Only earthquakes people likely felt
+            </label>
+            {unfelt && unfelt.hidden > 0 && (
+              <p className="toggle-note">{feltOnly ? "Hiding" : "Includes"} {unfelt.hidden.toLocaleString()} of {unfelt.all.toLocaleString()} that no town is likely to have felt.</p>
+            )}
             <label><input type="checkbox" checked={xray} onChange={(e) => setXray(e.target.checked)} /> Depth view (see-through terrain)</label>
             <label><input type="checkbox" checked={showFaults} onChange={(e) => setShowFaults(e.target.checked)} /> Active faults</label>
           </div>
@@ -238,7 +308,7 @@ export function EarthquakesPage() {
               <div className="outlook-grid">
                 {summary.aftershock.live.map((s) => (
                   <div className="card outlook" key={s.id}>
-                    <div className="eyebrow">{new Date(s.time).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {Math.round(s.ageDays)} days ago</div>
+                    <div className="eyebrow">{dayMonthYear(s.time)} · {timeAgo(s.time)}</div>
                     <div className="outlook-title"><b>M{s.mag.toFixed(1)}</b> {s.place}</div>
                     <div className="faint" style={{ fontSize: 12 }}>Depth {fmtNum(s.depth)} km</div>
                     <dl className="outlook-probs">
@@ -260,17 +330,19 @@ export function EarthquakesPage() {
               <div>
                 <div className="eyebrow">Last 7 days</div>
                 <h2>Recent M4+ earthquakes</h2>
-                <p>From PHIVOLCS. Times are Philippine Standard Time.</p>
+                <p>From PHIVOLCS. Times are Philippine Standard Time.
+                  {feltList && summary.recent.length > recentRows.length ? ` ${summary.recent.length - recentRows.length} more that no town is likely to have felt are hidden; switch off the felt filter on the map to list them.` : ""}</p>
               </div>
             </div>
             <div className="card" style={{ padding: 6, overflowX: "auto" }}>
               <table className="data-table">
-                <thead><tr><th>Time (PHT)</th><th>Magnitude</th><th>Depth</th><th>Location</th></tr></thead>
+                <thead><tr><th>Time (PHT)</th><th>Magnitude</th><th>Depth</th><th>Felt as</th><th>Location</th></tr></thead>
                 <tbody>
-                  {summary.recent.slice(0, 20).map((e, i) => (
-                    <tr key={i}><td className="mono">{fmtPht(e.pht)}</td><td className="tabular">M{e.mag.toFixed(1)}</td><td className="tabular">{fmtNum(e.depth)} km</td><td>{e.place}</td></tr>
+                  {recentRows.slice(0, 20).map(({ e, peak }, i) => (
+                    <tr key={i}><td className="mono">{fmtPht(e.pht)}</td><td className="tabular">M{e.mag.toFixed(1)}</td><td className="tabular">{fmtNum(e.depth)} km</td>
+                      <td>{peak == null ? "" : peak >= FELT_MMI ? `${roman(peak)} · ${MMI_LABEL[Math.round(peak)]}` : <span className="faint">Not felt</span>}</td><td>{e.place}</td></tr>
                   ))}
-                  {!summary.recent.length && <tr><td colSpan={4} className="faint">No M4+ earthquakes in the last 7 days.</td></tr>}
+                  {!recentRows.length && <tr><td colSpan={5} className="faint">{summary.recent.length ? "None of this week's M4+ earthquakes is likely to have been felt." : "No M4+ earthquakes in the last 7 days."}</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -461,7 +533,7 @@ function CityTable({ cities }: { cities: QuakeSummary["cities"] }) {
 }
 
 function ImpactSummary({ impacted }: { impacted: { mmi: number; place: Place }[] }) {
-  const bands = [8, 7, 6, 5, 4].map((L) => {
+  const bands = [8, 7, 6, 5, 4, 3].map((L) => {
     const xs = impacted.filter((x) => Math.round(x.mmi) === L || (L === 8 && x.mmi >= 7.5));
     return { L, n: xs.length, pop: xs.reduce((s, x) => s + x.place.population, 0) };
   }).filter((b) => b.n > 0);
@@ -470,8 +542,8 @@ function ImpactSummary({ impacted }: { impacted: { mmi: number; place: Place }[]
     <div className="imp-bands">
       {bands.map((b) => (
         <div key={b.L} data-tip-head={`Intensity ${roman(b.L)} · ${MMI_LABEL[b.L]}`} data-tip={MMI_EFFECT[b.L] ?? undefined} tabIndex={0}>
-          <i style={{ background: b.L >= 5 ? EMBER[Math.min(4, b.L - 5)] : "var(--neutral-level)" }}>{roman(b.L)}</i>
-          <span><b>{b.pop.toLocaleString()}</b> people · {b.n} places</span>
+          <i style={{ background: b.L >= 5 ? EMBER[Math.min(4, b.L - 5)] : FELT_TINT }}>{roman(b.L)}</i>
+          <span>{b.pop > 0 && <><b>{b.pop.toLocaleString()}</b> people · </>}{b.n} {b.n === 1 ? "place" : "places"}</span>
           <span className="faint">{MMI_LABEL[b.L]}</span>
         </div>
       ))}
@@ -479,16 +551,36 @@ function ImpactSummary({ impacted }: { impacted: { mmi: number; place: Place }[]
   );
 }
 
-function QuakeList({ items, sel, onPick }: { items: Candidate[]; sel?: string; onPick: (k: string) => void }) {
-  if (!items.length) return <div className="faint" style={{ fontSize: 12, padding: "6px 8px" }}>None</div>;
+/** One plain sentence on who felt the selected earthquake, or why nobody did. */
+function FeltLine({ q, impacted, nearest }: { q: Candidate; impacted: { mmi: number; place: Place }[]; nearest: { km: number; place: Place | null } | null }) {
+  if (!impacted.length) {
+    const why = !nearest?.place ? "it was too far from any town"
+      : nearest.km > 100 ? `the nearest town, ${nearest.place.name}, is ${Math.round(nearest.km)} km away`
+      : q.depth > 70 ? `it was ${Math.round(q.depth)} km deep`
+      : `it was too small to notice at ${nearest.place.name}, ${Math.round(nearest.km)} km away`;
+    return <p className="felt-line"><b>Probably not felt.</b> By this estimate {why}.</p>;
+  }
+  const top = Math.round(impacted[0].mmi);
+  const pop = impacted.reduce((s, x) => s + x.place.population, 0);
+  return (
+    <p className="felt-line">
+      <b>Likely felt in {impacted.length.toLocaleString()} {impacted.length === 1 ? "town" : "towns"}</b>
+      {pop > 0 ? ` (about ${pop >= 1e6 ? `${(pop / 1e6).toFixed(1)} million` : pop.toLocaleString()} people)` : ""}, up to intensity {roman(top)} ({MMI_LABEL[top].toLowerCase()}).
+      {top < 5 ? " Shaking this light does not usually cause damage." : ""}
+    </p>
+  );
+}
+
+function QuakeList({ items, sel, onPick, empty = "None" }: { items: Candidate[]; sel?: string; onPick: (k: string) => void; empty?: string }) {
+  if (!items.length) return <div className="faint" style={{ fontSize: 12, padding: "6px 8px" }}>{empty}</div>;
   return (
     <ul className="qlist">
       {items.map((c) => (
         <li key={c.key}>
           <button className={`qrow ${sel === c.key ? "on" : ""}`} onClick={() => onPick(c.key)}>
             <b className="tabular">M{c.mag.toFixed(1)}</b>
-            <span>{c.place.replace(/\s*\((?:Municipality Of )?[^)]*\)\s*$/, "")}</span>
-            <span className="mono faint">{c.time ? c.time.slice(8, 10) + "/" + c.time.slice(5, 7) + (c.time.slice(0, 4) !== new Date().getFullYear().toString() ? "/" + c.time.slice(2, 4) : "") : ""}</span>
+            <span>{c.peak != null && c.peak >= FELT_MMI && <i className="q-int" style={{ background: c.peak >= 4.5 ? EMBER[Math.min(4, Math.round(c.peak) - 5)] : FELT_TINT }} data-tip={`Estimated intensity ${roman(c.peak)} (${MMI_LABEL[Math.round(c.peak)].toLowerCase()}) at the nearest town`}>{roman(c.peak)}</i>}{c.place.replace(/\s*\((?:Municipality Of )?[^)]*\)\s*$/, "")}</span>
+            <span className="mono faint">{c.time ? listDate(c.time) : ""}</span>
           </button>
         </li>
       ))}

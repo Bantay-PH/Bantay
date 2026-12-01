@@ -43,6 +43,10 @@
   transition: background .2s;
 }
 .vrow:hover, .vrow.on { background: rgba(255, 255, 255, 0.06); }
+/* a sequence row carries a dated line under it, so a past earthquake never reads as happening now */
+.vrow.has-note { flex-wrap: wrap; row-gap: 5px; }
+.vnote { flex-basis: 100%; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+.map-label small { font-size: 10.5px; font-weight: 450; color: var(--ink-2); }
 .vname { display: flex; flex-direction: column; min-width: 0; }
 .vname > span:first-child { font-weight: 550; font-size: 15px; }
 .vname > span:last-child { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
@@ -278,7 +282,7 @@
 .scene-reset { position: absolute; right: 28px; top: 150px; pointer-events: auto; display: flex; gap: 8px; align-items: center; }
 .scene-reset .btn { background: var(--surface-glass); backdrop-filter: blur(12px); }
 .imagery-credit { position: absolute; left: 24px; bottom: 6px; font-size: 8.5px; letter-spacing: 0.01em; color: var(--ink-3); opacity: 0.75; white-space: nowrap; pointer-events: none; z-index: 3; }
-.scene-reset-q { position: absolute; left: 28px; top: 100px; pointer-events: auto; background: var(--surface-glass); backdrop-filter: blur(12px); }
+.scene-reset-q { position: absolute; left: 440px; top: 100px; pointer-events: auto; background: var(--surface-glass); backdrop-filter: blur(12px); } /* beside the impact panel */
 
 /* earthquake focus card on the overview map */
 .quake-card { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 10px)); width: 250px; padding: 14px 16px; pointer-events: auto; }
@@ -410,6 +414,19 @@ html { scroll-behavior: smooth; }
 .imp-list li > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .imp-list b { font-weight: 500; }
 .imp-note { font-size: 11px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.45; }
+.felt-line { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.03);
+  font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.felt-line b { color: var(--ink-1); font-weight: 550; }
+.q-int { display: inline-grid; place-items: center; min-width: 20px; height: 16px; margin-right: 7px; padding: 0 4px; border-radius: 4px; vertical-align: 1px;
+  color: #0b0b0b; font-style: normal; font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+.toggle-note { margin: -2px 0 2px 22px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+/* selected earthquake and the towns that felt it, on the map */
+.core-box { display: block; width: 44px; height: 30px; } /* reserves the epicentre mark when labels are decluttered */
+.map-label.focus-label { padding: 3px 10px 3px 4px; background: rgba(10, 12, 15, 0.9); border-color: rgba(255, 255, 255, 0.22); font-size: 12.5px; }
+.map-label.focus-label b.wide { height: 18px; padding: 0 7px; font-size: 11px; }
+.map-label.town-label { padding: 2px 8px 2px 3px; gap: 5px; font-size: 11.5px; font-weight: 500; background: rgba(10, 12, 15, 0.8); transform: translate(-50%, calc(-100% - 7px)); }
+.map-label.town-label i { display: grid; place-items: center; min-width: 20px; height: 15px; padding: 0 3px; border-radius: 8px; font-style: normal; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; }
+.map-label.town-label::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ink-1); box-shadow: 0 0 0 2px rgba(7, 8, 10, 0.7); }
 @media (max-width: 980px) { .impact { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 48%; } }
 
 .qrow { text-decoration: none; }

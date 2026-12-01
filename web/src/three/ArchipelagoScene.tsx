@@ -310,6 +310,7 @@ export function ArchipelagoScene(props: Props) {
               <button className={`map-label ${hovered === key ? "on" : ""} ${show ? "" : "hidden"}`} onClick={() => onSelect(key)}
                 onPointerEnter={() => props.onHover(key)} onPointerLeave={() => props.onHover(null)} tabIndex={-1}>
                 <span>{s.near?.province ?? "Aftershock sequence"}</span>
+                <small>{new Date(s.time).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" })}</small>
                 <b className="wide" style={{ background: magColor(s.mag), color: s.mag >= 7 ? "#0b0b0b" : "#fff" }}>M{s.mag.toFixed(1)}</b>
               </button>
             </div>

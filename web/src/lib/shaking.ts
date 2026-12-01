@@ -47,6 +47,14 @@ export function radiusFor(mag: number, depthKm: number, level: number): number {
   return lo;
 }
 
+/** Radius (km) of the zone where the estimate rounds to intensity `level` or more, as lists and
+    rings show it (IV covers 3.5 to 4.5). */
+export const zoneRadius = (mag: number, depthKm: number, level: number) => radiusFor(mag, depthKm, level - 0.5);
+
+/** An earthquake counts as felt when the estimate reaches intensity III (weak: noticed indoors by
+    some) in at least one mapped town. Below that, hardly anyone notices. */
+export const FELT_MMI = 2.5;
+
 export const MMI_LABEL: Record<number, string> = {
   1: "Not felt", 2: "Weak", 3: "Weak", 4: "Light", 5: "Moderate", 6: "Strong", 7: "Very strong", 8: "Severe", 9: "Violent", 10: "Extreme",
 };
@@ -54,6 +62,7 @@ export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"
 export const roman = (v: number) => ROMAN[Math.max(1, Math.min(10, Math.round(v)))];
 /** What each level typically means for people and buildings (USGS summary, abridged). */
 export const MMI_EFFECT: Record<number, string> = {
+  3: "Felt indoors by some, like a passing truck; hanging objects may swing",
   4: "Felt indoors by many; dishes rattle",
   5: "Felt by nearly everyone; small objects fall",
   6: "Felt by all; some plaster cracks, furniture moves",
@@ -79,4 +88,32 @@ export function impactedPlaces<T extends { lat: number; lon: number }>(q: { lat:
     if (v >= minMmi) out.push({ place: p, km, mmi: v });
   }
   return out.sort((a, b) => b.mmi - a.mmi);
+}
+
+/** Distance (km) from any point to the nearest of `places`, using a half-degree grid so tens of
+    thousands of lookups stay fast. Isotropic shaking is strongest at the nearest town, so this is
+    all the felt test needs. */
+export function nearestPlaceFinder<T extends { lat: number; lon: number }>(places: T[]) {
+  const CELL = 0.5;
+  const grid = new Map<number, T[]>();
+  const key = (i: number, j: number) => i * 4096 + j;
+  for (const p of places) {
+    const k = key(Math.floor(p.lat / CELL), Math.floor(p.lon / CELL));
+    const c = grid.get(k);
+    if (c) c.push(p); else grid.set(k, [p]);
+  }
+  return (lat: number, lon: number): { km: number; place: T | null } => {
+    const ci = Math.floor(lat / CELL), cj = Math.floor(lon / CELL);
+    let best = Infinity, at: T | null = null;
+    for (let ring = 0; ring <= 16; ring++) {
+      if (best <= (ring - 1) * CELL * 100) break; // a farther ring of cells cannot hold anything closer
+      for (let i = ci - ring; i <= ci + ring; i++) for (let j = cj - ring; j <= cj + ring; j++) {
+        if (Math.max(Math.abs(i - ci), Math.abs(j - cj)) !== ring) continue;
+        const c = grid.get(key(i, j));
+        if (!c) continue;
+        for (const p of c) { const d = kmBetween(lat, lon, p.lat, p.lon); if (d < best) { best = d; at = p; } }
+      }
+    }
+    return { km: best, place: at };
+  };
 }

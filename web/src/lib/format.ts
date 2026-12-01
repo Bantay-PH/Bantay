@@ -34,3 +34,13 @@ export function relDays(s: string | null | undefined): string {
   if (d < 730) return `${Math.round(d / 30)} months ago`;
   return `${Math.round(d / 365)} years ago`;
 }
+
+/** "today", "3 days ago", "about 6 months ago": makes it plain when something happened. */
+export function timeAgo(iso: string): string {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400e3);
+  if (d < 1) return "today";
+  if (d === 1) return "yesterday";
+  if (d < 60) return `${d} days ago`;
+  if (d < 365 * 2) return `about ${Math.round(d / 30.44)} months ago`;
+  return `${Math.floor(d / 365.25)} years ago`;
+}
