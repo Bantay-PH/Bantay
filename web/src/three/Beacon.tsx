@@ -28,11 +28,12 @@ const ringFragment = /* glsl */ `
   uniform vec3 uColor;
   uniform float uIntensity;
   uniform float uTime;
+  uniform float uPulse;
   varying vec2 vUv;
   void main() {
     vec2 p = vUv - 0.5;
     float r = length(p) * 2.0;
-    float phase = fract(uTime * 0.45);
+    float phase = fract(uTime * uPulse);
     float wave = smoothstep(0.08, 0.0, abs(r - phase)) * (1.0 - phase);
     float dot = smoothstep(0.16, 0.08, r);
     float a = (wave * 0.9 + dot) * uIntensity;
@@ -50,12 +51,14 @@ interface Props {
   intensity: number; // 0..1
   highlighted?: boolean;
   dimmed?: boolean;
+  /** ground-ring pulses per second (default 0.45) */
+  pulse?: number;
   onPointerOver?: () => void;
   onPointerOut?: () => void;
   onClick?: () => void;
 }
 
-export function Beacon({ position, color, height, width, intensity, highlighted, dimmed, onPointerOver, onPointerOut, onClick }: Props) {
+export function Beacon({ position, color, height, width, intensity, highlighted, dimmed, pulse = 0.45, onPointerOver, onPointerOut, onClick }: Props) {
   const beamMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -77,7 +80,7 @@ export function Beacon({ position, color, height, width, intensity, highlighted,
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        uniforms: { uColor: { value: new THREE.Color(color) }, uIntensity: { value: intensity }, uTime: { value: 0 } },
+        uniforms: { uColor: { value: new THREE.Color(color) }, uIntensity: { value: intensity }, uTime: { value: 0 }, uPulse: { value: pulse } },
       }),
     [color], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -86,6 +89,7 @@ export function Beacon({ position, color, height, width, intensity, highlighted,
 
   useFrame((s, dt) => {
     const target = dimmed ? 0.18 : highlighted ? Math.min(1.4, intensity * 1.6 + 0.3) : intensity;
+    ringMat.uniforms.uPulse.value = pulse;
     for (const m of [beamMat, ringMat]) {
       m.uniforms.uTime.value = s.clock.elapsedTime + seed;
       m.uniforms.uIntensity.value += (target - m.uniforms.uIntensity.value) * Math.min(1, dt * 6);

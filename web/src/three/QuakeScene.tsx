@@ -406,7 +406,7 @@ function Scene({ terrain, catalog, faults, live, windowDays, minMag, showFaults,
               <circleGeometry args={[0.2, 40]} />
               <meshBasicMaterial color={[3, 1.7, 0.7]} depthTest={false} depthWrite={false} toneMapped={false} />
             </mesh>
-            <Beacon position={[0, 0.02, 0]} color={EMBER[4]} height={2.6} width={0.3} intensity={1} />
+            <Beacon position={[0, 0.02, 0]} color={EMBER[4]} height={2.6} width={0.3} intensity={1} pulse={0.18} />
           </GroundAnchor>
         </>
       )}
@@ -428,9 +428,11 @@ const waveFragment = /* glsl */ `
     if (r > 1.0) discard;
     float a = 0.0;
     for (int k = 0; k < 3; k++) {
-      float ph = fract(uTime * 0.2 + float(k) / 3.0);
+      // one wave leaves the centre about every 4 s and takes 12 s to cross the zone; it eases in
+      // as it starts so the centre does not flash
+      float ph = fract(uTime * 0.085 + float(k) / 3.0);
       float front = smoothstep(0.03, 0.0, abs(r - ph)) + 0.35 * smoothstep(0.12, 0.0, ph - r) * step(r, ph);
-      a += front * (1.0 - ph) * (1.0 - ph);
+      a += front * (1.0 - ph) * (1.0 - ph) * smoothstep(0.0, 0.12, ph);
     }
     gl_FragColor = vec4(uColor * 1.5, a * 0.7);
     #include <colorspace_fragment>
