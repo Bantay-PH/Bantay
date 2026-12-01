@@ -7,25 +7,8 @@ import "./styles.css";
 import "./components.css";
 import "./mobile.css";
 
-// A deploy replaces the script files. A page opened just before or during one can then ask for a
-// file that is gone, or not there yet, and would stay blank; Vite reports that as
-// vite:preloadError. Reload to pick up the current files: at once the first time, after a pause
-// the second (a deploy takes a moment to reach every server), and not a third time within a
-// minute, so a file that is really missing cannot cause a reload loop.
-const RELOADS_KEY = "bantay.scriptReloads";
-let reloading = false;
-window.addEventListener("vite:preloadError", () => {
-  if (reloading) return;
-  try {
-    const recent = (JSON.parse(sessionStorage.getItem(RELOADS_KEY) ?? "[]") as number[]).filter((at) => Date.now() - at < 60_000);
-    if (recent.length >= 2) return;
-    sessionStorage.setItem(RELOADS_KEY, JSON.stringify([...recent, Date.now()]));
-    reloading = true;
-    window.setTimeout(() => window.location.reload(), recent.length ? 5000 : 0);
-  } catch {
-    // storage blocked: a retry cannot be told from a loop, so the page is left as it is
-  }
-});
+// A script file that fails to load (during a deploy, say) is retried by reloading the page: see
+// the first script in index.html, which has to run before this file exists.
 
 // The language comes from the address (/tl/..., /ceb/...). Its dictionary is loaded before the
 // first render, so the page never shows English first and then switches.
