@@ -20,6 +20,9 @@ import { TargetMarker } from "../three/TargetMarker";
 import PAGES from "../lib/pages.json";
 import { t, tx } from "../lib/i18n";
 import { ShareButton } from "../components/ShareButton";
+import { DayBars } from "../components/AirBars";
+import type { AirBacktest, AirWatch } from "../lib/air";
+import { AIR_CLASS, AIR_TINT, airAt, firesByTown, freshAir, gasNear, loadAirBacktest, loadAirWatch } from "../lib/air";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -493,8 +496,10 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
         ))}
       </section>
 
+      <AirSection r={r} />
+
       {r.news.length > 0 && (
-        <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
+        <section className="dz-sec stagger" style={{ ["--i" as string]: 7 }}>
           <div className="eyebrow">{t("In the news · GMA News Online")}</div>
           {r.news.map((n) => <p key={n.link}><a href={n.link} target="_blank" rel="noreferrer" className="dz-link inline">{n.title} ↗</a></p>)}
           <p className="faint" style={{ fontSize: 11 }}>{t("Headlines © GMA Network, linked to the original.")}</p>
@@ -517,5 +522,48 @@ function MonthStrip({ months }: { months: number[] }) {
         </div>
       ))}
     </div>
+  );
+}
+
+/* Air at the place: the model's fine-particle outlook, fires seen in the town, and any volcano close
+   enough for its gas to matter. Unlike the ratings above, this is today's conditions, not a long-term level. */
+function AirSection({ r }: { r: PlaceReport }) {
+  const [watch, setWatch] = useState<AirWatch | null>(null);
+  const [test, setTest] = useState<AirBacktest | null>(null);
+  const [munis, setMunis] = useState<Map<number, Muni> | null>(null);
+  useEffect(() => {
+    loadAirWatch().then((w) => setWatch(freshAir(w))).catch(() => null);
+    loadAirBacktest().then(setTest).catch(() => null);
+    loadMunis().then(setMunis);
+  }, []);
+  const air = watch?.air, gas = watch?.gas, fires = watch?.fires;
+  const now = air ? airAt(air, r.lat, r.lon, air.today) : null;
+  const fire = useMemo(() => (fires && munis && r.muni ? firesByTown(fires, munis).find((f) => f.muni.id === r.muni!.id) : undefined), [fires, munis, r.muni]);
+  const near = gas ? gasNear(gas, test, r.lat, r.lon) : [];
+  if (!watch || (!now && !near.length && !fires)) return null;
+  return (
+    <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
+      <div className="eyebrow">{t("Air · today and the days ahead")}</div>
+      {air && now && (
+        <>
+          <p><i className="air-chip" style={{ background: AIR_TINT[now.cls] }} />{tx("Fine particles (PM2.5) today: <b>{pm} µg/m³</b>, {level}.", { pm: now.mean, level: AIR_CLASS[now.cls] })}
+            {" "}<span className="faint">{t("A model estimate for the 45 km square around this place.")}</span></p>
+          <DayBars air={air} lat={r.lat} lon={r.lon} day={air.today} />
+        </>
+      )}
+      {near.map(({ v, km, share, downwindToday }) => (
+        <p key={v.slug}>
+          {tx("<a>{name}</a> is {km} km away and releasing {so2} tonnes of sulfur dioxide a day.", { name: v.name, km: Math.round(km), so2: v.so2.toLocaleString() },
+            { a: (c) => <Link to={`/air?volcano=${v.slug}`} className="dz-link inline">{c}</Link> })}
+          {share != null && <>{" "}{t("Its plume has drifted this way in {pct} of the bulletins that recorded a direction.", { pct: `${Math.round(share * 100)}%` })}</>}
+          {" "}{downwindToday ? t("Today the wind is carrying its gas this way.") : t("Today the wind is carrying its gas another way.")}
+        </p>
+      ))}
+      {fires && r.muni && (
+        <p>{fire ? (fire.n === 1 ? t("{n} fire was detected from space in {place} in the last 7 days.", { n: fire.n, place: r.muni.name }) : t("{n} fires were detected from space in {place} in the last 7 days.", { n: fire.n, place: r.muni.name }))
+          : t("No fires were detected from space in {place} in the last 7 days.", { place: r.muni.name })}</p>
+      )}
+      <Link to={r.muni ? `/air?town=${r.muni.id}` : "/air"} className="dz-link">{t("Haze map, fires and volcanic gas →")}</Link>
+    </section>
   );
 }

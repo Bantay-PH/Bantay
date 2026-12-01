@@ -22,6 +22,11 @@
     "heading": "Flood hazard maps, flood history and rain watch for the Philippines",
     "description": "Flood-prone land for every Philippine city and municipality from the UP NOAH hazard maps, major floods since 1985, and a rain watch showing where heavy rain is forecast on flood-prone land."
   },
+  "air": {
+    "title": "Philippine air quality, haze, fires and volcanic gas · BANTAY",
+    "heading": "Air quality, haze, fires and volcanic gas (vog) in the Philippines",
+    "description": "Fine-particle haze across the Philippines today and for the days ahead, fires seen from space in the last 7 days, and where the wind is carrying volcanic gas from Taal, Mayon and Kanlaon."
+  },
   "place": {
     "title": "Flood, landslide and typhoon risk for any Philippine town · BANTAY",
     "heading": "Hazard lookup for any Philippine city, town or point",

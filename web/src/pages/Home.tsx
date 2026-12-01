@@ -10,6 +10,9 @@ import { fmtDate, fmtPct, timeAgo } from "../lib/format";
 import { focusKey, takeReturnFrom } from "../lib/navMemory";
 import type { ActiveStorm, FloodWatch, Muni, TyphoonSummary, WatchProvince } from "../lib/hazards";
 import { RAIN_CLASS, WATCH_STALE_HOURS, loadFloodWatch, loadMunis, loadTyphoonSummary, rainClass, stormInfo, watchAgeHours, watchByProvince } from "../lib/hazards";
+import type { AirProvince, AirWatch } from "../lib/air";
+import { AIR_CLASS, AIR_TINT, airByProvince, fireCounts, freshAir, loadAirWatch } from "../lib/air";
+import { FIRE_COLOR } from "../three/AirLayer";
 import { RAIN_TINT } from "../three/RainLayer";
 import { ArchipelagoScene, type Layers } from "../three/ArchipelagoScene";
 import { windColor } from "../three/TyphoonTracks";
@@ -19,6 +22,8 @@ import { t } from "../lib/i18n";
 import { ShareButton } from "../components/ShareButton";
 import { viewUrl } from "../lib/share";
 
+/** equal bands of each colour, left to right: a scale shown as steps, not a blend */
+const steps = (colors: string[]) => `linear-gradient(90deg, ${colors.map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`).join(", ")})`;
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" });
 const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" });
 export const seqTitle = (s: AftershockOutlook) => s.near ? (s.near.province ?? s.near.name) : s.place.replace(/^.* of /, "").replace(/, Philippines$/, "");
@@ -32,7 +37,8 @@ export function Home() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [layers, setLayers] = useState<Layers>({ volcanoes: true, quakes: true, typhoons: true, floods: true });
+  const [layers, setLayers] = useState<Layers>({ volcanoes: true, quakes: true, typhoons: true, floods: true, air: true });
+  const [air, setAir] = useState<AirWatch | null>(null);
   const [watch, setWatch] = useState<FloodWatch | null>(null);
   const [munis, setMunis] = useState<Map<number, Muni> | null>(null);
   const [returnFrom] = useState(() => takeReturnFrom());
@@ -46,6 +52,7 @@ export function Home() {
     loadQuakeCatalog().then(setCatalog).catch(() => null);
     loadTyphoonSummary().then(setTySum).catch(() => null);
     loadFloodWatch().then((w) => { if (watchAgeHours(w) <= WATCH_STALE_HOURS) { setWatch(w); loadMunis().then(setMunis); } }).catch(() => null);
+    loadAirWatch().then((w) => { setAir(freshAir(w)); loadMunis().then(setMunis); }).catch(() => null);
     document.title = t(PAGES.home.title);
   }, []);
 
@@ -58,6 +65,14 @@ export function Home() {
   // the home page lists only provinces with heavy rain (50 mm or more in a day, fallen or forecast)
   const heavyProvinces = useMemo(() => rainProvinces.filter((p) => p.heavy.length), [rainProvinces]);
   const floodSpots = useMemo(() => heavyProvinces.slice(0, 3).map((p) => ({ key: `f:${p.province}`, lat: p.lat, lon: p.lon })), [heavyProvinces]);
+
+  // air: provinces whose haziest model square is past DENR's "Good" band today, and the last day's fires
+  const hazyProvinces = useMemo(() => (air?.air && munis ? airByProvince(air.air, munis, air.air.today).filter((p) => p.cls >= 1) : []), [air, munis]);
+  const fireStats = useMemo(() => (air?.fires ? fireCounts(air.fires) : null), [air]);
+  const recentFires = useMemo(() => { const cut = Date.now() - 24 * 3600e3; return air?.fires ? air.fires.points.filter((p) => !p[7] && new Date(p[2]).getTime() >= cut) : null; }, [air]);
+  const taalGas = air?.gas?.volcanoes.find((v) => v.slug === "taal");
+  const vogNow = !!taalGas && (taalGas.vogReported || !!taalGas.vogWatch?.[0]?.favourable);
+  const airSpots = useMemo(() => hazyProvinces.slice(0, 3).map((p) => ({ key: `a:${p.province}`, lat: p.lat, lon: p.lon })), [hazyProvinces]);
 
   // Same gesture for every hazard: zoom in on the map, then open its page.
   const go = (key: string, to: string) => {
@@ -72,6 +87,7 @@ export function Home() {
     go(`t:${a.id}`, `/typhoons?active=${a.id}`);
   };
   const selectRain = (p: WatchProvince) => go(`f:${p.province}`, `/floods?province=${encodeURIComponent(p.province)}`);
+  const selectAir = (p: AirProvince) => go(`a:${p.province}`, `/air?province=${encodeURIComponent(p.province)}`);
   const onSelect = (key: string) => {
     if (key.startsWith("q:")) { const s = sequences.find((x) => `q:${x.id}` === key); if (s) selectSequence(s); }
     else if (key.startsWith("t:")) { const a = storms.find((x) => `t:${x.id}` === key); if (a) selectStorm(a); }
@@ -84,7 +100,7 @@ export function Home() {
       <Hud fixed />
       <ArchipelagoScene volcanoes={volcanoes} hovered={hovered} focused={focused} onHover={setHovered} onSelect={onSelect}
         returnFrom={returnFrom ? focusKey(returnFrom) : null} layers={layers} quakeCatalog={catalog}
-        sequences={sequences} storms={storms} rain={watch} floodSpots={floodSpots} />
+        sequences={sequences} storms={storms} rain={watch} floodSpots={[...floodSpots, ...airSpots]} fires={recentFires} />
 
       <aside className={`home-panel glass sheet ${sheet.state} ${focused ? "leaving" : ""} ${returnFrom ? "returning" : ""}`}>
         <SheetHandle sheet={sheet} label={t("hazard panel")} />
@@ -194,49 +210,71 @@ export function Home() {
           <Link to="/floods" className="more">{heavyProvinces.length > 3 ? t("{n} more provinces, flood maps and history →", { n: heavyProvinces.length - 3 }) : t("Flood maps, history and rain watch →")}</Link>
         </section>
 
+        {air && (air.air || air.fires || air.gas) && (
+          <section className="hz">
+            <header className="hz-head">
+              <button className={`layer ${layers.air ? "on" : ""}`} onClick={() => toggle("air")} aria-pressed={layers.air}>
+                <i style={{ background: FIRE_COLOR, color: FIRE_COLOR }} />{t("Air")}
+              </button>
+              <span className="faint mono">{t("Haze · fires · gas")}</span>
+            </header>
+            {hazyProvinces.length > 0 && (
+              <ul className="vlist">
+                {hazyProvinces.slice(0, 3).map((p) => (
+                  <li key={p.province}>
+                    <button className={`vrow ${hovered === `a:${p.province}` ? "on" : ""}`} onPointerEnter={() => setHovered(`a:${p.province}`)} onPointerLeave={() => setHovered(null)}
+                      onFocus={() => setHovered(`a:${p.province}`)} onClick={() => selectAir(p)}>
+                      <div className="vname"><span>{p.province}</span><span className="faint">{AIR_CLASS[p.cls]}</span></div>
+                      <div className="vmeta"><ValueChip value={`${p.mean} µg/m³`} color={AIR_TINT[p.cls]} text="PM2.5" tipHead={t("Fine particles today")}
+                        tip={t("The daily average in the province's haziest model square. A model estimate in 45 km squares.")} /></div>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(hazyProvinces.length === 0 || vogNow) && (
+              <div className="hz-empty">
+                <b>{vogNow ? (taalGas!.vogReported ? t("Vog reported at Taal") : t("Vog conditions at Taal")) : air.air ? t("Good air everywhere") : t("Fires seen from space")}</b>
+                <span>
+                  {vogNow && (taalGas!.vogReported ? t("PHIVOLCS noted vog in its latest Taal bulletin.") : t("A lot of gas and calm air: the conditions vog has been reported in."))}
+                  {!vogNow && air.air && t("No model square over land averages more than 25 µg/m³ of fine particles today.")}
+                  {fireStats && <>{" "}{fireStats.last24 === 1 ? t("{n} fire was seen from space in the last 24 hours.", { n: fireStats.last24 }) : t("{n} fires were seen from space in the last 24 hours.", { n: fireStats.last24.toLocaleString() })}</>}
+                </span>
+              </div>
+            )}
+            <Link to={vogNow ? "/air?volcano=taal" : "/air"} className="more">{t("Haze map, fires and volcanic gas →")}</Link>
+          </section>
+        )}
+
         <p className="panel-credit">{IMAGERY.attribution} · {t("Elevation: AWS Terrain Tiles")}</p>
       </aside>
 
+      {/* one line per layer: a swatch for its scale, its name, and what the ends mean; details are in the tips */}
       <div className="map-legend glass">
         {layers.volcanoes && (
-          <>
-            <div className="eyebrow" style={{ marginBottom: 8 }}>{t("Beacon height = volcano risk index")}</div>
-            <div className="legend-ramp">
-              {[t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")].map((b, i) => (
-                <span key={i}><i style={{ background: EMBER[i] }} />{b}</span>
-              ))}
-            </div>
-          </>
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Volcano risk index")} data-tip={t("A beacon's height and colour show the eruption risk index: Low, Guarded, Elevated, High or Very high.")}>
+            <i className="lg-ramp" style={{ background: steps(EMBER) }} /><span>{t("Volcano risk index")}</span><small>{t("low to very high")}</small>
+          </div>
         )}
         {layers.quakes && sequences.length > 0 && (
-          <>
-            <div className="eyebrow" style={{ margin: layers.volcanoes ? "12px 0 8px" : "0 0 8px" }}>{t("Active aftershock sequences")}</div>
-            <div className="legend-ramp">
-              <span><i style={{ background: magColor(7.8) }} />{t("Mainshock")}</span>
-              <span><i style={{ background: EMBER[2], borderRadius: "50%", width: 7, height: 7 }} />{t("Aftershocks M3+, newest brightest")}</span>
-            </div>
-          </>
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Active aftershock sequences")} data-tip={t("The large marker is the mainshock; the dots are its aftershocks of M3 or more, the newest brightest.")}>
+            <i className="lg-dot" style={{ background: magColor(7.8), color: magColor(7.8) }} /><span>{t("Aftershocks")}</span><small>{t("newest brightest")}</small>
+          </div>
         )}
         {layers.typhoons && storms.length > 0 && (
-          <>
-            <div className="eyebrow" style={{ margin: layers.volcanoes || layers.quakes ? "12px 0 8px" : "0 0 8px" }}>{t("Active storms · track and forecast")}</div>
-            <div className="legend-ramp">
-              {([[t("Storm"), 40], [t("Typhoon"), 80], [t("Strong @storm"), 110], [t("Super"), 140]] as const).map(([l, w]) => (
-                <span key={w}><i className="line" style={{ background: windColor(w) }} />{l}</span>
-              ))}
-              <span><i className="line dashed" />{t("Forecast")}</span>
-            </div>
-          </>
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Active storms · track and forecast")} data-tip={t("The track's colour follows the wind: storm, typhoon, strong typhoon, super typhoon. The dashed part is the forecast.")}>
+            <i className="lg-ramp line" style={{ background: steps([40, 80, 110, 140].map(windColor)) }} /><span>{t("Storm tracks")}</span><small>{t("storm to super typhoon")}</small>
+          </div>
         )}
         {layers.floods && watch && heavyProvinces.length > 0 && (
-          <>
-            <div className="eyebrow" style={{ margin: "12px 0 8px" }}>{t("Rain · fallen or forecast, wettest day")}</div>
-            <div className="legend-ramp">
-              {([[t("50 mm heavy"), 2], [t("100 intense"), 3], [t("200 torrential"), 4]] as const).map(([l, c]) => (
-                <span key={c}><i className="rain-swatch" style={{ ["--c" as string]: RAIN_TINT[c] }} />{l}</span>
-              ))}
-            </div>
-          </>
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Rain · fallen or forecast, wettest day")} data-tip={t("Strokes mark heavy rain: 50 mm in a day (heavy), 100 mm (intense) and 200 mm (torrential).")}>
+            <i className="lg-ramp hatch" style={{ ["--c" as string]: RAIN_TINT[3] }} /><span>{t("Heavy rain")}</span><small>50, 100, 200 mm</small>
+          </div>
+        )}
+        {layers.air && recentFires && recentFires.length > 0 && (
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Fires seen from space")} data-tip={t("Heat detected by satellite in the last 24 hours: grass and forest fires, burning fields and dumps, some industrial flares.")}>
+            <i className="lg-dot" style={{ background: FIRE_COLOR, color: FIRE_COLOR }} /><span>{t("Fires")}</span><small>{t("last 24 hours")}</small>
+          </div>
         )}
       </div>
     </div>

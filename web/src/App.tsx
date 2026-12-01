@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { LangSwitch } from "./components/LangSwitch";
 import { TooltipLayer } from "./components/Tooltips";
 import { BRAND } from "./lib/brand";
 import { markNavigated } from "./lib/navMemory";
 import { EarthquakesPage } from "./pages/EarthquakesPage";
+import { AirPage } from "./pages/AirPage";
 import { FloodsPage } from "./pages/FloodsPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
@@ -30,6 +31,7 @@ const SECTIONS = [
   { to: "/earthquakes", label: t("Earthquakes"), note: t("Aftershock outlooks and shaking estimates") },
   { to: "/typhoons", label: t("Typhoons"), note: t("Active storms and every track since 1980") },
   { to: "/floods", label: t("Floods"), note: t("Flood-prone land, past floods and rain watch") },
+  { to: "/air", label: t("Air"), note: t("Haze, fires and volcanic gas") },
   { to: "/place", label: t("Area lookup"), note: t("Hazard dossier for any town or point") },
   { to: "/methodology", label: t("Method"), note: t("How each hazard is measured and tested") },
 ];
@@ -38,6 +40,30 @@ export default function App() {
   const loc = useLocation();
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [loc.pathname, loc.search]);
+  // The top bar fits itself: the tagline goes first, then the links give way to the menu button.
+  // Measured, not guessed from the screen width, because the labels are longer in some languages.
+  const bar = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const sizes = { nav: 0, tag: 0 };
+    const fit = () => {
+      const nav = el.querySelector<HTMLElement>(".nav"), tag = el.querySelector<HTMLElement>(".brand-tag");
+      const name = el.querySelector<HTMLElement>(".brand-name"), lang = el.querySelector<HTMLElement>(".lang-switch");
+      if (!nav || !name || !lang) return;
+      // hidden pieces measure as zero: keep the last width each had while it was showing
+      if (nav.offsetWidth) sizes.nav = nav.scrollWidth;
+      if (tag?.offsetWidth) sizes.tag = tag.offsetWidth + 12;
+      const cs = getComputedStyle(el);
+      const fixed = name.getBoundingClientRect().right - el.getBoundingClientRect().left + parseFloat(cs.paddingRight) + lang.offsetWidth + 44;
+      document.body.classList.toggle("nav-compact", window.innerWidth > 720 && window.innerWidth < fixed + sizes.nav);
+      document.body.classList.toggle("no-tagline", window.innerWidth < fixed + sizes.nav + sizes.tag);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(() => { document.body.classList.remove("nav-compact", "no-tagline"); fit(); }).catch(() => null);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
   const firstLoc = useRef(true);
   useEffect(() => { if (firstLoc.current) firstLoc.current = false; else markNavigated(); }, [loc.key]);
   useEffect(() => {
@@ -49,7 +75,7 @@ export default function App() {
   }, [menu]);
   return (
     <>
-      <header className={`topbar ${menu ? "open" : ""}`}>
+      <header ref={bar} className={`topbar ${menu ? "open" : ""}`}>
         <NavLink to="/" className="brand" aria-label={`${BRAND.name}, ${BRAND.tagline}`}>
           <Mark />
           <span className="brand-name">{BRAND.name}</span>
@@ -61,6 +87,7 @@ export default function App() {
           <NavLink to="/earthquakes">{t("Earthquakes")}</NavLink>
           <NavLink to="/typhoons">{t("Typhoons")}</NavLink>
           <NavLink to="/floods">{t("Floods")}</NavLink>
+          <NavLink to="/air">{t("Air")}</NavLink>
           <NavLink to="/place" className="nav-lookup">{t("⌖ Area lookup")}</NavLink>
           <NavLink to="/methodology">{t("Method")}</NavLink>
         </nav>
@@ -94,6 +121,7 @@ export default function App() {
         <Route path="/earthquakes" element={<EarthquakesPage />} />
         <Route path="/typhoons" element={<TyphoonsPage />} />
         <Route path="/floods" element={<FloodsPage />} />
+        <Route path="/air" element={<AirPage />} />
         <Route path="/place" element={<PlacePage />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />

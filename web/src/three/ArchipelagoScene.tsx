@@ -6,6 +6,8 @@ import * as THREE from "three";
 import type { AftershockOutlook, QuakeCatalog, VolcanoSummary } from "../lib/data";
 import type { ActiveStorm, FloodWatch } from "../lib/hazards";
 import { RainLayer } from "./RainLayer";
+import { FireDots } from "./AirLayer";
+import type { FirePoint } from "../lib/air";
 import { stormInfo } from "../lib/hazards";
 import { MapContext, type MapCtx } from "./MapStage";
 import { ActiveStorms, windColor } from "./TyphoonTracks";
@@ -25,7 +27,7 @@ import { t } from "../lib/i18n";
 
 const NOFX = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("nofx");
 
-export interface Layers { volcanoes: boolean; quakes: boolean; typhoons: boolean; floods: boolean }
+export interface Layers { volcanoes: boolean; quakes: boolean; typhoons: boolean; floods: boolean; air: boolean }
 
 /* Keys shared with the side panel: a volcano slug, `q:<sequence id>` or `t:<storm id>`. */
 interface Props {
@@ -39,6 +41,8 @@ interface Props {
   /** forecast rain for the floods layer, and the provinces under watch (keys `f:<province>`) */
   rain?: FloodWatch | null;
   floodSpots?: { key: string; lat: number; lon: number }[];
+  /** fires seen from space in the last day, for the air layer */
+  fires?: FirePoint[] | null;
   volcanoes: VolcanoSummary[];
   hovered: string | null;
   focused: string | null;
@@ -70,7 +74,7 @@ function usePoints(terrain: Terrain | null, volcanoes: VolcanoSummary[]) {
   }, [terrain, volcanoes]);
 }
 
-function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, exag, controlsOut, homeOut, returnFrom, layers, quakeCatalog, sequences, storms, rain, floodSpots }: Props & {
+function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, exag, controlsOut, homeOut, returnFrom, layers, quakeCatalog, sequences, storms, rain, floodSpots, fires }: Props & {
   terrain: Terrain; refs: LabelRefs; exag: Exag; controlsOut: React.RefObject<CameraControls | null>;
   homeOut: React.RefObject<{ pos: V3; target: V3 } | null>;
 }) {
@@ -246,6 +250,7 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
       ))}
       <HudProbe terrain={terrain} frame={frame} />
       {rain && <RainLayer watch={rain} on={layers.floods} from="heavy" dim={0.12} />}
+      {fires && <FireDots points={fires} on={layers.air} />}
       <DynamicClip />
       <LabelProjector anchors={anchors} refs={refs} />
     </MapContext.Provider>

@@ -6,6 +6,8 @@ import type { Manifest, ModelReport, QuakeSummary } from "../lib/data";
 import { loadManifest, loadModel, loadQuakeSummary } from "../lib/data";
 import type { FloodBacktest, TyphoonSummary } from "../lib/hazards";
 import { loadFloodBacktest, loadTyphoonSummary } from "../lib/hazards";
+import type { AirBacktest } from "../lib/air";
+import { COMPASS_NAME, loadAirBacktest, windHeight } from "../lib/air";
 import { Term } from "../components/bits";
 import { GLOSSARY } from "../lib/glossary";
 import { fmtDate } from "../lib/format";
@@ -24,6 +26,7 @@ export function Methodology() {
   const [qs, setQs] = useState<QuakeSummary | null>(null);
   const [ts, setTs] = useState<TyphoonSummary | null>(null);
   const [fb, setFb] = useState<FloodBacktest | null>(null);
+  const [ab, setAb] = useState<AirBacktest | null>(null);
   const [allOnsets, setAllOnsets] = useState(!IS_PHONE); // phones start with the most recent
   useEffect(() => {
     loadModel().then(setM).catch(() => null);
@@ -31,8 +34,14 @@ export function Methodology() {
     loadQuakeSummary().then(setQs).catch(() => null);
     loadTyphoonSummary().then(setTs).catch(() => null);
     loadFloodBacktest().then(setFb).catch(() => null);
+    loadAirBacktest().then(setAb).catch(() => null);
     document.title = t(PAGES.methodology.title);
     window.scrollTo(0, 0);
+    // a link such as /methodology#air opens at that section, once the page above it has loaded
+    const id = window.location.hash.slice(1);
+    const jump = () => { if (id) document.getElementById(id)?.scrollIntoView(); };
+    const timers = [window.setTimeout(jump, 500), window.setTimeout(jump, 1600)];
+    return () => timers.forEach((x) => window.clearTimeout(x));
   }, []);
 
   return (
@@ -281,6 +290,72 @@ export function Methodology() {
             <p className="muted" style={{ maxWidth: "80ch", marginTop: 12 }}>
               {t("The typical wettest day was {flood} mm during floods against {control} mm otherwise.", { flood: fb.medianWettestDay.flood, control: fb.medianWettestDay.control })}
               {" "}{floodVerdict(fb)}
+            </p>
+          </>
+        )}
+      </section>
+
+      <section className="page-section" id="air">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">{t("Air")}</div>
+            <h2>{t("Haze, fires and volcanic gas")}</h2>
+            <p>{t("Three separate things share the air page, each from a different kind of source: a model, a satellite and the PHIVOLCS bulletins. None of them is a measurement at your door.")}</p>
+          </div>
+        </div>
+        <div className="method-grid">
+          <div>
+            <h3>{t("Haze: a global model, read in 45 km squares")}</h3>
+            <p>{t("Fine particles (PM2.5) come from the Copernicus Atmosphere Monitoring Service forecast, fetched twice a day through Open-Meteo for every model square near land, from yesterday to about four days ahead. Each day is reduced to its 24-hour average, the figure DENR's air quality bands are defined on, and its worst hour. We have not yet checked the model against ground sensors in the Philippines, so read it as a guide to regional haze. Air beside a busy road is usually worse than its square's average.")}</p>
+          </div>
+          <div>
+            <h3>{t("Fires: heat seen by satellite")}</h3>
+            <p>{t("NASA's FIRMS service lists every 375 m patch that the VIIRS instruments on the NOAA-20 and NOAA-21 satellites found hot enough to be a fire. We keep the last 7 days over land, drop low-confidence detections, and count heat within 6 km of an active volcano as volcanic. Small fires, short fires and fires under cloud are missed, and some factories and flares are counted.")}</p>
+          </div>
+          <div>
+            <h3>{t("Volcanic gas: PHIVOLCS measurements and the wind")}</h3>
+            <p>{t("The sulfur dioxide figure is PHIVOLCS's latest measurement from its bulletin. The wedge on the map covers the towns within 40 km in the direction a weather model's wind is blowing above the volcano, 45° to either side. It shows where gas is heading, not how much reaches the ground.")}</p>
+          </div>
+        </div>
+        {ab && Object.keys(ab.drift).length > 0 && (
+          <>
+            <h3 style={{ margin: "28px 0 6px", fontSize: 17, fontWeight: 600 }}>{t("Does the wind say where the gas goes?")}</h3>
+            <p className="muted" style={{ maxWidth: "80ch", margin: 0 }}>
+              {t("PHIVOLCS bulletins record the direction each plume drifted. For every such day since mid-2022 we compared it with the model's daytime wind above the volcano at five heights, and kept the height that agreed best: near the ground for low Taal, higher up for tall cones. The wind has to beat a simple guess, that the plume always goes the way it most often does.")}
+            </p>
+            <div className="card" style={{ padding: 6, overflowX: "auto", marginTop: 14, maxWidth: 820 }}>
+              <table className="data-table">
+                <thead><tr><th>{t("Volcano")}</th><th>{t("Days compared")}</th><th>{t("Wind height used")}</th><th>{t("Wind within 45° of the drift")}</th><th>{t("Usual direction, every day")}</th></tr></thead>
+                <tbody>
+                  {Object.entries(ab.drift).map(([slug, r]) => (
+                    <tr key={slug}><td>{r.name}</td><td className="tabular">{r.days.toLocaleString()}</td><td>{windHeight(r.best)}</td>
+                      <td className="tabular">{Math.round(r.levels[r.best].within45 * 100)}%</td>
+                      <td className="tabular">{Math.round(r.usualWithin45 * 100)}% <span className="faint">({COMPASS_NAME[r.usualDrift] ?? r.usualDrift})</span></td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {ab?.vogWeather && (
+          <>
+            <h3 style={{ margin: "28px 0 6px", fontSize: 17, fontWeight: 600 }}>{t("What goes with vog at Taal?")}</h3>
+            <p className="muted" style={{ maxWidth: "80ch", margin: 0 }}>
+              {t("PHIVOLCS noted vog in {vog} of {all} Taal bulletins. Almost all of those days ({share}) had gas output of 1,000 tonnes a day or more, but so did most days without vog. What set vog days apart was calm air: the wind averaged {windVog} km/h on vog days and {windOther} km/h on the rest.", {
+                vog: ab.vogHistory.vogDays, all: ab.vogHistory.bulletins.toLocaleString(), share: `${Math.round(ab.vogHistory.above1000.shareOfVogDays * 100)}%`,
+                windVog: ab.vogWeather.windOnVogDays.median, windOther: ab.vogWeather.windOnOtherDays.median })}
+              {" "}{t("The page therefore flags a day when gas is at 1,000 tonnes or more and the day's wind averages 8 km/h or less. From {from} to {to}, that rule flagged {flagged} of days; vog was noted on {hit} of them, against {base} of all days, and it caught {caught} of the vog days. It is a statement about conditions, not a forecast that vog will form.", {
+                from: fmtDate(ab.vogWeather.from), to: fmtDate(ab.vogWeather.to), flagged: `${Math.round(ab.vogWeather.rule.shareOfDays * 100)}%`, hit: `${Math.round(ab.vogWeather.rule.vogOnFlagged * 100)}%`,
+                base: `${Math.round(ab.vogWeather.rule.vogOnAllDays * 100)}%`, caught: `${Math.round(ab.vogWeather.rule.vogDaysCaught * 100)}%` })}
+            </p>
+          </>
+        )}
+        {ab?.vog && (
+          <>
+            <h3 style={{ margin: "28px 0 6px", fontSize: 17, fontWeight: 600 }}>{t("Does the haze model see vog?")}</h3>
+            <p className="muted" style={{ maxWidth: "80ch", margin: 0 }}>
+              {t("Partly. On the {n} days with vog between {from} and {to}, the model's fine particles for Taal's square had a middle value of {vog} µg/m³, against {other} on other days, and {share} of vog days fell in the model's haziest quarter of days. The model is hazier on vog days, likely because the same still, humid air traps other pollution too, but it does not follow Taal's gas directly. The haze map is not a vog map.", {
+                n: ab.vog.vogDays, from: fmtDate(ab.vog.from), to: fmtDate(ab.vog.to), vog: ab.vog.pm25.vogMedian, other: ab.vog.pm25.otherMedian, share: `${Math.round(ab.vog.pm25.vogAboveUpperQuarter * 100)}%` })}
             </p>
           </>
         )}

@@ -193,8 +193,16 @@ def flood_watch() -> None:
         export_test()
 
 
+def air_watch() -> None:
+    from .airwatch_backtest import OUT as test_out, export as export_test
+    from .external_airwatch import export as export_watch
+    export_watch()
+    if test_out.exists():  # one-off checks behind the volcanic gas watch; rerun with `pipeline air-test`
+        export_test()
+
+
 def export() -> None:
-    for f in (typhoons, floods, flood_events, flood_watch, landslides, places, news, quake_history):
+    for f in (typhoons, floods, flood_events, flood_watch, air_watch, landslides, places, news, quake_history):
         try:
             f()
         except FileNotFoundError as e:

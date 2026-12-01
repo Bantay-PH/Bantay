@@ -63,7 +63,14 @@
 .risk-chip i { width: 8px; height: 8px; border-radius: 2px; }
 .risk-chip b { color: var(--ink-1); font-size: 14px; font-weight: 600; min-width: 22px; text-align: right; }
 
-.map-legend { position: fixed; right: 24px; bottom: 24px; z-index: 10; padding: 14px 16px; max-width: 360px; }
+.map-legend { position: fixed; right: 24px; bottom: 24px; z-index: 10; padding: 11px 14px; max-width: 340px; display: grid; gap: 8px; }
+.map-legend:empty { display: none; }
+.lg-row { display: grid; grid-template-columns: 40px auto 1fr; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-1); cursor: default; }
+.lg-row small { font-size: 11px; color: var(--ink-3); text-align: right; white-space: nowrap; }
+.lg-ramp { display: block; height: 8px; border-radius: 2px; }
+.lg-ramp.line { height: 3px; border-radius: 1px; }
+.lg-ramp.hatch { height: 9px; background: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 4px); outline: 1px solid var(--c); outline-offset: -1px; }
+.lg-dot { display: block; width: 9px; height: 9px; border-radius: 50%; justify-self: center; box-shadow: 0 0 8px currentColor; }
 .legend-ramp { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--ink-2); }
 .legend-ramp span { display: inline-flex; align-items: center; gap: 6px; }
 .legend-ramp i { width: 10px; height: 10px; border-radius: 3px; }
@@ -597,3 +604,30 @@ a.more { display: inline-block; text-decoration: none; }
 :lang(ceb) .fl-share { grid-template-columns: 126px 1fr 40px; }
 :is(:lang(tl), :lang(ceb)) .fl-tabs { display: flex; }
 :is(:lang(tl), :lang(ceb)) .fl-tabs button { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- air page: haze, fires, volcanic gas */
+.hz-alert.air-alert:not(.calm) { border-color: rgba(201, 140, 240, 0.5); background: rgba(160, 110, 255, 0.09); }
+.hz-alert.air-alert:not(.calm) .mono { color: #d3b0ff; }
+.hz-alert.gas-alert { margin-top: 8px; border-color: rgba(233, 215, 88, 0.45); background: rgba(233, 215, 88, 0.07); }
+.hz-alert.gas-alert .mono { color: #e9d758; }
+.air-days { display: flex; }
+.air-days button { flex: 1 1 auto; padding: 5px 8px; white-space: nowrap; }
+.air-dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; margin: 0 6px 0 10px; box-shadow: 0 0 7px rgba(255, 90, 42, 0.8); }
+.air-wedge { display: inline-block; flex: none; width: 17px; height: 11px; margin: 0 6px 0 10px; clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  background: linear-gradient(90deg, rgba(233, 215, 88, 0.85), rgba(233, 215, 88, 0.12)); }
+.air-gas-row small, .air .fl-row small { white-space: nowrap; }
+/* the outlook for one place: a bar per day, tap to move the map to that day */
+.air-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 12px; }
+.air-bars button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 2px 4px; border: 1px solid transparent; border-radius: 8px;
+  background: none; cursor: pointer; color: var(--ink-2); font: inherit; }
+.air-bars button:hover { background: rgba(255, 255, 255, 0.04); }
+.air-bars button.on { border-color: var(--hairline-strong); background: rgba(255, 255, 255, 0.06); color: var(--ink-1); }
+.air-bars b { font-size: 12.5px; font-weight: 500; color: var(--ink-1); }
+.air-bar { display: flex; align-items: flex-end; width: 100%; max-width: 30px; height: 40px; }
+.air-bar i { display: block; width: 100%; min-height: 3px; border-radius: 3px 3px 0 0; }
+.air-bars small { font-size: 10.5px; white-space: nowrap; }
+.air-chip { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; }
+.air-bands td:last-child { white-space: normal; min-width: 240px; color: var(--ink-2); }
+.section-note { max-width: 780px; margin: 6px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.air .fl-card { max-height: calc(100% - 150px); overflow-y: auto; }
+.hz-stats b small { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }

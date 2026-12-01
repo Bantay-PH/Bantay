@@ -21,6 +21,8 @@ Commands
   flood-events Dartmouth Flood Observatory historical floods, 1985-2021 (static)
   flood-watch  Forecast rain over every town + GDACS flood alerts (live)
   flood-test   Check the rain thresholds against recorded floods (ERA5 vs DFO; run once)
+  air-watch    Haze from the air-quality model, fires seen from space, volcanic gas and wind (live)
+  air-test     Check wind against observed plume drift, and what goes with vog at Taal (run once)
   admin        City/municipality boundaries + city-wide hazard shares (re-run after `noah`)
   places       GeoNames place search list (static)
   news         GMA News hazard headlines (RSS)
@@ -76,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("flood-watch")
     s.add_argument("--force", action="store_true", help="fetch even if the last run is still fresh")
     sub.add_parser("flood-test")
+    s = sub.add_parser("air-watch")
+    s.add_argument("--force", action="store_true", help="refetch the model grid even if the last copy is fresh")
+    sub.add_parser("air-test")
     s = sub.add_parser("admin")
     s.add_argument("--download", action="store_true", help="re-download the boundaries")
     sub.add_parser("places")
@@ -161,6 +166,16 @@ def main(argv: list[str] | None = None) -> int:
         from .external_floodwatch import export as export_watch, fetch as fetch_watch
         fetch_watch(force=a.force)
         export_watch()
+    elif a.cmd == "air-watch":
+        from .external_airwatch import export as export_air, fetch as fetch_air
+        try:
+            fetch_air(force=a.force)
+        finally:
+            export_air()                 # whatever parts were fetched are worth showing
+    elif a.cmd == "air-test":
+        from .airwatch_backtest import export as export_air_test, run as run_air_test
+        run_air_test()
+        export_air_test()
     elif a.cmd == "places":
         from .external_places import download as dl_places
         dl_places()
@@ -210,6 +225,7 @@ def main(argv: list[str] | None = None) -> int:
             ("active typhoons (GDACS)", lambda: __import__("pipeline.external_typhoons", fromlist=["active"]).active()),
             ("typhoon exposure", lambda: __import__("pipeline.typhoon_hazard", fromlist=["run"]).run()),
             ("flood watch (rain forecast)", lambda: __import__("pipeline.external_floodwatch", fromlist=["fetch"]).fetch()),
+            ("air watch (haze, fires, volcanic gas)", lambda: __import__("pipeline.external_airwatch", fromlist=["fetch"]).fetch()),
             ("GMA hazard headlines", lambda: __import__("pipeline.news_gma", fromlist=["fetch"]).fetch()),
             ("risk model", run),
             ("export web data", export),
@@ -218,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
         # Steps whose failure is reported on the run page but does not fail the run: the site keeps
         # their last good data (and hides it once stale), so they must not block everything else.
-        optional = {"flood watch (rain forecast)"}
+        optional = {"flood watch (rain forecast)", "air watch (haze, fires, volcanic gas)"}
         failed = []
         for name, fn in steps:
             print(f"\n=== {name}")

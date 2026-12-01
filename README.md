@@ -1,7 +1,7 @@
 # BANTAY: Philippine Hazard Watch
 
 A 3D, satellite-view risk tracker for the Philippines across volcanoes, earthquakes,
-typhoons, floods and landslides. The product name lives in `web/src/lib/brand.ts`.
+typhoons, floods, landslides and air quality. The product name lives in `web/src/lib/brand.ts`.
 
 - **Pipeline** (`pipeline/`, Python) that archives every PHIVOLCS volcano bulletin and
   earthquake, parses them into tidy tables, merges external catalogs, and scores a
@@ -9,7 +9,8 @@ typhoons, floods and landslides. The product name lives in `web/src/lib/brand.ts
 - **Website** (`web/`, Vite + React + React Three Fiber): streaming 3D terrain with
   Sentinel-2 imagery (zoom from the whole archipelago down to ~10 m), a page per
   volcano, an earthquake explorer with estimated shaking zones and hypocentres at true
-  depth, a typhoon track explorer with storm replays, an **area lookup** that builds a
+  depth, a typhoon track explorer with storm replays, flood maps with a rain watch, an
+  air page (haze, fires seen from space, volcanic gas), an **area lookup** that builds a
   hazard dossier for any town or clicked point, and methodology.
 
 ## Quick start
@@ -44,6 +45,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pipeline flood-watch   # rain fallen and forecast for every town + GDACS flood alerts (~4 min; --force to refetch early)
 .venv/bin/python -m pipeline archive       # data/archive/MANIFEST.json (sources, licences, checksums)
 
+# Live air watch (also part of `update`)
+.venv/bin/python -m pipeline air-watch     # haze model grid, fires of the last 7 days, volcanic gas + wind (~1 min; --force to refetch the grid early)
+.venv/bin/python -m pipeline air-test      # check wind against PHIVOLCS's observed plume drift, and what goes with vog at Taal (~2 min)
+
 # Website
 cd web && npm install && npm run dev    # http://localhost:5173
 ```
@@ -55,8 +60,8 @@ recent months of the archive, downloads new issuances, snapshots located
 earthquakes, refreshes the catalogs, re-scores the index and re-exports the site
 data. Each step is isolated, so one flaky source doesn't stop the others from
 running. The run is still marked failed, and a failed run commits nothing and does
-not redeploy the site. The one exception is the flood watch, whose failure is only
-a warning.
+not redeploy the site. The exceptions are the flood watch and the air watch, whose
+failure is only a warning.
 
 In production this runs every 3 hours on GitHub Actions:
 
@@ -106,6 +111,12 @@ Each run appends its wetter towns to `data/raw/floodwatch/<year-month>.jsonl`, s
 forecasts can later be scored against what happened. If a run cannot reach the
 forecast, the last one stays in place and the site hides it once it is 18 hours old.
 
+The air watch has three parts, each kept from the last good run if its source fails:
+the haze model grid (about 500 model squares near land, fetched at most every 11.5
+hours because the model runs twice a day), fire detections (two small files, every
+run) and the wind above each volcano that PHIVOLCS measures gas at (every run). With
+the flood watch this stays under Open-Meteo's free allowance of 10,000 locations a day.
+
 **Why it must run at least weekly:** the WOVOdat earthquake-location endpoint only
 serves a rolling ~2-week window, so the permanent catalog in
 `data/processed/volcanic_quakes.csv` only grows while the job keeps running.
@@ -131,7 +142,9 @@ serves a rolling ~2-week window, so the permanent catalog in
 | [geoBoundaries](https://www.geoboundaries.org) (NAMRIA, PSA, OCHA) | 1,647 city/municipality boundaries for city-wide ratings (CC BY 3.0 IGO) |
 | [Dartmouth Flood Observatory](https://floodobservatory.colorado.edu/Archives/) | 185 large Philippine floods 1985–2021 with deaths and displaced (research use, with credit) |
 | [NASA Global Landslide Catalog](https://data.nasa.gov) | 675 recorded Philippine landslides |
-| [Open-Meteo](https://open-meteo.com) | rain forecast for the flood watch; ERA5 rainfall history for the area lookup and the flood threshold check (data CC BY 4.0; **free API tier is non-commercial**) |
+| [Open-Meteo](https://open-meteo.com) | rain forecast for the flood watch; ERA5 rainfall history for the area lookup and the flood threshold check; the CAMS air-quality grid and the wind above volcanoes for the air page (data CC BY 4.0; **free API tier is non-commercial**) |
+| [Copernicus Atmosphere Monitoring Service](https://atmosphere.copernicus.eu) (via Open-Meteo) | global air-quality forecast: fine particles (PM2.5) for the air page (free with credit: "contains modified Copernicus Atmosphere Monitoring Service information") |
+| [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov) | VIIRS active fire detections of the last 7 days (NASA open data) |
 | [GMA News Online](https://www.gmanetwork.com/news/) | hazard headlines from public RSS feeds: titles and links only, credited |
 
 ### Licensing to keep in mind
@@ -207,6 +220,31 @@ intermediate, which is appended to certifi's bundle (`pipeline/http.py`).
   score (`python -m pipeline typhoons`).
 - **Active storms** come from GDACS and show as beacons with forecast tracks.
 
+## Air (`/air`)
+
+Three things from three kinds of source; none is a measurement at your door.
+
+- **Haze:** PM2.5 from the Copernicus atmosphere model (CAMS global, 0.4° squares, about
+  45 km), read through Open-Meteo's air-quality API for yesterday, today and about four
+  days ahead, as each day's 24-hour average and worst hour. Graded with DENR's index bands
+  (DAO 2020-14: 25, 35, 45, 55, 90 µg/m³). The model has **not** been checked against
+  ground sensors in the Philippines yet (OpenAQ needs a free key); the page says so.
+- **Fires:** NASA FIRMS VIIRS detections (NOAA-20, NOAA-21) of the last 7 days over land,
+  low confidence dropped, heat within 6 km of an active volcano tagged as volcanic.
+- **Volcanic gas:** PHIVOLCS's latest sulfur dioxide figure per volcano, the plume drift
+  the bulletin reported, and a wedge of towns within 40 km downwind (45° either side)
+  from a weather model's wind above the volcano. `python -m pipeline air-test` chose the
+  wind height per volcano by comparing with PHIVOLCS's observed drift on about 4,600
+  bulletin days since mid-2022: within 45° on 83% of days at Taal (surface wind), 90% at
+  Mayon and 75% at Kanlaon (wind at 2,000 to 3,000 m), against 61 to 76% for "always the
+  usual direction".
+- **Vog at Taal:** PHIVOLCS noted vog in 126 of 1,993 Taal bulletins (2021 to 2024). 99%
+  of those days had gas at 1,000 t/day or more, but so did most other days; what set vog
+  days apart was calm air (4.6 km/h against 11.7). The page flags days with gas at or above
+  1,000 t/day and a daily mean wind of 8 km/h or less: vog was noted on 29% of such days
+  (10% of all days), and they cover 96% of vog days. The haze model is somewhat hazier on
+  vog days but does not track Taal's gas, so the haze map is not a vog map.
+
 ## Area lookup (`/place`)
 
 Search a town (GeoNames places plus every official city/municipality name) or
@@ -276,6 +314,7 @@ pipeline/            Python data pipeline (python -m pipeline <command>)
   external_noah.py   UP NOAH shapefiles -> 550 m hazard-share grids
   external_dfo.py / external_floods.py / external_landslides.py   flood + landslide catalogs
   external_floodwatch.py / floodwatch_backtest.py   live rain watch + its check against past floods
+  external_airwatch.py / airwatch_backtest.py       haze model, fires, volcanic gas + wind; checks against observed plume drift and vog days
   external_places.py / news_gma.py   place search, GMA headlines
   archive.py         source manifest + NOAH release mirror
   export_web.py / export_quakes.py / export_hazards.py   JSON for the site

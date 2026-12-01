@@ -1,0 +1,421 @@
+{
+ "source": "PHIVOLCS bulletins; Open-Meteo historical forecasts (winds); Copernicus CAMS global via Open-Meteo (air quality)",
+ "drift": {
+  "mayon": {
+   "name": "Mayon",
+   "elevation": 2462,
+   "days": 1286,
+   "from": "2022-08-22",
+   "to": "2026-11-28",
+   "levels": {
+    "10m": {
+     "within45": 0.82,
+     "within22": 0.603,
+     "medianDiff": 16.7
+    },
+    "925hPa": {
+     "within45": 0.817,
+     "within22": 0.594,
+     "medianDiff": 17.0
+    },
+    "850hPa": {
+     "within45": 0.869,
+     "within22": 0.64,
+     "medianDiff": 15.8
+    },
+    "800hPa": {
+     "within45": 0.898,
+     "within22": 0.682,
+     "medianDiff": 14.3
+    },
+    "700hPa": {
+     "within45": 0.904,
+     "within22": 0.673,
+     "medianDiff": 15.0
+    }
+   },
+   "best": "700hPa",
+   "usualDrift": "west-southwest",
+   "usualWithin45": 0.764
+  },
+  "taal": {
+   "name": "Taal",
+   "elevation": 311,
+   "days": 1455,
+   "from": "2022-06-01",
+   "to": "2026-11-28",
+   "levels": {
+    "10m": {
+     "within45": 0.829,
+     "within22": 0.656,
+     "medianDiff": 14.3
+    },
+    "925hPa": {
+     "within45": 0.771,
+     "within22": 0.438,
+     "medianDiff": 25.0
+    },
+    "850hPa": {
+     "within45": 0.74,
+     "within22": 0.341,
+     "medianDiff": 31.3
+    },
+    "800hPa": {
+     "within45": 0.668,
+     "within22": 0.301,
+     "medianDiff": 35.4
+    },
+    "700hPa": {
+     "within45": 0.553,
+     "within22": 0.281,
+     "medianDiff": 40.4
+    }
+   },
+   "best": "10m",
+   "usualDrift": "southwest",
+   "usualWithin45": 0.645
+  },
+  "kanlaon": {
+   "name": "Kanlaon",
+   "elevation": 2422,
+   "days": 1134,
+   "from": "2022-06-04",
+   "to": "2026-11-28",
+   "levels": {
+    "10m": {
+     "within45": 0.562,
+     "within22": 0.351,
+     "medianDiff": 37.6
+    },
+    "925hPa": {
+     "within45": 0.656,
+     "within22": 0.399,
+     "medianDiff": 30.0
+    },
+    "850hPa": {
+     "within45": 0.727,
+     "within22": 0.478,
+     "medianDiff": 23.7
+    },
+    "800hPa": {
+     "within45": 0.75,
+     "within22": 0.498,
+     "medianDiff": 23.0
+    },
+    "700hPa": {
+     "within45": 0.737,
+     "within22": 0.46,
+     "medianDiff": 24.9
+    }
+   },
+   "best": "800hPa",
+   "usualDrift": "southwest",
+   "usualWithin45": 0.613
+  },
+  "bulusan": {
+   "name": "Bulusan",
+   "elevation": 1535,
+   "days": 708,
+   "from": "2022-06-06",
+   "to": "2026-11-28",
+   "levels": {
+    "10m": {
+     "within45": 0.775,
+     "within22": 0.564,
+     "medianDiff": 19.6
+    },
+    "925hPa": {
+     "within45": 0.816,
+     "within22": 0.593,
+     "medianDiff": 18.1
+    },
+    "850hPa": {
+     "within45": 0.797,
+     "within22": 0.489,
+     "medianDiff": 22.9
+    },
+    "800hPa": {
+     "within45": 0.766,
+     "within22": 0.47,
+     "medianDiff": 24.3
+    },
+    "700hPa": {
+     "within45": 0.694,
+     "within22": 0.393,
+     "medianDiff": 29.3
+    }
+   },
+   "best": "925hPa",
+   "usualDrift": "southwest",
+   "usualWithin45": 0.559
+  }
+ },
+ "vogWeather": {
+  "from": "2022-06-02",
+  "to": "2024-11-14",
+  "days": 890,
+  "vogDays": 91,
+  "windOnVogDays": {
+   "median": 4.6,
+   "upperQuarter": 5.6
+  },
+  "windOnOtherDays": {
+   "median": 11.7
+  },
+  "rule": {
+   "flux": 1000,
+   "wind": 8,
+   "flaggedDays": 299,
+   "shareOfDays": 0.336,
+   "vogOnFlagged": 0.291,
+   "vogDaysCaught": 0.956,
+   "vogOnAllDays": 0.102
+  }
+ },
+ "vog": {
+  "from": "2022-08-01",
+  "to": "2024-11-14",
+  "vogDays": 87,
+  "otherDays": 740,
+  "so2": {
+   "vogMedian": 9.8,
+   "otherMedian": 6.7,
+   "vogAboveUpperQuarter": 0.506
+  },
+  "pm25": {
+   "vogMedian": 15.8,
+   "otherMedian": 8.8,
+   "vogAboveUpperQuarter": 0.69
+  },
+  "so2Flux": {
+   "vogMedian": 3355,
+   "otherMedian": 4355
+  }
+ },
+ "vogHistory": {
+  "bulletins": 1993,
+  "vogDays": 126,
+  "from": "2021-06-06",
+  "lastVog": "2024-11-14",
+  "byMonth": [
+   [
+    "2021-07",
+    2
+   ],
+   [
+    "2021-08",
+    11
+   ],
+   [
+    "2021-09",
+    5
+   ],
+   [
+    "2021-10",
+    10
+   ],
+   [
+    "2021-12",
+    2
+   ],
+   [
+    "2022-01",
+    2
+   ],
+   [
+    "2022-03",
+    3
+   ],
+   [
+    "2022-06",
+    2
+   ],
+   [
+    "2022-08",
+    11
+   ],
+   [
+    "2022-09",
+    3
+   ],
+   [
+    "2023-02",
+    3
+   ],
+   [
+    "2023-04",
+    2
+   ],
+   [
+    "2023-05",
+    3
+   ],
+   [
+    "2023-06",
+    7
+   ],
+   [
+    "2023-07",
+    5
+   ],
+   [
+    "2023-08",
+    2
+   ],
+   [
+    "2023-09",
+    15
+   ],
+   [
+    "2023-10",
+    3
+   ],
+   [
+    "2024-01",
+    1
+   ],
+   [
+    "2024-03",
+    2
+   ],
+   [
+    "2024-06",
+    12
+   ],
+   [
+    "2024-07",
+    4
+   ],
+   [
+    "2024-08",
+    9
+   ],
+   [
+    "2024-09",
+    4
+   ],
+   [
+    "2024-10",
+    2
+   ],
+   [
+    "2024-11",
+    1
+   ]
+  ],
+  "byCalendarMonth": [
+   3,
+   3,
+   5,
+   2,
+   3,
+   21,
+   11,
+   33,
+   27,
+   15,
+   1,
+   2
+  ],
+  "fluxOnVogDays": {
+   "p10": 1977,
+   "median": 4674
+  },
+  "fluxOtherDaysMedian": 2406,
+  "above1000": {
+   "days": 1385,
+   "withVog": 125,
+   "shareOfVogDays": 0.992
+  }
+ },
+ "driftRose": {
+  "mayon": {
+   "bulletins": 1289,
+   "from": "2021-05-04",
+   "toward": [
+    0.236,
+    0.223,
+    0.242,
+    0.252,
+    0.247,
+    0.196,
+    0.155,
+    0.14,
+    0.272,
+    0.495,
+    0.651,
+    0.764,
+    0.764,
+    0.711,
+    0.545,
+    0.387
+   ]
+  },
+  "taal": {
+   "bulletins": 1695,
+   "from": "2021-06-06",
+   "toward": [
+    0.286,
+    0.253,
+    0.248,
+    0.247,
+    0.243,
+    0.099,
+    0.076,
+    0.079,
+    0.645,
+    0.66,
+    0.676,
+    0.703,
+    0.736,
+    0.212,
+    0.163,
+    0.168
+   ]
+  },
+  "kanlaon": {
+   "bulletins": 1225,
+   "from": "2021-06-06",
+   "toward": [
+    0.347,
+    0.155,
+    0.191,
+    0.174,
+    0.266,
+    0.179,
+    0.241,
+    0.234,
+    0.539,
+    0.476,
+    0.597,
+    0.543,
+    0.699,
+    0.435,
+    0.422,
+    0.274
+   ]
+  },
+  "bulusan": {
+   "bulletins": 710,
+   "from": "2021-06-06",
+   "toward": [
+    0.317,
+    0.225,
+    0.225,
+    0.22,
+    0.221,
+    0.111,
+    0.101,
+    0.094,
+    0.397,
+    0.479,
+    0.561,
+    0.615,
+    0.685,
+    0.414,
+    0.311,
+    0.259
+   ]
+  }
+ }
+}

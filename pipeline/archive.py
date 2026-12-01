@@ -32,6 +32,7 @@ SOURCES = [
     ("data/raw/dfo_floods_ph.geojson", "Dartmouth Flood Observatory large flood archive (Philippines, 1985-2021)", "https://floodobservatory.colorado.edu/Archives/", "Free for research/education with credit (G.R. Brakenridge, DFO)"),
     ("data/processed/usgs_quakes.csv", "USGS ComCat earthquakes, M4+ since 2000", "https://earthquake.usgs.gov/fdsnws/event/1/", "Public domain (USGS)"),
     ("data/processed/usgs_quakes_1900_1999.csv", "USGS ComCat earthquakes, M5.5+ 1900-1999", "https://earthquake.usgs.gov/fdsnws/event/1/", "Public domain (USGS)"),
+    ("data/processed/airwatch.json", "Air watch: CAMS global PM2.5 via Open-Meteo, NASA FIRMS VIIRS heat detections, wind above volcanoes (latest run)", "https://open-meteo.com/en/docs/air-quality-api", "CAMS: free with credit; Open-Meteo API free tier non-commercial; FIRMS: NASA open data"),
     ("data/processed/news_hazard.csv", "GMA News hazard headlines (RSS; titles + links only)", "https://www.gmanetwork.com/news/", "Headlines (c) GMA Network; linked with credit"),
     ("web/public/data/hazard", "Derived hazard grids (NOAH flood/surge/landslide, JRC flood, DFO outlines)", "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps", "NOAH-derived grids: ODbL (share-alike); JRC: CC BY 4.0"),
     ("data/raw/noah", "UP NOAH hazard map shapefiles (NOT in git; see release)", "https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps", "ODbL"),
