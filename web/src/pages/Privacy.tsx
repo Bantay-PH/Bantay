@@ -45,7 +45,7 @@ export function Privacy() {
         <p>{t("The site also counts when a share button is used, but not what was shared or with whom. Your choice of language is remembered in this browser only.")}</p>
 
         <h2>{t("Services your browser contacts")}</h2>
-        <p>{t("The site is hosted on GitHub Pages. Like any web server, it and the services below see your IP address and what is requested.")}</p>
+        <p>{t("The site is hosted on Cloudflare Pages. Like any web server, it and the services below see your IP address and what is requested.")}</p>
         <ul>
           <li>{tx("<b>EOX</b> (satellite imagery) and <b>Amazon Web Services</b> (elevation tiles) receive requests for the map tiles you view.")}</li>
           <li>{tx("<b>Open-Meteo</b> receives a place's coordinates, rounded to about 100 m, when the <a>area lookup</a> fetches its rainfall history.", {}, {

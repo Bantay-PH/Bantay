@@ -1,11 +1,12 @@
 name: Deploy site
 
-# Builds the static site and publishes it after every code change and after every
-# successful data update. The site is moving from GitHub Pages to Cloudflare Pages, so
-# for now it is published to both: GitHub Pages still serves bantayph.app, and the
-# Cloudflare copy lives at the project's pages.dev address until the domain is switched
-# over. After the switch, delete the "build" and "deploy" jobs (the GitHub Pages half)
-# and the pages and id-token permissions; the "cloudflare" job stays exactly as it is.
+# Builds the static site and publishes it to Cloudflare Pages after every code change
+# and after every successful data update. bantayph.app is a custom domain on the Pages
+# project, and a redirect rule in Cloudflare sends www.bantayph.app to it.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token with the account
+# permission "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID. They are passed only
+# to the two Cloudflare steps, never to the build.
 
 on:
   push:
@@ -18,62 +19,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Build
-        working-directory: web
-        env:
-          # Served at the root of the custom domain (bantayph.app). Without a custom
-          # domain, project pages live under /<repo>/ instead.
-          BASE_PATH: /
-        run: |
-          npm ci
-          npm run build   # also writes a page per route and 404.html (scripts/route-pages.mjs)
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-  # The Cloudflare Pages copy. It does its own build so that it does not depend on the
-  # GitHub Pages jobs above: a problem on one host never holds back the other, and this
-  # job needs no changes when those jobs are removed.
-  # Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token with the account
-  # permission "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID. They are passed only
-  # to the two Cloudflare steps, never to the build.
   cloudflare:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     env:
-      CF_PROJECT: bantayph   # the Pages project; its address is <project>.pages.dev
+      CF_PROJECT: bantayph   # the Pages project; its own address is <project>.pages.dev
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,10 +42,10 @@ jobs:
       - name: Build
         working-directory: web
         env:
-          BASE_PATH: /   # served at the root, on pages.dev and on bantayph.app alike
+          BASE_PATH: /   # served at the root, on bantayph.app and on pages.dev alike
         run: |
           npm ci
-          npm run build
+          npm run build   # also writes a page per route and 404.html (scripts/route-pages.mjs)
       - name: Create the Cloudflare Pages project on the first run
         working-directory: web
         env:
