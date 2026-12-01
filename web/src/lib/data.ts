@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 /* Data contract shared with pipeline/export_web.py. */
 
 export type RiskBand = "Low" | "Guarded" | "Elevated" | "High" | "Very high";
@@ -177,12 +178,12 @@ export const loadManifest = () => getJSON<Manifest>("manifest.json");
 export const loadModel = () => getJSON<ModelReport>("model.json");
 
 export const ALERT_LABELS: Record<number, string> = {
-  0: "Normal",
-  1: "Low-level unrest",
-  2: "Increased unrest",
-  3: "Magmatic unrest",
-  4: "Hazardous eruption imminent",
-  5: "Hazardous eruption in progress",
+  0: t("Normal"),
+  1: t("Low-level unrest"),
+  2: t("Increased unrest"),
+  3: t("Magmatic unrest"),
+  4: t("Hazardous eruption imminent"),
+  5: t("Hazardous eruption in progress"),
 };
 
 export const EMBER = ["#8a4424", "#b2501f", "#d9601e", "#f47a2e", "#ffa766"];

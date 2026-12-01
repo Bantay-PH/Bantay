@@ -21,6 +21,7 @@ import { HudProbe } from "./HudProbe";
 import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor, type LabelRefs } from "./ScreenLabels";
 import { TerrainMesh } from "./TerrainMesh";
 import { IMAGERY, TiledTerrain } from "./tiles/TiledTerrain";
+import { t } from "../lib/i18n";
 
 const NOFX = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("nofx");
 
@@ -318,7 +319,7 @@ export function ArchipelagoScene(props: Props) {
             <div key={key} ref={labelRef(refs, key)} className="label-anchor">
               <button className={`map-label ${hovered === key ? "on" : ""} ${show ? "" : "hidden"}`} onClick={() => onSelect(key)}
                 onPointerEnter={() => props.onHover(key)} onPointerLeave={() => props.onHover(null)} tabIndex={-1}>
-                <span>{s.near?.province ?? "Aftershock sequence"}</span>
+                <span>{s.near?.province ?? t("Aftershock sequence")}</span>
                 <small>{new Date(s.time).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" })}</small>
                 <b className="wide" style={{ background: magColor(s.mag), color: s.mag >= 7 ? "#0b0b0b" : "#fff" }}>M{s.mag.toFixed(1)}</b>
               </button>
@@ -340,11 +341,11 @@ export function ArchipelagoScene(props: Props) {
           );
         })}
       </div>
-      <button className="btn map-reset" onClick={reset}>⟲ Reset view</button>
+      <button className="btn map-reset" onClick={reset}>{t("⟲ Reset view")}</button>
       <div className="map-tools">
-        <span className="faint">Scroll to zoom toward the cursor · double-click to fly in · right-drag to pan</span>
+        <span className="faint">{t("Scroll to zoom toward the cursor · double-click to fly in · right-drag to pan")}</span>
       </div>
-      <div className="imagery-credit map-credit">{IMAGERY.attribution} · Elevation: AWS Terrain Tiles</div>
+      <div className="imagery-credit map-credit">{IMAGERY.attribution} · {t("Elevation: AWS Terrain Tiles")}</div>
     </>
   );
 }

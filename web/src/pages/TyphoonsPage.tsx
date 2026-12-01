@@ -13,14 +13,17 @@ import { PlaceRing } from "../three/PlaceRing";
 import { BackToPlace } from "../components/BackToPlace";
 import { ActiveStorms, TyphoonTracks, windColor, type ReplayState, type TrackHover } from "../three/TyphoonTracks";
 import PAGES from "../lib/pages.json";
+import { t, tx } from "../lib/i18n";
+import { ShareButton } from "../components/ShareButton";
+import { viewUrl } from "../lib/share";
 
 const ERAS = [
-  { label: "All", s: [1980, 2100] as [number, number] },
-  { label: "1980s–90s", s: [1980, 1999] as [number, number] },
-  { label: "2000s–10s", s: [2000, 2019] as [number, number] },
-  { label: "Since 2020", s: [2020, 2100] as [number, number] },
+  { label: t("All"), s: [1980, 2100] as [number, number] },
+  { label: t("1980s–90s"), s: [1980, 1999] as [number, number] },
+  { label: t("2000s–10s"), s: [2000, 2019] as [number, number] },
+  { label: t("Since 2020"), s: [2020, 2100] as [number, number] },
 ];
-const STRENGTH = [{ label: "All storms", kt: 0 }, { label: "Typhoons", kt: 64 }, { label: "Super typhoons", kt: 130 }];
+const STRENGTH = [{ label: t("All storms"), kt: 0 }, { label: t("Typhoons"), kt: 64 }, { label: t("Super typhoons"), kt: 130 }];
 /* Replays cover the part of a track in and around the Philippine Area of
    Responsibility; most storms form far out in the Pacific and recurve toward
    Japan or China, well off the map. */
@@ -49,7 +52,7 @@ function clipToWindow(s: Storm): Storm {
   return { ...s, lat: pts.map((p) => p.lat), lon: pts.map((p) => p.lon), t: pts.map((p) => p.t), w: pts.map((p) => p.w) };
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [t("Jan"), t("Feb"), t("Mar"), t("Apr"), t("May"), t("Jun"), t("Jul"), t("Aug"), t("Sep"), t("Oct"), t("Nov"), t("Dec")];
 
 export function TyphoonsPage() {
   const [tracks, setTracks] = useState<Tracks | null>(null);
@@ -66,7 +69,7 @@ export function TyphoonsPage() {
   const [params] = useSearchParams();
 
   useEffect(() => {
-    document.title = PAGES.typhoons.title;
+    document.title = t(PAGES.typhoons.title);
     window.scrollTo(0, 0);
     loadTyphoonTracks().then(setTracks);
     loadTyphoonSummary().then(setSum);
@@ -77,7 +80,7 @@ export function TyphoonsPage() {
   const place = useMemo(() => {
     if (!nearParam) return null;
     const [lat, lon] = nearParam.split(",").map(Number);
-    return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon, name: nearName || "this place" } : null;
+    return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon, name: nearName || t("this place") } : null;
   }, [nearParam, nearName]);
   const radiusKm = sum?.radiusKm ?? 100;
   const nearPasses = useMemo(() => (place && tracks ? stormPassesNear(tracks.storms, place.lat, place.lon, radiusKm) : null), [place, tracks, radiusKm]);
@@ -186,8 +189,8 @@ export function TyphoonsPage() {
               onPointerLeave={(e) => { if (e.pointerType === "touch") return; overCard.current = false; onTrackHover(null); }}>
               <div className="eyebrow">{hover.storm.season}</div>
               <b>{stormLabel(hover.storm)}</b>
-              <span className="faint">{CAT_LABEL[hover.storm.cat]}{hover.storm.maxWind ? ` · peak ${ktToKmh(hover.storm.maxWind)} km/h` : ""}</span>
-              <button className="btn" onClick={() => { const st = hover.storm; setHover(null); overCard.current = false; pick(st); }}>▶ Replay</button>
+              <span className="faint">{CAT_LABEL[hover.storm.cat]}{hover.storm.maxWind ? ` · ${t("peak {speed} km/h", { speed: ktToKmh(hover.storm.maxWind) })}` : ""}</span>
+              <button className="btn" onClick={() => { const st = hover.storm; setHover(null); overCard.current = false; pick(st); }}>{t("▶ Replay")}</button>
             </div>
           )}
         </div>
@@ -195,36 +198,36 @@ export function TyphoonsPage() {
         <Hud label={`TROPICAL CYCLONES · IBTrACS ${sum?.years ?? ""} · ${shown.toLocaleString()} TRACKS`} />
 
         <aside className="ty-panel glass fade-in">
-          <div className="eyebrow">Typhoons · Philippine area of responsibility</div>
-          <h1 className="ty-title">Typhoons</h1>
+          <div className="eyebrow">{t("Typhoons · Philippine area of responsibility")}</div>
+          <h1 className="ty-title">{t("Typhoons")}</h1>
           {sum && (
             <div className="hz-stats" style={{ marginTop: 4 }}>
-              <div><b className="tabular">{(sum.annual.storms.reduce((a, b) => a + b, 0) / sum.annual.storms.length).toFixed(0)}</b><span>storms enter per year</span></div>
-              <div><b className="tabular">{(sum.annual.typhoons.reduce((a, b) => a + b, 0) / sum.annual.typhoons.length).toFixed(0)}</b><span>reach typhoon strength</span></div>
+              <div><b className="tabular">{(sum.annual.storms.reduce((a, b) => a + b, 0) / sum.annual.storms.length).toFixed(0)}</b><span>{t("storms enter per year")}</span></div>
+              <div><b className="tabular">{(sum.annual.typhoons.reduce((a, b) => a + b, 0) / sum.annual.typhoons.length).toFixed(0)}</b><span>{t("reach typhoon strength")}</span></div>
             </div>
           )}
           <div className={`hz-alert ${sum?.active.length ? "" : "calm"}`} style={{ cursor: "default" }}>
-            <span className="mono">{sum?.active.length ? "Active now" : "No active storm"}</span>
+            <span className="mono">{sum?.active.length ? t("Active now") : t("No active storm")}</span>
             {sum?.active.length ? sum.active.map((a) => <b key={a.id}>{a.name}{a.severity ? ` · ${a.severity}` : ""}</b>)
-              : <span>Checked against GDACS every 3 hours. Live warnings: PAGASA.</span>}
+              : <span>{t("Checked against GDACS every 3 hours. Live warnings: PAGASA.")}</span>}
           </div>
 
           {place && nearPasses && (
             <div className="near-box">
               <BackToPlace from={params.get("from")} name={place.name} />
-              <div className="eyebrow">Near {place.name}</div>
-              <p><b>{nearPasses.length}</b> storms passed within {radiusKm} km since 1980, {nearPasses.filter((p) => p.wind >= 64).length} of them
-                at typhoon strength there. Only these are shown.</p>
-              <Link to="/typhoons" className="dz-link">Show every track →</Link>
+              <div className="eyebrow">{nearName ? t("Near {name}", { name: nearName }) : t("Near this place")}</div>
+              <p>{tx("<b>{n}</b> storms passed within {km} km since 1980, {typhoons} of them at typhoon strength there. Only these are shown.",
+                { n: nearPasses.length, km: radiusKm, typhoons: nearPasses.filter((p) => p.wind >= 64).length })}</p>
+              <Link to="/typhoons" className="dz-link">{t("Show every track →")}</Link>
             </div>
           )}
 
-          <div className="eyebrow" style={{ marginTop: 14 }}>Era</div>
+          <div className="eyebrow" style={{ marginTop: 14 }}>{t("Era")}</div>
           <div className="seg" style={{ marginTop: 6 }}>{ERAS.map((e, i) => <button key={e.label} className={era === i ? "on" : ""} onClick={() => setEra(i)}>{e.label}</button>)}</div>
-          <div className="eyebrow" style={{ marginTop: 12 }}>Strength</div>
+          <div className="eyebrow" style={{ marginTop: 12 }}>{t("Strength")}</div>
           <div className="seg" style={{ marginTop: 6 }}>{STRENGTH.map((e, i) => <button key={e.label} className={strength === i ? "on" : ""} onClick={() => setStrength(i)}>{e.label}</button>)}</div>
 
-          <div className="eyebrow" style={{ marginTop: 16 }}>{place && nearPasses ? `Replay a storm that passed ${place.name}` : "Replay a storm"}</div>
+          <div className="eyebrow" style={{ marginTop: 16 }}>{place && nearPasses ? (nearName ? t("Replay a storm that passed {name}", { name: nearName }) : t("Replay a storm that passed this place")) : t("Replay a storm")}</div>
           <ul className="qlist">
             {replayList.map((s) => (
               <li key={s.id}>
@@ -241,9 +244,9 @@ export function TyphoonsPage() {
         {selected && <ReplayReadout state={replay} storm={selected} onReplay={() => pick(selected)} onClose={closeReplay} />}
 
         <div className="ty-legend glass">
-          <div className="eyebrow" style={{ marginBottom: 8 }}>Track colour · 1-min sustained wind</div>
+          <div className="eyebrow" style={{ marginBottom: 8 }}>{t("Track colour · 1-min sustained wind")}</div>
           <div className="legend-ramp">
-            {[["Depression", null], ["Storm", 40], ["Typhoon", 80], ["Strong typhoon", 110], ["Super typhoon", 140]].map(([l, w]) => (
+            {[[t("Depression"), null], [t("Storm"), 40], [t("Typhoon"), 80], [t("Strong typhoon"), 110], [t("Super typhoon"), 140]].map(([l, w]) => (
               <span key={String(l)}><i style={{ background: windColor(w as number | null) }} />{l as string}</span>
             ))}
           </div>
@@ -253,40 +256,40 @@ export function TyphoonsPage() {
       {sum && (
         <>
           <section className="page-section">
-            <div className="section-head"><div><div className="eyebrow">Climatology</div><h2>When and how often typhoons come</h2>
-              <p>Storms entering the Philippine area of responsibility, {sum.years}. Source: IBTrACS (NOAA NCEI).</p></div></div>
+            <div className="section-head"><div><div className="eyebrow">{t("Climatology")}</div><h2>{t("When and how often typhoons come")}</h2>
+              <p>{t("Storms entering the Philippine area of responsibility, {years}. Source: IBTrACS (NOAA NCEI).", { years: sum.years })}</p></div></div>
             <div className="two-charts">
               <div className="card" style={{ padding: 18 }}>
-                <div className="eyebrow">Storms per season · start month</div>
+                <div className="eyebrow">{t("Storms per season · start month")}</div>
                 <Bars labels={MONTHS} values={sum.monthly} color="var(--series-2)" />
               </div>
               <div className="card" style={{ padding: 18 }}>
-                <div className="eyebrow">Typhoons per year</div>
+                <div className="eyebrow">{t("Typhoons per year")}</div>
                 <Bars labels={sum.annual.season.map(String)} values={sum.annual.typhoons} color={EMBER[3]} every={5} />
               </div>
             </div>
           </section>
 
           <section className="page-section">
-            <div className="section-head"><div><div className="eyebrow">Exposure</div><h2>Places most often in a typhoon's path</h2>
-              <p>Typhoons whose centre passed within {sum.radiusKm} km at typhoon strength (≥ 118 km/h), {sum.years}.
-                Search any place on the <a href="/place" style={{ borderBottom: "1px solid var(--hairline-strong)" }}>area lookup</a>.</p></div></div>
+            <div className="section-head"><div><div className="eyebrow">{t("Exposure")}</div><h2>{t("Places most often in a typhoon's path")}</h2>
+              <p>{tx("Typhoons whose centre passed within {km} km at typhoon strength (≥ 118 km/h), {years}. Search any place on the <a>area lookup</a>.",
+                { km: sum.radiusKm, years: sum.years },
+                { a: (c) => <Link to="/place" style={{ borderBottom: "1px solid var(--hairline-strong)" }}>{c}</Link> })}</p></div></div>
             <ExposureTable cities={sum.cities} />
           </section>
 
           <section className="page-section">
-            <div className="section-head"><div><div className="eyebrow">How we tested this</div><h2>Past typhoon exposure is a good guide</h2></div></div>
+            <div className="section-head"><div><div className="eyebrow">{t("How we tested this")}</div><h2>{t("Past typhoon exposure is a good guide")}</h2></div></div>
             <div className="method-grid">
               <div><p>
-                We counted typhoon passes for {sum.backtest.places} places using only {sum.backtest.train}, then checked against what happened
-                in {sum.backtest.test}. Places that were hit more often before kept being hit more often: rank correlation {sum.backtest.spearman.toFixed(2)}.
-                For a given year, the chance of a typhoon passing scored an AUC of {sum.backtest.yearly_auc?.toFixed(2)} and a Brier score of
-                {" "}{sum.backtest.brier_place.toFixed(3)} against {sum.backtest.brier_uniform.toFixed(3)} for a single national rate.
+                {t("We counted typhoon passes for {places} places using only {train}, then checked against what happened in {test}. Places that were hit more often before kept being hit more often: rank correlation {spearman}. For a given year, the chance of a typhoon passing scored an AUC of {auc} and a Brier score of {brier} against {uniform} for a single national rate.", {
+                  places: sum.backtest.places, train: sum.backtest.train, test: sum.backtest.test, spearman: sum.backtest.spearman.toFixed(2),
+                  auc: sum.backtest.yearly_auc?.toFixed(2) ?? "", brier: sum.backtest.brier_place.toFixed(3), uniform: sum.backtest.brier_uniform.toFixed(3),
+                })}
               </p></div>
               <div><p className="muted">
-                This is why typhoon probabilities by place are published here, while earthquake probabilities by city are not: the same
-                test failed for earthquakes. Storm surge, rainfall flooding and landslides from typhoons are covered in the area lookup.
-                For warnings and wind signals, follow <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">PAGASA ↗</a>.
+                {tx("This is why typhoon probabilities by place are published here, while earthquake probabilities by city are not: the same test failed for earthquakes. Storm surge, rainfall flooding and landslides from typhoons are covered in the area lookup. For warnings and wind signals, follow <a>PAGASA ↗</a>.",
+                  {}, { a: (c) => <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a> })}
               </p></div>
             </div>
           </section>
@@ -297,11 +300,11 @@ export function TyphoonsPage() {
 }
 
 function ReplayReadout({ state, storm, onReplay, onClose }: { state: ReplayState; storm: Storm; onReplay: () => void; onClose: () => void }) {
-  const t = useRef<HTMLSpanElement>(null), w = useRef<HTMLSpanElement>(null), bar = useRef<HTMLDivElement>(null);
+  const timeEl = useRef<HTMLSpanElement>(null), w = useRef<HTMLSpanElement>(null), bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let raf = 0;
     const tick = () => {
-      if (t.current && state.time) t.current.textContent = state.time.replace("T", " ").slice(0, 16) + " UTC";
+      if (timeEl.current && state.time) timeEl.current.textContent = state.time.replace("T", " ").slice(0, 16) + " UTC";
       if (w.current) w.current.textContent = state.wind != null ? `${ktToKmh(state.wind)} km/h · ${CAT_LABEL[state.wind >= 130 ? "STY" : state.wind >= 64 ? "TY" : state.wind >= 34 ? "TS" : "TD"]}` : "n/a";
       if (bar.current) bar.current.style.transform = `scaleX(${state.progress})`;
       raf = requestAnimationFrame(tick);
@@ -313,18 +316,20 @@ function ReplayReadout({ state, storm, onReplay, onClose }: { state: ReplayState
     <div className="replay glass">
       <div className="replay-head">
         <div>
-          <div className="eyebrow">Replay · {storm.season}</div>
+          <div className="eyebrow">{t("Replay · {season}", { season: storm.season })}</div>
           <div className="replay-name">{stormLabel(storm)}</div>
         </div>
         <div className="replay-btns">
-          <button className="btn" onClick={onReplay}>↻ Replay</button>
-          <button className="btn" onClick={onClose} aria-label="Close">×</button>
+          <ShareButton kind="typhoon" compact up get={() => ({ title: document.title, url: viewUrl("/typhoons", { storm: storm.id }),
+            text: t("{storm} ({season}): replay its track across the Philippines.", { storm: stormLabel(storm), season: storm.season }) })} />
+          <button className="btn" onClick={onReplay}>{t("↻ Replay")}</button>
+          <button className="btn" onClick={onClose} aria-label={t("Close")}>×</button>
         </div>
       </div>
-      <div className="replay-row mono"><span ref={t} /><span ref={w} /></div>
+      <div className="replay-row mono"><span ref={timeEl} /><span ref={w} /></div>
       <div className="replay-bar"><div ref={bar} /></div>
       <div className="faint" style={{ fontSize: 11, marginTop: 6 }}>
-        Peak {storm.maxWind ? `${ktToKmh(storm.maxWind)} km/h` : "n/a"}{storm.minPres ? ` · ${storm.minPres} hPa` : ""} · {CAT_LABEL[storm.cat]}
+        {t("Peak {wind}", { wind: storm.maxWind ? `${ktToKmh(storm.maxWind)} km/h` : "n/a" })}{storm.minPres ? ` · ${storm.minPres} hPa` : ""} · {CAT_LABEL[storm.cat]}
       </div>
     </div>
   );
@@ -361,10 +366,10 @@ function ExposureTable({ cities }: { cities: TyphoonSummary["cities"] }) {
   const rows = useMemo(() => cities.filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => b.tyCount - a.tyCount), [cities, q]);
   return (
     <div>
-      <input className="search" style={{ marginBottom: 12, width: "100%" }} placeholder={`Search ${cities.length} cities…`} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="search" style={{ marginBottom: 12, width: "100%" }} placeholder={t("Search {n} cities…", { n: cities.length })} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="card" style={{ padding: 6, overflowX: "auto" }}>
         <table className="data-table">
-          <thead><tr><th>City</th><th>Typhoons within 100 km</th><th>Per decade</th><th>Chance in any year</th><th>Strongest</th><th>Peak month</th></tr></thead>
+          <thead><tr><th>{t("City")}</th><th>{t("Typhoons within 100 km")}</th><th>{t("Per decade")}</th><th>{t("Chance in any year")}</th><th>{t("Strongest")}</th><th>{t("Peak month")}</th></tr></thead>
           <tbody>
             {rows.slice(0, limit).map((c) => (
               <tr key={`${c.name}-${c.lat}`}>
@@ -375,7 +380,7 @@ function ExposureTable({ cities }: { cities: TyphoonSummary["cities"] }) {
           </tbody>
         </table>
       </div>
-      {rows.length > limit && <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 40)}>Show more</button>}
+      {rows.length > limit && <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 40)}>{t("Show more")}</button>}
     </div>
   );
 }

@@ -17,6 +17,7 @@ import { RING_LEVELS, ShakingRings, ringColor } from "./ShakingRings";
 import { MMI_LABEL, ROMAN, kmBetween, zoneRadius } from "../lib/shaking";
 import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor } from "./ScreenLabels";
 import { TerrainMesh } from "./TerrainMesh";
+import { t } from "../lib/i18n";
 
 const UNIT_M = 10_000;   // 10 km per scene unit (same frame as the archipelago map)
 const DEPTH_EXAG = 1.0;  // hypocentres at true depth
@@ -541,7 +542,7 @@ export function QuakeScene(props: Props) {
           )}
           {props.live.map((s) => (
             <div key={s.id} ref={labelRef(refs, s.id)} className="label-anchor">
-              <div className={`map-label ${nearFocus(s) ? "hidden" : ""}`} style={{ pointerEvents: "none" }}><span>M{s.mag.toFixed(1)} sequence</span></div>
+              <div className={`map-label ${nearFocus(s) ? "hidden" : ""}`} style={{ pointerEvents: "none" }}><span>{t("{mag} sequence", { mag: `M${s.mag.toFixed(1)}` })}</span></div>
             </div>
           ))}
           {props.focus && !props.xray && (props.towns ?? []).map((t, i) => (
@@ -566,7 +567,7 @@ export function QuakeScene(props: Props) {
             if (!c) return;
             c.smoothTime = 1.0;
             c.setLookAt(62, 38, 232, 0, -28, -4, true);
-          }}>⟲ Reset view</button>
+          }}>{t("⟲ Reset view")}</button>
           {props.focus && RING_LEVELS.map((L) => (
             <div key={L} ref={labelRef(refs, `ring${L}`)} className="label-anchor">
               <span className="scene-tag ring-tag mono" style={{ opacity: zoneRadius(props.focus!.mag, props.focus!.depth, L) > 3 ? 1 : 0 }}>{ROMAN[L]} · {MMI_LABEL[L]}</span>
@@ -574,7 +575,7 @@ export function QuakeScene(props: Props) {
           ))}
           {DEPTH_TICKS.map((km) => (
             <div key={km} ref={labelRef(refs, `d${km}`)} className="label-anchor">
-              <span className="scene-tag right mono depth-tick" style={{ opacity: props.xray ? 0.9 : 0 }}>{km === 0 ? "sea level" : `${km} km deep`}</span>
+              <span className="scene-tag right mono depth-tick" style={{ opacity: props.xray ? 0.9 : 0 }}>{km === 0 ? t("sea level") : t("{km} km deep", { km })}</span>
             </div>
           ))}
         </div>

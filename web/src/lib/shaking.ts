@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 /* Estimated shaking intensity (Modified Mercalli, MMI) from magnitude and
    distance, using the Atkinson & Wald (2007) intensity prediction equation
    (California coefficients). A simplified, isotropic estimate, not a USGS
@@ -56,19 +57,19 @@ export const zoneRadius = (mag: number, depthKm: number, level: number) => radiu
 export const FELT_MMI = 2.5;
 
 export const MMI_LABEL: Record<number, string> = {
-  1: "Not felt", 2: "Weak", 3: "Weak", 4: "Light", 5: "Moderate", 6: "Strong", 7: "Very strong", 8: "Severe", 9: "Violent", 10: "Extreme",
+  1: t("Not felt"), 2: t("Weak @shaking"), 3: t("Weak @shaking"), 4: t("Light @shaking"), 5: t("Moderate @shaking"), 6: t("Strong @shaking"), 7: t("Very strong"), 8: t("Severe @shaking"), 9: t("Violent"), 10: t("Extreme"),
 };
 export const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 export const roman = (v: number) => ROMAN[Math.max(1, Math.min(10, Math.round(v)))];
 /** What each level typically means for people and buildings (USGS summary, abridged). */
 export const MMI_EFFECT: Record<number, string> = {
-  3: "Felt indoors by some, like a passing truck; hanging objects may swing",
-  4: "Felt indoors by many; dishes rattle",
-  5: "Felt by nearly everyone; small objects fall",
-  6: "Felt by all; some plaster cracks, furniture moves",
-  7: "Damage slight in well-built structures, considerable in poorly built",
-  8: "Considerable damage in ordinary buildings; partial collapse possible",
-  9: "Heavy damage even in engineered buildings",
+  3: t("Felt indoors by some, like a passing truck; hanging objects may swing"),
+  4: t("Felt indoors by many; dishes rattle"),
+  5: t("Felt by nearly everyone; small objects fall"),
+  6: t("Felt by all; some plaster cracks, furniture moves"),
+  7: t("Damage slight in well-built structures, considerable in poorly built"),
+  8: t("Considerable damage in ordinary buildings; partial collapse possible"),
+  9: t("Heavy damage even in engineered buildings"),
 };
 
 export function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {

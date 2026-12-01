@@ -5,6 +5,7 @@
 import type { FaultCollection, QuakeCatalog, VolcanoSummary } from "./data";
 import { loadFaults, loadQuakeCatalog, loadVolcanoes } from "./data";
 import { kmBetween, mmi } from "./shaking";
+import { t } from "./i18n";
 
 const base = () => `${import.meta.env.BASE_URL}data/`;
 const cache = new Map<string, Promise<unknown>>();
@@ -26,11 +27,11 @@ export interface ActiveStorm {
 }
 /* PAGASA categories (10-min sustained wind, km/h). */
 const PAGASA = [
-  { min: 185, code: "STY", label: "Super typhoon", short: "Super" }, { min: 118, code: "TY", label: "Typhoon", short: "Typhoon" },
-  { min: 89, code: "STS", label: "Severe tropical storm", short: "Severe" }, { min: 62, code: "TS", label: "Tropical storm", short: "Storm" },
-  { min: 0, code: "TD", label: "Tropical depression", short: "Depression" },
+  { min: 185, code: "STY", label: t("Super typhoon"), short: t("Super") }, { min: 118, code: "TY", label: t("Typhoon"), short: t("Typhoon") },
+  { min: 89, code: "STS", label: t("Severe tropical storm"), short: t("Severe @storm") }, { min: 62, code: "TS", label: t("Tropical storm"), short: t("Storm") },
+  { min: 0, code: "TD", label: t("Tropical depression"), short: t("Depression") },
 ];
-const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const COMPASS = [t("N"), t("NE"), t("E"), t("SE"), t("S"), t("SW"), t("W"), t("NW")];
 /** Current strength, category, motion and wind history of a live storm (GDACS). */
 export function stormInfo(a: ActiveStorm) {
   const obs = a.track.filter((p) => !p.forecast);
@@ -47,7 +48,7 @@ export function stormInfo(a: ActiveStorm) {
     const kmh = Number.isFinite(hrs) && hrs > 0 ? (Math.hypot(dx, dy) * 111) / hrs : null;
     heading = COMPASS[Math.round(deg / 45) % 8];
     speedKmh = kmh;
-    moving = `${heading}${kmh ? ` at ${Math.round(kmh)} km/h` : ""}`;
+    moving = kmh ? t("{heading} at {speed} km/h", { heading, speed: Math.round(kmh) }) : t("{heading}", { heading });
   }
   const winds = a.track.map((p) => p.wind_kmh).filter((w): w is number => w != null);
   return { windKmh, cat, moving, heading, speedKmh, winds, windKt: windKmh == null ? null : windKmh / 1.852 };
@@ -180,7 +181,7 @@ export interface FloodBacktest {
 export const loadFloodBacktest = () => get<FloodBacktest>("floods/backtest.json");
 /** Rain in a day: PAGASA's classes (50 mm heavy, 100 mm intense, 200 mm torrential) plus a lower
     "moderate" tier at 30 mm, because weather models smooth out local downpours. */
-export const RAIN_CLASS = ["Light", "Moderate", "Heavy", "Intense", "Torrential"] as const;
+export const RAIN_CLASS = [t("Light @rain"), t("Moderate @rain"), t("Heavy"), t("Intense"), t("Torrential")] as const;
 export const rainClass = (mm: number) => (mm >= 200 ? 4 : mm >= 100 ? 3 : mm >= 50 ? 2 : mm >= 30 ? 1 : 0);
 /** Hours since the watch was generated; past half a day it is treated as stale and hidden. */
 export const watchAgeHours = (w: FloodWatch) => (Date.now() - new Date(w.generatedAt).getTime()) / 3600e3;
@@ -284,7 +285,7 @@ export function gridShares(g: { meta: GridMeta; data: Uint8Array } | null, lat: 
   return n ? { low: a / n / 100, med: b / n / 100, high: c / n / 100 } : null;
 }
 
-export const CAT_LABEL: Record<string, string> = { TD: "Tropical depression", TS: "Tropical storm", TY: "Typhoon", STY: "Super typhoon", NA: "Unrated" };
+export const CAT_LABEL: Record<string, string> = { TD: t("Tropical depression"), TS: t("Tropical storm"), TY: t("Typhoon"), STY: t("Super typhoon"), NA: t("Unrated") };
 export const stormLabel = (s: { name: string; local: string | null }) => (s.local ? `${s.name} (${s.local})` : s.name);
 export const ktToKmh = (kt: number) => Math.round(kt * 1.852);
 
@@ -402,7 +403,7 @@ export async function rainfall(lat: number, lon: number): Promise<Rainfall | nul
 
 /* ------------------------------------------------------------------ the report
    Earthquake: 'strong shaking' = estimated intensity VI+ (USGS 'Strong'). */
-export const LEVELS = ["Low", "Guarded", "Elevated", "High", "Very high"] as const;
+export const LEVELS = [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")] as const;
 
 export interface PlaceReport {
   lat: number; lon: number;
@@ -447,7 +448,7 @@ const clamp4 = (x: number) => Math.max(0, Math.min(4, x));
 function faultIndex(f: FaultCollection) {
   const by = new Map<string, { name: string; slip: string | null; pts: [number, number][]; len: number }>();
   f.features.forEach((ft, i) => {
-    const name = ft.properties.name || `Unnamed fault ${i}`;
+    const name = ft.properties.name || t("Unnamed fault {i}", { i });
     const e = by.get(name) ?? { name, slip: ft.properties.slip_type, pts: [], len: 0 };
     const c = ft.geometry.coordinates;
     for (let k = 0; k < c.length; k++) {

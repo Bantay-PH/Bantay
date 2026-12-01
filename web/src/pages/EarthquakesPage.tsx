@@ -16,6 +16,9 @@ import { loadPlaces } from "../lib/hazards";
 import { EMBER } from "../lib/data";
 import { FELT_MMI, MMI_EFFECT, MMI_LABEL, impactedPlaces, kmBetween, mmi, nearestPlaceFinder, roman } from "../lib/shaking";
 import PAGES from "../lib/pages.json";
+import { t, tx } from "../lib/i18n";
+import { ShareButton } from "../components/ShareButton";
+import { viewUrl, type Shareable } from "../lib/share";
 
 /** peak: estimated intensity at the nearest mapped town (the strongest anyone felt) */
 interface Candidate extends QuakeTarget { time: string; place: string; key: string; peak?: number }
@@ -31,14 +34,28 @@ const dayMonthYear = (iso: string) => new Date(iso).toLocaleDateString("en-GB", 
 
 
 const WINDOWS = [
-  { label: "7 days", days: 7 },
-  { label: "30 days", days: 30 },
-  { label: "1 year", days: 365 },
-  { label: "Since 2018", days: 1e5 },
+  { label: t("7 days"), days: 7 },
+  { label: t("30 days"), days: 30 },
+  { label: t("1 year"), days: 365 },
+  { label: t("Since 2018"), days: 1e5 },
 ];
 const MAGS = [2.5, 3.5, 4.5, 5.5];
 
 const fmtPht = (s: string) => s.replace(/^(\d{4})-(\d{2})-(\d{2}) /, (_, y, m, d) => `${d}/${m}/${y} `);
+
+/** What a shared link to an earthquake says, and an address that reopens that earthquake. */
+function shareQuake(c: Candidate, seq: string | null): Shareable {
+  const mag = c.mag.toFixed(1);
+  return {
+    title: document.title,
+    // an active sequence keeps its own short address; anything else is described in the link itself
+    url: c.key === "linked" && seq ? undefined
+      : viewUrl("/earthquakes", { lat: c.lat.toFixed(3), lon: c.lon.toFixed(3), depth: Math.round(c.depth), mag, time: c.time || null, where: c.place }),
+    text: c.time
+      ? t("M{mag} earthquake, {place}, {date}. See the estimated shaking and the towns that likely felt it.", { mag, place: c.place, date: dayMonthYear(c.time) })
+      : t("M{mag} earthquake, {place}. See the estimated shaking and the towns that likely felt it.", { mag, place: c.place }),
+  };
+}
 
 export function EarthquakesPage() {
   const [catalog, setCatalog] = useState<QuakeCatalog | null>(null);
@@ -78,11 +95,13 @@ export function EarthquakesPage() {
     if (seq) {
       const s = summary?.aftershock.live.find((x) => x.id === seq);
       return s ? { lat: s.lat, lon: s.lon, depth: s.depth, mag: s.mag, time: s.time,
-                   place: s.near ? `Near ${s.near.name}${s.near.province ? `, ${s.near.province}` : ""}` : s.place, key: "linked" } : null;
+                   place: s.near ? t("Near {place}", { place: `${s.near.name}${s.near.province ? `, ${s.near.province}` : ""}` }) : s.place, key: "linked" } : null;
     }
     const lat = Number(params.get("lat")), lon = Number(params.get("lon"));
     if (!params.has("lat") || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-    return { lat, lon, depth: Number(params.get("depth") ?? 10), mag: Number(params.get("mag") ?? 4), time: "", place: "Selected earthquake", key: "linked" };
+    // a shared link also carries when it happened and where (see shareQuake)
+    return { lat, lon, depth: Number(params.get("depth") ?? 10), mag: Number(params.get("mag") ?? 4), time: params.get("time") ?? "",
+             place: params.get("where") || t("Selected earthquake"), key: "linked" };
   }, [params, summary]);
   // back on the home map, zoom out from this sequence
   useFocusMemory("quake", params.get("seq"));
@@ -94,14 +113,14 @@ export function EarthquakesPage() {
     if (!catalog || !summary) return { recent: [], major: [] };
     const near = (lat: number, lon: number) => {
       const n = finder?.(lat, lon);
-      return n?.place ? `${Math.round(n.km)} km from ${n.place.name}${n.place.province ? `, ${n.place.province}` : ""}` : `${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
+      return n?.place ? t("{km} km from {place}", { km: Math.round(n.km), place: `${n.place.name}${n.place.province ? `, ${n.place.province}` : ""}` }) : `${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
     };
     const now = catalog.t[catalog.t.length - 1];
     const recent: Candidate[] = [];
     for (let i = catalog.count - 1; i >= 0 && now - catalog.t[i] <= 30; i--) {
       if (feltList ? catalog.mag[i] < 3.5 || !feltData!.flag[i] : catalog.mag[i] < 4.5) continue;
-      const t = new Date(new Date(catalog.epoch).getTime() + catalog.t[i] * 86400e3).toISOString();
-      recent.push({ lat: catalog.lat[i], lon: catalog.lon[i], depth: catalog.depth[i], mag: catalog.mag[i], time: t, place: near(catalog.lat[i], catalog.lon[i]), key: `r${i}`, peak: feltData?.peak[i] });
+      const when = new Date(new Date(catalog.epoch).getTime() + catalog.t[i] * 86400e3).toISOString();
+      recent.push({ lat: catalog.lat[i], lon: catalog.lon[i], depth: catalog.depth[i], mag: catalog.mag[i], time: when, place: near(catalog.lat[i], catalog.lon[i]), key: `r${i}`, peak: feltData?.peak[i] });
     }
     recent.sort(feltList ? (a, b) => Math.round(b.peak!) - Math.round(a.peak!) || b.mag - a.mag : (a, b) => b.mag - a.mag);
     const major = summary.significant.map((e, i) => ({ lat: e.lat, lon: e.lon, depth: e.depth, mag: e.mag, time: e.time, place: e.place, key: `m${i}`, peak: peakAt(e) }))
@@ -114,7 +133,8 @@ export function EarthquakesPage() {
   const place = useMemo(() => {
     if (!nearParam) return null;
     const [lat, lon] = nearParam.split(",").map(Number);
-    return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon, name: nearName || "this place" } : null;
+    // named: false when the address carried no name, so sentences use their own "this place" wording
+    return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon, name: nearName || t("this place"), named: !!nearName } : null;
   }, [nearParam, nearName]);
   const [history, setHistory] = useState<QuakeHistory | null>(null);
   useEffect(() => { if (place && !history) loadQuakeHistory().then(setHistory).catch(() => null); }, [place, history]);
@@ -169,7 +189,7 @@ export function EarthquakesPage() {
   }, [selected, impacted]);
 
   useEffect(() => {
-    document.title = PAGES.earthquakes.title;
+    document.title = t(PAGES.earthquakes.title);
     window.scrollTo(0, 0);
     loadQuakeSummary().then(setSummary);
     loadQuakeCatalog().then(setCatalog);
@@ -195,6 +215,8 @@ export function EarthquakesPage() {
 
   // this week's M4+ table, with the strongest shaking anyone is estimated to have felt
   const recentRows = (summary?.recent ?? []).map((e) => ({ e, peak: peakAt(e) })).filter((r) => !feltList || r.peak == null || r.peak >= FELT_MMI);
+  // estimated intensity of the selected earthquake at the place carried over from the area lookup
+  const mmiAtPlace = place && selected ? mmi(selected.mag, kmBetween(place.lat, place.lon, selected.lat, selected.lon), selected.depth) : null;
 
   return (
     <div className="vpage quakes">
@@ -210,10 +232,10 @@ export function EarthquakesPage() {
           {place && (
             <div className="near-box" style={{ margin: "0 0 14px" }}>
               <BackToPlace from={params.get("from")} name={place.name} />
-              <div className="eyebrow">Near {place.name}</div>
+              <div className="eyebrow">{place.named ? t("Near {place}", { place: place.name }) : t("Near this place")}</div>
               {history ? (felt.length ? (
                 <>
-                  <p>Strongest estimated shaking here since 1901. Pick one to see who else felt it.</p>
+                  <p>{t("Strongest estimated shaking here since 1901. Pick one to see who else felt it.")}</p>
                   <ul className="qlist felt-list">
                     {feltCands.map((c) => (
                       <li key={c.key}>
@@ -226,23 +248,27 @@ export function EarthquakesPage() {
                     ))}
                   </ul>
                 </>
-              ) : <p>No earthquake since 1901 is estimated to have shaken {place.name} above intensity IV.</p>) : <p>Loading the record…</p>}
-              <Link to="/earthquakes" className="dz-link">All earthquakes →</Link>
+              ) : <p>{place.named
+                ? t("No earthquake since 1901 is estimated to have shaken {place} above intensity IV.", { place: place.name })
+                : t("No earthquake since 1901 is estimated to have shaken this place above intensity IV.")}</p>) : <p>{t("Loading the record…")}</p>}
+              <Link to="/earthquakes" className="dz-link">{t("All earthquakes →")}</Link>
             </div>
           )}
-          <div className="eyebrow">Earthquakes · potentially impacted areas</div>
+          <div className="eyebrow">{t("Earthquakes · potentially impacted areas")}</div>
           {selected ? (
             <>
               <div className="imp-head">
+                <ShareButton kind="earthquake" compact className="imp-share" get={() => shareQuake(selected, params.get("seq"))} />
                 <b className="imp-mag">M{selected.mag.toFixed(1)}</b>
                 <div>
                   <div className="imp-place">{selected.place}</div>
-                  <div className="faint mono" style={{ fontSize: 11 }}>{selected.time ? `${dayMonthYear(selected.time)} · ${timeAgo(selected.time)} · ` : ""}depth {Math.round(selected.depth)} km</div>
+                  <div className="faint mono" style={{ fontSize: 11 }}>{selected.time ? `${dayMonthYear(selected.time)} · ${timeAgo(selected.time)} · ` : ""}{t("depth {n} km", { n: Math.round(selected.depth) })}</div>
                 </div>
               </div>
-              {place && (
-                <p className="imp-at">Estimated at {place.name}: <b>intensity {roman(mmi(selected.mag, kmBetween(place.lat, place.lon, selected.lat, selected.lon), selected.depth))}</b>
-                  {" "}({MMI_LABEL[Math.round(mmi(selected.mag, kmBetween(place.lat, place.lon, selected.lat, selected.lon), selected.depth))]})</p>
+              {place && mmiAtPlace != null && (
+                <p className="imp-at">{place.named
+                  ? tx("Estimated at {place}: <b>intensity {level}</b> ({label})", { place: place.name, level: roman(mmiAtPlace), label: MMI_LABEL[Math.round(mmiAtPlace)] })
+                  : tx("Estimated at this place: <b>intensity {level}</b> ({label})", { level: roman(mmiAtPlace), label: MMI_LABEL[Math.round(mmiAtPlace)] })}</p>
               )}
               <FeltLine q={selected} impacted={impacted} nearest={finder?.(selected.lat, selected.lon) ?? null} />
               <ImpactSummary impacted={impacted} />
@@ -255,37 +281,39 @@ export function EarthquakesPage() {
                   </li>
                 ))}
               </ul>
-              <p className="imp-note">Estimated from magnitude, depth and distance (Atkinson &amp; Wald 2007) for {places.length.toLocaleString()} places of 1,000+ people.
-                Local soil can amplify shaking; see PHIVOLCS intensity reports.</p>
+              <p className="imp-note">{t("Estimated from magnitude, depth and distance (Atkinson & Wald 2007) for {n} places of 1,000+ people.", { n: places.length.toLocaleString() })}{" "}
+                {t("Local soil can amplify shaking; see PHIVOLCS intensity reports.")}</p>
             </>
-          ) : <div className="faint" style={{ padding: "12px 0" }}>Loading…</div>}
-          <div className="eyebrow" style={{ marginTop: 12 }}>{feltList ? "Last 30 days · most strongly felt" : "Last 30 days · M4.5+"}</div>
+          ) : <div className="faint" style={{ padding: "12px 0" }}>{t("Loading…")}</div>}
+          <div className="eyebrow" style={{ marginTop: 12 }}>{feltList ? t("Last 30 days · most strongly felt") : t("Last 30 days · M4.5+")}</div>
           <QuakeList items={candidates.recent} sel={selected?.key} onPick={(k) => setSelKey(k)}
-            empty={feltList ? "No earthquake in the last 30 days is likely to have been felt." : "None"} />
-          <div className="eyebrow" style={{ marginTop: 12 }}>M6+ since 2018 · newest first</div>
+            empty={feltList ? t("No earthquake in the last 30 days is likely to have been felt.") : t("None")} />
+          <div className="eyebrow" style={{ marginTop: 12 }}>{t("M6+ since 2018 · newest first")}</div>
           <QuakeList items={candidates.major.slice(0, 8)} sel={selected?.key} onPick={(k) => setSelKey(k)} />
         </aside>
         <div className="quake-controls glass fade-in">
-          <div className="eyebrow">Time window</div>
+          <div className="eyebrow">{t("Time window")}</div>
           <div className="seg">{WINDOWS.map((w) => <button key={w.label} className={win === w.days ? "on" : ""} onClick={() => setWin(w.days)}>{w.label}</button>)}</div>
-          <div className="eyebrow" style={{ marginTop: 12 }}>Minimum magnitude</div>
+          <div className="eyebrow" style={{ marginTop: 12 }}>{t("Minimum magnitude")}</div>
           <div className="seg">{MAGS.map((m) => <button key={m} className={minMag === m ? "on" : ""} onClick={() => setMinMag(m)}>M{m}+</button>)}</div>
           <div className="toggles">
-            <label data-tip-head="Likely felt" data-tip="Estimated shaking of intensity III (weak) or more in at least one town: enough to be noticed indoors. Earthquakes too small, too deep or too far offshore for that are hidden.">
-              <input type="checkbox" checked={feltOnly} onChange={(e) => setFeltOnly(e.target.checked)} /> Only earthquakes people likely felt
+            <label data-tip-head={t("Likely felt")} data-tip={t("Estimated shaking of intensity III (weak) or more in at least one town: enough to be noticed indoors. Earthquakes too small, too deep or too far offshore for that are hidden.")}>
+              <input type="checkbox" checked={feltOnly} onChange={(e) => setFeltOnly(e.target.checked)} /> {t("Only earthquakes people likely felt")}
             </label>
             {unfelt && unfelt.hidden > 0 && (
-              <p className="toggle-note">{feltOnly ? "Hiding" : "Includes"} {unfelt.hidden.toLocaleString()} of {unfelt.all.toLocaleString()} that no town is likely to have felt.</p>
+              <p className="toggle-note">{feltOnly
+                ? t("Hiding {hidden} of {all} that no town is likely to have felt.", { hidden: unfelt.hidden.toLocaleString(), all: unfelt.all.toLocaleString() })
+                : t("Includes {hidden} of {all} that no town is likely to have felt.", { hidden: unfelt.hidden.toLocaleString(), all: unfelt.all.toLocaleString() })}</p>
             )}
-            <label><input type="checkbox" checked={xray} onChange={(e) => setXray(e.target.checked)} /> Depth view (see-through terrain)</label>
-            <label><input type="checkbox" checked={showFaults} onChange={(e) => setShowFaults(e.target.checked)} /> Active faults</label>
+            <label><input type="checkbox" checked={xray} onChange={(e) => setXray(e.target.checked)} /> {t("Depth view (see-through terrain)")}</label>
+            <label><input type="checkbox" checked={showFaults} onChange={(e) => setShowFaults(e.target.checked)} /> {t("Active faults")}</label>
           </div>
-          <div className="eyebrow" style={{ marginTop: 12 }}>Depth</div>
+          <div className="eyebrow" style={{ marginTop: 12 }}>{t("Depth")}</div>
           <div className="depth-legend">
             {DEPTH_RAMP.map((c, i) => (
               <span key={c}><i style={{ background: c }} />{i < DEPTH_RAMP.length - 1 ? `${DEPTH_STOPS[i]}–${DEPTH_STOPS[i + 1]}` : `${DEPTH_STOPS[i]}+`} km</span>
             ))}
-            <span><i style={{ background: "var(--ember-5)" }} />last 7 days</span>
+            <span><i style={{ background: "var(--ember-5)" }} />{t("last 7 days")}</span>
           </div>
         </div>
       </section>
@@ -295,12 +323,11 @@ export function EarthquakesPage() {
           <section className="page-section">
             <div className="section-head">
               <div>
-                <div className="eyebrow">Aftershock outlook</div>
-                <h2>What could follow a large earthquake</h2>
+                <div className="eyebrow">{t("Aftershock outlook")}</div>
+                <h2>{t("What could follow a large earthquake")}</h2>
                 <p>
-                  Earthquakes cannot be predicted, but aftershocks follow well-established statistics. For every active sequence we
-                  estimate the chance of further shocks over the next 7 days, using a model fitted to {summary.aftershock.backtest.sequences} Philippine
-                  sequences since 2000.
+                  {t("Earthquakes cannot be predicted, but aftershocks follow well-established statistics.")}{" "}
+                  {t("For every active sequence we estimate the chance of further shocks over the next 7 days, using a model fitted to {n} Philippine sequences since 2000.", { n: summary.aftershock.backtest.sequences })}
                 </p>
               </div>
             </div>
@@ -310,39 +337,39 @@ export function EarthquakesPage() {
                   <div className="card outlook" key={s.id}>
                     <div className="eyebrow">{dayMonthYear(s.time)} · {timeAgo(s.time)}</div>
                     <div className="outlook-title"><b>M{s.mag.toFixed(1)}</b> {s.place}</div>
-                    <div className="faint" style={{ fontSize: 12 }}>Depth {fmtNum(s.depth)} km</div>
+                    <div className="faint" style={{ fontSize: 12 }}>{t("Depth {n} km", { n: fmtNum(s.depth) })}</div>
                     <dl className="outlook-probs">
-                      <div><dt>M5 or larger in the next 7 days</dt><dd className="tabular">{fmtPct(s.next7.p_m5)}</dd></div>
-                      <div><dt>M6 or larger</dt><dd className="tabular">{fmtPct(s.next7.p_m6)}</dd></div>
-                      <div><dt>Larger than the mainshock</dt><dd className="tabular">{fmtPct(s.next7.p_larger)}</dd></div>
-                      <div><dt>Expected M4+ aftershocks</dt><dd className="tabular">{s.next7.expected_m4 < 1 ? "<1" : Math.round(s.next7.expected_m4)}</dd></div>
+                      <div><dt>{t("M5 or larger in the next 7 days")}</dt><dd className="tabular">{fmtPct(s.next7.p_m5)}</dd></div>
+                      <div><dt>{t("M6 or larger")}</dt><dd className="tabular">{fmtPct(s.next7.p_m6)}</dd></div>
+                      <div><dt>{t("Larger than the mainshock")}</dt><dd className="tabular">{fmtPct(s.next7.p_larger)}</dd></div>
+                      <div><dt>{t("Expected M4+ aftershocks")}</dt><dd className="tabular">{s.next7.expected_m4 < 1 ? "<1" : Math.round(s.next7.expected_m4)}</dd></div>
                     </dl>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="card" style={{ padding: 20 }}>No active sequence right now. An outlook appears automatically after any M6+ earthquake.</div>
+              <div className="card" style={{ padding: 20 }}>{t("No active sequence right now. An outlook appears automatically after any M6+ earthquake.")}</div>
             )}
           </section>
 
           <section className="page-section">
             <div className="section-head">
               <div>
-                <div className="eyebrow">Last 7 days</div>
-                <h2>Recent M4+ earthquakes</h2>
-                <p>From PHIVOLCS. Times are Philippine Standard Time.
-                  {feltList && summary.recent.length > recentRows.length ? ` ${summary.recent.length - recentRows.length} more that no town is likely to have felt are hidden; switch off the felt filter on the map to list them.` : ""}</p>
+                <div className="eyebrow">{t("Last 7 days")}</div>
+                <h2>{t("Recent M4+ earthquakes")}</h2>
+                <p>{t("From PHIVOLCS. Times are Philippine Standard Time.")}
+                  {feltList && summary.recent.length > recentRows.length ? ` ${t("{n} more that no town is likely to have felt are hidden; switch off the felt filter on the map to list them.", { n: summary.recent.length - recentRows.length })}` : ""}</p>
               </div>
             </div>
             <div className="card" style={{ padding: 6, overflowX: "auto" }}>
               <table className="data-table">
-                <thead><tr><th>Time (PHT)</th><th>Magnitude</th><th>Depth</th><th>Felt as</th><th>Location</th></tr></thead>
+                <thead><tr><th>{t("Time (PHT)")}</th><th>{t("Magnitude")}</th><th>{t("Depth")}</th><th>{t("Felt as")}</th><th>{t("Location")}</th></tr></thead>
                 <tbody>
                   {recentRows.slice(0, 20).map(({ e, peak }, i) => (
                     <tr key={i}><td className="mono">{fmtPht(e.pht)}</td><td className="tabular">M{e.mag.toFixed(1)}</td><td className="tabular">{fmtNum(e.depth)} km</td>
-                      <td>{peak == null ? "" : peak >= FELT_MMI ? `${roman(peak)} · ${MMI_LABEL[Math.round(peak)]}` : <span className="faint">Not felt</span>}</td><td>{e.place}</td></tr>
+                      <td>{peak == null ? "" : peak >= FELT_MMI ? `${roman(peak)} · ${MMI_LABEL[Math.round(peak)]}` : <span className="faint">{t("Not felt")}</span>}</td><td>{e.place}</td></tr>
                   ))}
-                  {!recentRows.length && <tr><td colSpan={5} className="faint">{summary.recent.length ? "None of this week's M4+ earthquakes is likely to have been felt." : "No M4+ earthquakes in the last 7 days."}</td></tr>}
+                  {!recentRows.length && <tr><td colSpan={5} className="faint">{summary.recent.length ? t("None of this week's M4+ earthquakes is likely to have been felt.") : t("No M4+ earthquakes in the last 7 days.")}</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -351,19 +378,19 @@ export function EarthquakesPage() {
           <section className="page-section">
             <div className="section-head">
               <div>
-                <div className="eyebrow">Activity</div>
-                <h2>How often the ground shakes</h2>
+                <div className="eyebrow">{t("Activity")}</div>
+                <h2>{t("How often the ground shakes")}</h2>
               </div>
             </div>
             <div className="two-charts">
               <div className="card" style={{ padding: 18 }}>
-                <div className="eyebrow">M4+ earthquakes per month</div>
+                <div className="eyebrow">{t("M4+ earthquakes per month")}</div>
                 <MonthlyBars months={summary.monthly.month} counts={summary.monthly.count} />
               </div>
               <div className="card" style={{ padding: 18 }}>
-                <div className="eyebrow">Earthquakes at or above each magnitude, since 2018</div>
+                <div className="eyebrow">{t("Earthquakes at or above each magnitude, since 2018")}</div>
                 <GRChart data={summary.gutenbergRichter} />
-                <p className="faint" style={{ fontSize: 12, margin: "6px 0 0" }}>Each step up in magnitude is roughly ten times rarer (the Gutenberg–Richter law).</p>
+                <p className="faint" style={{ fontSize: 12, margin: "6px 0 0" }}>{t("Each step up in magnitude is roughly ten times rarer (the Gutenberg–Richter law).")}</p>
               </div>
             </div>
           </section>
@@ -371,12 +398,9 @@ export function EarthquakesPage() {
           <section className="page-section">
             <div className="section-head">
               <div>
-                <div className="eyebrow">Where you live</div>
-                <h2>Cities, shaking history and nearby faults</h2>
-                <p>
-                  Strong-shaking events are earthquakes since 1900 large and close enough to have caused roughly intensity VII or more
-                  in the city. Potential magnitude is estimated from the mapped length of the nearest active fault.
-                </p>
+                <div className="eyebrow">{t("Where you live")}</div>
+                <h2>{t("Cities, shaking history and nearby faults")}</h2>
+                <p>{t("Strong-shaking events are earthquakes since 1900 large and close enough to have caused roughly intensity VII or more in the city. Potential magnitude is estimated from the mapped length of the nearest active fault.")}</p>
               </div>
             </div>
             <CityTable cities={summary.cities} />
@@ -385,48 +409,43 @@ export function EarthquakesPage() {
           <section className="page-section">
             <div className="section-head">
               <div>
-                <div className="eyebrow">How we tested this</div>
-                <h2>What works, and what doesn't</h2>
+                <div className="eyebrow">{t("How we tested this")}</div>
+                <h2>{t("What works, and what doesn't")}</h2>
               </div>
             </div>
             <div className="method-grid">
               <div>
-                <h3>Aftershock forecasts beat simpler alternatives</h3>
+                <h3>{t("Aftershock forecasts beat simpler alternatives")}</h3>
                 <p>
-                  Each of {summary.aftershock.backtest.sequences} sequences was forecast using a model fitted only to the others.
-                  Target: {summary.aftershock.backtest.target}, {summary.aftershock.backtest.window}.
+                  {t("Each of {n} sequences was forecast using a model fitted only to the others.", { n: summary.aftershock.backtest.sequences })}{" "}
+                  {t("Target: {target}, {window}.", { target: t(summary.aftershock.backtest.target), window: t(summary.aftershock.backtest.window) })}
                 </p>
                 <table className="data-table" style={{ marginTop: 12 }}>
-                  <thead><tr><th>Approach</th><th>Brier (lower is better)</th><th>ROC AUC</th></tr></thead>
+                  <thead><tr><th>{t("Approach")}</th><th>{t("Brier (lower is better)")}</th><th>ROC AUC</th></tr></thead>
                   <tbody>
                     {Object.entries(summary.aftershock.backtest.models).map(([k, v]) => (
-                      <tr key={k}><td>{k}</td><td className="tabular">{v["Brier score"]?.toFixed(3)}</td><td className="tabular">{v["ROC AUC"] != null ? v["ROC AUC"].toFixed(2) : "n/a"}</td></tr>
+                      <tr key={k}><td>{t(k)}</td><td className="tabular">{v["Brier score"]?.toFixed(3)}</td><td className="tabular">{v["ROC AUC"] != null ? v["ROC AUC"].toFixed(2) : "n/a"}</td></tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div>
-                <h3>Long-term probabilities for cities did not pass</h3>
-                <p>
-                  We built city-level probabilities of strong shaking from past earthquakes, trained on 1973–1999 and checked against
-                  what actually happened since 2000. None of the variants beat giving every city the same chance. Recent large
-                  earthquakes (Bohol 2013, Cotabato 2019, Abra 2022) struck places that had been quiet. So instead of a number we
-                  can't stand behind, this page shows each city's documented history and its nearest active fault.
-                </p>
+                <h3>{t("Long-term probabilities for cities did not pass")}</h3>
+                <p>{t("We built city-level probabilities of strong shaking from past earthquakes, trained on 1973–1999 and checked against what actually happened since 2000. None of the variants beat giving every city the same chance. Recent large earthquakes (Bohol 2013, Cotabato 2019, Abra 2022) struck places that had been quiet. So instead of a number we can't stand behind, this page shows each city's documented history and its nearest active fault.")}</p>
                 <table className="data-table" style={{ marginTop: 12 }}>
-                  <thead><tr><th>Variant</th><th>ROC AUC</th><th>Brier vs uniform</th></tr></thead>
+                  <thead><tr><th>{t("Variant")}</th><th>ROC AUC</th><th>{t("Brier vs uniform")}</th></tr></thead>
                   <tbody>
                     {Object.entries(summary.cityHazardTest).map(([k, v]) => (
-                      <tr key={k}><td>{k}</td><td className="tabular">{v["ROC AUC"].toFixed(2)}</td><td className="tabular">{v.Brier.toFixed(3)} vs {v["Brier (same chance everywhere)"].toFixed(3)}</td></tr>
+                      <tr key={k}><td>{t(k)}</td><td className="tabular">{v["ROC AUC"].toFixed(2)}</td><td className="tabular">{t("{a} vs {b}", { a: v.Brier.toFixed(3), b: v["Brier (same chance everywhere)"].toFixed(3) })}</td></tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </div>
             <p className="faint" style={{ fontSize: 12, marginTop: 24 }}>
-              Sources: PHIVOLCS earthquake catalog; USGS ComCat; GEM Global Active Faults Database (CC BY-SA 4.0); GeoNames (CC BY 4.0).
-              Independent project. For official information, follow <a href="https://earthquake.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">PHIVOLCS ↗</a>.
-              See also the <Link to="/methodology">volcano methodology</Link>.
+              {t("Sources: PHIVOLCS earthquake catalog; USGS ComCat; GEM Global Active Faults Database (CC BY-SA 4.0); GeoNames (CC BY 4.0).")}{" "}
+              {tx("Independent project. For official information, follow <a>PHIVOLCS ↗</a>.", {}, { a: (c) => <a href="https://earthquake.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a> })}{" "}
+              {tx("See also the <a>volcano methodology</a>.", {}, { a: (c) => <Link to="/methodology">{c}</Link> })}
             </p>
           </section>
         </>
@@ -445,7 +464,7 @@ function MonthlyBars({ months, counts }: { months: string[]; counts: number[] })
   return (
     <div ref={ref} style={{ position: "relative", marginTop: 10 }}>
       {width > 0 && (
-        <svg width={width} height={h} role="img" aria-label="M4+ earthquakes per month">
+        <svg width={width} height={h} role="img" aria-label={t("M4+ earthquakes per month")}>
           {y.ticks(4).map((t) => (
             <g key={t}><line x1={ml} x2={width - 8} y1={y(t)} y2={y(t)} stroke="var(--grid)" /><text x={ml - 6} y={y(t)} dy="0.32em" textAnchor="end" className="axis-text">{t}</text></g>
           ))}
@@ -467,7 +486,7 @@ function MonthlyBars({ months, counts }: { months: string[]; counts: number[] })
       {hover != null && (
         <div className="tooltip" style={{ top: 0, left: Math.min((x(hover) ?? 0) + 10, width - 150) }}>
           <div className="mono" style={{ fontSize: 11, color: "var(--ink-2)" }}>{months[hover]}</div>
-          <div><b className="tabular">{counts[hover]}</b> M4+ earthquakes</div>
+          <div>{tx("{n} M4+ earthquakes", { n: <b className="tabular">{counts[hover]}</b> })}</div>
         </div>
       )}
     </div>
@@ -484,14 +503,14 @@ function GRChart({ data }: { data: { m: number; n: number }[] }) {
   return (
     <div ref={ref} style={{ marginTop: 10 }}>
       {width > 0 && (
-        <svg width={width} height={h} role="img" aria-label="Magnitude-frequency distribution">
+        <svg width={width} height={h} role="img" aria-label={t("Magnitude-frequency distribution")}>
           {ticks.map((t) => (
             <g key={t}><line x1={ml} x2={width - 10} y1={y(t)} y2={y(t)} stroke="var(--grid)" /><text x={ml - 6} y={y(t)} dy="0.32em" textAnchor="end" className="axis-text">{fmtNum(t)}</text></g>
           ))}
           {x.ticks(6).map((t) => <text key={t} x={x(t)} y={h - 8} textAnchor="middle" className="axis-text">M{t}</text>)}
           {pts.map((d) => (
             <circle key={d.m} cx={x(d.m)} cy={y(d.n)} r={3.5} fill="var(--series-1)" stroke="var(--surface-1)" strokeWidth={1.5}
-              data-tip-head={`M${d.m.toFixed(1)} or larger`} data-tip={`${d.n.toLocaleString()} earthquakes in the PHIVOLCS catalog since 2018.`} />
+              data-tip-head={t("{mag} or larger", { mag: `M${d.m.toFixed(1)}` })} data-tip={t("{n} earthquakes in the PHIVOLCS catalog since 2018.", { n: d.n.toLocaleString() })} />
           ))}
           <line x1={ml} x2={width - 10} y1={h - mb} y2={h - mb} stroke="var(--axis)" />
         </svg>
@@ -506,11 +525,11 @@ function CityTable({ cities }: { cities: QuakeSummary["cities"] }) {
   const rows = cities.filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <div>
-      <input className="search" style={{ marginBottom: 12, width: "100%" }} placeholder={`Search ${cities.length} cities…`} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="search" style={{ marginBottom: 12, width: "100%" }} placeholder={t("Search {n} cities…", { n: cities.length })} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="card" style={{ padding: 6, overflowX: "auto" }}>
         <table className="data-table">
           <thead>
-            <tr><th>City</th><th>Population</th><th>Strong-shaking events since 1900</th><th>Strongest</th><th>Nearest active fault</th><th>Distance</th><th>Potential magnitude</th></tr>
+            <tr><th>{t("City")}</th><th>{t("Population")}</th><th>{t("Strong-shaking events since 1900")}</th><th>{t("Strongest")}</th><th>{t("Nearest active fault")}</th><th>{t("Distance")}</th><th>{t("Potential magnitude")}</th></tr>
           </thead>
           <tbody>
             {rows.slice(0, limit).map((c) => (
@@ -519,7 +538,7 @@ function CityTable({ cities }: { cities: QuakeSummary["cities"] }) {
                 <td className="tabular">{c.population.toLocaleString()}</td>
                 <td className="tabular">{c.historicalStrong}</td>
                 <td className="tabular">{c.strongest ?? "n/a"}</td>
-                <td>{c.fault ?? "n/a"}{c.faultSlip ? <span className="faint"> · {c.faultSlip.replace(/_/g, " ").toLowerCase()}</span> : null}</td>
+                <td>{c.fault ?? "n/a"}{c.faultSlip ? <span className="faint"> · {t(c.faultSlip.replace(/_/g, " ").toLowerCase())}</span> : null}</td>
                 <td className="tabular">{c.faultKm != null ? `${c.faultKm} km` : "n/a"}</td>
                 <td className="tabular">{c.faultMmax != null ? `~M${c.faultMmax.toFixed(1)}` : "n/a"}</td>
               </tr>
@@ -527,7 +546,7 @@ function CityTable({ cities }: { cities: QuakeSummary["cities"] }) {
           </tbody>
         </table>
       </div>
-      {rows.length > limit && <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 50)}>Show more</button>}
+      {rows.length > limit && <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 50)}>{t("Show more")}</button>}
     </div>
   );
 }
@@ -541,9 +560,9 @@ function ImpactSummary({ impacted }: { impacted: { mmi: number; place: Place }[]
   return (
     <div className="imp-bands">
       {bands.map((b) => (
-        <div key={b.L} data-tip-head={`Intensity ${roman(b.L)} · ${MMI_LABEL[b.L]}`} data-tip={MMI_EFFECT[b.L] ?? undefined} tabIndex={0}>
+        <div key={b.L} data-tip-head={t("Intensity {level} · {label}", { level: roman(b.L), label: MMI_LABEL[b.L] })} data-tip={MMI_EFFECT[b.L] ?? undefined} tabIndex={0}>
           <i style={{ background: b.L >= 5 ? EMBER[Math.min(4, b.L - 5)] : FELT_TINT }}>{roman(b.L)}</i>
-          <span>{b.pop > 0 && <><b>{b.pop.toLocaleString()}</b> people · </>}{b.n} {b.n === 1 ? "place" : "places"}</span>
+          <span>{b.pop > 0 && <>{tx("<b>{pop}</b> people", { pop: b.pop.toLocaleString() })} · </>}{b.n === 1 ? t("{n} place", { n: b.n }) : t("{n} places", { n: b.n })}</span>
           <span className="faint">{MMI_LABEL[b.L]}</span>
         </div>
       ))}
@@ -554,24 +573,34 @@ function ImpactSummary({ impacted }: { impacted: { mmi: number; place: Place }[]
 /** One plain sentence on who felt the selected earthquake, or why nobody did. */
 function FeltLine({ q, impacted, nearest }: { q: Candidate; impacted: { mmi: number; place: Place }[]; nearest: { km: number; place: Place | null } | null }) {
   if (!impacted.length) {
-    const why = !nearest?.place ? "it was too far from any town"
-      : nearest.km > 100 ? `the nearest town, ${nearest.place.name}, is ${Math.round(nearest.km)} km away`
-      : q.depth > 70 ? `it was ${Math.round(q.depth)} km deep`
-      : `it was too small to notice at ${nearest.place.name}, ${Math.round(nearest.km)} km away`;
-    return <p className="felt-line"><b>Probably not felt.</b> By this estimate {why}.</p>;
+    const why = !nearest?.place ? t("By this estimate it was too far from any town.")
+      : nearest.km > 100 ? t("By this estimate the nearest town, {town}, is {km} km away.", { town: nearest.place.name, km: Math.round(nearest.km) })
+      : q.depth > 70 ? t("By this estimate it was {km} km deep.", { km: Math.round(q.depth) })
+      : t("By this estimate it was too small to notice at {town}, {km} km away.", { town: nearest.place.name, km: Math.round(nearest.km) });
+    return <p className="felt-line"><b>{t("Probably not felt.")}</b> {why}</p>;
   }
   const top = Math.round(impacted[0].mmi);
   const pop = impacted.reduce((s, x) => s + x.place.population, 0);
+  // one whole sentence per case: one town or several, and the people counted plainly, in millions, or not at all
+  const one = impacted.length === 1;
+  const vars = { n: impacted.length.toLocaleString(), level: roman(top), label: MMI_LABEL[top].toLowerCase() };
+  const line = !(pop > 0)
+    ? (one ? tx("<b>Likely felt in {n} town</b>, up to intensity {level} ({label}).", vars)
+           : tx("<b>Likely felt in {n} towns</b>, up to intensity {level} ({label}).", vars))
+    : pop >= 1e6
+      ? (one ? tx("<b>Likely felt in {n} town</b> (about {pop} million people), up to intensity {level} ({label}).", { ...vars, pop: (pop / 1e6).toFixed(1) })
+             : tx("<b>Likely felt in {n} towns</b> (about {pop} million people), up to intensity {level} ({label}).", { ...vars, pop: (pop / 1e6).toFixed(1) }))
+      : (one ? tx("<b>Likely felt in {n} town</b> (about {pop} people), up to intensity {level} ({label}).", { ...vars, pop: pop.toLocaleString() })
+             : tx("<b>Likely felt in {n} towns</b> (about {pop} people), up to intensity {level} ({label}).", { ...vars, pop: pop.toLocaleString() }));
   return (
     <p className="felt-line">
-      <b>Likely felt in {impacted.length.toLocaleString()} {impacted.length === 1 ? "town" : "towns"}</b>
-      {pop > 0 ? ` (about ${pop >= 1e6 ? `${(pop / 1e6).toFixed(1)} million` : pop.toLocaleString()} people)` : ""}, up to intensity {roman(top)} ({MMI_LABEL[top].toLowerCase()}).
-      {top < 5 ? " Shaking this light does not usually cause damage." : ""}
+      {line}
+      {top < 5 ? ` ${t("Shaking this light does not usually cause damage.")}` : ""}
     </p>
   );
 }
 
-function QuakeList({ items, sel, onPick, empty = "None" }: { items: Candidate[]; sel?: string; onPick: (k: string) => void; empty?: string }) {
+function QuakeList({ items, sel, onPick, empty = t("None") }: { items: Candidate[]; sel?: string; onPick: (k: string) => void; empty?: string }) {
   if (!items.length) return <div className="faint" style={{ fontSize: 12, padding: "6px 8px" }}>{empty}</div>;
   return (
     <ul className="qlist">
@@ -579,7 +608,7 @@ function QuakeList({ items, sel, onPick, empty = "None" }: { items: Candidate[];
         <li key={c.key}>
           <button className={`qrow ${sel === c.key ? "on" : ""}`} onClick={() => onPick(c.key)}>
             <b className="tabular">M{c.mag.toFixed(1)}</b>
-            <span>{c.peak != null && c.peak >= FELT_MMI && <i className="q-int" style={{ background: c.peak >= 4.5 ? EMBER[Math.min(4, Math.round(c.peak) - 5)] : FELT_TINT }} data-tip={`Estimated intensity ${roman(c.peak)} (${MMI_LABEL[Math.round(c.peak)].toLowerCase()}) at the nearest town`}>{roman(c.peak)}</i>}{c.place.replace(/\s*\((?:Municipality Of )?[^)]*\)\s*$/, "")}</span>
+            <span>{c.peak != null && c.peak >= FELT_MMI && <i className="q-int" style={{ background: c.peak >= 4.5 ? EMBER[Math.min(4, Math.round(c.peak) - 5)] : FELT_TINT }} data-tip={t("Estimated intensity {level} ({label}) at the nearest town", { level: roman(c.peak), label: MMI_LABEL[Math.round(c.peak)].toLowerCase() })}>{roman(c.peak)}</i>}{c.place.replace(/\s*\((?:Municipality Of )?[^)]*\)\s*$/, "")}</span>
             <span className="mono faint">{c.time ? listDate(c.time) : ""}</span>
           </button>
         </li>

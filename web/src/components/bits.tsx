@@ -2,23 +2,24 @@ import type { ReactNode } from "react";
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { ALERT_LABELS, alertColor, bandColor } from "../lib/data";
+import { t } from "../lib/i18n";
 
 export function AlertChip({ level, compact = false }: { level: number | null | undefined; compact?: boolean }) {
-  if (level == null) return <span className="level-chip faint">No bulletin</span>;
+  if (level == null) return <span className="level-chip faint">{t("No bulletin")}</span>;
   return (
-    <span className="level-chip alert" data-tip-head={`PHIVOLCS Alert Level ${level}`} data-tip={`${ALERT_LABELS[level]}. The official 0–5 alert scale for this volcano.`}>
+    <span className="level-chip alert" data-tip-head={t("PHIVOLCS Alert Level {level}", { level })} data-tip={t("{label}. The official 0–5 alert scale for this volcano.", { label: ALERT_LABELS[level] })}>
       <span className="dot" style={{ background: alertColor(level), color: level >= 3 ? "#0b0b0b" : "#fff" }}>{level}</span>
-      <span className="lc-text">{compact ? `Alert ${level}` : ALERT_LABELS[level]}</span>
+      <span className="lc-text">{compact ? t("Alert {level}", { level }) : ALERT_LABELS[level]}</span>
     </span>
   );
 }
 
 export function RiskChip({ score, bandIndex, band }: { score: number; bandIndex: number; band: string }) {
   return (
-    <span className="risk-chip" data-tip-head={`Risk index ${Math.round(score)} · ${band}`} data-tip="Estimated chance of an eruption starting within 30 days, on a 0–100 scale. An independent model, not an official forecast.">
+    <span className="risk-chip" data-tip-head={t("Risk index {score} · {band}", { score: Math.round(score), band: t(band) })} data-tip={t("Estimated chance of an eruption starting within 30 days, on a 0–100 scale. An independent model, not an official forecast.")}>
       <i style={{ background: bandColor(bandIndex) }} />
       <b className="tabular">{Math.round(score)}</b>
-      <span>{band}</span>
+      <span>{t(band)}</span>
     </span>
   );
 }

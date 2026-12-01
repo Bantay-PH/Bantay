@@ -15,6 +15,9 @@ import { ArchipelagoScene, type Layers } from "../three/ArchipelagoScene";
 import { windColor } from "../three/TyphoonTracks";
 import { IMAGERY } from "../three/tiles/TiledTerrain";
 import PAGES from "../lib/pages.json";
+import { t } from "../lib/i18n";
+import { ShareButton } from "../components/ShareButton";
+import { viewUrl } from "../lib/share";
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Manila" });
 const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" });
@@ -43,7 +46,7 @@ export function Home() {
     loadQuakeCatalog().then(setCatalog).catch(() => null);
     loadTyphoonSummary().then(setTySum).catch(() => null);
     loadFloodWatch().then((w) => { if (watchAgeHours(w) <= WATCH_STALE_HOURS) { setWatch(w); loadMunis().then(setMunis); } }).catch(() => null);
-    document.title = PAGES.home.title;
+    document.title = t(PAGES.home.title);
   }, []);
 
   const monitored = useMemo(() => volcanoes.filter((v) => v.monitored).sort((a, b) => b.risk.score - a.risk.score), [volcanoes]);
@@ -84,17 +87,21 @@ export function Home() {
         sequences={sequences} storms={storms} rain={watch} floodSpots={floodSpots} />
 
       <aside className={`home-panel glass sheet ${sheet.state} ${focused ? "leaving" : ""} ${returnFrom ? "returning" : ""}`}>
-        <SheetHandle sheet={sheet} label="hazard panel" />
-        <div className="eyebrow"><span className="live-dot" /> Live · {manifest ? fmtDate(manifest.latestBulletinDate) : "n/a"}</div>
-        <h1 className="home-title">Every hazard.</h1>
+        <SheetHandle sheet={sheet} label={t("hazard panel")} />
+        <div className="home-top">
+          <div className="eyebrow"><span className="live-dot" /> {t("Live · {date}", { date: manifest ? fmtDate(manifest.latestBulletinDate) : "n/a" })}</div>
+          <ShareButton kind="home" compact get={() => ({ title: document.title, url: viewUrl("/"),
+            text: t("BANTAY: a live hazard watch for the Philippines. Volcanoes, earthquakes, typhoons and floods on one map.") })} />
+        </div>
+        <h1 className="home-title">{t("Every hazard.")}</h1>
         <p className="lede">{BRAND.description}</p>
 
         <section className="hz">
           <header className="hz-head">
             <button className={`layer ${layers.volcanoes ? "on" : ""}`} onClick={() => toggle("volcanoes")} aria-pressed={layers.volcanoes}>
-              <i style={{ background: EMBER[3] }} />Volcanoes
+              <i style={{ background: EMBER[3] }} />{t("Volcanoes")}
             </button>
-            <span className="faint mono">Risk index</span>
+            <span className="faint mono">{t("Risk index")}</span>
           </header>
           <ul className="vlist">
             {monitored.map((v) => (
@@ -102,7 +109,7 @@ export function Home() {
             ))}
           </ul>
           <button className="more" onClick={() => setShowAll((s) => !s)} aria-expanded={showAll}>
-            {showAll ? "Hide" : "Show"} {others.length} other active volcanoes
+            {showAll ? t("Hide {n} other active volcanoes", { n: others.length }) : t("Show {n} other active volcanoes", { n: others.length })}
           </button>
           {showAll && (
             <ul className="vlist small">
@@ -116,9 +123,9 @@ export function Home() {
         <section className="hz">
           <header className="hz-head">
             <button className={`layer ${layers.quakes ? "on" : ""}`} onClick={() => toggle("quakes")} aria-pressed={layers.quakes}>
-              <i style={{ background: EMBER[2] }} />Earthquakes
+              <i style={{ background: EMBER[2] }} />{t("Earthquakes")}
             </button>
-            <span className="faint mono">Aftershock outlook</span>
+            <span className="faint mono">{t("Aftershock outlook")}</span>
           </header>
           {quakes && (sequences.length ? (
             <ul className="vlist">
@@ -128,17 +135,17 @@ export function Home() {
               ))}
             </ul>
           ) : (
-            <div className="hz-empty"><b>No active aftershock sequence</b><span>Shown here after any M6+ in the last 30 days or M7+ in the last year.</span></div>
+            <div className="hz-empty"><b>{t("No active aftershock sequence")}</b><span>{t("Shown here after any M6+ in the last 30 days or M7+ in the last year.")}</span></div>
           ))}
-          <Link to="/earthquakes" className="more">All earthquakes since 2018 →</Link>
+          <Link to="/earthquakes" className="more">{t("All earthquakes since 2018 →")}</Link>
         </section>
 
         <section className="hz">
           <header className="hz-head">
             <button className={`layer ${layers.typhoons ? "on" : ""}`} onClick={() => toggle("typhoons")} aria-pressed={layers.typhoons}>
-              <i style={{ background: EMBER[4] }} />Typhoons
+              <i style={{ background: EMBER[4] }} />{t("Typhoons")}
             </button>
-            <span className="faint mono">Sustained wind</span>
+            <span className="faint mono">{t("Sustained wind")}</span>
           </header>
           {tySum && (storms.length ? (
             <ul className="vlist">
@@ -148,23 +155,27 @@ export function Home() {
             </ul>
           ) : (
             <div className="hz-empty">
-              <b>No active tropical cyclone</b>
+              <b>{t("No active tropical cyclone")}</b>
               <span>
-                {season ? `${season.storms} storms entered the Philippine area in ${season.year}` : "Checked against GDACS every 3 hours"}
-                {season?.latest[0] ? `; the latest, ${season.latest[0].local ?? season.latest[0].name}, on ${shortDate(season.latest[0].start)}.` : "."}
-                {" "}Official warnings: PAGASA.
+                {season
+                  ? (season.latest[0]
+                    ? t("{n} storms entered the Philippine area in {year}; the latest, {name}, on {date}.",
+                      { n: season.storms, year: season.year, name: season.latest[0].local ?? season.latest[0].name, date: shortDate(season.latest[0].start) })
+                    : t("{n} storms entered the Philippine area in {year}.", { n: season.storms, year: season.year }))
+                  : t("Checked against GDACS every 3 hours.")}
+                {" "}{t("Official warnings: PAGASA.")}
               </span>
             </div>
           ))}
-          <Link to="/typhoons" className="more">Typhoon tracks since 1980 →</Link>
+          <Link to="/typhoons" className="more">{t("Typhoon tracks since 1980 →")}</Link>
         </section>
 
         <section className="hz">
           <header className="hz-head">
             <button className={`layer ${layers.floods ? "on" : ""}`} onClick={() => toggle("floods")} aria-pressed={layers.floods}>
-              <i style={{ background: RAIN_TINT[2] }} />Floods
+              <i style={{ background: RAIN_TINT[2] }} />{t("Floods")}
             </button>
-            <span className="faint mono">Rain watch</span>
+            <span className="faint mono">{t("Rain watch")}</span>
           </header>
           {watch ? (heavyProvinces.length ? (
             <ul className="vlist">
@@ -174,55 +185,55 @@ export function Home() {
             </ul>
           ) : (
             <div className="hz-empty">
-              <b>No heavy rain</b>
-              <span>No town has had or expects 50 mm or more in a day, from yesterday through the next 2 days. Checked every 6 hours. Official warnings: PAGASA.</span>
+              <b>{t("No heavy rain")}</b>
+              <span>{t("No town has had or expects 50 mm or more in a day, from yesterday through the next 2 days. Checked every 6 hours. Official warnings: PAGASA.")}</span>
             </div>
           )) : (
-            <div className="hz-empty"><b>Rain watch unavailable</b><span>Flood maps and history are on the floods page. Official warnings: PAGASA.</span></div>
+            <div className="hz-empty"><b>{t("Rain watch unavailable")}</b><span>{t("Flood maps and history are on the floods page. Official warnings: PAGASA.")}</span></div>
           )}
-          <Link to="/floods" className="more">{heavyProvinces.length > 3 ? `${heavyProvinces.length - 3} more provinces, flood maps and history →` : "Flood maps, history and rain watch →"}</Link>
+          <Link to="/floods" className="more">{heavyProvinces.length > 3 ? t("{n} more provinces, flood maps and history →", { n: heavyProvinces.length - 3 }) : t("Flood maps, history and rain watch →")}</Link>
         </section>
 
-        <p className="panel-credit">{IMAGERY.attribution} · Elevation: AWS Terrain Tiles</p>
+        <p className="panel-credit">{IMAGERY.attribution} · {t("Elevation: AWS Terrain Tiles")}</p>
       </aside>
 
       <div className="map-legend glass">
         {layers.volcanoes && (
           <>
-            <div className="eyebrow" style={{ marginBottom: 8 }}>Beacon height = volcano risk index</div>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>{t("Beacon height = volcano risk index")}</div>
             <div className="legend-ramp">
-              {["Low", "Guarded", "Elevated", "High", "Very high"].map((b, i) => (
-                <span key={b}><i style={{ background: EMBER[i] }} />{b}</span>
+              {[t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")].map((b, i) => (
+                <span key={i}><i style={{ background: EMBER[i] }} />{b}</span>
               ))}
             </div>
           </>
         )}
         {layers.quakes && sequences.length > 0 && (
           <>
-            <div className="eyebrow" style={{ margin: layers.volcanoes ? "12px 0 8px" : "0 0 8px" }}>Active aftershock sequences</div>
+            <div className="eyebrow" style={{ margin: layers.volcanoes ? "12px 0 8px" : "0 0 8px" }}>{t("Active aftershock sequences")}</div>
             <div className="legend-ramp">
-              <span><i style={{ background: magColor(7.8) }} />Mainshock</span>
-              <span><i style={{ background: EMBER[2], borderRadius: "50%", width: 7, height: 7 }} />Aftershocks M3+, newest brightest</span>
+              <span><i style={{ background: magColor(7.8) }} />{t("Mainshock")}</span>
+              <span><i style={{ background: EMBER[2], borderRadius: "50%", width: 7, height: 7 }} />{t("Aftershocks M3+, newest brightest")}</span>
             </div>
           </>
         )}
         {layers.typhoons && storms.length > 0 && (
           <>
-            <div className="eyebrow" style={{ margin: layers.volcanoes || layers.quakes ? "12px 0 8px" : "0 0 8px" }}>Active storms · track and forecast</div>
+            <div className="eyebrow" style={{ margin: layers.volcanoes || layers.quakes ? "12px 0 8px" : "0 0 8px" }}>{t("Active storms · track and forecast")}</div>
             <div className="legend-ramp">
-              {([["Storm", 40], ["Typhoon", 80], ["Strong", 110], ["Super", 140]] as const).map(([l, w]) => (
-                <span key={l}><i className="line" style={{ background: windColor(w) }} />{l}</span>
+              {([[t("Storm"), 40], [t("Typhoon"), 80], [t("Strong @storm"), 110], [t("Super"), 140]] as const).map(([l, w]) => (
+                <span key={w}><i className="line" style={{ background: windColor(w) }} />{l}</span>
               ))}
-              <span><i className="line dashed" />Forecast</span>
+              <span><i className="line dashed" />{t("Forecast")}</span>
             </div>
           </>
         )}
         {layers.floods && watch && heavyProvinces.length > 0 && (
           <>
-            <div className="eyebrow" style={{ margin: "12px 0 8px" }}>Rain · fallen or forecast, wettest day</div>
+            <div className="eyebrow" style={{ margin: "12px 0 8px" }}>{t("Rain · fallen or forecast, wettest day")}</div>
             <div className="legend-ramp">
-              {([["50 mm heavy", 2], ["100 intense", 3], ["200 torrential", 4]] as const).map(([l, c]) => (
-                <span key={l}><i className="rain-swatch" style={{ ["--c" as string]: RAIN_TINT[c] }} />{l}</span>
+              {([[t("50 mm heavy"), 2], [t("100 intense"), 3], [t("200 torrential"), 4]] as const).map(([l, c]) => (
+                <span key={c}><i className="rain-swatch" style={{ ["--c" as string]: RAIN_TINT[c] }} />{l}</span>
               ))}
             </div>
           </>
@@ -249,9 +260,9 @@ function VolcanoRow({ v, hovered, onHover, onSelect }: {
           <span className="faint">{v.province}</span>
         </div>
         <div className="vmeta">
-          {v.monitored ? <AlertChip level={v.alert?.level} compact /> : <span className="faint" style={{ fontSize: 12 }}>{v.lastEruption?.year ? `Last eruption ${v.lastEruption.year}` : "No historical eruption"}</span>}
-          {v.monitored && <Sparkline values={v.spark} width={64} height={22} tipHead={`Risk index · last ${v.spark.length} days`}
-            label={v.spark.length > 1 ? `From ${Math.round(v.spark[0])} to ${Math.round(v.spark[v.spark.length - 1])} over the last ${v.spark.length} days.` : undefined} />}
+          {v.monitored ? <AlertChip level={v.alert?.level} compact /> : <span className="faint" style={{ fontSize: 12 }}>{v.lastEruption?.year ? t("Last eruption {year}", { year: v.lastEruption.year }) : t("No historical eruption")}</span>}
+          {v.monitored && <Sparkline values={v.spark} width={64} height={22} tipHead={t("Risk index · last {n} days", { n: v.spark.length })}
+            label={v.spark.length > 1 ? t("From {from} to {to} over the last {n} days.", { from: Math.round(v.spark[0]), to: Math.round(v.spark[v.spark.length - 1]), n: v.spark.length }) : undefined} />}
           <RiskChip score={v.risk.score} bandIndex={v.risk.bandIndex} band={v.risk.band} />
         </div>
       </button>
@@ -270,19 +281,23 @@ function SequenceRow({ s, hovered, onHover, onSelect, tested }: {
         onFocus={() => onHover(key)} onClick={() => onSelect(s)}>
         <div className="vname">
           <span>{seqTitle(s)}</span>
-          <span className="faint">{timeAgo(s.time).replace(/^about /, "")}</span>
+          <span className="faint">{timeAgo(s.time, true)}</span>
         </div>
         <div className="vmeta">
           <BadgeChip badge="M" color={magColor(s.mag)} dark={s.mag >= 7} text={s.mag.toFixed(1)}
-            tipHead={`Mainshock · M${s.mag.toFixed(1)}`} tip={`${s.place.replace(/, Philippines$/, "")}, ${shortDate(s.time)} at ${Math.round(s.depth)} km depth.`} />
-          {weekly.length > 1 && <Sparkline values={weekly} max={Math.max(...weekly)} width={64} height={22} tipHead="Aftershocks per week"
-            label={`M3 or larger: ${weekly[0]} in the first week, ${weekly[weekly.length - 1]} in the latest full week.`} />}
-          <ValueChip value={fmtPct(s.next7.p_m5)} color={probColor(s.next7.p_m5)} text="M5+" tipHead="Aftershock outlook · 7 days"
-            tip={`${fmtPct(s.next7.p_m5)} chance of an M5 or larger aftershock in the next 7 days; ${fmtPct(s.next7.p_m6)} for M6+.${tested ? ` From a model tested on ${tested} Philippine sequences.` : ""}`} />
+            tipHead={t("Mainshock · M{mag}", { mag: s.mag.toFixed(1) })}
+            tip={t("{place}, {date} at {depth} km depth.", { place: s.place.replace(/, Philippines$/, ""), date: shortDate(s.time), depth: Math.round(s.depth) })} />
+          {weekly.length > 1 && <Sparkline values={weekly} max={Math.max(...weekly)} width={64} height={22} tipHead={t("Aftershocks per week")}
+            label={t("M3 or larger: {first} in the first week, {latest} in the latest full week.", { first: weekly[0], latest: weekly[weekly.length - 1] })} />}
+          <ValueChip value={fmtPct(s.next7.p_m5)} color={probColor(s.next7.p_m5)} text="M5+" tipHead={t("Aftershock outlook · 7 days")}
+            tip={t("{p5} chance of an M5 or larger aftershock in the next 7 days; {p6} for M6+.", { p5: fmtPct(s.next7.p_m5), p6: fmtPct(s.next7.p_m6) })
+              + (tested ? ` ${t("From a model tested on {n} Philippine sequences.", { n: tested })}` : "")} />
         </div>
-        <span className="vnote" data-tip-head="Aftershocks so far" data-tip={s.aftershocks != null ? `${s.aftershocks.toLocaleString()} of M3 or larger since the mainshock${s.largestAftershock ? `; the largest was M${s.largestAftershock}` : ""}.` : undefined}>
-          M{s.mag.toFixed(1)} earthquake on {longDate(s.time)}.{" "}
-          {s.lastWeek != null ? (s.lastWeek > 0 ? `Aftershocks continue: ${s.lastWeek} of M3 or larger last week.` : "No M3 or larger aftershock last week.") : "Aftershocks continue."}
+        <span className="vnote" data-tip-head={t("Aftershocks so far")} data-tip={s.aftershocks == null ? undefined
+          : s.largestAftershock ? t("{n} of M3 or larger since the mainshock; the largest was M{mag}.", { n: s.aftershocks.toLocaleString(), mag: s.largestAftershock })
+          : t("{n} of M3 or larger since the mainshock.", { n: s.aftershocks.toLocaleString() })}>
+          {t("M{mag} earthquake on {date}.", { mag: s.mag.toFixed(1), date: longDate(s.time) })}{" "}
+          {s.lastWeek != null ? (s.lastWeek > 0 ? t("Aftershocks continue: {n} of M3 or larger last week.", { n: s.lastWeek }) : t("No M3 or larger aftershock last week.")) : t("Aftershocks continue.")}
         </span>
       </button>
     </li>
@@ -295,26 +310,42 @@ function RainRow({ p, hovered, onHover, onSelect }: {
   const key = `f:${p.province}`;
   const c = rainClass(p.mm);
   const day = new Date(`${p.day}T12:00:00+08:00`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Manila" });
-  const n = p.heavy.length;
+  const n = p.heavy.length, k = p.prone.length;
+  // one whole sentence per case: one town or several, and none, one or several of them flood-prone
+  const note = k === 0
+    ? (n === 1 ? t("{n} town has 50 mm or more in a day.", { n }) : t("{n} towns have 50 mm or more in a day.", { n }))
+    : k === 1
+      ? (n === 1 ? t("{n} town has 50 mm or more in a day; {k} is flood-prone.", { n, k }) : t("{n} towns have 50 mm or more in a day; {k} is flood-prone.", { n, k }))
+      : t("{n} towns have 50 mm or more in a day; {k} are flood-prone.", { n, k }); // several flood-prone towns means several towns
   return (
     <li>
       <button className={`vrow has-note ${hovered ? "on" : ""}`} onPointerEnter={() => onHover(key)} onPointerLeave={() => onHover(null)}
         onFocus={() => onHover(key)} onClick={() => onSelect(p)}>
         <div className="vname">
           <span>{p.province}</span>
-          <span className="faint">{p.fell ? `fell on ${day}` : `forecast ${day}`}</span>
+          <span className="faint">{p.fell ? t("fell on {day}", { day }) : t("forecast {day}", { day })}</span>
         </div>
         <div className="vmeta">
-          <ValueChip value={`${p.mm} mm`} color={RAIN_TINT[c]} text={RAIN_CLASS[c]} tipHead="Rain in a day"
-            tip={`Up to ${p.mm} mm on the wettest day, ${p.fell ? "already fallen" : "still forecast"}. Classes: 30 mm moderate, 50 mm heavy, 100 mm intense, 200 mm torrential. A rain watch, not a flood forecast.`} />
+          <ValueChip value={`${p.mm} mm`} color={RAIN_TINT[c]} text={RAIN_CLASS[c]} tipHead={t("Rain in a day")}
+            tip={[
+              p.fell ? t("Up to {mm} mm on the wettest day, already fallen.", { mm: p.mm }) : t("Up to {mm} mm on the wettest day, still forecast.", { mm: p.mm }),
+              t("Classes: 30 mm moderate, 50 mm heavy, 100 mm intense, 200 mm torrential."),
+              t("A rain watch, not a flood forecast."),
+            ].join(" ")} />
         </div>
-        <span className="vnote">
-          {n} {n === 1 ? "town has" : "towns have"} 50 mm or more in a day
-          {p.prone.length ? `; ${p.prone.length} ${p.prone.length === 1 ? "is" : "are"} flood-prone.` : "."}
-        </span>
+        <span className="vnote">{note}</span>
       </button>
     </li>
   );
+}
+
+/* GDACS alert colours are a fixed set: one whole sentence each. */
+function alertTip(alert: string) {
+  const level = alert.toLowerCase();
+  return level === "green" ? t("GDACS green alert for expected impact.")
+    : level === "orange" ? t("GDACS orange alert for expected impact.")
+    : level === "red" ? t("GDACS red alert for expected impact.")
+    : t("GDACS {level} alert for expected impact.", { level });
 }
 
 function StormRow({ a, hovered, onHover, onSelect }: {
@@ -323,23 +354,26 @@ function StormRow({ a, hovered, onHover, onSelect }: {
   const key = `t:${a.id}`;
   const info = stormInfo(a);
   const color = windColor(info.windKt);
+  const moving = !info.heading ? null
+    : info.speedKmh ? t("Moving {heading} at {speed} km/h.", { heading: info.heading, speed: Math.round(info.speedKmh) })
+    : t("Moving {heading}.", { heading: info.heading });
   return (
     <li>
       <button className={`vrow ${hovered ? "on" : ""}`} onPointerEnter={() => onHover(key)} onPointerLeave={() => onHover(null)}
         onFocus={() => onHover(key)} onClick={() => onSelect(a)}>
         <div className="vname">
           <span>{a.name}</span>
-          <span className="faint" data-tip-head={info.moving ? "Movement" : undefined}
-            data-tip={[info.moving ? `Moving ${info.moving}.` : null, a.alert ? `GDACS ${a.alert.toLowerCase()} alert for expected impact.` : null].filter(Boolean).join(" ") || undefined}>
-            {info.heading ? `Heading ${info.heading}` : info.cat?.label ?? "Tropical cyclone"}</span>
+          <span className="faint" data-tip-head={info.moving ? t("Movement") : undefined}
+            data-tip={[moving, a.alert ? alertTip(a.alert) : null].filter(Boolean).join(" ") || undefined}>
+            {info.heading ? t("Heading {heading}", { heading: info.heading }) : info.cat?.label ?? t("Tropical cyclone")}</span>
         </div>
         <div className="vmeta">
-          <BadgeChip badge={info.cat?.code ?? "TC"} color={color} dark={(info.windKt ?? 0) >= 100} text={info.cat?.short ?? "Cyclone"}
-            tipHead={info.cat ? info.cat.label : undefined} tip={info.cat ? "PAGASA category, from the storm's sustained wind." : undefined} />
-          {info.winds.length > 1 && <Sparkline values={info.winds} max={Math.max(...info.winds)} width={64} height={22} tipHead="Wind along the track"
-            label={`From ${Math.round(info.winds[0])} to ${Math.round(info.winds[info.winds.length - 1])} km/h, including the forecast.`} />}
+          <BadgeChip badge={info.cat?.code ?? "TC"} color={color} dark={(info.windKt ?? 0) >= 100} text={info.cat?.short ?? t("Cyclone")}
+            tipHead={info.cat ? info.cat.label : undefined} tip={info.cat ? t("PAGASA category, from the storm's sustained wind.") : undefined} />
+          {info.winds.length > 1 && <Sparkline values={info.winds} max={Math.max(...info.winds)} width={64} height={22} tipHead={t("Wind along the track")}
+            label={t("From {from} to {to} km/h, including the forecast.", { from: Math.round(info.winds[0]), to: Math.round(info.winds[info.winds.length - 1]) })} />}
           <ValueChip value={info.windKmh != null ? String(Math.round(info.windKmh)) : "n/a"} color={color} text="km/h"
-            tipHead="Sustained wind" tip={info.windKmh != null ? `About ${Math.round(info.windKmh)} km/h near the centre now (GDACS).` : undefined} />
+            tipHead={t("Sustained wind")} tip={info.windKmh != null ? t("About {speed} km/h near the centre now (GDACS).", { speed: Math.round(info.windKmh) }) : undefined} />
         </div>
       </button>
     </li>

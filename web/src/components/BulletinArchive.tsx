@@ -3,6 +3,7 @@ import type { Bulletin } from "../lib/data";
 import { loadBulletins } from "../lib/data";
 import { fmtDate } from "../lib/format";
 import { AlertChip } from "./bits";
+import { t } from "../lib/i18n";
 
 export function BulletinCard({ b }: { b: Bulletin }) {
   return (
@@ -27,8 +28,8 @@ export function BulletinCard({ b }: { b: Bulletin }) {
       )}
       {b.body && <p className="bc-body">{b.body}</p>}
       <div className="bc-links">
-        {b.en && <a className="btn" href={b.en} target="_blank" rel="noreferrer">Original (English) ↗</a>}
-        {b.fil && <a className="btn" href={b.fil} target="_blank" rel="noreferrer">Orihinal (Filipino) ↗</a>}
+        {b.en && <a className="btn" href={b.en} target="_blank" rel="noreferrer">{t("Original (English) ↗")}</a>}
+        {b.fil && <a className="btn" href={b.fil} target="_blank" rel="noreferrer">{t("Orihinal (Filipino) ↗")}</a>}
       </div>
     </div>
   );
@@ -74,7 +75,7 @@ export function BulletinArchive({ slug, count }: { slug: string; count: number }
         </div>
       </div>
       {!items ? (
-        <div className="faint" style={{ padding: 24 }}>Loading archive…</div>
+        <div className="faint" style={{ padding: 24 }}>{t("Loading archive…")}</div>
       ) : (
         <>
           <div className="faint" style={{ fontSize: 12, margin: "4px 2px 10px" }}>{filtered.length.toLocaleString()} matching</div>
@@ -92,7 +93,7 @@ export function BulletinArchive({ slug, count }: { slug: string; count: number }
             ))}
           </ul>
           {filtered.length > limit && (
-            <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 80)}>Show more</button>
+            <button className="btn" style={{ marginTop: 12 }} onClick={() => setLimit((l) => l + 80)}>{t("Show more")}</button>
           )}
         </>
       )}

@@ -18,6 +18,8 @@ import { useExag } from "../three/exag";
 import { MapStage, useMap, type MapApi } from "../three/MapStage";
 import { TargetMarker } from "../three/TargetMarker";
 import PAGES from "../lib/pages.json";
+import { t, tx } from "../lib/i18n";
+import { ShareButton } from "../components/ShareButton";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -30,8 +32,16 @@ const R = 6378137;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmtCount = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
 const levelColor = (l: number) => (l <= 0 ? NEUTRAL : EMBER[Math.min(4, l)]);
-const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_LONG = [t("January"), t("February"), t("March"), t("April"), t("May"), t("June"), t("July"), t("August"), t("September"), t("October"), t("November"), t("December")];
+const MONTHS = [t("Jan"), t("Feb"), t("Mar"), t("Apr"), t("May"), t("Jun"), t("Jul"), t("Aug"), t("Sep"), t("Oct"), t("Nov"), t("Dec")];
+/* Flood causes come from the archive as written ("Heavy rain", "Heavy Rain", "Typhoon Parma"): the
+   generic ones are looked up in sentence case, and anything without a translation shows as written. */
+const causeText = (cause: string | null) => {
+  if (cause == null) return t("Flood");
+  const key = cause.charAt(0).toUpperCase() + cause.slice(1).toLowerCase();
+  const s = t(key);
+  return s === key ? cause : s;
+};
 
 /* Double-click anywhere on the map to analyse that point. */
 function PickSurface({ onPick }: { onPick: (lat: number, lon: number) => void }) {
@@ -139,7 +149,7 @@ export function PlacePage() {
   const sheet = useSheet("peek");
 
   useEffect(() => {
-    document.title = PAGES.place.title;
+    document.title = t(PAGES.place.title);
     loadPlaces().then(setPlaces);
     loadMunis().then(setMunis);
   }, []);
@@ -217,7 +227,7 @@ export function PlacePage() {
       const p = places.find((x) => x.isMuni && x.muni === m.id);
       acquire(p ? placeTarget(p) : { name: m.name, sub: m.province ?? "", lat: m.lat, lon: m.lon, province: m.province ?? undefined, muni: m.id, scope: "muni", areaKm2: m.areaKm2 }, quickReturn);
     } else if (params.has("lat") && Number.isFinite(lat) && Number.isFinite(lon)) {
-      acquire({ name: params.get("name") || "Selected point", sub: "", lat, lon, scope: "local" }, quickReturn);
+      acquire({ name: params.get("name") || t("Selected point"), sub: "", lat, lon, scope: "local" }, quickReturn);
     } else if (name) {
       const p = searchPlaces(places, name, 1)[0];
       if (p) acquire(placeTarget(p), quickReturn);
@@ -236,7 +246,7 @@ export function PlacePage() {
       if (d < bd) { bd = d; best = p; }
     }
     const km = Math.sqrt(bd) * 111;
-    const name = best && km < 3 ? best.name : best ? `${km.toFixed(0)} km from ${best.name}` : "Selected point";
+    const name = best && km < 3 ? best.name : best ? t("{km} km from {place}", { km: km.toFixed(0), place: best.name }) : t("Selected point");
     setParams({ lat: lat.toFixed(4), lon: lon.toFixed(4), name }, { replace: true });
     acquire({ name, sub: best ? [best.province, best.region].filter(Boolean).join(" · ") : "", lat, lon, province: best?.province, scope: "local" });
   }, [places, acquire, setParams]);
@@ -255,13 +265,13 @@ export function PlacePage() {
       <div className={`place-search glass ${target ? "compact" : ""}`}>
         {!target && (
           <>
-            <div className="eyebrow">Area lookup</div>
-            <h1 className="place-title">Any place, every hazard.</h1>
-            <p className="lede">Search any city or town, or double-click the map, for its record of volcanic, earthquake, typhoon, flood and landslide hazards.</p>
+            <div className="eyebrow">{t("Area lookup")}</div>
+            <h1 className="place-title">{t("Any place, every hazard.")}</h1>
+            <p className="lede">{t("Search any city or town, or double-click the map, for its record of volcanic, earthquake, typhoon, flood and landslide hazards.")}</p>
           </>
         )}
         <div className="search-wrap">
-          <input className="search" value={q} placeholder="Search a city, town or municipality…" autoFocus
+          <input className="search" value={q} placeholder={t("Search a city, town or municipality…")} autoFocus
             onChange={(e) => setQ(e.target.value)} onFocus={() => setFocusSug(true)} onBlur={() => setTimeout(() => setFocusSug(false), 150)}
             onKeyDown={(e) => { if (e.key === "Enter" && sugg[0]) choose(sugg[0]); }} />
           {focusSug && sugg.length > 0 && (
@@ -290,7 +300,7 @@ export function PlacePage() {
             <path d="M58 58l10 10M142 58l-10 10M58 142l10-10M142 142l-10-10" className="diag" />
           </svg>
           <div className="acq-text mono">
-            <div className="acq-status">{phase === "locked" ? "TARGET LOCKED" : phase === "descending" ? "DESCENDING · RESOLVING" : "ACQUIRING TARGET"}</div>
+            <div className="acq-status">{phase === "locked" ? t("TARGET LOCKED") : phase === "descending" ? t("DESCENDING · RESOLVING") : t("ACQUIRING TARGET")}</div>
             <Scramble target={target} resolve={resolve} />
           </div>
         </div>
@@ -298,17 +308,21 @@ export function PlacePage() {
 
       {target && phase === "locked" && (
         <aside className={`dossier glass sheet ${sheet.state}`}>
-          <SheetHandle sheet={sheet} label="hazard dossier" />
+          <SheetHandle sheet={sheet} label={t("hazard dossier")} />
           <div className="dz-head">
             <div>
-              <div className="eyebrow">Hazard dossier</div>
+              <div className="eyebrow">{t("Hazard dossier")}</div>
               <h2>{target.name}</h2>
               <div className="faint" style={{ fontSize: 12 }}>{target.sub}</div>
             </div>
-            <button className="btn" onClick={reset} aria-label="Close">×</button>
+            <div className="dz-actions">
+              <ShareButton kind="place" compact get={() => ({ title: document.title,
+                text: t("{place}: flood, landslide, typhoon, earthquake and volcano hazards in one place.", { place: target.name }) })} />
+              <button className="btn" onClick={reset} aria-label={t("Close")}>×</button>
+            </div>
           </div>
           {!report ? (
-            <div className="dz-loading mono"><span>ANALYZING HAZARD RECORDS…</span><i /></div>
+            <div className="dz-loading mono"><span>{t("ANALYZING HAZARD RECORDS…")}</span><i /></div>
           ) : (
             <Dossier r={report} name={target.name} />
           )}
@@ -317,8 +331,6 @@ export function PlacePage() {
     </div>
   );
 }
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function Level({ label, level, why }: { label: string; level: number; why: string }) {
   return (
@@ -336,140 +348,160 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
   const loc = useLocation();
   const near = `near=${r.lat.toFixed(4)},${r.lon.toFixed(4)}&name=${encodeURIComponent(name)}&from=${encodeURIComponent(loc.pathname + loc.search)}`;
   const v0 = r.volcano.nearest[0];
-  const t = r.typhoon, q = r.quake, f = r.flood, l = r.landslide;
+  const ty = r.typhoon, q = r.quake, f = r.flood, l = r.landslide;
   const cityWide = r.scope === "muni" && !!r.muni;
-  const where = cityWide ? `across ${r.muni!.name}` : "within 1 km";
   const fz = cityWide && f.city?.f100 ? f.city : { f100: f.noah100, f5: f.noah5, surge: f.surge };
   const lz: Shares | null = cityWide && l.city ? l.city : l.noah;
+  // each reason is a whole sentence per case; separate facts are joined with " · "
   const floodWhy = fz.f100
-    ? `${cap(where)}: ${pct(fz.f100.med)} of land floods 0.5 m+ in a 100-year rain${fz.f5 ? `, ${pct(fz.f5.med)} in a 5-year rain` : ""}${fz.surge && fz.surge.low > 0.02 ? ` · ${pct(fz.surge.low)} in the storm-surge zone` : ""}`
-    : f.share100 > 0.005 ? `${pct(f.share100)} of nearby land floods in a 100-year river flood` : f.coastal && f.lowShare > 0.3 ? "Low-lying coastal land, exposed to storm surge" : "Little mapped flood area nearby";
-  const slideWhy = lz && (lz.low > 0.01 || cityWide)
-    ? `${cap(where)}: ${pct(lz.low)} of land is mapped landslide-prone (${pct(lz.high)} high)${l.events.length ? ` · ${l.events.length} recorded slides within 25 km` : ""}`
-    : `${pct(l.steepShare)} of land within 2 km steeper than 30°${l.events.length ? ` · ${l.events.length} recorded slides within 25 km` : ""}`;
+    ? (cityWide
+        ? fz.f5
+          ? t("Across {place}: {p100} of land floods 0.5 m+ in a 100-year rain, {p5} in a 5-year rain", { place: r.muni!.name, p100: pct(fz.f100.med), p5: pct(fz.f5.med) })
+          : t("Across {place}: {p100} of land floods 0.5 m+ in a 100-year rain", { place: r.muni!.name, p100: pct(fz.f100.med) })
+        : fz.f5
+          ? t("Within 1 km: {p100} of land floods 0.5 m+ in a 100-year rain, {p5} in a 5-year rain", { p100: pct(fz.f100.med), p5: pct(fz.f5.med) })
+          : t("Within 1 km: {p100} of land floods 0.5 m+ in a 100-year rain", { p100: pct(fz.f100.med) }))
+      + (fz.surge && fz.surge.low > 0.02 ? ` · ${t("{pct} in the storm-surge zone", { pct: pct(fz.surge.low) })}` : "")
+    : f.share100 > 0.005 ? t("{pct} of nearby land floods in a 100-year river flood", { pct: pct(f.share100) }) : f.coastal && f.lowShare > 0.3 ? t("Low-lying coastal land, exposed to storm surge") : t("Little mapped flood area nearby");
+  const slideWhy = (lz && (lz.low > 0.01 || cityWide)
+    ? cityWide
+      ? t("Across {place}: {pct} of land is mapped landslide-prone ({high} high)", { place: r.muni!.name, pct: pct(lz.low), high: pct(lz.high) })
+      : t("Within 1 km: {pct} of land is mapped landslide-prone ({high} high)", { pct: pct(lz.low), high: pct(lz.high) })
+    : t("{pct} of land within 2 km steeper than 30°", { pct: pct(l.steepShare) }))
+    + (l.events.length ? ` · ${t("{n} recorded slides within 25 km", { n: l.events.length })}` : "");
+  const quakeWhy = q.fault
+    ? t("{n} strong-shaking events (est. intensity VI+) since 1901 · {fault} {km} km away", { n: q.strongCount, fault: q.fault.name, km: q.fault.km.toFixed(0) })
+    : t("{n} strong-shaking events (est. intensity VI+) since 1901", { n: q.strongCount });
+  const volcanoWhy = !v0 ? t("No active volcano nearby")
+    : v0.inPdz ? t("{name} {km} km away, inside its Permanent Danger Zone", { name: v0.v.name, km: v0.km.toFixed(0) })
+    : t("{name} {km} km away", { name: v0.v.name, km: v0.km.toFixed(0) });
+  const floodDeaths = f.events.reduce((s, e) => s + (e.dead ?? 0), 0);
   return (
     <div className="dz-body">
       <div className="dz-coords mono">
-        {r.lat.toFixed(4)}°N {r.lon.toFixed(4)}°E{r.terrain ? ` · ELEV ${Math.round(r.terrain.elevation)} M` : ""}
+        {r.lat.toFixed(4)}°N {r.lon.toFixed(4)}°E{r.terrain ? ` · ${t("ELEV {m} M", { m: Math.round(r.terrain.elevation) })}` : ""}
       </div>
       {r.muni && (
         <div className="dz-scope">
           {cityWide
-            ? <>Flood and landslide ratings cover all of <b>{r.muni.name}</b> ({Math.round(r.muni.areaKm2)} km², outlined on the map).</>
-            : <>Ratings are for this spot (within 1 km). Part of <b>{r.muni.name}</b>.</>}
+            ? tx("Flood and landslide ratings cover all of <b>{place}</b> ({area} km², outlined on the map).", { place: r.muni.name, area: Math.round(r.muni.areaKm2) })
+            : tx("Ratings are for this spot (within 1 km). Part of <b>{place}</b>.", { place: r.muni.name })}
         </div>
       )}
       <section className="dz-sec stagger" style={{ ["--i" as string]: 0 }}>
-        <div className="eyebrow">Hazard profile</div>
-        <Level label="Typhoon" level={t.level} why={`${t.tyCount} typhoons passed within 100 km since ${t.years.slice(0, 4)} · ${fmtPct(t.pYear)} chance in any year`} />
-        <Level label="Flooding" level={f.level} why={floodWhy} />
-        <Level label="Landslide" level={l.level} why={slideWhy} />
-        <Level label="Earthquake" level={q.level} why={`${q.strongCount} strong-shaking events (est. intensity VI+) since 1901${q.fault ? ` · ${q.fault.name} ${q.fault.km.toFixed(0)} km away` : ""}`} />
-        <Level label="Volcanic" level={r.volcano.level} why={v0 ? `${v0.v.name} ${v0.km.toFixed(0)} km away${v0.inPdz ? ", inside its Permanent Danger Zone" : ""}` : "No active volcano nearby"} />
+        <div className="eyebrow">{t("Hazard profile")}</div>
+        <Level label={t("Typhoon @hazard")} level={ty.level} why={t("{n} typhoons passed within 100 km since {year} · {pct} chance in any year", { n: ty.tyCount, year: ty.years.slice(0, 4), pct: fmtPct(ty.pYear) })} />
+        <Level label={t("Flooding")} level={f.level} why={floodWhy} />
+        <Level label={t("Landslide")} level={l.level} why={slideWhy} />
+        <Level label={t("Earthquake")} level={q.level} why={quakeWhy} />
+        <Level label={t("Volcanic")} level={r.volcano.level} why={volcanoWhy} />
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 1 }}>
-        <div className="eyebrow">Typhoons · {t.years}</div>
+        <div className="eyebrow">{t("Typhoons · {years}", { years: ty.years })}</div>
         <div className="dz-stats">
-          <div><b>{t.tyCount}</b><span>typhoons within 100 km</span></div>
-          <div><b>{t.perDecade.toFixed(1)}</b><span>per decade</span></div>
-          <div><b>{fmtPct(t.pYear)}</b><span>chance in any year</span></div>
+          <div><b>{ty.tyCount}</b><span>{t("typhoons within 100 km")}</span></div>
+          <div><b>{ty.perDecade.toFixed(1)}</b><span>{t("per decade")}</span></div>
+          <div><b>{fmtPct(ty.pYear)}</b><span>{t("chance in any year")}</span></div>
         </div>
-        {t.strongest && <p>Strongest: <b>{stormLabel(t.strongest.storm)}</b>, {t.strongest.storm.season}, about {ktToKmh(t.strongest.wind)} km/h, {t.strongest.km.toFixed(0)} km away.</p>}
-        {t.months.some((m) => m > 0) && <MonthStrip months={t.months} />}
-        {t.recent.length > 0 && <p className="faint">Most recent: {t.recent.map((p) => `${stormLabel(p.storm)} ${p.storm.season}`).join(" · ")}</p>}
-        <Link to={`/typhoons?${near}`} className="dz-link">Typhoon tracks near {name} →</Link>
+        {ty.strongest && <p>{tx("Strongest: <b>{storm}</b>, {season}, about {kmh} km/h, {km} km away.", { storm: stormLabel(ty.strongest.storm), season: ty.strongest.storm.season, kmh: ktToKmh(ty.strongest.wind), km: ty.strongest.km.toFixed(0) })}</p>}
+        {ty.months.some((m) => m > 0) && <MonthStrip months={ty.months} />}
+        {ty.recent.length > 0 && <p className="faint">{t("Most recent: {storms}", { storms: ty.recent.map((p) => `${stormLabel(p.storm)} ${p.storm.season}`).join(" · ") })}</p>}
+        <Link to={`/typhoons?${near}`} className="dz-link">{t("Typhoon tracks near {name} →", { name })}</Link>
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 2 }}>
-        <div className="eyebrow">Flooding · {cityWide ? `all of ${r.muni!.name}` : "land within 1 km"}</div>
+        <div className="eyebrow">{cityWide ? t("Flooding · all of {place}", { place: r.muni!.name }) : t("Flooding · land within 1 km")}</div>
         {fz.f100 ? (
           <div className="dz-stats">
-            <div><b>{fz.f5 ? pct(fz.f5.med) : "n/a"}</b><span>floods 0.5 m+ in a 5-year rain (frequent)</span></div>
-            <div><b>{pct(fz.f100.med)}</b><span>in a 100-year rain · {pct(fz.f100.high)} deeper than 1.5 m</span></div>
-            <div><b>{fz.surge ? pct(fz.surge.low) : "n/a"}</b><span>in the worst-case storm-surge zone (&gt; 4 m)</span></div>
+            <div><b>{fz.f5 ? pct(fz.f5.med) : "n/a"}</b><span>{t("floods 0.5 m+ in a 5-year rain (frequent)")}</span></div>
+            <div><b>{pct(fz.f100.med)}</b><span>{t("in a 100-year rain · {pct} deeper than 1.5 m", { pct: pct(fz.f100.high) })}</span></div>
+            <div><b>{fz.surge ? pct(fz.surge.low) : "n/a"}</b><span>{t("in the worst-case storm-surge zone (> 4 m)")}</span></div>
           </div>
         ) : (
           <div className="dz-stats">
-            <div><b>{pct(f.share10)}</b><span>floods in a 10-year river flood</span></div>
-            <div><b>{pct(f.share100)}</b><span>in a 100-year flood{f.depth100 ? ` · up to ${f.depth100.toFixed(1)} m` : ""}</span></div>
-            <div><b>{r.terrain ? pct(f.lowShare) : "n/a"}</b><span>below 5 m elevation</span></div>
+            <div><b>{pct(f.share10)}</b><span>{t("floods in a 10-year river flood")}</span></div>
+            <div><b>{pct(f.share100)}</b><span>{f.depth100 ? t("in a 100-year flood · up to {depth} m", { depth: f.depth100.toFixed(1) }) : t("in a 100-year flood")}</span></div>
+            <div><b>{r.terrain ? pct(f.lowShare) : "n/a"}</b><span>{t("below 5 m elevation")}</span></div>
           </div>
         )}
         {!cityWide && r.muni && f.city?.f100 && (
-          <p>Across {r.muni.name} as a whole, {pct(f.city.f100.med)} of land floods 0.5 m+ in a 100-year rain.</p>
+          <p>{t("Across {place} as a whole, {pct} of land floods 0.5 m+ in a 100-year rain.", { place: r.muni.name, pct: pct(f.city.f100.med) })}</p>
         )}
-        <p className="faint" style={{ fontSize: 11 }}>{f.source === "NOAH" ? "UP NOAH flood & storm-surge hazard maps (LiDAR/IfSAR, ODbL)." : "Copernicus/JRC global river-flood maps (NOAH data not available here)."}</p>
-        {f.coastal && <p>{f.lowShare > 0.3 ? "Coastal and low-lying: exposed to storm surge in strong typhoons (Tacloban, 2013)." : "Coastal location; most nearby land sits above typical surge levels."}</p>}
+        <p className="faint" style={{ fontSize: 11 }}>{f.source === "NOAH" ? t("UP NOAH flood & storm-surge hazard maps (LiDAR/IfSAR, ODbL).") : t("Copernicus/JRC global river-flood maps (NOAH data not available here).")}</p>
+        {f.coastal && <p>{f.lowShare > 0.3 ? t("Coastal and low-lying: exposed to storm surge in strong typhoons (Tacloban, 2013).") : t("Coastal location; most nearby land sits above typical surge levels.")}</p>}
         {f.rain && (
-          <p>Heaviest rain on record here: <b>{Math.round(f.rain.maxDay.mm)} mm</b> in a day ({f.rain.maxDay.date}). About {f.rain.heavyDaysPerYear.toFixed(1)} days a year bring 100 mm or more; {Math.round(f.rain.annualMm).toLocaleString()} mm falls in a typical year.</p>
+          <p>{tx("Heaviest rain on record here: <b>{mm} mm</b> in a day ({date}). About {days} days a year bring 100 mm or more; {annual} mm falls in a typical year.", { mm: Math.round(f.rain.maxDay.mm), date: f.rain.maxDay.date, days: f.rain.heavyDaysPerYear.toFixed(1), annual: Math.round(f.rain.annualMm).toLocaleString() })}</p>
         )}
         {f.events.length > 0 && (
           <>
-            <p><b>{f.events.length}</b> large regional floods recorded over this area{f.eventYears ? ` (${f.eventYears})` : ""}
-              {(() => { const d = f.events.reduce((s, e) => s + (e.dead ?? 0), 0); return d ? `, ${d.toLocaleString()} deaths across those events` : ""; })()}:</p>
+            <p>{f.eventYears
+              ? floodDeaths
+                ? tx("<b>{n}</b> large regional floods recorded over this area ({years}), {deaths} deaths across those events:", { n: f.events.length, years: f.eventYears, deaths: floodDeaths.toLocaleString() })
+                : tx("<b>{n}</b> large regional floods recorded over this area ({years}):", { n: f.events.length, years: f.eventYears })
+              : floodDeaths
+                ? tx("<b>{n}</b> large regional floods recorded over this area, {deaths} deaths across those events:", { n: f.events.length, deaths: floodDeaths.toLocaleString() })
+                : tx("<b>{n}</b> large regional floods recorded over this area:", { n: f.events.length })}</p>
             <ul className="dz-events">
               {f.events.slice(0, 5).map((e) => (
                 <li key={e.id}>
                   <span className="mono">{e.began.slice(0, 7)}</span>
-                  <span>{e.cause ?? "Flood"}</span>
-                  <span className="faint">{[e.dead ? `${e.dead.toLocaleString()} dead` : null, e.displaced ? `${fmtCount(e.displaced)} displaced` : null].filter(Boolean).join(" · ")}</span>
+                  <span>{causeText(e.cause)}</span>
+                  <span className="faint">{[e.dead ? t("{n} dead", { n: e.dead.toLocaleString() }) : null, e.displaced ? t("{n} displaced", { n: fmtCount(e.displaced) }) : null].filter(Boolean).join(" · ")}</span>
                 </li>
               ))}
             </ul>
-            <p className="faint" style={{ fontSize: 11 }}>Dartmouth Flood Observatory archive. Outlines show the wider region affected, not street-level inundation.</p>
+            <p className="faint" style={{ fontSize: 11 }}>{t("Dartmouth Flood Observatory archive. Outlines show the wider region affected, not street-level inundation.")}</p>
           </>
         )}
-        <Link to={r.muni ? `/floods?town=${r.muni.id}` : "/floods"} className="dz-link">{r.muni ? `${r.muni.name} on the flood map` : "Flood maps"} and rain watch →</Link>
+        <Link to={r.muni ? `/floods?town=${r.muni.id}` : "/floods"} className="dz-link">{r.muni ? t("{place} on the flood map and rain watch →", { place: r.muni.name }) : t("Flood maps and rain watch →")}</Link>
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 3 }}>
-        <div className="eyebrow">Landslides & mudslides</div>
+        <div className="eyebrow">{t("Landslides & mudslides")}</div>
         <div className="dz-stats">
-          <div><b>{lz ? pct(lz.low) : `${Math.round(l.steepShare * 100)}%`}</b><span>{lz ? `mapped landslide-prone ${cityWide ? `across ${r.muni!.name}` : "within 1 km"} · ${pct(lz.high)} high` : "steeper than 30° (within 2 km)"}</span></div>
-          <div><b>{Math.round(l.maxSlope)}°</b><span>steepest slope · {pct(l.steepShare)} over 30°</span></div>
-          <div><b>{l.events.length}</b><span>recorded slides within 25 km{l.deaths ? ` · ${l.deaths} deaths` : ""}</span></div>
+          <div><b>{lz ? pct(lz.low) : `${Math.round(l.steepShare * 100)}%`}</b><span>{!lz ? t("steeper than 30° (within 2 km)")
+            : cityWide ? t("mapped landslide-prone across {place} · {pct} high", { place: r.muni!.name, pct: pct(lz.high) })
+            : t("mapped landslide-prone within 1 km · {pct} high", { pct: pct(lz.high) })}</span></div>
+          <div><b>{Math.round(l.maxSlope)}°</b><span>{t("steepest slope · {pct} over 30°", { pct: pct(l.steepShare) })}</span></div>
+          <div><b>{l.events.length}</b><span>{l.deaths ? t("recorded slides within 25 km · {n} deaths", { n: l.deaths }) : t("recorded slides within 25 km")}</span></div>
         </div>
-        {((cityWide ? l.cityDebris : l.debris) ?? 0) > 0.01 && <p>Part of this area sits on a mapped <b>debris-flow or alluvial-fan</b> zone, where mudflows can run out from the mountains.</p>}
+        {((cityWide ? l.cityDebris : l.debris) ?? 0) > 0.01 && <p>{tx("Part of this area sits on a mapped <b>debris-flow or alluvial-fan</b> zone, where mudflows can run out from the mountains.")}</p>}
         {l.events.slice(0, 3).map((e, i) => (
-          <p key={i} className="faint">{e.date} · {e.title}{e.fatalities ? ` · ${e.fatalities} deaths` : ""}{e.trigger ? ` · ${e.trigger.replace(/_/g, " ")}` : ""}</p>
+          <p key={i} className="faint">{e.date} · {e.title}{e.fatalities ? ` · ${t("{n} deaths", { n: e.fatalities })}` : ""}{e.trigger ? ` · ${t(e.trigger.replace(/_/g, " "))}` : ""}</p>
         ))}
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 4 }}>
-        <div className="eyebrow">Earthquakes</div>
+        <div className="eyebrow">{t("Earthquakes")}</div>
         <div className="dz-stats">
-          <div><b>{q.strongCount}</b><span>strong shaking (VI+) since 1901</span></div>
-          <div><b>{q.recentM4}</b><span>M4+ within 50 km since 2018</span></div>
-          <div><b>{q.fault ? `${q.fault.km.toFixed(0)} km` : "n/a"}</b><span>{q.fault ? `to ${q.fault.name} (~M${q.fault.mmax})` : "no mapped fault"}</span></div>
+          <div><b>{q.strongCount}</b><span>{t("strong shaking (VI+) since 1901")}</span></div>
+          <div><b>{q.recentM4}</b><span>{t("M4+ within 50 km since 2018")}</span></div>
+          <div><b>{q.fault ? `${q.fault.km.toFixed(0)} km` : "n/a"}</b><span>{q.fault ? t("to {fault} (~M{mag})", { fault: q.fault.name, mag: q.fault.mmax }) : t("no mapped fault")}</span></div>
         </div>
         {q.strong.slice(0, 3).map((e, i) => (
-          <p key={i} className="faint">{e.time.slice(0, 4)} · M{e.mag.toFixed(1)} {e.place.replace(/, Philippines$/, "")} · est. intensity {roman(e.mmi)} ({MMI_LABEL[Math.round(e.mmi)]})</p>
+          <p key={i} className="faint">{t("{year} · M{mag} {place} · est. intensity {mmi} ({label})", { year: e.time.slice(0, 4), mag: e.mag.toFixed(1), place: e.place.replace(/, Philippines$/, ""), mmi: roman(e.mmi), label: MMI_LABEL[Math.round(e.mmi)] ?? "" })}</p>
         ))}
-        <Link to={`/earthquakes?${near}`} className="dz-link">Earthquakes near {name} →</Link>
+        <Link to={`/earthquakes?${near}`} className="dz-link">{t("Earthquakes near {name} →", { name })}</Link>
       </section>
 
       <section className="dz-sec stagger" style={{ ["--i" as string]: 5 }}>
-        <div className="eyebrow">Volcanoes</div>
+        <div className="eyebrow">{t("Volcanoes")}</div>
         {r.volcano.nearest.map((n) => (
           <p key={n.v.slug}><Link to={`/volcano/${n.v.slug}`} className="dz-link inline">{n.v.name}</Link> · {n.km.toFixed(0)} km
-            {n.v.monitored ? ` · risk index ${Math.round(n.v.risk.score)} (${n.v.risk.band})` : ""}{n.inPdz ? " · inside the danger zone" : ""}</p>
+            {n.v.monitored ? ` · ${t("risk index {score} ({band})", { score: Math.round(n.v.risk.score), band: t(n.v.risk.band) })}` : ""}{n.inPdz ? ` · ${t("inside the danger zone")}` : ""}</p>
         ))}
       </section>
 
       {r.news.length > 0 && (
         <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
-          <div className="eyebrow">In the news · GMA News Online</div>
+          <div className="eyebrow">{t("In the news · GMA News Online")}</div>
           {r.news.map((n) => <p key={n.link}><a href={n.link} target="_blank" rel="noreferrer" className="dz-link inline">{n.title} ↗</a></p>)}
-          <p className="faint" style={{ fontSize: 11 }}>Headlines © GMA Network, linked to the original.</p>
+          <p className="faint" style={{ fontSize: 11 }}>{t("Headlines © GMA Network, linked to the original.")}</p>
         </section>
       )}
 
-      <p className="dz-note">
-        Indicators from public data. Flood, storm-surge and landslide hazard: UP NOAH / DOST (ODbL), with Copernicus/JRC as fallback. Typhoons: IBTrACS.
-        Rainfall: Open-Meteo / ERA5. Landslides: NASA Global Landslide Catalog. Earthquakes: USGS, PHIVOLCS, GEM. Terrain: AWS.
-        For official assessments use PHIVOLCS HazardHunterPH, MGB geohazard maps and PAGASA.
-      </p>
+      <p className="dz-note">{t("Indicators from public data. Flood, storm-surge and landslide hazard: UP NOAH / DOST (ODbL), with Copernicus/JRC as fallback. Typhoons: IBTrACS. Rainfall: Open-Meteo / ERA5. Landslides: NASA Global Landslide Catalog. Earthquakes: USGS, PHIVOLCS, GEM. Terrain: AWS. For official assessments use PHIVOLCS HazardHunterPH, MGB geohazard maps and PAGASA.")}</p>
     </div>
   );
 }
@@ -477,9 +509,9 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
 function MonthStrip({ months }: { months: number[] }) {
   const max = Math.max(...months, 1);
   return (
-    <div className="mstrip" role="img" aria-label="Typhoons by month">
+    <div className="mstrip" role="img" aria-label={t("Typhoons by month")}>
       {months.map((m, i) => (
-        <div key={i} data-tip-head={MONTHS_LONG[i]} data-tip={`${m} typhoon${m === 1 ? "" : "s"} within 100 km since 1980`}>
+        <div key={i} data-tip-head={MONTHS_LONG[i]} data-tip={m === 1 ? t("{n} typhoon within 100 km since 1980", { n: m }) : t("{n} typhoons within 100 km since 1980", { n: m })}>
           <i style={{ height: `${(m / max) * 100}%`, background: m ? EMBER[3] : "transparent" }} />
           <span>{MONTHS[i][0]}</span>
         </div>

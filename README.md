@@ -249,6 +249,16 @@ eruption onset. Results are in `data/processed/model_report.json` and on `/metho
 It is an independent research tool, **not an official forecast**. PHIVOLCS
 alert levels and advisories are authoritative.
 
+## Languages
+
+The site is in English, Tagalog (`/tl/...`) and Bisaya (`/ceb/...`), each with its own pages so
+shared links and search results open in the right language. English text in the code is the
+source: every phrase goes through `t()` or `tx()` (`web/src/lib/i18n.tsx`) and is looked up in
+`web/src/i18n/tl.json` or `ceb.json`, falling back to English. After changing any text, run
+`npm run i18n` in `web/` to list what still needs translating. Dates, units, map readouts and
+text that comes from the data (PHIVOLCS bulletins, place names) stay in English. The translations
+have not yet been reviewed by native speakers; corrections are welcome.
+
 ## Layout
 
 ```

@@ -4,12 +4,14 @@ import type { Eruption } from "../lib/data";
 import { fmtDate } from "../lib/format";
 import { IS_PHONE } from "../lib/device";
 import { useSize } from "../lib/useSize";
+import { t, tk } from "../lib/i18n";
 
 /** Catalog titles sometimes carry a long list of dates in brackets ("Phreatic (2024 Apr 12,13,…");
-    the list is shortened to the eruption type, and the dates show in the entry's date range. */
+    the list is shortened to the eruption type, and the dates show in the entry's date range.
+    The result is an eruption kind from the catalog, in English: show it with t(). */
 const kindTitle = (k?: string | null) => {
-  const s = k || "Eruption";
-  return s.length > 48 && s.includes("(") ? s.slice(0, s.indexOf("(")).trim() || "Eruption" : s;
+  const s = k || tk("Eruption");
+  return s.length > 48 && s.includes("(") ? s.slice(0, s.indexOf("(")).trim() || tk("Eruption") : s;
 };
 const PHONE_LIST = 5;
 
@@ -37,7 +39,7 @@ export function EruptionTimeline({ eruptions }: { eruptions: Eruption[] }) {
   return (
     <div className="eruptions">
       <div className="card" style={{ padding: "18px 18px 10px", position: "relative" }} ref={ref}>
-        <div className="eyebrow">Recorded eruptions since {Math.floor(minY / 50) * 50}</div>
+        <div className="eyebrow">{t("Recorded eruptions since {year}", { year: Math.floor(minY / 50) * 50 })}</div>
         {width > 0 && (
           <svg width={width - 36} height={96} style={{ display: "block", marginTop: 10, overflow: "visible" }}>
             <line x1={x.range()[0]} x2={x.range()[1]} y1={56} y2={56} stroke="var(--axis)" />
@@ -61,24 +63,26 @@ export function EruptionTimeline({ eruptions }: { eruptions: Eruption[] }) {
         {h && (
           <div className="tooltip" style={{ top: 22, left: Math.min(x(h.year!) + 10, width - 260) }}>
             <div className="mono" style={{ fontSize: 11, color: "var(--ink-2)" }}>{h.start ? fmtDate(h.start) : h.year}</div>
-            <div>{kindTitle(h.kind)}{h.vei != null ? ` · VEI ${h.vei}` : ""}</div>
+            <div>{t(kindTitle(h.kind))}{h.vei != null ? ` · VEI ${h.vei}` : ""}</div>
             <div className="faint">{h.source}</div>
           </div>
         )}
-        <div className="faint" style={{ fontSize: 12 }}>Dot size scales with Volcanic Explosivity Index (VEI) where known.</div>
+        <div className="faint" style={{ fontSize: 12 }}>{t("Dot size scales with Volcanic Explosivity Index (VEI) where known.")}</div>
       </div>
       <ol className="eruption-list">
         {(all ? list : list.slice(0, PHONE_LIST)).map((e, i) => (
           <li key={i}>
-            <div className="mono when">{e.start ? fmtDate(e.start) : e.year}{e.ongoing ? " · ongoing" : e.end && e.end !== e.start ? ` → ${fmtDate(e.end)}` : ""}</div>
-            <div className="what">{kindTitle(e.kind)}{e.vei != null ? <span className="faint"> · VEI {e.vei}</span> : null}</div>
+            <div className="mono when">{e.ongoing
+              ? t("{date} · ongoing", { date: e.start ? fmtDate(e.start) : e.year ?? "" })
+              : <>{e.start ? fmtDate(e.start) : e.year}{e.end && e.end !== e.start ? ` → ${fmtDate(e.end)}` : ""}</>}</div>
+            <div className="what">{t(kindTitle(e.kind))}{e.vei != null ? <span className="faint"> · VEI {e.vei}</span> : null}</div>
             {e.description && <p>{e.description}</p>}
             <div className="faint src">{e.source}</div>
           </li>
         ))}
       </ol>
       {!all && list.length > PHONE_LIST && (
-        <button className="btn more-list" onClick={() => setAll(true)}>Show {list.length - PHONE_LIST} earlier eruptions</button>
+        <button className="btn more-list" onClick={() => setAll(true)}>{t("Show {n} earlier eruptions", { n: list.length - PHONE_LIST })}</button>
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 import { timeFormat, timeParse } from "d3-time-format";
+import { t } from "./i18n";
 
 const parse = timeParse("%Y-%m-%d");
 const fmtLong = timeFormat("%-d %b %Y");
@@ -28,19 +29,22 @@ export function daysAgo(s: string | null | undefined, now = new Date()): number 
 export function relDays(s: string | null | undefined): string {
   const d = daysAgo(s);
   if (d == null) return "n/a";
-  if (d <= 0) return "today";
-  if (d === 1) return "yesterday";
-  if (d < 60) return `${d} days ago`;
-  if (d < 730) return `${Math.round(d / 30)} months ago`;
-  return `${Math.round(d / 365)} years ago`;
+  if (d <= 0) return t("today");
+  if (d === 1) return t("yesterday");
+  if (d < 60) return t("{n} days ago", { n: d });
+  if (d < 730) return t("{n} months ago", { n: Math.round(d / 30) });
+  return t("{n} years ago", { n: Math.round(d / 365) });
 }
 
 /** "today", "3 days ago", "about 6 months ago": makes it plain when something happened. */
-export function timeAgo(iso: string): string {
+/** `short` is for narrow list rows: no "about", and the briefest wording each language has. */
+export function timeAgo(iso: string, short = false): string {
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400e3);
-  if (d < 1) return "today";
-  if (d === 1) return "yesterday";
-  if (d < 60) return `${d} days ago`;
-  if (d < 365 * 2) return `about ${Math.round(d / 30.44)} months ago`;
-  return `${Math.floor(d / 365.25)} years ago`;
+  if (d < 1) return t("today");
+  if (d === 1) return t("yesterday");
+  if (d < 60) return short ? t("{n} days ago @short", { n: d }) : t("{n} days ago", { n: d });
+  const months = Math.round(d / 30.44);
+  if (d < 365 * 2) return short ? t("{n} months ago @short", { n: months }) : t("about {n} months ago", { n: months });
+  const years = Math.floor(d / 365.25);
+  return short ? t("{n} years ago @short", { n: years }) : t("{n} years ago", { n: years });
 }

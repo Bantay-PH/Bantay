@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { Quake, VolcanoDetail, VolcanoSummary } from "../lib/data";
 import { GFX } from "../lib/device";
 import { fmtNum } from "../lib/format";
+import { t } from "../lib/i18n";
 import { elevToY, loadTerrain, lonLatToUV, makeFrame, type SceneFrame, type Terrain } from "../lib/terrain";
 import { DynamicClip } from "./DynamicClip";
 import { HudProbe } from "./HudProbe";
@@ -278,21 +279,23 @@ export function VolcanoScene(props: Props) {
           </div>
           {volcano.pdzKm && (
             <div ref={labelRef(refs, "pdz")} className="label-anchor">
-              <div className="scene-tag pdz-label mono" style={{ opacity: xray ? 0 : 1 }}>{volcano.pdzKm} km danger zone</div>
+              <div className="scene-tag pdz-label mono" style={{ opacity: xray ? 0 : 1 }}>{t("{n} km danger zone", { n: volcano.pdzKm })}</div>
             </div>
           )}
           {DEPTH_TICKS.map((km) => (
             <div key={km} ref={labelRef(refs, `d${km}`)} className="label-anchor">
-              <span className="scene-tag right mono depth-tick" style={{ opacity: xray ? 1 : 0 }}>{km === 0 ? "sea level" : `${km} km`}</span>
+              <span className="scene-tag right mono depth-tick" style={{ opacity: xray ? 1 : 0 }}>{km === 0 ? t("sea level") : `${km} km`}</span>
             </div>
           ))}
-          <div className="imagery-credit">{IMAGERY.attribution} · Elevation: AWS Terrain Tiles</div>
+          <div className="imagery-credit">{IMAGERY.attribution} · {t("Elevation: AWS Terrain Tiles")}</div>
 
           {quake && xray && (
             <div className="tooltip" style={{ left: quake.x + 14, top: quake.y - 20 }}>
               <div className="mono" style={{ fontSize: 11, color: "var(--ink-2)" }}>{quake.q.t} PHT</div>
-              <div>{quake.q.type || "Volcanic"} earthquake · M{fmtNum(quake.q.mag, 1)}</div>
-              <div className="muted">Depth {fmtNum(quake.q.depth, 1)} km</div>
+              <div>{quake.q.type
+                ? t("{type} earthquake · M{mag}", { type: quake.q.type, mag: fmtNum(quake.q.mag, 1) })
+                : t("Volcanic earthquake · M{mag}", { mag: fmtNum(quake.q.mag, 1) })}</div>
+              <div className="muted">{t("Depth {n} km", { n: fmtNum(quake.q.depth, 1) })}</div>
             </div>
           )}
         </div>

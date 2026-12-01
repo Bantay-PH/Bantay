@@ -557,3 +557,42 @@ a.more { display: inline-block; text-decoration: none; }
 .track-scale { display: flex; justify-content: space-between; margin-top: 5px; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
 .track p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 @media (max-width: 980px) { .floods .fl-card { display: block; left: 12px; right: 12px; width: auto; transform: none; bottom: auto; top: 96px; } }
+
+/* =============================================================== language switch + share */
+.lang-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; pointer-events: auto;
+  background: var(--surface-glass); border: 1px solid var(--hairline); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* in the top bar: the brand takes the free space, so the navigation and the switch sit together on the right */
+.topbar .brand { margin-right: auto; }
+.topbar .lang-switch { margin-left: 10px; }
+.lang-switch a { padding: 5px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-2); transition: color .2s, background .2s; }
+.lang-switch a:hover { color: var(--ink-1); }
+.lang-switch a.on { color: var(--ink-1); background: rgba(255, 255, 255, 0.1); }
+
+.share { position: relative; display: inline-block; }
+.share-btn { gap: 7px; }
+.share-menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 6px); min-width: 168px; padding: 6px; display: grid; gap: 1px; animation: tipIn .16s var(--ease-out) both; }
+.share-menu.glass { background: rgba(14, 16, 20, 0.97); border-color: var(--hairline-strong); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+.share.left .share-menu { right: auto; left: 0; }
+.share.up .share-menu { top: auto; bottom: calc(100% + 6px); }
+.share-menu a, .share-menu button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font: inherit; font-size: 13px; text-align: left; color: var(--ink-1); }
+.share-menu a:hover, .share-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+.share-menu button { border-bottom: 1px solid var(--hairline); border-radius: 8px 8px 0 0; margin-bottom: 2px; }
+.share-btn { padding: 6px 10px; }
+.dz-actions { display: flex; align-items: flex-start; gap: 6px; flex-shrink: 0; }
+.imp-head .imp-share { order: 3; margin-left: auto; align-self: flex-start; }
+.replay-btns { align-items: flex-start; }
+.fl-card-share { position: absolute; top: 10px; right: 48px; }
+.fl-card-share .share-btn { padding: 4px 9px; }
+.home-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vhero-top-right { display: flex; align-items: center; gap: 8px; }
+.vhero-top-right .share-btn { padding: 9px 11px; background: var(--surface-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* Tagalog and Bisaya run longer than English. Where English is kept to one line and cut off if it
+   does not fit, these languages wrap or get more room instead, so nothing is lost. */
+:is(:lang(tl), :lang(ceb)) .hz-stats span { white-space: normal; overflow: visible; }
+:is(:lang(tl), :lang(ceb)) .fl-rating { flex-wrap: wrap; row-gap: 2px; }
+:is(:lang(tl), :lang(ceb)) .fl-rating b { white-space: nowrap; }
+:lang(ceb) .fl-share { grid-template-columns: 126px 1fr 40px; }
+:is(:lang(tl), :lang(ceb)) .fl-tabs { display: flex; }
+:is(:lang(tl), :lang(ceb)) .fl-tabs button { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }

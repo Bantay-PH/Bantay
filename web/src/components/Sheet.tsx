@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { t } from "../lib/i18n";
 
 /* Bottom-sheet behaviour for side panels on phones: a handle that toggles
    between a peek and a full view on tap, or follows a swipe up or down.
@@ -31,7 +32,7 @@ export function useSheet(initial: SheetState = "peek") {
 export function SheetHandle({ sheet, label }: { sheet: ReturnType<typeof useSheet>; label: string }) {
   const full = sheet.state === "full";
   return (
-    <button className="sheet-handle" aria-label={`${full ? "Collapse" : "Expand"} ${label}`} aria-expanded={full} {...sheet.handle}>
+    <button className="sheet-handle" aria-label={full ? t("Collapse {label}", { label }) : t("Expand {label}", { label })} aria-expanded={full} {...sheet.handle}>
       <i />
     </button>
   );

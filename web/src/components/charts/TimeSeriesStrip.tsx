@@ -7,6 +7,7 @@ import type { Eruption, Series } from "../../lib/data";
 import { ALERT_LABELS, alertColor } from "../../lib/data";
 import { fmtDate, fmtNum, parseDate } from "../../lib/format";
 import { useSize } from "../../lib/useSize";
+import { t, tk, tx } from "../../lib/i18n";
 
 type RowKind = "bars" | "line" | "dots" | "levels";
 interface RowSpec {
@@ -23,10 +24,10 @@ interface RowSpec {
 
 const DAY = 86400000;
 const PRESETS = [
-  { key: "90d", label: "90 days", days: 90 },
-  { key: "1y", label: "1 year", days: 365 },
-  { key: "3y", label: "3 years", days: 365 * 3 },
-  { key: "all", label: "All", days: Infinity },
+  { key: "90d", label: t("90 days"), days: 90 },
+  { key: "1y", label: t("1 year"), days: 365 },
+  { key: "3y", label: t("3 years"), days: 365 * 3 },
+  { key: "all", label: t("All"), days: Infinity },
 ] as const;
 
 const M = { left: 56, right: 18 };
@@ -39,13 +40,16 @@ interface Props {
   rows?: RowSpec[];
 }
 
+/** A rate with no unit of its own: shown beside the row title, left out of the tooltip. */
+const PER_DAY = t("per day");
+
 export const DEFAULT_ROWS: RowSpec[] = [
-  { key: "risk", label: "Eruption risk index", unit: "", kind: "line", color: "var(--series-4)", height: 110, domain: [0, 100],
-    refLines: [{ value: 40, label: "Elevated" }, { value: 60, label: "High" }, { value: 80, label: "Very high" }] },
-  { key: "alert", label: "PHIVOLCS alert level", unit: "", kind: "levels", color: "", height: 26 },
-  { key: "veq", label: "Volcanic earthquakes", unit: "per day", kind: "bars", color: "var(--series-1)", height: 120 },
-  { key: "so2", label: "Sulfur dioxide flux", unit: "t/day", kind: "dots", color: "var(--series-2)", height: 110, log: true },
-  { key: "plume", label: "Plume height", unit: "m", kind: "dots", color: "var(--series-3)", height: 90 },
+  { key: "risk", label: t("Eruption risk index"), unit: "", kind: "line", color: "var(--series-4)", height: 110, domain: [0, 100],
+    refLines: [{ value: 40, label: t("Elevated") }, { value: 60, label: t("High") }, { value: 80, label: t("Very high") }] },
+  { key: "alert", label: t("PHIVOLCS alert level"), unit: "", kind: "levels", color: "", height: 26 },
+  { key: "veq", label: t("Volcanic earthquakes"), unit: PER_DAY, kind: "bars", color: "var(--series-1)", height: 120 },
+  { key: "so2", label: t("Sulfur dioxide flux"), unit: "t/day", kind: "dots", color: "var(--series-2)", height: 110, log: true },
+  { key: "plume", label: t("Plume height"), unit: "m", kind: "dots", color: "var(--series-3)", height: 90 },
 ];
 
 export function TimeSeriesStrip({ series, eruptions, rows = DEFAULT_ROWS }: Props) {
@@ -125,7 +129,7 @@ export function TimeSeriesStrip({ series, eruptions, rows = DEFAULT_ROWS }: Prop
   return (
     <div className="ts-strip" ref={ref}>
       <div className="ts-controls">
-        <div className="seg" role="group" aria-label="Time range">
+        <div className="seg" role="group" aria-label={t("Time range")}>
           {PRESETS.map((p) => (
             <button key={p.key} className={preset === p.key ? "on" : ""} onClick={() => setPreset(p.key)}>
               {p.label}
@@ -133,9 +137,9 @@ export function TimeSeriesStrip({ series, eruptions, rows = DEFAULT_ROWS }: Prop
           ))}
         </div>
         <div className="ts-legend">
-          <span><i className="erupt-key" /> Eruption onset</span>
-          {binDays > 1 && <span className="faint">Earthquakes averaged per {binDays}-day bin</span>}
-          <button className="btn" onClick={() => setTable((t) => !t)}>{table ? "Chart view" : "Table view"}</button>
+          <span>{tx("{key} Eruption onset", { key: <i className="erupt-key" /> })}</span>
+          {binDays > 1 && <span className="faint">{t("Earthquakes averaged per {n}-day bin", { n: binDays })}</span>}
+          <button className="btn" onClick={() => setTable((on) => !on)}>{table ? t("Chart view") : t("Table view")}</button>
         </div>
       </div>
 
@@ -144,7 +148,7 @@ export function TimeSeriesStrip({ series, eruptions, rows = DEFAULT_ROWS }: Prop
       ) : (
         width > 0 && (
           <div style={{ position: "relative" }}>
-            <svg width={width} height={totalH} role="img" aria-label="Monitoring time series" style={{ display: "block", overflow: "visible" }}>
+            <svg width={width} height={totalH} role="img" aria-label={t("Monitoring time series")} style={{ display: "block", overflow: "visible" }}>
               {/* time axis */}
               {ticks.map((t) => (
                 <g key={+t} transform={`translate(${x(t)},0)`}>
@@ -317,7 +321,7 @@ function Levels({ pts, x, top, h, end }: { pts: Pts; x: (t: number) => number; t
             <rect x={xa} y={top} width={w} height={h} rx={4} fill={alertColor(s.v)} />
             {w > 34 && (
               <text x={xa + 8} y={top + h / 2} dy="0.34em" className="level-text" fill={s.v >= 3 ? "#0b0b0b" : "#ffffff"}>
-                {w > 140 ? `Level ${s.v} · ${ALERT_LABELS[s.v]}` : `AL ${s.v}`}
+                {w > 140 ? t("Level {level} · {label}", { level: s.v, label: ALERT_LABELS[s.v] }) : t("AL {level}", { level: s.v })}
               </text>
             )}
           </g>
@@ -335,7 +339,7 @@ function Tooltip({ left, width, date, rows, erupt }: {
   return (
     <div className="tooltip" style={{ top: 40, left: flip ? left - 12 : left + 12, transform: flip ? "translateX(-100%)" : undefined }}>
       <div className="mono" style={{ fontSize: 11, color: "var(--ink-2)", marginBottom: 4 }}>{fmtDate(date)}</div>
-      {erupt && <div style={{ marginBottom: 4 }}><i className="erupt-key" /> {erupt.kind || "Eruption"}</div>}
+      {erupt && <div style={{ marginBottom: 4 }}><i className="erupt-key" /> {t(erupt.kind || tk("Eruption"))}</div>}
       {rows.map(({ r, v }) => (
         <div key={r.key} className="tt-row">
           {r.kind === "levels" ? (
@@ -345,7 +349,7 @@ function Tooltip({ left, width, date, rows, erupt }: {
           )}
           <span className="muted">{r.label}</span>
           <b className="tabular">
-            {v == null ? "n/a" : r.kind === "levels" ? `Level ${v}` : `${fmtNum(v)}${r.unit && r.unit !== "per day" ? ` ${r.unit}` : ""}`}
+            {v == null ? "n/a" : r.kind === "levels" ? t("Level {level}", { level: v }) : `${fmtNum(v)}${r.unit && r.unit !== PER_DAY ? ` ${r.unit}` : ""}`}
           </b>
         </div>
       ))}
@@ -361,7 +365,7 @@ function DataTable({ series, rows, from }: { series: Series; rows: RowSpec[]; fr
       <table className="data-table">
         <thead>
           <tr>
-            <th>Date</th>
+            <th>{t("Date")}</th>
             {rows.map((r) => <th key={r.key}>{r.label}{r.unit ? ` (${r.unit})` : ""}</th>)}
           </tr>
         </thead>

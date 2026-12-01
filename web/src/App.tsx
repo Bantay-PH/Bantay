@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { LangSwitch } from "./components/LangSwitch";
 import { TooltipLayer } from "./components/Tooltips";
 import { BRAND } from "./lib/brand";
 import { markNavigated } from "./lib/navMemory";
@@ -11,6 +12,7 @@ import { PlacePage } from "./pages/PlacePage";
 import { Privacy } from "./pages/Privacy";
 import { TyphoonsPage } from "./pages/TyphoonsPage";
 import { VolcanoPage } from "./pages/VolcanoPage";
+import { t, tx } from "./lib/i18n";
 
 function Mark() {
   return (
@@ -23,13 +25,13 @@ function Mark() {
 }
 
 const SECTIONS = [
-  { to: "/", label: "Overview", note: "Live map of every active hazard", end: true },
-  { to: "/volcano/mayon", label: "Volcanoes", note: "Alert levels and eruption risk index", match: "/volcano" },
-  { to: "/earthquakes", label: "Earthquakes", note: "Aftershock outlooks and shaking estimates" },
-  { to: "/typhoons", label: "Typhoons", note: "Active storms and every track since 1980" },
-  { to: "/floods", label: "Floods", note: "Flood-prone land, past floods and rain watch" },
-  { to: "/place", label: "Area lookup", note: "Hazard dossier for any town or point" },
-  { to: "/methodology", label: "Method", note: "How each hazard is measured and tested" },
+  { to: "/", label: t("Overview"), note: t("Live map of every active hazard"), end: true },
+  { to: "/volcano/mayon", label: t("Volcanoes"), note: t("Alert levels and eruption risk index"), match: "/volcano" },
+  { to: "/earthquakes", label: t("Earthquakes"), note: t("Aftershock outlooks and shaking estimates") },
+  { to: "/typhoons", label: t("Typhoons"), note: t("Active storms and every track since 1980") },
+  { to: "/floods", label: t("Floods"), note: t("Flood-prone land, past floods and rain watch") },
+  { to: "/place", label: t("Area lookup"), note: t("Hazard dossier for any town or point") },
+  { to: "/methodology", label: t("Method"), note: t("How each hazard is measured and tested") },
 ];
 
 export default function App() {
@@ -54,21 +56,22 @@ export default function App() {
           <span className="brand-tag">{BRAND.tagline}</span>
         </NavLink>
         <nav className="nav">
-          <NavLink to="/" end>Overview</NavLink>
-          <NavLink to="/volcano/mayon" className={loc.pathname.startsWith("/volcano") ? "active" : ""}>Volcanoes</NavLink>
-          <NavLink to="/earthquakes">Earthquakes</NavLink>
-          <NavLink to="/typhoons">Typhoons</NavLink>
-          <NavLink to="/floods">Floods</NavLink>
-          <NavLink to="/place" className="nav-lookup">⌖ Area lookup</NavLink>
-          <NavLink to="/methodology">Method</NavLink>
+          <NavLink to="/" end>{t("Overview")}</NavLink>
+          <NavLink to="/volcano/mayon" className={loc.pathname.startsWith("/volcano") ? "active" : ""}>{t("Volcanoes")}</NavLink>
+          <NavLink to="/earthquakes">{t("Earthquakes")}</NavLink>
+          <NavLink to="/typhoons">{t("Typhoons")}</NavLink>
+          <NavLink to="/floods">{t("Floods")}</NavLink>
+          <NavLink to="/place" className="nav-lookup">{t("⌖ Area lookup")}</NavLink>
+          <NavLink to="/methodology">{t("Method")}</NavLink>
         </nav>
-        <button className="nav-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="mobile-nav"
+        <LangSwitch />
+        <button className="nav-toggle" aria-label={menu ? t("Close menu") : t("Open menu")} aria-expanded={menu} aria-controls="mobile-nav"
           onClick={() => setMenu((m) => !m)}>
           <span /><span />
         </button>
       </header>
       {menu && (
-        <nav className="mnav" id="mobile-nav" aria-label="Sections">
+        <nav className="mnav" id="mobile-nav" aria-label={t("Sections")}>
           <ol>
             {SECTIONS.map((s, i) => (
               <li key={s.to} style={{ ["--i" as string]: i }}>
@@ -81,7 +84,7 @@ export default function App() {
               </li>
             ))}
           </ol>
-          <p className="mnav-note">Independent project. Official advisories: PHIVOLCS and PAGASA. <NavLink to="/privacy">Privacy</NavLink></p>
+          <p className="mnav-note">{t("Independent project. Official advisories: PHIVOLCS and PAGASA.")} <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
         </nav>
       )}
       <TooltipLayer />
@@ -99,13 +102,14 @@ export default function App() {
       {loc.pathname !== "/" && loc.pathname !== "/place" && (
         <footer className="site-footer">
           <p>
-            {BRAND.name} is an independent project built on public data from DOST-PHIVOLCS, the Smithsonian Global Volcanism Program,
-            USGS, GEM, NOAA IBTrACS, GDACS, UP NOAH (ODbL), Copernicus/JRC, the Dartmouth Flood Observatory, Open-Meteo, NASA, GeoNames,
-            geoBoundaries, EOX Sentinel-2 cloudless and AWS Terrain Tiles. It is not an official warning service. Follow{" "}
-            <a href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">PHIVOLCS ↗</a> and{" "}
-            <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">PAGASA ↗</a> for official advisories.
+            {tx("{brand} is an independent project built on public data from DOST-PHIVOLCS, the Smithsonian Global Volcanism Program, USGS, GEM, NOAA IBTrACS, GDACS, UP NOAH (ODbL), Copernicus/JRC, the Dartmouth Flood Observatory, Open-Meteo, NASA, GeoNames, geoBoundaries, EOX Sentinel-2 cloudless and AWS Terrain Tiles. It is not an official warning service. Follow <phivolcs>PHIVOLCS ↗</phivolcs> and <pagasa>PAGASA ↗</pagasa> for official advisories.",
+              { brand: BRAND.name },
+              {
+                phivolcs: (c) => <a href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a>,
+                pagasa: (c) => <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a>,
+              })}
           </p>
-          <p className="footer-links"><NavLink to="/methodology">Methodology</NavLink> · <NavLink to="/privacy">Privacy</NavLink></p>
+          <p className="footer-links"><NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
         </footer>
       )}
     </>

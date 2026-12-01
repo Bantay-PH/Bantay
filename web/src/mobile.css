@@ -31,6 +31,8 @@
     border-bottom: 1px solid var(--hairline);
   }
   .nav { display: none; }
+  .topbar .lang-switch { margin-left: 0; margin-right: 4px; padding: 2px; }
+  .topbar .lang-switch a { padding: 5px 7px; font-size: 10px; }
   .brand-name { font-size: 14px; }
   .nav-toggle {
     display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px;
