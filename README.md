@@ -53,19 +53,49 @@ cd web && npm install && npm run dev    # http://localhost:5173
 `python -m pipeline update` is the incremental job: it re-reads only the most
 recent months of the archive, downloads new issuances, snapshots located
 earthquakes, refreshes the catalogs, re-scores the index and re-exports the site
-data. Each step is isolated so one flaky source doesn't block the rest.
+data. Each step is isolated, so one flaky source doesn't stop the others from
+running. The run is still marked failed, and a failed run commits nothing and does
+not redeploy the site. The one exception is the flood watch, whose failure is only
+a warning.
 
-In production this runs on a schedule via GitHub Actions:
+In production this runs every 3 hours on GitHub Actions:
 
 | Workflow | When | What |
 |---|---|---|
-| `.github/workflows/update-data.yml` | every 3 hours + manual | runs `pipeline update`, commits changed data |
-| `.github/workflows/deploy-site.yml` | after each data update and each push to `web/` | builds the site and publishes to GitHub Pages |
+| `.github/workflows/update-data.yml` | every 3 hours (started by the timer below) + manual | runs `pipeline update`, commits changed data |
+| `.github/workflows/deploy-site.yml` | after each successful data update and each push to `web/` | builds the site and publishes to GitHub Pages |
 
 To enable: push the repo to GitHub, then in **Settings → Pages** choose
 *GitHub Actions* as the source. To use Vercel/Netlify/Cloudflare Pages instead,
 point it at `web/` (build `npm run build`, output `dist`) and delete
 `deploy-site.yml`; it will redeploy on every data commit.
+
+### The timer
+
+GitHub's own scheduler has never started the update workflow in this repository,
+although the workflow declares a schedule and manual runs work (other new
+repositories have reported the same). So the timer lives outside GitHub:
+`tools/aws-timer/template.yaml` is a CloudFormation template for a small scheduled
+function that starts the workflow as the organisation's GitHub App every 3 hours,
+at 10 past the hour (UTC). It skips a slot when a run started in the last 150
+minutes, so it never doubles up with a manual run, or with GitHub's scheduler if
+that starts working. It can email you when it cannot start the workflow or when
+the previous update did not succeed.
+
+To set it up: store the App's private key in AWS Systems Manager Parameter Store as
+a SecureString named `/bantay/github-app-key`, then create a CloudFormation stack
+from the template in the same region. The key is never in the template or the
+repository. Everything fits in AWS's free allowances.
+
+Checking that it works: the runs are listed under **Actions → Update data**; each
+run that finds new data adds a `data: update <date> UTC` commit; and the site's
+Methodology page shows "Data generated" at the bottom. To start a run by hand,
+`git deploy update` (see `tools/deploy.py`).
+
+Two limits worth knowing. The job stops after 45 minutes, and a run cut off that way
+counts as cancelled, so the site is not redeployed. And GitHub checks only the first
+300 changed files of a push against a workflow's path filter, so a very large push
+may not trigger "Deploy site" even when `web/` changed: run `git deploy` afterwards.
 
 The update job also refreshes typhoon tracks (IBTrACS, including provisional
 tracks for the current season), active storms (GDACS), the flood watch (rain fallen
@@ -121,7 +151,7 @@ serves a rolling ~2-week window, so the permanent catalog in
 Almost everything the site depends on is committed: raw downloads (`data/raw/`:
 bulletins, eruption pages, PHIVOLCS quake pages, GVP, GEM faults, GeoNames, NASA
 landslides, JRC flood tiles, DFO floods, IBTrACS as `.csv.xz`), processed tables
-(`data/processed/`) and the site's data (`web/public/data/`), about 190 MB in total
+(`data/processed/`) and the site's data (`web/public/data/`), about 350 MB in total
 with no file over 25 MB. If any upstream source disappears, the site and the models keep
 working from the repo.
 
@@ -134,10 +164,16 @@ limit). The Open-Meteo rainfall in the area lookup is fetched live and isn't arc
 
 ### Known gaps
 
-- **Legacy archive (2000–2020) is offline.** ~7,500 older issuances are listed in
-  the archive but `/bulletin/old-bulletin` returns HTTP 500 (database error) for
-  every one. The update job probes it each run and backfills automatically if
-  PHIVOLCS restores it. Worth reporting to PHIVOLCS (mail.vmepd@phivolcs.dost.gov.ph).
+- **Legacy archive (2000–2020) is mostly unavailable.** ~7,500 older issuances are
+  listed in the archive. Until late 2026 `/bulletin/old-bulletin` returned HTTP 500 for
+  every one. Since 1 Dec 2026 it answers, but unevenly: 689 Mayon bulletins (2000, 2001,
+  2006, 2009) are served as PDFs, and the rest return a "File not Found" page with a
+  normal success code. The PDFs are archived byte for byte in
+  `data/raw/bulletins/old-bulletin/`. Nothing from this archive is parsed into the
+  dataset or the risk model yet: the PDFs need their own parser, and the endpoint has
+  served pages that do not match the index (a 2009 Mayon entry returning a 2017 Bulusan
+  bulletin). The update job rechecks a few of the missing ones each run and fetches
+  any that come back, at most 2,500 documents per run.
 - **English bulletins start 13 Sep 2021**; earlier modern bulletins are Filipino
   only and are parsed in Filipino.
 - **Daily bulletins exist mostly when a volcano is at Alert Level ≥ 1**, so quiet
@@ -218,7 +254,7 @@ alert levels and advisories are authoritative.
 ```
 pipeline/            Python data pipeline (python -m pipeline <command>)
   scrape_index.py    archive listing crawler (month windows: fast on the server)
-  scrape_bulletins.py resumable, rate-limited downloader + legacy probe
+  scrape_bulletins.py resumable, rate-limited downloader + legacy archive probe
   parse_bulletins.py / normalize.py   HTML -> tables -> numeric features
   scrape_eruptions.py PHIVOLCS eruption catalog (expands multi-event sequences)
   scrape_quakes.py   located volcanic earthquakes snapshot
@@ -229,6 +265,7 @@ pipeline/            Python data pipeline (python -m pipeline <command>)
   external_typhoons.py / typhoon_hazard.py   IBTrACS + GDACS, exposure, backtest
   external_noah.py   UP NOAH shapefiles -> 550 m hazard-share grids
   external_dfo.py / external_floods.py / external_landslides.py   flood + landslide catalogs
+  external_floodwatch.py / floodwatch_backtest.py   live rain watch + its check against past floods
   external_places.py / news_gma.py   place search, GMA headlines
   archive.py         source manifest + NOAH release mirror
   export_web.py / export_quakes.py / export_hazards.py   JSON for the site
@@ -237,4 +274,7 @@ data/raw/            original downloads (committed, except NOAH zips)
 data/processed/      analysis-ready CSV/JSON (committed)
 data/archive/        MANIFEST.json: every source, licence, size, checksums
 web/                 the website
+tools/push.py        `git publish`: push as the organisation's GitHub App
+tools/deploy.py      `git deploy [update]`: start the deploy or the data update as the App
+tools/aws-timer/     CloudFormation template for the timer that starts the data update
 ```

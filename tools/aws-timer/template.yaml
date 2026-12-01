@@ -1,0 +1,240 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  BANTAY data timer. Every 3 hours a small function starts the "Update data" GitHub Actions
+  workflow as the organisation's GitHub App. GitHub's own scheduler has never fired for this
+  repository, so the timer lives here instead. It skips a slot when a run already started
+  recently, so it never doubles up with a manual run or with GitHub's scheduler if that wakes up.
+
+# Before creating the stack: store the GitHub App's private key (the .pem file's full text) in
+# Systems Manager > Parameter Store as a SecureString named as in KeyParameterName, in the SAME
+# region as this stack. The key never appears in this template, its parameters or the function's
+# settings; the function reads it at run time.
+#
+# Costs: all of this sits inside AWS's always-free allowances (8 runs a day).
+# To remove everything: delete the stack, then delete the Parameter Store parameter.
+
+Parameters:
+  AppId:
+    Type: String
+    Default: "5995373"
+    AllowedPattern: "^[0-9]+$"
+    Description: The GitHub App's numeric App ID.
+  Repository:
+    Type: String
+    Default: Bantay-PH/Bantay
+    AllowedPattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    Description: owner/name of the repository whose workflow is started.
+  WorkflowFile:
+    Type: String
+    Default: update-data.yml
+    Description: File name of the workflow under .github/workflows.
+  Branch:
+    Type: String
+    Default: main
+    Description: Branch the workflow runs on.
+  KeyParameterName:
+    Type: String
+    Default: /bantay/github-app-key
+    AllowedPattern: "^/[A-Za-z0-9_./-]+$"
+    Description: Name of the Parameter Store SecureString holding the App's private key.
+  MinGapMinutes:
+    Type: Number
+    Default: 150
+    MinValue: 0
+    Description: Skip a slot when the workflow's latest run started less than this many minutes ago.
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: >-
+      Optional. An email address to tell when the timer cannot start the workflow or the previous
+      data update failed. Leave empty for no emails. AWS sends a confirmation link first.
+
+Conditions:
+  HasEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+
+Resources:
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Condition: HasEmail
+    Properties:
+      DisplayName: BANTAY data timer
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  TimerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: read-app-key
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              # only this one parameter, and only decryption that goes through Parameter Store
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}
+              - Effect: Allow
+                Action: kms:Decrypt
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub ssm.${AWS::Region}.amazonaws.com
+        - !If
+          - HasEmail
+          - PolicyName: send-alerts
+            PolicyDocument:
+              Version: "2012-10-17"
+              Statement:
+                - Effect: Allow
+                  Action: sns:Publish
+                  Resource: !Ref AlertTopic
+          - !Ref AWS::NoValue
+
+  TimerLogs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      RetentionInDays: 30
+
+  TimerFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Starts the BANTAY "Update data" workflow on GitHub as the organisation's GitHub App.
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      Timeout: 30
+      MemorySize: 256  # the Node runtime plus the AWS clients used 118 MB of 128 in the first test
+      Role: !GetAtt TimerRole.Arn
+      LoggingConfig:
+        LogGroup: !Ref TimerLogs
+      Environment:
+        Variables:
+          APP_ID: !Ref AppId
+          REPO: !Ref Repository
+          WORKFLOW: !Ref WorkflowFile
+          REF: !Ref Branch
+          KEY_PARAM: !Ref KeyParameterName
+          MIN_GAP_MINUTES: !Ref MinGapMinutes
+          ALERT_TOPIC: !If [HasEmail, !Ref AlertTopic, ""]
+      Code:
+        ZipFile: |
+          // Starts a GitHub Actions workflow as a GitHub App, unless a run began recently.
+          const crypto = require("node:crypto");
+          const { SSMClient, GetParameterCommand } = require("@aws-sdk/client-ssm");
+          const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
+
+          const { APP_ID, REPO, WORKFLOW, REF, KEY_PARAM, ALERT_TOPIC } = process.env;
+          const MIN_GAP = Number(process.env.MIN_GAP_MINUTES ?? 150);
+          const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+
+          // A 9-minute token proving we hold the App's private key (RS256).
+          function appJwt(pem) {
+            const now = Math.floor(Date.now() / 1000);
+            const body = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({ iat: now - 60, exp: now + 540, iss: APP_ID })}`;
+            return `${body}.${crypto.sign("RSA-SHA256", Buffer.from(body), pem).toString("base64url")}`;
+          }
+
+          async function github(method, path, token, body) {
+            const r = await fetch(`https://api.github.com${path}`, {
+              method,
+              headers: {
+                Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "bantay-data-timer",
+                ...(body ? { "Content-Type": "application/json" } : {}),
+              },
+              body: body ? JSON.stringify(body) : undefined,
+            });
+            if (!r.ok) throw new Error(`GitHub ${method} ${path} -> ${r.status} ${(await r.text()).slice(0, 300)}`);
+            return r.status === 204 ? null : r.json();
+          }
+
+          async function alert(subject, message) {
+            console.log(`ALERT: ${subject}: ${message}`);
+            if (ALERT_TOPIC) await new SNSClient({}).send(new PublishCommand({ TopicArn: ALERT_TOPIC, Subject: subject, Message: message }));
+          }
+
+          exports.handler = async () => {
+            const key = await new SSMClient({}).send(new GetParameterCommand({ Name: KEY_PARAM, WithDecryption: true }));
+            const jwt = appJwt(key.Parameter.Value);
+            const installation = await github("GET", `/repos/${REPO}/installation`, jwt);
+            // a one-hour token limited to this repository's Actions
+            const { token } = await github("POST", `/app/installations/${installation.id}/access_tokens`, jwt,
+              { repositories: [REPO.split("/")[1]], permissions: { actions: "write" } });
+
+            const runs = await github("GET", `/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?per_page=1`, token);
+            const last = runs.workflow_runs[0];
+            const age = last ? Math.round((Date.now() - Date.parse(last.created_at)) / 60000) : null;
+            if (last && age < MIN_GAP) {
+              console.log(`skipped: the latest run started ${age} minutes ago (${last.event}, ${last.conclusion ?? last.status})`);
+              return { started: false, lastRunMinutesAgo: age };
+            }
+
+            await github("POST", `/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, token, { ref: REF });
+            console.log(`started ${WORKFLOW} on ${REF}` + (last ? `; the previous run started ${age} minutes ago and ended ${last.conclusion ?? last.status}` : ""));
+
+            // reported once, by the slot that starts the next run
+            if (last && last.status === "completed" && !["success", "skipped"].includes(last.conclusion)) {
+              await alert("BANTAY data update did not succeed",
+                `The data update that started ${last.created_at} ended "${last.conclusion}".\n${last.html_url}\n\nA new run has just been started.`);
+            }
+            return { started: true, previous: last ? last.conclusion ?? last.status : null };
+          };
+
+  TimerSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: BANTAY data timer, every 3 hours at 10 past (UTC), 20 minutes after the workflow's own schedule.
+      ScheduleExpression: cron(10 0/3 * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: start-update
+          Arn: !GetAtt TimerFunction.Arn
+
+  TimerPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref TimerFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt TimerSchedule.Arn
+
+  # the function itself failing (key missing or revoked, GitHub refusing the request)
+  TimerErrors:
+    Type: AWS::CloudWatch::Alarm
+    Condition: HasEmail
+    Properties:
+      AlarmDescription: The BANTAY data timer could not start the workflow. See the function's log group.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref TimerFunction
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+Outputs:
+  Function:
+    Description: The timer function (Lambda console > Functions).
+    Value: !Ref TimerFunction
+  Logs:
+    Description: Where each slot's one-line result is logged (CloudWatch > Log groups).
+    Value: !Ref TimerLogs
+  Schedule:
+    Description: When it runs.
+    Value: Every 3 hours at 10 past the hour, UTC (00:10, 03:10, 06:10, ...)
