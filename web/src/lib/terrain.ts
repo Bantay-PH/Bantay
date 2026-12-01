@@ -1,4 +1,5 @@
-/* Heightmaps produced by pipeline/terrain.py: Uint16 grid + JSON metadata. */
+/* Heightmaps produced by pipeline/terrain.py: packed Uint16 grid + JSON metadata. */
+import { gunzipMaybe } from "./gunzip";
 
 export interface TerrainMeta {
   width: number;
@@ -22,6 +23,20 @@ const R = 6378137;
 export const mercX = (lon: number) => (lon * Math.PI) / 180 * R;
 export const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * R;
 
+/** Undo pack() in pipeline/terrain.py. `bytes` holds the high byte of every cell, then the low bytes;
+    each cell is stored as its difference from the cells to its west and north, modulo 65536. */
+export function unpackHeights(bytes: Uint8Array, width: number, height: number): Uint16Array {
+  const n = width * height;
+  if (bytes.length !== 2 * n) throw new Error(`terrain: ${bytes.length} bytes for a ${width}x${height} grid`);
+  const q = new Uint16Array(n); // sums wrap at 65536 by themselves
+  for (let i = 0; i < n; i++) q[i] = (bytes[i] << 8) | bytes[n + i];
+  for (let i = width; i < n; i++) q[i] += q[i - width]; // add back the row to the north
+  for (let row = 0; row < n; row += width) {
+    for (let i = row + 1; i < row + width; i++) q[i] += q[i - 1]; // then the cell to the west
+  }
+  return q;
+}
+
 const cache = new Map<string, Promise<Terrain>>();
 
 export function loadTerrain(name: string): Promise<Terrain> {
@@ -31,9 +46,9 @@ export function loadTerrain(name: string): Promise<Terrain> {
       name,
       Promise.all([
         fetch(`${base}.json`).then((r) => r.json() as Promise<TerrainMeta>),
-        fetch(`${base}.bin`).then((r) => r.arrayBuffer()),
-      ]).then(([meta, buf]) => {
-        const q = new Uint16Array(buf);
+        fetch(`${base}.bin.gz`).then(gunzipMaybe),
+      ]).then(([meta, bytes]) => {
+        const q = unpackHeights(bytes, meta.width, meta.height);
         const elevation = new Float32Array(q.length);
         const span = meta.maxElevation - meta.minElevation;
         for (let i = 0; i < q.length; i++) elevation[i] = meta.minElevation + (q[i] / 65535) * span;

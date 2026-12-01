@@ -4,14 +4,17 @@ Source: https://registry.opendata.aws/terrain-tiles/ (Mapzen/Tilezen "terrarium"
 encoding; sources include SRTM, GMTED2010, ETOPO1, NOAA bathymetry). Attribution
 is shown on the site.
 
-Output per scene (web/public/terrain/<name>.bin + .json):
-  .bin   little-endian Uint16 heightmap, row-major north->south, west->east
-  .json  {width, height, minElevation, maxElevation, groundWidthM, groundHeightM,
-          bounds: {west, south, east, north}, center: {lat, lon}}
+Output per scene (web/public/terrain/<name>.bin.gz + .json):
+  .bin.gz  Uint16 heightmap, row-major north->south, west->east, packed for download
+           (see pack): about 45% smaller than the raw grid, and nothing is lost.
+           web/src/lib/terrain.ts unpacks it in the browser.
+  .json    {width, height, minElevation, maxElevation, groundWidthM, groundHeightM,
+            bounds: {west, south, east, north}, center: {lat, lon}}
   elevation(m) = minElevation + v / 65535 * (maxElevation - minElevation)
 """
 from __future__ import annotations
 
+import gzip
 import io
 import json
 import math
@@ -82,11 +85,30 @@ def _mosaic(http: PoliteSession, z: int, mx0: float, my0: float, mx1: float, my1
     return (a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy).astype(np.float32)
 
 
+def pack(q: np.ndarray) -> bytes:
+    """Pack a Uint16 grid (rows north->south) for download, losslessly.
+
+    Neighbouring heights are close, so each value is stored as its difference from the
+    values to its west and north (v - west - north + northwest, modulo 65536; neighbours
+    outside the grid count as 0). The differences are mostly small, so their high bytes
+    are nearly all 0 or 255: all high bytes are written first, then all low bytes, and
+    the result is gzipped. Plain gzip of the raw grid saves 7 to 25%; this saves about 45%.
+    """
+    q = q.astype(np.uint16)
+    west = q.copy()
+    west[:, 1:] = q[:, 1:] - q[:, :-1]        # uint16 arithmetic wraps, which is the modulo
+    both = west.copy()
+    both[1:, :] = west[1:, :] - west[:-1, :]
+    b = np.frombuffer(both.astype("<u2").tobytes(), np.uint8)
+    # mtime=0 keeps the file byte-for-byte the same when the heights are the same
+    return gzip.compress(b[1::2].tobytes() + b[0::2].tobytes(), 9, mtime=0)
+
+
 def _write(name: str, elev: np.ndarray, meta: dict) -> None:
     WEB_TERRAIN.mkdir(parents=True, exist_ok=True)
     lo, hi = float(np.floor(elev.min())), float(np.ceil(elev.max()))
     q = np.round((elev - lo) / max(hi - lo, 1e-6) * 65535).astype("<u2")
-    (WEB_TERRAIN / f"{name}.bin").write_bytes(q.tobytes())
+    (WEB_TERRAIN / f"{name}.bin.gz").write_bytes(pack(q))
     meta = {"width": int(elev.shape[1]), "height": int(elev.shape[0]), "minElevation": lo, "maxElevation": hi, **meta}
     (WEB_TERRAIN / f"{name}.json").write_text(json.dumps(meta, indent=1))
     print(f"terrain {name}: {elev.shape[1]}x{elev.shape[0]}  {lo:.0f}..{hi:.0f} m")

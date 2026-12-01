@@ -4,6 +4,7 @@
 
 import type { FaultCollection, QuakeCatalog, VolcanoSummary } from "./data";
 import { loadFaults, loadQuakeCatalog, loadVolcanoes } from "./data";
+import { gunzipMaybe } from "./gunzip";
 import { kmBetween, mmi } from "./shaking";
 import { t } from "./i18n";
 
@@ -250,12 +251,6 @@ interface GridMeta {
 }
 export type NoahLayer = "flood100" | "flood5" | "surge4" | "debris" | "landslide";
 const gridP = new Map<string, Promise<{ meta: GridMeta; data: Uint8Array } | null>>();
-async function gunzipMaybe(r: Response): Promise<Uint8Array> {
-  const buf = new Uint8Array(await r.arrayBuffer());
-  if (buf[0] !== 0x1f || buf[1] !== 0x8b) return buf; // server already inflated it
-  const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Uint8Array(await new Response(ds).arrayBuffer());
-}
 export function loadNoah(layer: NoahLayer) {
   if (!gridP.has(layer)) {
     gridP.set(layer, Promise.all([
