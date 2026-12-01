@@ -10,6 +10,7 @@ import { elevToY, loadTerrain, lonLatToUV, makeFrame, type SceneFrame, type Terr
 import { DynamicClip } from "./DynamicClip";
 import { HudProbe } from "./HudProbe";
 import { Hypocenters } from "./Hypocenters";
+import { CraterGlow, Rockfalls } from "./Eruption";
 import { Plume, driftVector } from "./Plume";
 import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor, type LabelRefs } from "./ScreenLabels";
 import { ExagContext, type Exag } from "./exag";
@@ -76,28 +77,20 @@ function useLayout(terrain: Terrain | null, v: VolcanoSummary): Layout | null {
   }, [terrain, v.lon, v.lat]);
 }
 
-function CraterGlow({ position, level }: { position: [number, number, number]; level: number }) {
-  const light = useRef<THREE.PointLight>(null);
-  useFrame((s) => {
-    if (light.current) light.current.intensity = (2 + level * 2) * (0.85 + 0.15 * Math.sin(s.clock.elapsedTime * 2.3));
-  });
-  return (
-    <group position={position}>
-      <pointLight ref={light} color="#ff7a2e" distance={6} decay={2} />
-      <mesh>
-        <sphereGeometry args={[0.035 + level * 0.012, 16, 12]} />
-        <meshBasicMaterial color={[2.2, 0.8, 0.25]} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-}
-
 function plumeStrength(v: VolcanoSummary): number {
   const t = (v.latest?.plumeText ?? "").toLowerCase();
   if (t.includes("voluminous") || t.includes("strong")) return 3;
   if (t.includes("moderate")) return 2;
   if (t.includes("weak")) return 1;
   return v.monitored ? 0.6 : 0;
+}
+
+/** The latest reported rockfall count (events per day), looking back a few bulletins for one that gives it. */
+export function rockfallsPerDay(detail: VolcanoDetail | null): number | null {
+  const r = detail?.series?.rockfall;
+  if (!r) return null;
+  for (let i = r.length - 1; i >= Math.max(0, r.length - 3); i--) if (r[i] != null) return r[i];
+  return null;
 }
 
 function glowLevel(v: VolcanoSummary): number {
@@ -151,6 +144,7 @@ function Scene({ terrain, layout, volcano, detail, xray, refs, anchors, onQuake,
   const plumeM = Math.max(volcano.latest?.plumeHeight ?? 0, 350);
   const strength = plumeStrength(volcano);
   const glow = glowLevel(volcano);
+  const rockfalls = rockfallsPerDay(detail) ?? 0;
   const now = useMemo(() => new Date(), []);
   const dy = layout.depthY;
 
@@ -203,9 +197,13 @@ function Scene({ terrain, layout, volcano, detail, xray, refs, anchors, onQuake,
           drift={driftVector(volcano.latest?.plumeText)}
           strength={strength}
           ash={/ash|abo/i.test(volcano.latest?.plumeText ?? "")}
+          glow={glow}
         />
       )}
-      {glow > 0 && <CraterGlow position={[sx, sy + 0.02, sz]} level={glow} />}
+      {glow > 0 && !xray && <CraterGlow position={[sx, sy + 0.02, sz]} level={glow} />}
+      {rockfalls > 0 && !xray && (
+        <Rockfalls terrain={terrain} frame={frame} summit={[sx, sy, sz]} perDay={rockfalls} hot={glow > 0 || !!volcano.lastEruption?.ongoing} />
+      )}
       {detail && <Hypocenters quakes={detail.quakes} terrain={terrain} frame={frame} now={now} visible={xray} onHover={onQuake} />}
       {xray && (
         <group>

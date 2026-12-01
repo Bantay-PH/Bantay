@@ -10,7 +10,7 @@ import { fmtDate, fmtNum, relDays } from "../lib/format";
 import { useFocusMemory } from "../lib/navMemory";
 import { IS_PHONE, IS_TOUCH } from "../lib/device";
 import { Hud } from "../components/Hud";
-import { VolcanoScene } from "../three/VolcanoScene";
+import { VolcanoScene, rockfallsPerDay } from "../three/VolcanoScene";
 import PAGES from "../lib/pages.json";
 
 export function VolcanoPage() {
@@ -130,6 +130,7 @@ export function VolcanoPage() {
             <Tile label="Plume" value={v.latest.plumeHeight != null ? fmtNum(v.latest.plumeHeight) : "n/a"} unit={v.latest.plumeHeight != null ? "m" : ""} sub={v.latest.plumeText ?? ""} />
             <Tile label="Ground deformation" value="" sub={v.latest.deformation ?? "n/a"} wide />
             {v.latest.glow && <Tile label="Crater glow" value="" sub={v.latest.glow} />}
+            {rockfallsPerDay(detail) != null && <Tile label="Rockfall events" value={fmtNum(rockfallsPerDay(detail))} sub="past 24 hours" />}
             {v.latest.lakeTemp != null && <Tile label="Crater lake temperature" value={fmtNum(v.latest.lakeTemp, 1)} unit="°C" sub={v.latest.lakePh != null ? `pH ${v.latest.lakePh}` : ""} />}
           </div>
         </section>
