@@ -139485,7 +139485,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-01 21:49,2026-12-01T13:49:00Z,5.71,125.45,25.0,1.9,026 km N 06° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-01 22:03,2026-12-01T14:03:00Z,12.87,123.05,12.0,2.0,022 km S 81° W of Claveria (Masbate),current_2026_12.html.gz
 2026-12-01 22:47,2026-12-01T14:47:00Z,6.14,125.13,114.0,1.5,011 km S 40° E of Polomolok (South Cotabato),current_2026_12.html.gz
-2026-12-01 22:50,2026-12-01T14:50:00Z,12.16,121.48,15.0,4.0,023 km S 40° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
+2026-12-01 22:50,2026-12-01T14:50:00Z,12.18,121.44,16.0,4.1,019 km S 34° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
 2026-12-01 22:54,2026-12-01T14:54:00Z,17.11,121.51,31.0,2.0,012 km S 84° W of Roxas (Isabela),current_2026_12.html.gz
 2026-12-01 23:21,2026-12-01T15:21:00Z,5.03,125.27,19.0,3.1,044 km S 23° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-02 00:14,2026-12-01T16:14:00Z,10.8,126.87,37.0,3.5,123 km N 45° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
@@ -139507,4 +139507,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-02 12:04,2026-12-02T04:04:00Z,5.69,125.22,33.0,1.4,014 km S 05° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-02 12:59,2026-12-02T04:59:00Z,15.53,119.98,19.0,2.4,003 km S 77° E of Masinloc (Zambales),current_2026_12.html.gz
 2026-12-02 13:12,2026-12-02T05:12:00Z,11.24,125.67,9.0,2.0,010 km N 06° E of Salcedo (Eastern Samar),current_2026_12.html.gz
-2026-12-02 13:55,2026-12-02T05:55:00Z,5.8,125.24,16.0,2.8,004 km S 59° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-02 13:55,2026-12-02T05:55:00Z,5.8,125.23,17.0,3.4,004 km S 54° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-02 14:11,2026-12-02T06:11:00Z,5.46,124.95,32.0,1.8,045 km S 07° W of Maasim (Sarangani),current_2026_12.html.gz
+2026-12-02 14:42,2026-12-02T06:42:00Z,5.38,125.41,46.0,1.6,003 km S 18° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-02 15:57,2026-12-02T07:57:00Z,8.61,123.08,8.0,2.1,010 km N 09° W of Manukan (Zamboanga Del Norte),current_2026_12.html.gz
