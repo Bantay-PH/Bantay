@@ -139463,12 +139463,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-01 15:27,2026-12-01T07:27:00Z,13.43,120.68,11.0,2.1,005 km S 74° W of Abra De Ilog (Occidental Mindoro),current_2026_12.html.gz
 2026-12-01 16:23,2026-12-01T08:23:00Z,17.96,121.1,19.0,2.5,011 km S 51° W of Kabugao (Apayao),current_2026_12.html.gz
 2026-12-01 16:25,2026-12-01T08:25:00Z,9.93,126.05,28.0,1.8,004 km S 73° W of San Isidro (Surigao Del Norte),current_2026_12.html.gz
-2026-12-01 17:08,2026-12-01T09:08:00Z,6.49,126.2,10.0,3.0,024 km S 38° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-01 17:08,2026-12-01T09:08:00Z,6.47,126.3,15.0,3.0,032 km S 52° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-01 17:08,2026-12-01T09:08:00Z,9.68,126.04,35.0,1.5,008 km S 07° W of Dapa (Surigao Del Norte),current_2026_12.html.gz
 2026-12-01 17:11,2026-12-01T09:11:00Z,7.72,125.75,23.0,1.8,004 km S 49° E of San Isidro (Davao Del Norte),current_2026_12.html.gz
 2026-12-01 17:28,2026-12-01T09:28:00Z,7.76,122.2,20.0,1.5,008 km S 48° E of Baliguian (Zamboanga Del Norte),current_2026_12.html.gz
-2026-12-01 17:36,2026-12-01T09:36:00Z,16.47,122.43,17.0,2.2,019 km S 72° E of Dinapigue (Isabela),current_2026_12.html.gz
-2026-12-01 17:49,2026-12-01T09:49:00Z,7.75,126.75,24.0,2.5,029 km N 47° E of Baganga (Davao Oriental),current_2026_12.html.gz
+2026-12-01 17:36,2026-12-01T09:36:00Z,16.48,122.38,13.0,2.5,014 km S 67° E of Dinapigue (Isabela),current_2026_12.html.gz
+2026-12-01 17:49,2026-12-01T09:49:00Z,7.77,126.7,23.0,2.7,027 km N 35° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-01 18:12,2026-12-01T10:12:00Z,6.01,127.22,36.0,2.4,143 km S 37° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-01 18:20,2026-12-01T10:20:00Z,18.98,121.31,37.0,1.7,016 km N 23° W of Fuga Island (Aparri) (Cagayan),current_2026_12.html.gz
 2026-12-01 18:22,2026-12-01T10:22:00Z,12.29,121.45,35.0,1.7,012 km S 71° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
@@ -139502,3 +139502,5 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-02 05:08,2026-12-01T21:08:00Z,19.13,121.17,18.0,3.5,004 km N 60° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-02 05:38,2026-12-01T21:38:00Z,18.98,121.37,19.0,2.4,015 km N 02° W of Fuga Island (Aparri) (Cagayan),current_2026_12.html.gz
 2026-12-02 06:59,2026-12-01T22:59:00Z,12.36,121.46,34.0,1.6,013 km N 73° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
+2026-12-02 08:50,2026-12-02T00:50:00Z,13.48,120.07,25.0,2.1,033 km S 37° W of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-02 10:49,2026-12-02T02:49:00Z,4.38,126.37,51.0,2.5,155 km S 43° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
