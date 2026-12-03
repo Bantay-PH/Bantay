@@ -16269,7 +16269,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-04T21:58:41.944Z,8.4824,127.6216,10.0,4.4,mb,"135 km ENE of Barcelona, Philippines",us7000txur
 2026-11-05T03:48:57.095Z,8.2216,127.1613,10.0,4.3,mb,"80 km E of Barcelona, Philippines",us7000txzj
 2026-11-05T06:20:24.699Z,5.3181,124.9383,10.0,4.4,mb,"54 km WSW of Balangonan, Philippines",us7000txzp
-2026-11-06T06:28:26.156Z,5.2999,125.0977,35.0,4.9,mb,"41 km SW of Balangonan, Philippines",us7000twfk
+2026-11-06T06:28:26.220Z,5.2457,125.1991,35.0,4.9,mb,"34 km WSW of Sarangani, Philippines",us7000twfk
 2026-11-07T19:34:32.891Z,5.6489,125.4094,69.486,4.2,mb,"3 km WNW of Nuing, Philippines",us7000ty2x
 2026-11-07T19:45:00.502Z,9.3493,126.8569,10.0,4.5,mb,"73 km E of Cortes, Philippines",us7000ty2y
 2026-11-07T23:25:35.955Z,6.7311,123.5892,605.59,4.8,mb,"48 km W of Gadung, Philippines",us7000twur
@@ -16293,6 +16293,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-18T07:21:14.277Z,4.7121,127.3481,10.0,4.6,mb,"222 km ESE of Sarangani, Philippines",us7000tyyh
 2026-11-18T20:30:54.635Z,9.8835,123.257,10.0,4.4,mb,"12 km SSE of Jimalalud, Philippines",us6000ubvt
 2026-11-20T13:09:04.057Z,5.4441,125.2986,73.392,5.1,mb,"15 km SSW of Balangonan, Philippines",us6000uc96
+2026-11-21T09:10:33.077Z,9.0416,126.2915,60.706,4.3,mb,"6 km ENE of Tago, Philippines",us6000udxb
 2026-11-22T07:06:58.521Z,4.56,127.5165,5.573,4.9,mb,"246 km ESE of Sarangani, Philippines",us6000ucr3
 2026-11-24T23:29:55.122Z,10.8781,122.474,36.512,4.7,mb,"1 km W of Cabatuan, Philippines",us6000udck
 2026-11-26T16:18:00.760Z,4.6618,125.9086,173.297,4.5,mb,"95 km SSE of Sarangani, Philippines",us6000udqa
