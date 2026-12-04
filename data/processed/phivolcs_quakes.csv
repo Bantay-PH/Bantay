@@ -139603,3 +139603,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-04 12:03,2026-12-04T04:03:00Z,7.44,126.74,28.0,3.6,023 km N 56° E of Caraga (Davao Oriental),current_2026_12.html.gz
 2026-12-04 12:59,2026-12-04T04:59:00Z,5.62,125.43,23.0,2.2,017 km N 17° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-04 13:02,2026-12-04T05:02:00Z,5.36,125.21,33.0,2.1,024 km S 75° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-04 14:14,2026-12-04T06:14:00Z,9.66,126.19,33.0,1.9,014 km S 16° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-04 14:44,2026-12-04T06:44:00Z,12.45,123.72,18.0,1.8,006 km S 47° W of San Fernando (Masbate),current_2026_12.html.gz
+2026-12-04 15:00,2026-12-04T07:00:00Z,12.38,123.78,15.0,1.6,005 km S 05° E of Batuan (Masbate),current_2026_12.html.gz
+2026-12-04 15:02,2026-12-04T07:02:00Z,13.51,120.71,95.0,1.8,007 km N 11° W of Abra De Ilog (Occidental Mindoro),current_2026_12.html.gz
+2026-12-04 15:06,2026-12-04T07:06:00Z,5.24,126.65,102.0,2.6,133 km S 79° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-04 15:11,2026-12-04T07:11:00Z,13.71,120.59,95.0,1.6,014 km S 17° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-04 15:46,2026-12-04T07:46:00Z,6.22,127.0,60.0,2.4,110 km S 33° E of Tarragona (Davao Oriental),current_2026_12.html.gz
+2026-12-04 16:22,2026-12-04T08:22:00Z,9.81,125.06,71.0,1.6,012 km S 10° W of Limasawa (Southern Leyte),current_2026_12.html.gz
+2026-12-04 16:22,2026-12-04T08:22:00Z,6.06,124.92,33.0,1.4,020 km S 33° E of T'boli (South Cotabato),current_2026_12.html.gz
+2026-12-04 16:59,2026-12-04T08:59:00Z,18.37,121.04,10.0,1.7,013 km N 03° W of Calanasan (Apayao),current_2026_12.html.gz
