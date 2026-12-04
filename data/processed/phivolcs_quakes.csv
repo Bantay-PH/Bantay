@@ -139600,3 +139600,6 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-04 09:36,2026-12-04T01:36:00Z,9.1,126.36,5.0,2.4,016 km N 30° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
 2026-12-04 10:29,2026-12-04T02:29:00Z,8.19,122.16,33.0,1.5,036 km N 49° W of Gutalac (Zamboanga Del Norte),current_2026_12.html.gz
 2026-12-04 10:46,2026-12-04T02:46:00Z,5.97,124.84,31.0,2.0,021 km N 55° W of Maasim (Sarangani),current_2026_12.html.gz
+2026-12-04 12:03,2026-12-04T04:03:00Z,7.44,126.74,28.0,3.6,023 km N 56° E of Caraga (Davao Oriental),current_2026_12.html.gz
+2026-12-04 12:59,2026-12-04T04:59:00Z,5.62,125.43,23.0,2.2,017 km N 17° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-04 13:02,2026-12-04T05:02:00Z,5.36,125.21,33.0,2.1,024 km S 75° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
