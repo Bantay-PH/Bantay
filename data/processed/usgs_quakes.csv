@@ -16278,6 +16278,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-10T16:27:13.709Z,5.3751,124.9196,35.0,4.7,mb,"52 km WSW of Balangonan, Philippines",us7000tz2a
 2026-11-10T19:23:45.792Z,9.6943,126.29,78.212,4.3,mb,"20 km ESE of Union, Philippines",us7000tz2h
 2026-11-10T21:07:49.423Z,8.8802,126.1387,94.122,4.3,mb,"14 km SSW of Gamut, Philippines",us7000tz2m
+2026-11-11T18:21:36.144Z,13.7408,121.0269,148.371,4.2,mb,"2 km W of Wawa, Philippines",us6000uc18
 2026-11-12T14:23:49.076Z,5.4229,124.9806,22.427,4.3,mb,"44 km SW of Burias, Philippines",us6000ucaf
 2026-11-13T09:40:47.087Z,8.2136,127.2035,10.0,4.6,mb,"84 km E of Barcelona, Philippines",us7000txz0
 2026-11-13T12:12:57.241Z,7.3953,126.6864,79.163,4.4,mb,"12 km ESE of Baculin, Philippines",us7000ty0g
@@ -16285,7 +16286,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-14T01:26:58.072Z,7.5651,126.4686,91.567,4.3,mb,"2 km WNW of Batiano, Philippines",us6000ucby
 2026-11-14T16:04:22.205Z,8.3996,126.2112,154.123,4.9,mb,"7 km SE of Tagbina, Philippines",us7000ty9l
 2026-11-14T16:56:39.533Z,5.5982,126.6097,65.399,4.6,mb,"96 km SSE of Pondaguitan, Philippines",us7000ty9v
-2026-11-15T13:41:35.701Z,9.7595,126.2,9.971,5.5,mb,"9 km E of Union, Philippines",us7000tyek
+2026-11-15T13:41:39.470Z,9.8669,126.2599,35.0,5.5,mb,"17 km E of Pilar, Philippines",us7000tyek
 2026-11-15T14:17:52.535Z,9.6916,126.3512,10.0,4.6,mb,"27 km ESE of Union, Philippines",us7000tyes
 2026-11-15T19:38:39.971Z,4.9457,126.2715,96.271,4.4,mb,"102 km ESE of Sarangani, Philippines",us7000tyg0
 2026-11-16T07:14:14.483Z,4.7842,125.4267,10.0,5.0,mb,"68 km S of Sarangani, Philippines",us7000tyil
@@ -16299,3 +16300,4 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-22T07:07:03.969Z,4.5231,127.3583,43.12,4.9,mb,"231 km ESE of Sarangani, Philippines",us6000ucr3
 2026-11-24T23:29:55.122Z,10.8781,122.474,36.512,4.7,mb,"1 km W of Cabatuan, Philippines",us6000udck
 2026-11-26T16:18:00.760Z,4.6618,125.9086,173.297,4.5,mb,"95 km SSE of Sarangani, Philippines",us6000udqa
+2026-12-04T18:54:13.277Z,6.3753,125.0554,273.878,4.2,mb,"6 km S of Lampitak, Philippines",us6000ufq1
