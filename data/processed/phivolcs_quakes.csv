@@ -139648,18 +139648,18 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-05 06:16,2026-12-04T22:16:00Z,12.9,124.56,19.0,2.0,032 km N 41° E of Biri (Northern Samar),current_2026_12.html.gz
 2026-12-05 08:01,2026-12-05T00:01:00Z,17.33,121.47,11.0,2.5,015 km S 01° E of City Of Tabuk (Kalinga),current_2026_12.html.gz
 2026-12-05 08:12,2026-12-05T00:12:00Z,10.53,122.27,27.0,1.9,012 km S 16° E of Miagao (Iloilo),current_2026_12.html.gz
-2026-12-05 10:41,2026-12-05T02:41:00Z,5.04,124.96,3.0,2.5,065 km S 51° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-05 12:00,2026-12-05T04:00:00Z,13.34,124.88,5.0,4.1,065 km S 57° E of Baras (Catanduanes),current_2026_12.html.gz
-2026-12-05 12:02,2026-12-05T04:02:00Z,12.76,124.8,2.0,2.7,026 km N 33° W of Pambujan (Northern Samar),current_2026_12.html.gz
-2026-12-05 12:12,2026-12-05T04:12:00Z,5.36,125.75,3.0,2.1,033 km S 69° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-05 10:41,2026-12-05T02:41:00Z,5.1,125.02,4.0,2.6,056 km S 53° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-05 12:00,2026-12-05T04:00:00Z,13.31,124.83,10.0,4.1,063 km S 52° E of Baras (Catanduanes),current_2026_12.html.gz
+2026-12-05 12:02,2026-12-05T04:02:00Z,12.88,124.82,11.0,2.8,037 km N 18° W of Pambujan (Northern Samar),current_2026_12.html.gz
+2026-12-05 12:12,2026-12-05T04:12:00Z,5.27,125.8,6.0,2.1,043 km S 59° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-05 12:41,2026-12-05T04:41:00Z,15.69,119.96,28.0,1.6,007 km N 27° E of Candelaria (Zambales),current_2026_12.html.gz
 2026-12-05 12:54,2026-12-05T04:54:00Z,5.58,125.27,32.0,2.1,025 km N 43° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-05 14:50,2026-12-05T06:50:00Z,18.67,121.06,21.0,2.3,008 km N 19° W of Claveria (Cagayan),current_2026_12.html.gz
+2026-12-05 14:50,2026-12-05T06:50:00Z,18.58,121.12,13.0,2.3,005 km S 52° E of Claveria (Cagayan),current_2026_12.html.gz
 2026-12-05 14:54,2026-12-05T06:54:00Z,12.93,123.12,10.0,1.6,014 km N 77° W of Claveria (Masbate),current_2026_12.html.gz
 2026-12-05 15:40,2026-12-05T07:40:00Z,6.6,125.68,157.0,1.7,022 km N 21° E of Malita (Davao Occidental),current_2026_12.html.gz
 2026-12-05 15:41,2026-12-05T07:41:00Z,9.97,126.15,33.0,2.0,008 km N 58° E of San Isidro (Surigao Del Norte),current_2026_12.html.gz
-2026-12-05 17:03,2026-12-05T09:03:00Z,6.22,126.2,30.0,4.0,050 km S 17° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
-2026-12-05 17:23,2026-12-05T09:23:00Z,7.06,126.83,27.0,3.5,036 km S 62° E of Manay (Davao Oriental),current_2026_12.html.gz
+2026-12-05 17:03,2026-12-05T09:03:00Z,6.28,126.09,32.0,4.0,041 km S 03° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-05 17:23,2026-12-05T09:23:00Z,7.06,126.86,29.0,3.5,039 km S 65° E of Manay (Davao Oriental),current_2026_12.html.gz
 2026-12-05 18:08,2026-12-05T10:08:00Z,5.52,125.3,8.0,2.4,018 km N 48° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-05 18:49,2026-12-05T10:49:00Z,15.93,121.83,23.0,2.4,027 km S 30° W of Dinalungan (Aurora),current_2026_12.html.gz
 2026-12-05 19:07,2026-12-05T11:07:00Z,9.61,126.17,35.0,1.6,020 km S 05° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
@@ -139692,3 +139692,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-06 03:56,2026-12-05T19:56:00Z,13.3,124.74,15.0,3.1,057 km S 45° E of Baras (Catanduanes),current_2026_12.html.gz
 2026-12-06 04:55,2026-12-05T20:55:00Z,19.87,121.19,19.0,2.5,074 km N 24° W of Calayan (Cagayan),current_2026_12.html.gz
 2026-12-06 05:13,2026-12-05T21:13:00Z,12.79,120.78,33.0,1.3,006 km South of Sablayan (Occidental Mindoro),current_2026_12.html.gz
+2026-12-06 07:27,2026-12-05T23:27:00Z,8.48,126.96,13.0,2.9,070 km N 80° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
+2026-12-06 08:03,2026-12-06T00:03:00Z,5.56,124.61,4.0,2.9,048 km S 02° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-06 08:05,2026-12-06T00:05:00Z,5.52,124.45,48.0,1.3,055 km S 21° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-06 08:21,2026-12-06T00:21:00Z,13.73,120.45,90.0,2.9,021 km N 86° E of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-06 09:32,2026-12-06T01:32:00Z,19.11,121.22,31.0,3.8,001 km N 60° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-06 09:39,2026-12-06T01:39:00Z,12.14,123.87,10.0,3.1,006 km S 18° E of Dimasalang (Masbate),current_2026_12.html.gz
+2026-12-06 09:41,2026-12-06T01:41:00Z,9.89,124.22,12.0,1.8,006 km S 89° W of Dagohoy (Bohol),current_2026_12.html.gz
+2026-12-06 10:51,2026-12-06T02:51:00Z,5.66,125.38,25.0,2.1,024 km N 25° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-06 10:53,2026-12-06T02:53:00Z,5.41,125.27,35.0,1.8,017 km S 87° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-06 10:54,2026-12-06T02:54:00Z,16.26,121.62,28.0,1.9,003 km N 26° E of Nagtipunan (Quirino),current_2026_12.html.gz
