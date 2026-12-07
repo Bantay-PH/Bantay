@@ -139716,12 +139716,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-06 17:59,2026-12-06T09:59:00Z,9.97,126.12,33.0,2.3,005 km N 42° E of San Isidro (Surigao Del Norte),current_2026_12.html.gz
 2026-12-06 19:00,2026-12-06T11:00:00Z,13.25,124.0,35.0,1.4,015 km N 64° W of Rapu-rapu (Albay),current_2026_12.html.gz
 2026-12-06 19:50,2026-12-06T11:50:00Z,5.75,124.39,17.0,1.9,037 km S 44° W of Kiamba (Sarangani),current_2026_12.html.gz
-2026-12-06 19:51,2026-12-06T11:51:00Z,5.85,124.52,12.0,2.2,019 km S 36° W of Kiamba (Sarangani),current_2026_12.html.gz
-2026-12-06 19:54,2026-12-06T11:54:00Z,5.64,124.26,5.0,3.3,053 km S 29° W of Maitum (Sarangani),current_2026_12.html.gz
+2026-12-06 19:51,2026-12-06T11:51:00Z,5.65,124.36,8.0,2.2,047 km S 38° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-06 19:54,2026-12-06T11:54:00Z,5.58,124.26,3.0,3.3,059 km S 27° W of Maitum (Sarangani),current_2026_12.html.gz
 2026-12-06 19:58,2026-12-06T11:58:00Z,5.99,124.63,2.0,1.6,000 km North of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-06 20:13,2026-12-06T12:13:00Z,5.17,125.81,6.0,2.3,050 km S 49° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-06 20:21,2026-12-06T12:21:00Z,5.88,124.56,8.0,2.7,014 km S 31° W of Kiamba (Sarangani),current_2026_12.html.gz
-2026-12-06 20:23,2026-12-06T12:23:00Z,5.83,124.5,16.0,2.8,022 km S 37° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-06 20:23,2026-12-06T12:23:00Z,5.83,124.53,10.0,2.6,020 km S 31° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-06 20:47,2026-12-06T12:47:00Z,5.85,124.58,10.0,2.3,016 km S 17° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-06 20:50,2026-12-06T12:50:00Z,5.82,124.47,10.0,2.4,026 km S 42° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-06 20:57,2026-12-06T12:57:00Z,13.63,120.66,93.0,2.2,022 km S 08° E of Calatagan (Batangas),current_2026_12.html.gz
@@ -139729,7 +139729,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-06 22:25,2026-12-06T14:25:00Z,5.4,125.19,31.0,2.7,026 km S 88° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-06 22:41,2026-12-06T14:41:00Z,12.38,124.79,29.0,2.0,009 km N 45° W of Silvino Lobos (Northern Samar),current_2026_12.html.gz
 2026-12-06 23:27,2026-12-06T15:27:00Z,7.08,125.99,143.0,1.4,012 km S 61° E of Pantukan (Davao De Oro),current_2026_12.html.gz
-2026-12-06 23:28,2026-12-06T15:28:00Z,4.97,125.3,6.0,3.7,050 km S 16° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-06 23:28,2026-12-06T15:28:00Z,4.82,125.23,28.0,3.7,069 km S 18° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-06 23:53,2026-12-06T15:53:00Z,12.88,122.9,8.0,2.0,029 km S 17° W of San Pascual (Masbate),current_2026_12.html.gz
 2026-12-07 00:10,2026-12-06T16:10:00Z,7.37,126.07,34.0,2.2,008 km N 42° W of Maragusan (Davao De Oro),current_2026_12.html.gz
 2026-12-07 00:21,2026-12-06T16:21:00Z,9.43,127.47,34.0,3.6,140 km N 69° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
@@ -139767,3 +139767,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-07 15:11,2026-12-07T07:11:00Z,5.89,124.95,61.0,3.5,006 km N 63° W of Maasim (Sarangani),current_2026_12.html.gz
 2026-12-07 15:35,2026-12-07T07:35:00Z,6.05,124.88,3.0,2.0,021 km N 67° W of Maasim (Sarangani),current_2026_12.html.gz
 2026-12-07 15:47,2026-12-07T07:47:00Z,5.34,125.44,14.0,2.6,008 km S 12° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-07 18:08,2026-12-07T10:08:00Z,8.68,127.19,24.0,2.3,100 km N 70° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
+2026-12-07 18:15,2026-12-07T10:15:00Z,9.46,126.31,15.0,2.3,024 km N 32° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-07 18:52,2026-12-07T10:52:00Z,12.2,121.45,5.0,2.3,018 km S 41° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
+2026-12-07 19:02,2026-12-07T11:02:00Z,11.11,125.39,7.0,2.0,000 km S 71° E of Balangiga (Eastern Samar),current_2026_12.html.gz
