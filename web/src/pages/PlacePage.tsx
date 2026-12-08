@@ -23,6 +23,8 @@ import { ShareButton } from "../components/ShareButton";
 import { DayBars } from "../components/AirBars";
 import type { AirBacktest, AirWatch } from "../lib/air";
 import { AIR_CLASS, AIR_TINT, airAt, firesByTown, freshAir, gasNear, loadAirBacktest, loadAirWatch } from "../lib/air";
+import type { HealthData } from "../lib/health";
+import { facilityType, hazardFlags, loadHealth, nearestCare } from "../lib/health";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -498,6 +500,8 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
 
       <AirSection r={r} />
 
+      <CareSection r={r} />
+
       {r.news.length > 0 && (
         <section className="dz-sec stagger" style={{ ["--i" as string]: 7 }}>
           <div className="eyebrow">{t("In the news · GMA News Online")}</div>
@@ -564,6 +568,47 @@ function AirSection({ r }: { r: PlaceReport }) {
           : t("No fires were detected from space in {place} in the last 7 days.", { place: r.muni.name })}</p>
       )}
       <Link to={r.muni ? `/air?town=${r.muni.id}` : "/air"} className="dz-link">{t("Haze map, fires and volcanic gas →")}</Link>
+    </section>
+  );
+}
+
+/* The nearest care from the place: hospitals by level and the nearest government hospital, in a straight
+   line, with any hazard the hospital itself sits in. Road travel can be much longer. */
+function CareSection({ r }: { r: PlaceReport }) {
+  const [data, setData] = useState<HealthData | null>(null);
+  useEffect(() => { loadHealth().then(setData).catch(() => null); }, []);
+  const care = useMemo(() => (data ? nearestCare(data.facilities, r.lat, r.lon) : null), [data, r.lat, r.lon]);
+  if (!data || !care || !care.anyHospital) return null;
+  const rows = [
+    [t("Nearest hospital or infirmary"), care.anyHospital],
+    [t("Nearest level 2 or 3 hospital"), care.level2],
+    [t("Nearest level 3 hospital"), care.level3],
+    [t("Nearest government hospital"), care.publicHospital],
+  ] as const;
+  const seen = new Set<number>();
+  return (
+    <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
+      <div className="eyebrow">{t("Nearest care · straight-line distance")}</div>
+      {rows.map(([label, x]) => {
+        if (!x) return null;
+        const again = seen.has(x.f.i);
+        seen.add(x.f.i);
+        const flags = hazardFlags(x.f);
+        return (
+          <p key={label}>
+            <span className="faint">{label}: </span>
+            {again ? <span className="faint">{t("the same")}</span> : (
+              <>
+                <Link to={`/health?facility=${encodeURIComponent(x.f.osm ?? String(x.f.i))}`} className="dz-link inline">{x.f.name}</Link>
+                {" "}<span className="faint">{t("{type}, {km} km", { type: facilityType(x.f), km: x.km < 10 ? x.km.toFixed(1) : Math.round(x.km) })}</span>
+                {flags.length > 0 && <>{" "}<span style={{ color: "var(--ember-5)" }}>· {flags.join(", ")}</span></>}
+              </>
+            )}
+          </p>
+        );
+      })}
+      <p className="faint" style={{ fontSize: 11 }}>{t("Road distance is longer, and a hospital's level says what care it can give, not whether it has room. Hospital positions © OpenStreetMap contributors; levels from PhilHealth.")}</p>
+      <Link to={r.muni ? `/health?town=${r.muni.id}` : "/health"} className="dz-link">{t("Hospitals and health centres on the map →")}</Link>
     </section>
   );
 }

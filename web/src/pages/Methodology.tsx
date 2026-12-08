@@ -361,6 +361,30 @@ export function Methodology() {
         )}
       </section>
 
+      <section className="page-section" id="health">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">{t("Health")}</div>
+            <h2>{t("Hospitals and the hazards they face")}</h2>
+            <p>{t("No public list gives both where every hospital is and what kind of hospital it is, so the health page joins two.")}</p>
+          </div>
+        </div>
+        <div className="method-grid">
+          <div>
+            <h3>{t("Where: OpenStreetMap")}</h3>
+            <p>{t("Positions of hospitals, infirmaries, health centres, barangay health stations, birthing homes and clinics come from OpenStreetMap, as exported monthly for the Philippines by the Humanitarian OpenStreetMap Team. Pharmacies, dentists and private doctors' offices are left out. A facility mapped twice, as a point and as a building, is kept once.")}</p>
+          </div>
+          <div>
+            <h3>{t("What kind: PhilHealth's accredited list")}</h3>
+            <p>{t("PhilHealth publishes every accredited hospital and infirmary with its level, beds and whether it is government or private, but without map positions. Each entry is matched to a mapped facility in the same town by its name, ignoring the town's own name and words such as 'hospital', so two hospitals that share only their town are not confused. An entry with no match is drawn at its town's centre and its hazards are not rated. The DOH's own facility registry would be the better source, but its site does not allow automated downloads.")}</p>
+          </div>
+          <div>
+            <h3>{t("The hazard ratings")}</h3>
+            <p>{t("Each mapped facility gets the ratings a clicked point gets in the area lookup, from the land within 1 km: flooding in a 100-year rain and, separately, in a 5-year rain, storm surge and landslide from the UP NOAH maps; whether it lies in a PHIVOLCS Permanent Danger Zone; and the distance to the nearest mapped active fault. Terrain steepness, which the area lookup adds in the browser, is not included.")}</p>
+          </div>
+        </div>
+      </section>
+
       <section className="page-section">
         <div className="section-head"><div><div className="eyebrow">{t("Data")}</div><h2>{t("Sources")}</h2></div></div>
         <ul className="sources">

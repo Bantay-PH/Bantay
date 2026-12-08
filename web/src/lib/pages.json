@@ -27,6 +27,16 @@
     "heading": "Air quality, haze, fires and volcanic gas (vog) in the Philippines",
     "description": "Fine-particle haze across the Philippines today and for the days ahead, fires seen from space in the last 7 days, and where the wind is carrying volcanic gas from Taal, Mayon and Kanlaon."
   },
+  "health": {
+    "title": "Philippine hospitals and health centres in flood, landslide and volcano zones · BANTAY",
+    "heading": "Hospitals and health centres in the Philippines, and the hazards they face",
+    "description": "Every mapped hospital, infirmary and health centre in the Philippines, with PhilHealth levels, and which of them sit in flood, storm surge, landslide or volcano hazard zones. Find the nearest care from any town."
+  },
+  "transport": {
+    "title": "Metro Manila rail lines, EDSA Carousel and flood-prone stations · BANTAY",
+    "heading": "Rail lines, the EDSA busway and the stations that flood",
+    "description": "LRT-1, LRT-2, MRT-3 and the EDSA Carousel on a 3D map of Metro Manila, the lines under construction, and which stations sit where even a frequent rain floods the streets around them."
+  },
   "place": {
     "title": "Flood, landslide and typhoon risk for any Philippine town · BANTAY",
     "heading": "Hazard lookup for any Philippine city, town or point",

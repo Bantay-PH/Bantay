@@ -1,0 +1,14 @@
+{
+ "osm": {
+  "dataset": "hotosm_phl_health_facilities",
+  "lastModified": "2026-12-03T07:03:32.098827",
+  "licence": "Open Database License (ODC-ODbL)",
+  "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/PHL/health_facilities/hotosm_phl_health_facilities_osm_geojson.zip"
+ },
+ "philhealth": {
+  "file": "HOSP_093026.pdf",
+  "url": "https://www.philhealth.gov.ph/partners/providers/facilities/accredited/HOSP_093026.pdf",
+  "updatedAsOf": "September 30, 2026"
+ },
+ "checkedAt": "2026-12-08T18:47:41+00:00"
+}

@@ -47,6 +47,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # Live air watch (also part of `update`)
 .venv/bin/python -m pipeline air-watch     # haze model grid, fires of the last 7 days, volcanic gas + wind (~1 min; --force to refetch the grid early)
+.venv/bin/python -m pipeline health        # health facilities + PhilHealth levels + hazards at each (monthly; --force to refetch now)
+.venv/bin/python -m pipeline transport     # rail + busway network from OpenStreetMap, flood hazard per station (--download / --build)
 .venv/bin/python -m pipeline air-test      # check wind against PHIVOLCS's observed plume drift, and what goes with vog at Taal (~2 min)
 
 # Website
@@ -150,6 +152,9 @@ serves a rolling ~2-week window, so the permanent catalog in
 | [Copernicus Atmosphere Monitoring Service](https://atmosphere.copernicus.eu) (via Open-Meteo) | global air-quality forecast: fine particles (PM2.5) for the air page (free with credit: "contains modified Copernicus Atmosphere Monitoring Service information") |
 | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov) | VIIRS active fire detections of the last 7 days (NASA open data) |
 | [GMA News Online](https://www.gmanetwork.com/news/) | hazard headlines from public RSS feeds: titles and links only, credited |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) health facilities (HOT export on [HDX](https://data.humdata.org/dataset/hotosm_phl_health_facilities)) | positions of hospitals, infirmaries, health centres, barangay health stations, birthing homes and clinics (**ODbL**) |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) rail and busway network ([Geofabrik](https://download.geofabrik.de/asia/philippines.html) extract) | LRT, MRT, PNR and EDSA Carousel lines and stations, and lines under construction (**ODbL**) |
+| [PhilHealth accredited hospitals and infirmaries](https://www.philhealth.gov.ph/partners/providers/facilities/accredited/) | hospital level, beds and government or private, matched to OpenStreetMap by name within each town |
 
 ### Licensing to keep in mind
 
@@ -162,6 +167,8 @@ serves a rolling ~2-week window, so the permanent catalog in
 - **GMA News**: headlines link to the original articles with credit. Their robots.txt
   disallows story pages and archives, so only the RSS feeds are read.
 - **GEM faults** are CC BY-SA 4.0.
+- **OpenStreetMap-derived data is ODbL** (share-alike): `web/public/data/health/` and
+  `web/public/data/transport/` must stay under ODbL and credit "© OpenStreetMap contributors".
 
 ### Data preservation
 
@@ -249,6 +256,60 @@ Three things from three kinds of source; none is a measurement at your door.
   (10% of all days), and they cover 96% of vog days. The haze model is somewhat hazier on
   vog days but does not track Taal's gas, so the haze map is not a vog map.
 
+## Health (`/health`)
+
+Hospitals and health centres, and the hazards each one sits in. No public list gives both
+where every hospital is and what kind it is, so two are joined:
+
+- **Where:** OpenStreetMap health facilities, from the Humanitarian OpenStreetMap Team's
+  monthly export on HDX. Pharmacies, dentists and doctors' offices are left out; a place
+  mapped as both a point and a building is kept once.
+- **What kind:** PhilHealth's list of accredited hospitals and infirmaries (a PDF, refreshed
+  about quarterly), parsed with `pdfplumber`. It has level, beds and government or private,
+  but no coordinates, so each entry is matched to a mapped facility in the same town by
+  name. The town's own name and filler words ("hospital", "medical center") are ignored,
+  type words ("General", "Doctors") must agree, and the best pairs are taken first. Of
+  1,934 entries in the September 2026 list, about 1,330 are matched, about 590 are not on
+  OpenStreetMap yet and are drawn as hollow rings at their town's centre (their hazards
+  are not rated, and they are left out of "nearest" distances), and about 10 cannot be
+  placed. `python -m pipeline health-test` prints counts and well-known hospitals to check.
+- **Hazards:** each mapped facility gets the ratings a clicked point gets in the area
+  lookup, from the land within 1 km (UP NOAH flood in a 100-year and a 5-year rain, storm
+  surge, landslide and debris flow; PHIVOLCS Permanent Danger Zones; distance to GEM active
+  faults). Terrain steepness, added in the browser for the area lookup, is not included.
+- **Refresh:** the `health facilities` step of `pipeline update` checks both sources at most
+  every 30 days and rebuilds only when one changed. It is optional: a failure is a warning.
+- **Not shown:** waiting times, free beds and quality of care, which nothing public reports.
+  The DOH National Health Facility Registry would be the better master list, but its site
+  refuses automated downloads (see `docs/health-and-transport-plan.md`).
+
+The area lookup gains a "Nearest care" section: the nearest hospital, level 2 or 3, level 3
+and government hospital in a straight line, with any hazard the hospital sits in.
+
+## Transport (`/transport`)
+
+Metro Manila's rail lines and busway, and which stations sit in flood-prone land. This is the
+first phase of the transport plan in `docs/health-and-transport-plan.md`; live road congestion
+and trains at timetable positions are later phases.
+
+- **Network:** OpenStreetMap route relations for light rail, metro and train services, plus the
+  EDSA Carousel bus route, read from Geofabrik's Philippines extract with `pyosmium` (the filter
+  runs inside libosmium, so the whole country takes about 15 seconds). The 600 MB extract stays
+  in `data/.cache/osm/` (not committed); the 1 MB of routes, tracks and stops kept from it is
+  committed as `data/raw/osm/transport.json`.
+- **In service or not:** a route counts as running only if most of its track is active rail.
+  OpenStreetMap keeps routes on PNR's Metro Manila line, suspended since March 2024 for the
+  North-South Commuter Railway works, with that track retagged as abandoned, so they drop out.
+  Lines being built (MRT-7, the Metro Manila Subway, the North-South Commuter Railway, the
+  LRT-1 Cavite extension) are drawn dashed without stations.
+- **Stations:** each route's stops in order, matched to the station node of the same name
+  nearby and merged across directions. Each gets flood ratings within 1 km (100-year and 5-year
+  rain, storm surge) on the area lookup's scale.
+- **Refresh:** by hand, `python -m pipeline transport --download` (the network changes rarely);
+  `--build` rebuilds the ratings from the committed extract.
+- **Not shown:** live train or bus positions (no public feed exists) and webcams (no
+  permission to reuse the feeds).
+
 ## Area lookup (`/place`)
 
 Search a town (GeoNames places plus every official city/municipality name) or
@@ -319,6 +380,8 @@ pipeline/            Python data pipeline (python -m pipeline <command>)
   external_dfo.py / external_floods.py / external_landslides.py   flood + landslide catalogs
   external_floodwatch.py / floodwatch_backtest.py   live rain watch + its check against past floods
   external_airwatch.py / airwatch_backtest.py       haze model, fires, volcanic gas + wind; checks against observed plume drift and vog days
+  external_health.py   health facilities (OpenStreetMap + PhilHealth list) and the hazards at each
+  transport.py         rail lines, stations and the EDSA busway (OpenStreetMap) and the flood hazard per station
   external_places.py / news_gma.py   place search, GMA headlines
   archive.py         source manifest + NOAH release mirror
   export_web.py / export_quakes.py / export_hazards.py   JSON for the site

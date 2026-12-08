@@ -24,6 +24,10 @@ Commands
   air-watch    Haze from the air-quality model, fires seen from space, volcanic gas and wind (live)
   air-test     Check wind against observed plume drift, and what goes with vog at Taal (run once)
   admin        City/municipality boundaries + city-wide hazard shares (re-run after `noah`)
+  health       Health facilities (OpenStreetMap + PhilHealth) and the hazards at each (--force: refetch now)
+  health-test  Facility counts and well-known hospitals, to check by eye
+  transport    Rail lines, stations and the EDSA busway from OpenStreetMap, flood hazard per station
+               (--download: fetch the ~600 MB Geofabrik extract first; --build: skip the extract, rebuild only)
   places       GeoNames place search list (static)
   news         GMA News hazard headlines (RSS)
   archive      Write data/archive/MANIFEST.json (+ --release: mirror NOAH zips)
@@ -83,6 +87,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("air-test")
     s = sub.add_parser("admin")
     s.add_argument("--download", action="store_true", help="re-download the boundaries")
+    s = sub.add_parser("health")
+    s.add_argument("--force", action="store_true", help="refetch the sources even if checked this month")
+    sub.add_parser("health-test")
+    s = sub.add_parser("transport")
+    s.add_argument("--download", action="store_true", help="fetch the Geofabrik Philippines extract first")
+    s.add_argument("--build", action="store_true", help="rebuild network.json from the committed extract only")
     sub.add_parser("places")
     sub.add_parser("news")
     s = sub.add_parser("archive")
@@ -176,6 +186,23 @@ def main(argv: list[str] | None = None) -> int:
         from .airwatch_backtest import export as export_air_test, run as run_air_test
         run_air_test()
         export_air_test()
+    elif a.cmd == "health":
+        from .external_health import build, download
+
+        download(force=a.force)
+        build()
+    elif a.cmd == "health-test":
+        from .external_health import test
+
+        test()
+    elif a.cmd == "transport":
+        from .transport import PBF, build, download, extract
+
+        if a.download or (not a.build and not PBF.exists()):
+            download()
+        if not a.build:
+            extract()
+        build()
     elif a.cmd == "places":
         from .external_places import download as dl_places
         dl_places()
@@ -226,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
             ("typhoon exposure", lambda: __import__("pipeline.typhoon_hazard", fromlist=["run"]).run()),
             ("flood watch (rain forecast)", lambda: __import__("pipeline.external_floodwatch", fromlist=["fetch"]).fetch()),
             ("air watch (haze, fires, volcanic gas)", lambda: __import__("pipeline.external_airwatch", fromlist=["fetch"]).fetch()),
+            ("health facilities", lambda: __import__("pipeline.external_health", fromlist=["fetch"]).fetch()),
             ("GMA hazard headlines", lambda: __import__("pipeline.news_gma", fromlist=["fetch"]).fetch()),
             ("risk model", run),
             ("export web data", export),
@@ -234,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
         # Steps whose failure is reported on the run page but does not fail the run: the site keeps
         # their last good data (and hides it once stale), so they must not block everything else.
-        optional = {"flood watch (rain forecast)", "air watch (haze, fires, volcanic gas)"}
+        optional = {"flood watch (rain forecast)", "air watch (haze, fires, volcanic gas)", "health facilities"}
         failed = []
         for name, fn in steps:
             print(f"\n=== {name}")

@@ -7,6 +7,8 @@ import { markNavigated } from "./lib/navMemory";
 import { EarthquakesPage } from "./pages/EarthquakesPage";
 import { AirPage } from "./pages/AirPage";
 import { FloodsPage } from "./pages/FloodsPage";
+import { HealthPage } from "./pages/HealthPage";
+import { TransportPage } from "./pages/TransportPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
 import { PlacePage } from "./pages/PlacePage";
@@ -32,6 +34,8 @@ const SECTIONS = [
   { to: "/typhoons", label: t("Typhoons"), note: t("Active storms and every track since 1980") },
   { to: "/floods", label: t("Floods"), note: t("Flood-prone land, past floods and rain watch") },
   { to: "/air", label: t("Air"), note: t("Haze, fires and volcanic gas") },
+  { to: "/health", label: t("Health"), note: t("Hospitals, health centres and the hazards they face") },
+  { to: "/transport", label: t("Transport"), note: t("Rail, busway and the stations that flood") },
   { to: "/place", label: t("Area lookup"), note: t("Hazard dossier for any town or point") },
   { to: "/methodology", label: t("Method"), note: t("How each hazard is measured and tested") },
 ];
@@ -88,6 +92,8 @@ export default function App() {
           <NavLink to="/typhoons">{t("Typhoons")}</NavLink>
           <NavLink to="/floods">{t("Floods")}</NavLink>
           <NavLink to="/air">{t("Air")}</NavLink>
+          <NavLink to="/health">{t("Health")}</NavLink>
+          <NavLink to="/transport">{t("Transport")}</NavLink>
           <NavLink to="/place" className="nav-lookup">{t("⌖ Area lookup")}</NavLink>
           <NavLink to="/methodology">{t("Method")}</NavLink>
         </nav>
@@ -122,6 +128,8 @@ export default function App() {
         <Route path="/typhoons" element={<TyphoonsPage />} />
         <Route path="/floods" element={<FloodsPage />} />
         <Route path="/air" element={<AirPage />} />
+        <Route path="/health" element={<HealthPage />} />
+        <Route path="/transport" element={<TransportPage />} />
         <Route path="/place" element={<PlacePage />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />

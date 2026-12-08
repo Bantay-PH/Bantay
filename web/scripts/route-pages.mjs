@@ -54,7 +54,7 @@ let written = 0;
 
 for (const L of LANGS) {
   const t = translator(L.code);
-  const SECTIONS = [["/", t("Overview")], ["/earthquakes", t("Earthquakes")], ["/typhoons", t("Typhoons")], ["/floods", t("Floods")], ["/air", t("Air")],
+  const SECTIONS = [["/", t("Overview")], ["/earthquakes", t("Earthquakes")], ["/typhoons", t("Typhoons")], ["/floods", t("Floods")], ["/air", t("Air")], ["/health", t("Health")], ["/transport", t("Transport")],
     ["/place", t("Area lookup")], ["/methodology", t("Methodology")], ["/privacy", t("Privacy")]];
   const fmtYear = (y) => (y < 0 ? t("around {y} BCE", { y: -y }) : y < 1000 ? t("around {y} CE", { y }) : String(y));
 
@@ -122,6 +122,8 @@ for (const L of LANGS) {
   write("/typhoons", meta(P.typhoons), { lastmod: today });
   write("/floods", meta(P.floods), { lastmod: today });
   write("/air", meta(P.air), { lastmod: today });
+  write("/health", meta(P.health));
+  write("/transport", meta(P.transport));
   write("/place", meta(P.place));
   write("/methodology", meta(P.methodology));
   write("/privacy", meta(P.privacy));
