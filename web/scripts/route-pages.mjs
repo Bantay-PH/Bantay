@@ -12,6 +12,7 @@
 // Titles and descriptions live in src/lib/pages.json, shared with the app's document.title.
 // Canonical URLs assume the site is served from the root of P.site (BASE_PATH "/").
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { flushImages, renderPng, sectionSvg, townSvg, volcanoSvg } from "./og-images.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,6 +38,7 @@ const translator = (lang) => (key, vars) => {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const ALERT_WORD = ["Normal", "Low-level unrest", "Increased unrest", "Magmatic unrest", "Hazardous eruption imminent", "Hazardous eruption"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const listJoin = (s, and) => { const p = s.split(/\s*\/\s*/); return p.length < 2 ? s : `${p.slice(0, -1).join(", ")} ${and} ${p.at(-1)}`; };
@@ -160,7 +162,7 @@ for (const L of LANGS) {
       `<h2>${esc(t("Philippine volcanoes"))}</h2><ul>${list}</ul></main>`;
   };
 
-  const page = ({ path, title, heading, description, extra, data, noindex }) => {
+  const page = ({ path, title, heading, description, extra, data, noindex, image }) => {
     const url = SITE + sitePath(L, path);
     const tags = [
       `<meta name="description" content="${esc(description)}" />`,
@@ -174,10 +176,10 @@ for (const L of LANGS) {
       `<meta property="og:title" content="${esc(title)}" />`,
       `<meta property="og:description" content="${esc(description)}" />`,
       noindex ? "" : `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="${SITE}${P.image}" />`,
+      `<meta property="og:image" content="${SITE}${image?.path ?? P.image}" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
-      `<meta property="og:image:alt" content="${esc(t(P.imageAlt))}" />`,
+      `<meta property="og:image:alt" content="${esc(image?.alt ?? t(P.imageAlt))}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
       data ? ld(data) : "",
     ].filter(Boolean).join("\n    ");
@@ -192,7 +194,14 @@ for (const L of LANGS) {
     return out;
   };
 
-  const write = (path, opts, { lastmod } = {}) => {
+  /** where a page's share image goes: /og/<lang>/<path>.png ("/" -> /og/<lang>/home.png) */
+  const imagePath = (path) => `/og${L.prefix}${path === "/" ? "/home" : path}.png`;
+  const write = (path, opts, { lastmod, svg } = {}) => {
+    if (svg) {
+      const img = imagePath(path);
+      renderPng(svg, join(dist, img.slice(1)));
+      opts = { ...opts, image: { path: img, alt: opts.imageAlt ?? opts.title } };
+    }
     // "/" -> index.html (or <lang>/index.html); "/earthquakes" -> earthquakes.html (or <lang>/earthquakes.html)
     const rel = path === "/" ? "index.html" : `${path.slice(1)}.html`;
     const file = join(dist, L.prefix.slice(1), rel);
@@ -209,14 +218,19 @@ for (const L of LANGS) {
     url: SITE + sitePath(L, "/"), description: t(P.home.description), inLanguage: L.code === "en" ? "en-PH" : L.code,
   } }, { lastmod: today });
   if (L.code === "en") writeFileSync(join(dist, "404.html"), page({ path: "/", ...meta(P.home), noindex: true })); // fallback for any other path
-  write("/earthquakes", meta(P.earthquakes), { lastmod: today });
-  write("/typhoons", meta(P.typhoons), { lastmod: today });
-  write("/floods", meta(P.floods), { lastmod: today });
-  write("/air", meta(P.air), { lastmod: today });
-  write("/health", meta(P.health));
-  write("/transport", meta(P.transport));
-  write("/place", meta(P.place));
-  write("/methodology", meta(P.methodology));
+  // a section's share image: its name, its heading and a line from its description
+  const shareUrl = (path) => `bantayph.app${sitePath(L, path)}`.replace(/\/$/, "");
+  const firstSentence = (d) => d.split(/(?<=\.)\s/)[0];
+  const section = (path, key, label, lastmod) => write(path, meta(P[key]), {
+    lastmod, svg: sectionSvg({ eyebrow: label, title: t(P[key].heading), line: firstSentence(t(P[key].description)), url: shareUrl(path) }) });
+  section("/earthquakes", "earthquakes", t("Earthquakes"), today);
+  section("/typhoons", "typhoons", t("Typhoons"), today);
+  section("/floods", "floods", t("Floods"), today);
+  section("/air", "air", t("Air"), today);
+  section("/health", "health", t("Health"));
+  section("/transport", "transport", t("Transport"));
+  section("/place", "place", t("Area lookup"));
+  section("/methodology", "methodology", t("Methodology"));
   write("/privacy", meta(P.privacy));
 
   // One page per volcano; monitored ones carry the current PHIVOLCS alert level, refreshed on
@@ -251,7 +265,13 @@ for (const L of LANGS) {
         geo: { "@type": "GeoCoordinates", latitude: v.lat, longitude: v.lon, elevation: v.elevation },
         containedInPlace: { "@type": "AdministrativeArea", name: where, containedInPlace: { "@type": "Country", name: "Philippines" } },
       },
-    }, { lastmod: v.monitored ? today : undefined });
+    }, { lastmod: v.monitored ? today : undefined, svg: volcanoSvg({
+      name, where, url: shareUrl(path), lat: v.lat, lon: v.lon,
+      alert: v.monitored && v.alert ? v.alert.level : null, alertLabel: t("PHIVOLCS alert level"),
+      statusWord: v.alert ? t(ALERT_WORD[v.alert.level] ?? "") : "",
+      risk: v.monitored && v.risk?.band ? v.risk.score : null, riskLabel: t("30-day eruption risk index"), riskWord: v.risk?.band ? t(v.risk.band) : "",
+      note: `${t("Last eruption")}: ${v.lastEruption?.year != null ? fmtYear(v.lastEruption.year) : t("none dated")}`,
+    }) });
   }
 
   // Every city and municipality, and an index of them by province.
@@ -299,18 +319,28 @@ for (const L of LANGS) {
         geo: { "@type": "GeoCoordinates", latitude: m.lat, longitude: m.lon },
         containedInPlace: { "@type": "AdministrativeArea", name: province, containedInPlace: { "@type": "Country", name: "Philippines" } },
       },
-    }, { lastmod: townLastmod });
+      imageAlt: t("Hazard card for {town}: flood and landslide ratings, typhoons, the nearest active fault and where it is.", { town: label }),
+    }, { lastmod: townLastmod, svg: townSvg({
+      name: label.split(", ")[0], province, url: shareUrl(`/town/${m.slug}`), lat: m.lat, lon: m.lon,
+      flood: f.flood, slide: f.slide, levelWord: LEVEL,
+      labels: { flood: t("Flooding"), slide: t("Landslide"), notMapped: t("not mapped") },
+      stats: [
+        { value: f.ty.toFixed(1), label: t("typhoons a decade pass within 100 km") },
+        f.fault ? { value: `${kmText(f.fault.km)} km`, label: t("to the nearest active fault, {fault}", { fault: f.fault.name }) } : null,
+      ].filter(Boolean),
+    }) });
   }
   write("/towns", {
     ...meta(P.towns),
     extra: [...byProvince.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([p, ms]) =>
       `<h2>${esc(p)}</h2><ul>${ms.sort((a, b) => a.name.localeCompare(b.name)).map((m) => `<li><a href="${href(L, `/town/${m.slug}`)}">${esc(plainName(m.name))}</a></li>`).join("")}</ul>`).join(""),
-  }, { lastmod: townLastmod });
+  }, { lastmod: townLastmod, svg: sectionSvg({ eyebrow: t("Cities and municipalities"), title: t(P.towns.heading), line: firstSentence(t(P.towns.description)), url: shareUrl("/towns") }) });
 }
 
+const img = await flushImages();
 writeFileSync(join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemap.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n") +
   "\n</urlset>\n");
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`route pages: ${written} written in ${LANGS.length} languages (+ 404.html, sitemap.xml, robots.txt)`);
+console.log(`route pages: ${written} written in ${LANGS.length} languages (+ 404.html, sitemap.xml, robots.txt); share images: ${img.made} drawn, ${img.copied} from the cache, ${img.pruned} old ones dropped`);

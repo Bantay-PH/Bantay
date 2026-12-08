@@ -1448,5 +1448,8 @@
  "{pct} of its land is in the storm surge zone.": "{pct} ng lupa nito ang nasa zone ng storm surge.",
  "{town}, {province}. {facts}": "{town}, {province}. {facts}",
  "{town}: flood, earthquake, typhoon and landslide risk · BANTAY": "{town}: panganib ng baha, lindol, bagyo at landslide · BANTAY",
- "{town}: hazard profile": "{town}: profile ng panganib"
+ "{town}: hazard profile": "{town}: profile ng panganib",
+ "Hazard card for {town}: flood and landslide ratings, typhoons, the nearest active fault and where it is.": "Hazard card ng {town}: rating sa baha at landslide, mga bagyo, ang pinakamalapit na active fault at kung saan ito.",
+ "typhoons a decade pass within 100 km": "bagyo bawat dekada ang dumaraan sa loob ng 100 km",
+ "to the nearest active fault, {fault}": "papunta sa pinakamalapit na active fault, {fault}"
 }

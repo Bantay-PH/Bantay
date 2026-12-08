@@ -39,6 +39,12 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # share images are cached by content, so a deploy only draws the ones whose page changed
+      - uses: actions/cache@v4
+        with:
+          path: web/.og-cache
+          key: og-${{ hashFiles('web/scripts/og-images.mjs', 'web/scripts/og-outline.json', 'web/scripts/fonts/**') }}-${{ github.run_id }}
+          restore-keys: og-${{ hashFiles('web/scripts/og-images.mjs', 'web/scripts/og-outline.json', 'web/scripts/fonts/**') }}-
       - name: Build
         working-directory: web
         env:

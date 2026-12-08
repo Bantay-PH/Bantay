@@ -323,6 +323,14 @@ within 100 km, the nearest active fault and volcano, hospitals and how many floo
 rail stations. Only slow-changing data goes in, so the pages stay the same between data
 deploys. `/towns` lists them all by province, and every page links to it.
 
+Each page also gets its own share image (1200 x 630) in its language, so a link posted to Facebook
+or Messenger shows that town, volcano or section: `web/scripts/og-images.mjs` draws it as SVG
+(Geist fonts under the SIL Open Font License, in `web/scripts/fonts/`; the island outline is
+`web/scripts/og-outline.json`, from `python -m pipeline.towns`), renders it with resvg and reduces it
+to a palette PNG with sharp (about 30 kB). Images are cached by content in `web/.og-cache`, which
+the deploy workflow keeps between runs, so a data deploy only draws images whose page changed.
+The home page keeps its designed `og.jpg`.
+
 After each deploy, `web/scripts/indexnow.mjs` compares the sitemap that was live with the new one
 and submits new or changed pages to IndexNow (Bing and others; the key file is
 `web/public/<key>.txt`). Google reads the sitemap; register the site in Google Search Console to

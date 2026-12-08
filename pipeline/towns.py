@@ -58,5 +58,31 @@ def build() -> dict:
     return slugs
 
 
+def outline() -> None:
+    """A light outline of the islands for the share images (web/scripts/og-outline.json): the provinces
+    merged, simplified to about 2 km and with islets dropped, in Mercator units scaled to 0..1."""
+    import math
+
+    import shapely
+    from shapely.geometry import shape
+
+    from .config import RAW, ROOT
+
+    feats = json.loads((RAW / "admin" / "PHL-ADM2_simplified.geojson").read_text())["features"]
+    land = shapely.unary_union([shape(f["geometry"]).buffer(0) for f in feats]).simplify(0.02)
+    polys = [g for g in getattr(land, "geoms", [land]) if g.area > 0.004]
+    W, S, E, N = 116.8, 4.4, 126.8, 21.2  # the archipelago, without the far Kalayaan islands
+    my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+    x0, x1, y0, y1 = math.radians(W), math.radians(E), my(S), my(N)
+    rings = []
+    for g in polys:
+        pts = [((math.radians(x) - x0) / (x1 - x0), (y1 - my(y)) / (y1 - y0)) for x, y in g.exterior.coords]
+        rings.append([[round(a, 4), round(b, 4)] for a, b in pts])
+    out = ROOT / "web" / "scripts" / "og-outline.json"
+    out.write_text(json.dumps({"bounds": [W, S, E, N], "aspect": (y1 - y0) / (x1 - x0), "rings": rings}, separators=(",", ":")))
+    print(f"towns: island outline, {len(rings)} rings, {sum(len(r) for r in rings)} points -> {out} ({out.stat().st_size / 1e3:.0f} kB)")
+
+
 if __name__ == "__main__":
     build()
+    outline()
