@@ -16281,7 +16281,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-11T18:21:36.144Z,13.7408,121.0269,148.371,4.2,mb,"2 km W of Wawa, Philippines",us6000uc18
 2026-11-12T14:23:49.076Z,5.4229,124.9806,22.427,4.3,mb,"44 km SW of Burias, Philippines",us6000ucaf
 2026-11-13T09:40:47.087Z,8.2136,127.2035,10.0,4.6,mb,"84 km E of Barcelona, Philippines",us7000txz0
-2026-11-13T12:12:57.241Z,7.3953,126.6864,79.163,4.4,mb,"12 km ESE of Baculin, Philippines",us7000ty0g
+2026-11-13T12:12:52.291Z,7.5634,126.9552,35.0,4.5,mb,"42 km ENE of Baculin, Philippines",us7000ty0g
 2026-11-13T23:58:23.725Z,7.9024,126.6488,10.0,4.5,mb,"24 km ESE of Santa Maria, Philippines",us7000ty5b
 2026-11-14T01:26:58.072Z,7.5651,126.4686,91.567,4.3,mb,"2 km WNW of Batiano, Philippines",us6000ucby
 2026-11-14T16:04:22.205Z,8.3996,126.2112,154.123,4.9,mb,"7 km SE of Tagbina, Philippines",us7000ty9l
@@ -16292,6 +16292,8 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-15T19:38:38.931Z,4.8602,126.2344,85.512,4.4,mb,"104 km SE of Sarangani, Philippines",us7000tyg0
 2026-11-16T07:14:14.483Z,4.7842,125.4267,10.0,5.0,mb,"68 km S of Sarangani, Philippines",us7000tyil
 2026-11-16T15:06:00.866Z,7.2502,127.1963,10.0,4.1,mb,"68 km E of Santiago, Philippines",us6000ud8m
+2026-11-17T02:01:04.055Z,9.7091,126.2003,61.715,4.4,mb,"11 km ESE of Union, Philippines",us6000ud9q
+2026-11-17T02:52:27.326Z,9.8379,126.0623,10.0,4.3,mb,"5 km SW of Pilar, Philippines",us6000ud9s
 2026-11-17T20:12:28.961Z,15.4388,119.6648,10.0,4.4,mb,"25 km W of Palauig, Philippines",us7000tyum
 2026-11-18T00:01:35.541Z,5.0326,124.8599,10.0,4.4,mb,"78 km WSW of Sarangani, Philippines",us6000udg5
 2026-11-18T04:32:37.116Z,8.4873,127.6059,10.0,4.3,mb,"134 km ENE of Barcelona, Philippines",us6000udg9
