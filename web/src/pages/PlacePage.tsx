@@ -25,6 +25,7 @@ import type { AirBacktest, AirWatch } from "../lib/air";
 import { AIR_CLASS, AIR_TINT, airAt, firesByTown, freshAir, gasNear, loadAirBacktest, loadAirWatch } from "../lib/air";
 import type { HealthData } from "../lib/health";
 import { facilityType, hazardFlags, loadHealth, nearestCare } from "../lib/health";
+import { loadTownSlugs } from "../lib/towns";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -513,6 +514,8 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
 
       <CareSection r={r} />
 
+      {r.muni && r.scope === "muni" && <EmbedLink muni={r.muni.id} name={r.muni.name} />}
+
       {r.news.length > 0 && (
         <section className="dz-sec stagger" style={{ ["--i" as string]: 7 }}>
           <div className="eyebrow">{t("In the news · GMA News Online")}</div>
@@ -620,6 +623,18 @@ function CareSection({ r }: { r: PlaceReport }) {
       })}
       <p className="faint" style={{ fontSize: 11 }}>{t("Road distance is longer, and a hospital's level says what care it can give, not whether it has room. Hospital positions © OpenStreetMap contributors; levels from PhilHealth.")}</p>
       <Link to={r.muni ? `/health?town=${r.muni.id}` : "/health"} className="dz-link">{t("Hospitals and health centres on the map →")}</Link>
+    </section>
+  );
+}
+
+/* A link to /widgets for this town's hazard card, for people who run a website there. */
+function EmbedLink({ muni, name }: { muni: number; name: string }) {
+  const [slug, setSlug] = useState<string | null>(null);
+  useEffect(() => { loadTownSlugs().then((m) => setSlug(Object.keys(m).find((k) => m[k] === muni) ?? null)).catch(() => null); }, [muni]);
+  if (!slug) return null;
+  return (
+    <section className="dz-sec stagger" style={{ ["--i" as string]: 7 }}>
+      <Link to={`/widgets?town=${slug}`} className="dz-link">{t("Put {name}'s hazard card on your website →", { name: name.replace(/^City of (.+)$/, "$1 City") })}</Link>
     </section>
   );
 }

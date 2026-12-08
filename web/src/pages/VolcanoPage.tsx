@@ -209,6 +209,9 @@ export function VolcanoPage() {
           <p className="faint" style={{ fontSize: 12, marginTop: 20 }}>{t("Geological summary: Global Volcanism Program, Smithsonian Institution.")}</p>
         </section>
       )}
+      <section className="page-section" style={{ paddingTop: 0 }}>
+        <Link to={`/widgets?volcano=${v.slug}`} className="dz-link">{t("Show {name}'s alert level on your website →", { name: v.name })}</Link>
+      </section>
     </div>
   );
 }

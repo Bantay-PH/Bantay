@@ -50,6 +50,11 @@
     "heading": "Every city and municipality",
     "description": "Flood, landslide, earthquake, typhoon and volcano risk for all 1,647 cities and municipalities in the Philippines, with their hospitals and the hazards those face. Choose a town."
   },
+  "widgets": {
+    "title": "Free hazard cards for your website · BANTAY",
+    "heading": "Put a hazard card on your website",
+    "description": "A free card with a Philippine town's flood and landslide ratings, or a volcano's current PHIVOLCS alert level, to paste into your own website. In English, Tagalog or Bisaya, dark or light, no cookies and no tracking."
+  },
   "methodology": {
     "title": "Methodology: how BANTAY measures and tests hazard risk",
     "heading": "How each hazard is measured, and how well it holds up",

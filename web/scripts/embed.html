@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>BANTAY hazard card</title>
+<!-- An embeddable hazard card (built by web/scripts/route-pages.mjs from this template).
+     Loads nothing from other sites, sets no cookies and runs no analytics. -->
+<style>
+  :root { --bg: #0b0d10; --panel: #11151a; --ink1: #f2f2f0; --ink2: #a3a7ab; --ink3: #6b6f74; --line: #20262c; --off: #1d2227; --accent: #f47a2e; }
+  .light { --bg: #ffffff; --panel: #f6f6f4; --ink1: #15181b; --ink2: #4d5359; --ink3: #7c8288; --line: #e2e3e0; --off: #e6e7e4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; }
+  body { font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink1); }
+  a.card { display: flex; flex-direction: column; height: 100%; padding: 12px 14px 10px; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 12px; color: inherit; text-decoration: none; overflow: hidden; }
+  a.card:hover .foot b { text-decoration: underline; }
+  a.card > * { flex-shrink: 0; }
+  .top { display: flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
+  .top .mark { width: 11px; height: 11px; border: 1.6px solid var(--accent); border-radius: 50%; position: relative; }
+  .top .mark::after { content: ""; position: absolute; inset: 2.2px; background: var(--accent); border-radius: 50%; }
+  .top b { color: var(--ink1); font-weight: 600; letter-spacing: .2em; }
+  .name { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { color: var(--ink2); font-size: 12.5px; }
+  .row { display: grid; grid-template-columns: max-content 1fr auto; align-items: center; gap: 10px; margin-top: 7px; font-size: 12.5px; color: var(--ink2); }
+  .bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+  .bar i { height: 6px; border-radius: 3px; background: var(--off); }
+  .row b { color: var(--ink1); font-weight: 600; min-width: 64px; text-align: right; }
+  .row b.hi { color: #e0661f; }
+  .light .row b.hi { color: #c2501a; }
+  .stats { display: flex; gap: 16px; margin-top: 8px; font-size: 11.5px; line-height: 1.3; color: var(--ink2); }
+  .stats div { flex: 1; min-width: 0; }
+  .stats strong { display: block; font-size: 16px; color: var(--ink1); font-weight: 600; }
+  .stats span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .alert { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .alert .n { font-size: 48px; font-weight: 600; line-height: 1; }
+  .alert small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+  .alert span { font-size: 15px; font-weight: 600; }
+  .note { color: var(--ink2); margin-top: 10px; }
+  .foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink3); }
+  .foot b { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .foot span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .light .foot b { color: #c2501a; }
+  @media (max-width: 370px) {
+    .foot span { display: none; } .foot { justify-content: flex-end; }
+    a.card { padding: 12px 13px 10px; } .name { font-size: 19px; } .row { gap: 8px; } .stats strong { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<a class="card" id="card" target="_blank" rel="noopener"><div class="top"><span class="mark"></span><b>BANTAY</b></div></a>
+<script>
+(() => {
+  const STRINGS = __STRINGS__;
+  const q = new URLSearchParams(location.search);
+  const lang = STRINGS[q.get("lang")] ? q.get("lang") : "en";
+  const S = STRINGS[lang];
+  const prefix = lang === "en" ? "" : "/" + lang;
+  document.documentElement.lang = lang;
+  if (q.get("theme") === "light") document.body.classList.add("light");
+  document.documentElement.style.colorScheme = q.get("theme") === "light" ? "light" : "dark";
+  const EMBER = ["#8a4424", "#b2501f", "#d9601e", "#f47a2e", "#ffa766"];
+  const color = (l) => (l == null ? "#3c434a" : l <= 0 ? "#5b636b" : EMBER[Math.min(4, l)]);
+  const card = document.getElementById("card");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const top = card.firstChild;
+  top.appendChild(el("span", "", "· " + S.tag));
+  const row = (label, level) => {
+    const r = el("div", "row");
+    r.appendChild(el("span", "", label));
+    const bar = el("span", "bar");
+    for (let i = 0; i < 5; i++) { const s = el("i"); if (level != null && i <= level) s.style.background = color(level); bar.appendChild(s); }
+    r.appendChild(bar);
+    r.appendChild(el("b", level != null && level >= 3 ? "hi" : "", level == null ? S.notMapped : S.levels[level]));
+    return r;
+  };
+  const foot = () => { const f = el("div", "foot"); f.appendChild(el("span", "", S.source)); f.appendChild(el("b", "", S.profile)); return f; };
+  const fail = () => { card.appendChild(el("div", "note", S.notFound)); card.href = "https://bantayph.app" + prefix + "/"; };
+  const date = (iso) => { try { return new Date(iso + "T00:00:00").toLocaleDateString(lang === "tl" ? "fil-PH" : "en-PH", { day: "numeric", month: "short", year: "numeric" }); } catch { return iso; } };
+
+  const town = q.get("town"), volcano = q.get("volcano");
+  if (town) {
+    fetch("/data/embed/towns.json").then((r) => r.json()).then((d) => {
+      const x = d.towns[town];
+      if (!x) return fail();
+      const [name, province, flood, slide, ty, faultKm, fault, hospitals, wet] = x;
+      card.href = "https://bantayph.app" + prefix + "/town/" + encodeURIComponent(town);
+      card.title = fill(S.linkTown, { town: name });
+      card.appendChild(el("div", "name", name));
+      card.appendChild(el("div", "sub", province));
+      card.appendChild(row(S.flood, flood));
+      card.appendChild(row(S.slide, slide));
+      const st = el("div", "stats");
+      const stat = (v, label) => { const d2 = el("div"); d2.appendChild(el("strong", "", v)); d2.appendChild(el("span", "", label)); st.appendChild(d2); };
+      stat(ty.toFixed(1), S.ty);
+      if (faultKm != null) stat(faultKm + " km", S.fault + (fault ? ", " + fault : ""));
+      else if (hospitals) stat(String(hospitals), fill(S.hospitals, { wet, n: hospitals }));
+      card.appendChild(st);
+      card.appendChild(foot());
+    }).catch(fail);
+  } else if (volcano) {
+    fetch("/data/volcanoes.json").then((r) => r.json()).then((list) => {
+      const v = list.find((x) => x.slug === volcano);
+      if (!v) return fail();
+      card.href = "https://bantayph.app" + prefix + "/volcano/" + encodeURIComponent(volcano);
+      card.title = fill(S.linkVolcano, { name: v.name });
+      card.appendChild(el("div", "name", fill(S.volcano, { name: v.name })));
+      card.appendChild(el("div", "sub", v.province || v.region || ""));
+      if (v.monitored && v.alert) {
+        const a = el("div", "alert");
+        const n = el("div", "n", String(v.alert.level));
+        n.style.color = color(Math.min(4, v.alert.level + (v.alert.level >= 3 ? 1 : 0)));
+        a.appendChild(n);
+        const w = el("div");
+        w.appendChild(el("small", "", S.alertLabel + " · " + fill(S.asOf, { date: date(v.alert.date) })));
+        w.appendChild(el("span", "", S.alerts[v.alert.level] || ""));
+        a.appendChild(w);
+        card.appendChild(a);
+        if (v.risk && v.risk.band) {
+          const idx = ["Low", "Guarded", "Elevated", "High", "Very high"].indexOf(v.risk.band);
+          card.appendChild(row(S.riskShort, idx < 0 ? null : idx));
+        }
+      } else card.appendChild(el("div", "note", S.notMonitored));
+      card.appendChild(foot());
+    }).catch(fail);
+  } else fail();
+})();
+</script>
+</body>
+</html>

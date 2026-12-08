@@ -231,6 +231,7 @@ for (const L of LANGS) {
   section("/transport", "transport", t("Transport"));
   section("/place", "place", t("Area lookup"));
   section("/methodology", "methodology", t("Methodology"));
+  section("/widgets", "widgets", t("For websites"));
   write("/privacy", meta(P.privacy));
 
   // One page per volcano; monitored ones carry the current PHIVOLCS alert level, refreshed on
@@ -336,6 +337,37 @@ for (const L of LANGS) {
       `<h2>${esc(p)}</h2><ul>${ms.sort((a, b) => a.name.localeCompare(b.name)).map((m) => `<li><a href="${href(L, `/town/${m.slug}`)}">${esc(plainName(m.name))}</a></li>`).join("")}</ul>`).join(""),
   }, { lastmod: townLastmod, svg: sectionSvg({ eyebrow: t("Cities and municipalities"), title: t(P.towns.heading), line: firstSentence(t(P.towns.description)), url: shareUrl("/towns") }) });
 }
+
+// ------------------------------------------------------------------ embeddable hazard cards
+// /embed?town=<slug>&lang=tl&theme=light, or ?volcano=<slug>: a small standalone page (no app, no tracking,
+// nothing loaded from other sites) that other websites put in an iframe. The town figures are the same
+// as the town pages'; a volcano card reads the live alert data. /widgets builds the code to paste.
+const embedStrings = {};
+for (const L of LANGS) {
+  const t = translator(L.code);
+  embedStrings[L.code] = {
+    tag: t("Hazard card"), flood: t("Flood risk"), slide: t("Landslide risk"), notMapped: t("not mapped"),
+    levels: [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")],
+    ty: t("typhoons a decade pass within 100 km"), fault: t("to the nearest active fault"),
+    hospitals: t("{wet} of {n} hospitals here flood even in a 5-year rain"), profile: t("Full hazard profile →"),
+    volcano: t("{name} Volcano"), alertLabel: t("PHIVOLCS alert level"), riskShort: t("Eruption risk"),
+    alerts: ["Normal", "Low-level unrest", "Increased unrest", "Magmatic unrest", "Hazardous eruption imminent", "Hazardous eruption"].map((w) => t(w)),
+    asOf: t("as of {date}"), notMonitored: t("Not monitored by PHIVOLCS with an alert level."), notFound: t("No hazard card at this address."),
+    linkTown: t("{town}: flood, landslide, typhoon and earthquake risk"), linkVolcano: t("{name} Volcano: alert level and eruption risk"),
+    source: t("Data: PHIVOLCS, UP NOAH, OpenStreetMap"),
+  };
+}
+mkdirSync(join(dist, "data", "embed"), { recursive: true });
+const embedTowns = {};
+for (const m of towns) {
+  const f = townFacts.get(m.id);
+  embedTowns[m.slug] = [plainName(m.name), provinceName(m.province), f.flood, f.slide, Math.round(f.ty * 10) / 10,
+    f.fault ? Math.round(f.fault.km * 10) / 10 : null, f.fault?.name ?? null, f.hospitals, f.wet];
+}
+writeFileSync(join(dist, "data", "embed", "towns.json"), JSON.stringify({
+  fields: ["name", "province", "flood", "slide", "typhoonsPerDecade", "faultKm", "fault", "hospitals", "hospitalsFloodOften"], towns: embedTowns }));
+writeFileSync(join(dist, "data", "embed", "strings.json"), JSON.stringify(embedStrings));
+writeFileSync(join(dist, "embed.html"), readFileSync(join(here, "embed.html"), "utf8").replace("__STRINGS__", () => JSON.stringify(embedStrings)));
 
 const img = await flushImages();
 writeFileSync(join(dist, "sitemap.xml"),

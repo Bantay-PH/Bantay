@@ -10,6 +10,7 @@ import { FloodsPage } from "./pages/FloodsPage";
 import { HealthPage } from "./pages/HealthPage";
 import { TransportPage } from "./pages/TransportPage";
 import { TownPage, TownsIndex } from "./pages/TownPage";
+import { WidgetsPage } from "./pages/WidgetsPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
 import { PlacePage } from "./pages/PlacePage";
@@ -134,6 +135,7 @@ export default function App() {
         <Route path="/place" element={<PlacePage />} />
         <Route path="/town/:slug" element={<TownPage />} />
         <Route path="/towns" element={<TownsIndex />} />
+        <Route path="/widgets" element={<WidgetsPage />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Home />} />
@@ -148,7 +150,7 @@ export default function App() {
                 pagasa: (c) => <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a>,
               })}
           </p>
-          <p className="footer-links"><NavLink to="/towns">{t("All towns")}</NavLink> · <NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
+          <p className="footer-links"><NavLink to="/towns">{t("All towns")}</NavLink> · <NavLink to="/widgets">{t("Hazard cards for your website")}</NavLink> · <NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
         </footer>
       )}
     </>

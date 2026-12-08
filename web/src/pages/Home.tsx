@@ -246,6 +246,14 @@ export function Home() {
           </section>
         )}
 
+        <section className="hz">
+          <header className="hz-head"><span className="layer on disabled"><i style={{ background: "var(--ember-4)", color: "var(--ember-4)" }} />{t("For your website")}</span></header>
+          <Link to="/widgets" className="embed-teaser">
+            <b>{t("Hazard cards for your website →")}</b>
+            <span>{t("Free cards with a town's flood and landslide ratings or a volcano's alert level, for a council, school, resort or news site.")}</span>
+          </Link>
+        </section>
+
         <p className="panel-credit">{IMAGERY.attribution} · {t("Elevation: AWS Terrain Tiles")}</p>
       </aside>
 

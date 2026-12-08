@@ -663,3 +663,29 @@ a.more { display: inline-block; text-decoration: none; }
 .towns-prov ul { list-style: none; margin: 0; padding: 0; }
 .towns-prov li a { display: block; padding: 2px 0; font-size: 13.5px; color: var(--ink-2); }
 .towns-prov li a:hover { color: var(--ink-1); }
+
+/* widgets page */
+.wg-grid { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 40px; margin-top: 30px; align-items: start; }
+.wg-controls { display: grid; gap: 18px; }
+.wg-field { display: grid; gap: 6px; position: relative; }
+.wg-field label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); }
+.wg-field .search { min-width: 0; width: 100%; }
+.wg-found { list-style: none; margin: 0; padding: 4px; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: var(--surface-1); border: 1px solid var(--hairline-strong); border-radius: 10px; }
+.wg-found button { width: 100%; text-align: left; padding: 6px 8px; border: 0; background: none; color: var(--ink1); font: inherit; font-size: 13.5px; border-radius: 6px; cursor: pointer; }
+.wg-found button:hover { background: rgba(255,255,255,.06); }
+.wg-frame { padding: 18px; border-radius: 12px; border: 1px dashed var(--hairline-strong); }
+.wg-frame.light { background: #f4f4f2; }
+.wg-frame.light p, .wg-frame.light a { color: #1b5fa8; }
+.wg-code { width: 100%; margin: 6px 0 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline-strong); background: var(--surface-1); color: var(--ink1); font-family: var(--font-mono); font-size: 12px; resize: vertical; }
+@media (max-width: 720px) { .wg-grid { grid-template-columns: 1fr; } }
+
+/* home: hazard cards for other websites */
+.embed-teaser { display: grid; gap: 3px; padding: 6px 8px 4px; border-radius: 8px; }
+.embed-teaser b { font-size: 13.5px; font-weight: 500; color: var(--ink-1); }
+.embed-teaser span { font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+.embed-teaser:hover { background: rgba(255, 255, 255, 0.05); }
+.embed-teaser:hover b { color: var(--ember-5); }
+
+/* the area lookup's report sits over a busy satellite map: a near-solid panel keeps its text readable */
+.dossier.glass { background: rgba(9, 11, 14, 0.94); backdrop-filter: blur(24px) saturate(1.05); -webkit-backdrop-filter: blur(24px) saturate(1.05); }
+.dossier .lvl-why { color: var(--ink-2); }

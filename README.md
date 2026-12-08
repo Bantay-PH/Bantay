@@ -331,6 +331,16 @@ to a palette PNG with sharp (about 30 kB). Images are cached by content in `web/
 the deploy workflow keeps between runs, so a data deploy only draws images whose page changed.
 The home page keeps its designed `og.jpg`.
 
+**Hazard cards for other websites (`/widgets`, `/embed`).** Councils, schools, resorts, property
+sites and news pages can paste a small card for a town (flood and landslide ratings, typhoons, the
+nearest fault) or a volcano (current alert level and eruption risk), in any of the three
+languages, dark or light. `/widgets` builds the code: an iframe of
+`/embed?town=<slug>&lang=tl&theme=light` (or `?volcano=<slug>`) and a plain link under it to the
+town or volcano page, which is what counts as a link to this site. The card page is built from
+`web/scripts/embed.html`; it loads only `/data/embed/towns.json` (written by `route-pages.mjs`
+with the town pages' figures) or `/data/volcanoes.json`, and sets no cookies and runs no
+analytics. The area lookup and every volcano page link to `/widgets`.
+
 After each deploy, `web/scripts/indexnow.mjs` compares the sitemap that was live with the new one
 and submits new or changed pages to IndexNow (Bing and others; the key file is
 `web/public/<key>.txt`). Google reads the sitemap; register the site in Google Search Console to
