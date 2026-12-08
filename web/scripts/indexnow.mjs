@@ -19,6 +19,15 @@ const before = read(oldFile), after = read(newFile);
 const changed = [...after].filter(([url, mod]) => !before.has(url) || before.get(url) !== mod).map(([url]) => url)
   .filter((url) => new URL(url).host === HOST);
 if (!changed.length) { console.log("indexnow: no new or changed pages"); process.exit(0); }
+// IndexNow checks the key file on the live site, and a deploy takes a minute or two to reach every
+// server: wait until the key is being served (at most 3 minutes) before submitting.
+if (!process.env.INDEXNOW_DRY) {
+  for (let i = 0; i < 18; i++) {
+    const ok = await fetch(`https://${HOST}/${KEY}.txt`, { cache: "no-store" }).then((r) => r.ok && r.text()).then((x) => x && x.trim() === KEY).catch(() => false);
+    if (ok) break;
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+}
 for (let i = 0; i < changed.length; i += 10000) { // the API takes up to 10,000 addresses per request
   const urlList = changed.slice(i, i + 10000);
   if (process.env.INDEXNOW_DRY) { console.log(`indexnow (dry run): would submit ${urlList.length}, e.g. ${urlList.slice(0, 3).join(" ")}`); continue; }
