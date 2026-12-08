@@ -1,0 +1,16 @@
+/* Web addresses of the cities and municipalities (pipeline/towns.py). */
+
+/** A town as people write and search it: "City of Marikina" -> "Marikina City" (as in scripts/route-pages.mjs). */
+export const plainName = (n: string) => n.replace(/^City of (.+)$/, "$1 City");
+
+let slugsP: Promise<Record<string, number>> | null = null;
+export function loadTownSlugs(): Promise<Record<string, number>> {
+  if (!slugsP) {
+    slugsP = fetch(`${import.meta.env.BASE_URL}data/admin/slugs.json`).then((r) => {
+      if (!r.ok) throw new Error(`slugs: ${r.status}`);
+      return r.json();
+    }).then((d: { slugs: Record<string, number> }) => d.slugs);
+    slugsP.catch(() => { slugsP = null; });
+  }
+  return slugsP;
+}

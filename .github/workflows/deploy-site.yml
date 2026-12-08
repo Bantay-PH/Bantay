@@ -66,6 +66,8 @@ jobs:
             echo "Project lookup answered HTTP $status: creating $CF_PROJECT."
             npx --yes wrangler@4 pages project create "$CF_PROJECT" --production-branch=main
           fi
+      - name: Keep the sitemap that is live now, to tell search engines what changed
+        run: curl -sS --max-time 30 -o /tmp/live-sitemap.xml https://bantayph.app/sitemap.xml || true
       - name: Publish to Cloudflare Pages
         working-directory: web
         env:
@@ -73,3 +75,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # --branch=main makes this the production deployment (the project's production branch is main)
         run: npx --yes wrangler@4 pages deploy dist --project-name="$CF_PROJECT" --branch=main
+      - name: Tell search engines about new and changed pages (IndexNow)
+        working-directory: web
+        continue-on-error: true
+        run: node scripts/indexnow.mjs /tmp/live-sitemap.xml dist/sitemap.xml

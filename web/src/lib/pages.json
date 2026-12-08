@@ -42,6 +42,14 @@
     "heading": "Hazard lookup for any Philippine city, town or point",
     "description": "Look up any Philippine city, town or point: flood and landslide hazard from UP NOAH maps, typhoon passes, past earthquake shaking and nearby volcanoes."
   },
+  "town": {
+    "title": "{town}: flood, earthquake, typhoon and landslide risk · BANTAY"
+  },
+  "towns": {
+    "title": "Hazard profiles for every city and municipality in the Philippines · BANTAY",
+    "heading": "Every city and municipality",
+    "description": "Flood, landslide, earthquake, typhoon and volcano risk for all 1,647 cities and municipalities in the Philippines, with their hospitals and the hazards those face. Choose a town."
+  },
   "methodology": {
     "title": "Methodology: how BANTAY measures and tests hazard risk",
     "heading": "How each hazard is measured, and how well it holds up",

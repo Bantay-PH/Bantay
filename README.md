@@ -310,6 +310,24 @@ and trains at timetable positions are later phases.
 - **Not shown:** live train or bus positions (no public feed exists) and webcams (no
   permission to reuse the feeds).
 
+## Town pages and search engines (`/town/<slug>`, `/towns`)
+
+Every city and municipality has its own page in each language (about 4,900 pages), so search
+engines can find a town's hazards. The addresses are fixed in `web/public/data/admin/slugs.json`
+(`python -m pipeline.towns`; existing slugs are never changed, new towns get new ones). In the
+browser a town page is the area lookup opened on that town.
+
+`web/scripts/route-pages.mjs` writes each page's title, description and readable text from the
+same data and scales the area lookup uses: flood and landslide ratings, typhoons per decade
+within 100 km, the nearest active fault and volcano, hospitals and how many flood often, and
+rail stations. Only slow-changing data goes in, so the pages stay the same between data
+deploys. `/towns` lists them all by province, and every page links to it.
+
+After each deploy, `web/scripts/indexnow.mjs` compares the sitemap that was live with the new one
+and submits new or changed pages to IndexNow (Bing and others; the key file is
+`web/public/<key>.txt`). Google reads the sitemap; register the site in Google Search Console to
+see which pages it indexes.
+
 ## Area lookup (`/place`)
 
 Search a town (GeoNames places plus every official city/municipality name) or
@@ -382,6 +400,7 @@ pipeline/            Python data pipeline (python -m pipeline <command>)
   external_airwatch.py / airwatch_backtest.py       haze model, fires, volcanic gas + wind; checks against observed plume drift and vog days
   external_health.py   health facilities (OpenStreetMap + PhilHealth list) and the hazards at each
   transport.py         rail lines, stations and the EDSA busway (OpenStreetMap) and the flood hazard per station
+  towns.py             fixed web addresses for every city and municipality (/town/<slug>)
   external_places.py / news_gma.py   place search, GMA headlines
   archive.py         source manifest + NOAH release mirror
   export_web.py / export_quakes.py / export_hazards.py   JSON for the site

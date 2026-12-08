@@ -655,3 +655,11 @@ a.more { display: inline-block; text-decoration: none; }
 .tr-strip li button .hl-flag { grid-column: 2; }
 .transport .hz-stats { grid-template-columns: 1fr 1fr; }
 .transport .hz-stats span { white-space: normal; overflow: visible; }
+
+/* towns index */
+.towns-index { columns: 4 240px; column-gap: 32px; margin-top: 28px; }
+.towns-prov { break-inside: avoid; margin-bottom: 22px; }
+.towns-prov h2 { font-size: 13px; font-family: var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin: 0 0 6px; }
+.towns-prov ul { list-style: none; margin: 0; padding: 0; }
+.towns-prov li a { display: block; padding: 2px 0; font-size: 13.5px; color: var(--ink-2); }
+.towns-prov li a:hover { color: var(--ink-1); }

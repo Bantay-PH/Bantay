@@ -49,13 +49,104 @@ const monitored = volcanoes.filter((v) => v.monitored)
   .sort((a, b) => (b.alert?.level ?? 0) - (a.alert?.level ?? 0) || a.name.localeCompare(b.name));
 const others = volcanoes.filter((v) => !v.monitored).sort((a, b) => a.name.localeCompare(b.name));
 
+// ------------------------------------------------------------------ towns
+// One page per city and municipality (/town/<slug>, addresses fixed in data/admin/slugs.json by
+// pipeline/towns.py). Only slow-changing data goes into these pages, so they stay byte-for-byte the
+// same between the 3-hourly data deploys and are not uploaded again each time.
+const readData = (p) => JSON.parse(readFileSync(join(dist, "data", p), "utf8"));
+const slugOf = Object.fromEntries(Object.entries(readData("admin/slugs.json").slugs).map(([s, id]) => [id, s]));
+const towns = readData("admin/munis.json").rows.map(([id, name, province, lat, lon, _areaKm2, _bbox, flood100, flood5, surge4, landslide, debris]) =>
+  ({ id, name, province: province ?? "", lat, lon, flood100, flood5, surge4, landslide, debris, slug: slugOf[id] }))
+  .filter((m) => m.slug && m.lat != null);
+const provinceName = (p) => (p.startsWith("NCR") ? "Metro Manila" : p);
+const nameCount = {};
+for (const m of towns) nameCount[m.name] = (nameCount[m.name] ?? 0) + 1;
+// as people write and search them: "City of Marikina" -> "Marikina City"
+const plainName = (n) => n.replace(/^City of (.+)$/, "$1 City");
+const townLabel = (m) => (nameCount[m.name] > 1 && m.province ? `${plainName(m.name)}, ${provinceName(m.province)}` : plainName(m.name));
+const tri = (x) => (x ? { low: x[0], med: x[1], high: x[2] } : null);
+// the area lookup's scales (floodLevelFrom and slideLevelFrom in src/lib/hazards.ts)
+const floodLevel = (f100, f5, surge) => {
+  let l = 0;
+  if (f100) l = f100.med >= 0.45 ? 4 : f100.med >= 0.25 ? 3 : f100.med >= 0.15 ? 2 : f100.med >= 0.03 || f100.low >= 0.08 ? 1 : 0;
+  if (f5) l = Math.max(l, f5.med >= 0.35 ? 4 : f5.med >= 0.2 ? 3 : f5.med >= 0.08 ? 2 : 0);
+  if (surge) l = Math.max(l, surge.med >= 0.4 ? 4 : surge.med >= 0.15 ? 3 : surge.low >= 0.05 ? 2 : surge.low > 0.01 ? 1 : 0);
+  return l;
+};
+const slideLevel = (s) => (!s ? null : s.high >= 0.35 || s.med >= 0.75 ? 4 : s.med >= 0.4 || s.high >= 0.15 ? 3 : s.med >= 0.15 ? 2 : s.low >= 0.03 ? 1 : 0);
+const kmBetween = (a, b, c, d) => {
+  const r = Math.PI / 180, h = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(h));
+};
+const segKm = (lat, lon, a, b) => {
+  const k = Math.cos((lat * Math.PI) / 180) * 111.32;
+  const ax = (a[0] - lon) * k, ay = (a[1] - lat) * 110.57, bx = (b[0] - lon) * k, by = (b[1] - lat) * 110.57;
+  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, f = L > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0;
+  return Math.hypot(ax + f * dx, ay + f * dy);
+};
+const faults = readData("faults.geojson").features.filter((f) => f.geometry?.type === "LineString");
+// typhoons: the area lookup's count (stormPassesNear in src/lib/hazards.ts): storms whose track came within
+// the summary's radius at typhoon strength (64 kt or more), per decade of the record
+const tySummary = readData("typhoons/summary.json");
+const storms = readData("typhoons/tracks.json").storms;
+const [tyY0, tyY1] = tySummary.years.split("–").map(Number);
+const typhoonsPerDecade = (lat, lon) => {
+  const k = Math.cos((lat * Math.PI) / 180) * 111.32;
+  let n = 0;
+  for (const st of storms) {
+    if (st.maxWind != null && st.maxWind < 64) continue;
+    let best = { km: Infinity, wind: 0 };
+    for (let i = 0; i < st.lat.length - 1; i++) {
+      const ax = (st.lon[i] - lon) * k, ay = (st.lat[i] - lat) * 110.57, bx = (st.lon[i + 1] - lon) * k, by = (st.lat[i + 1] - lat) * 110.57;
+      const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, f = L > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0;
+      const km = Math.hypot(ax + f * dx, ay + f * dy);
+      if (km < best.km) {
+        const w0 = st.w[i] ?? st.w[i + 1] ?? 0, w1 = st.w[i + 1] ?? w0;
+        best = { km, wind: w0 + f * (w1 - w0) };
+      }
+    }
+    if (best.km <= tySummary.radiusKm && best.wind >= 64) n++;
+  }
+  return (n / (tyY1 - tyY0 + 1)) * 10;
+};
+const health = readData("health/facilities.json");
+const HF = Object.fromEntries(health.fields.map((f, i) => [f, i]));
+const facilities = health.rows.map((r) => ({ name: r[HF.name], kind: health.kinds[r[HF.kind]], level: r[HF.level], lat: r[HF.lat], lon: r[HF.lon],
+  muni: r[HF.muni], approx: !!r[HF.approx], flood5: r[HF.flood5] }));
+const admitting = facilities.filter((f) => (f.kind === "hospital" || f.kind === "infirmary") && !f.approx);
+const net = readData("transport/network.json");
+const townLastmod = [health.generatedAt, net.generatedAt].filter(Boolean).sort().at(-1)?.slice(0, 10);
+const townFacts = new Map(towns.map((m) => {
+  const flood = m.flood100 ? floodLevel(tri(m.flood100), tri(m.flood5), tri(m.surge4)) : null;
+  let slide = slideLevel(tri(m.landslide));
+  if (slide != null && m.debris && m.debris[2] >= 0.05) slide = Math.max(slide, 2);
+  let fault = null;
+  for (const f of faults) {
+    const c = f.geometry.coordinates;
+    if (Math.abs(c[0][1] - m.lat) > 3 || Math.abs(c[0][0] - m.lon) > 3) continue;
+    for (let i = 0; i < c.length - 1; i++) {
+      const d = segKm(m.lat, m.lon, c[i], c[i + 1]);
+      if (!fault || d < fault.km) fault = { name: f.properties.name, km: d };
+    }
+  }
+  const ty = typhoonsPerDecade(m.lat, m.lon);
+  const volcano = volcanoes.map((v) => ({ v, km: kmBetween(m.lat, m.lon, v.lat, v.lon) })).sort((a, b) => a.km - b.km)[0];
+  const here = admitting.filter((f) => f.muni === m.id);
+  const l3 = admitting.filter((f) => f.kind === "hospital" && f.level === 3).map((f) => ({ f, km: kmBetween(m.lat, m.lon, f.lat, f.lon) })).sort((a, b) => a.km - b.km)[0];
+  const stations = net.stations.filter((s) => s.muni === m.id).map((s) => s.name);
+  const nearby = towns.filter((o) => o.id !== m.id && o.province === m.province)
+    .map((o) => ({ o, km: kmBetween(m.lat, m.lon, o.lat, o.lon) })).sort((a, b) => a.km - b.km).slice(0, 12).map((x) => x.o);
+  return [m.id, { flood, slide, fault, ty, volcano: volcano && volcano.km <= 60 ? volcano : null,
+    hospitals: here.length, wet: here.filter((f) => (f.flood5 ?? 0) >= 3).length, l3, stations, nearby }];
+}));
+
 const sitemap = [];
 let written = 0;
 
 for (const L of LANGS) {
   const t = translator(L.code);
   const SECTIONS = [["/", t("Overview")], ["/earthquakes", t("Earthquakes")], ["/typhoons", t("Typhoons")], ["/floods", t("Floods")], ["/air", t("Air")], ["/health", t("Health")], ["/transport", t("Transport")],
-    ["/place", t("Area lookup")], ["/methodology", t("Methodology")], ["/privacy", t("Privacy")]];
+    ["/place", t("Area lookup")], ["/towns", t("All towns")], ["/methodology", t("Methodology")], ["/privacy", t("Privacy")]];
   const fmtYear = (y) => (y < 0 ? t("around {y} BCE", { y: -y }) : y < 1000 ? t("around {y} CE", { y }) : String(y));
 
   // Readable copy for crawlers and link previews that do not run JavaScript. React replaces the
@@ -162,6 +253,59 @@ for (const L of LANGS) {
       },
     }, { lastmod: v.monitored ? today : undefined });
   }
+
+  // Every city and municipality, and an index of them by province.
+  const LEVEL = [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")];
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const kmText = (x) => (x < 10 ? x.toFixed(1) : String(Math.round(x)));
+  const byProvince = new Map();
+  for (const m of towns) {
+    const p = provinceName(m.province);
+    byProvince.set(p, [...(byProvince.get(p) ?? []), m]);
+  }
+  for (const m of towns) {
+    const f = townFacts.get(m.id);
+    const label = townLabel(m), province = provinceName(m.province);
+    const parts = [];
+    if (f.flood != null) {
+      parts.push(t("Flood risk: {level}.", { level: LEVEL[f.flood] }));
+      parts.push(t("{pct} of its land floods 0.5 m or more in a 100-year rain.", { pct: pct(m.flood100[1]) }));
+      if (m.surge4 && m.surge4[0] >= 0.02) parts.push(t("{pct} of its land is in the storm surge zone.", { pct: pct(m.surge4[0]) }));
+    } else parts.push(t("Flood risk: not mapped."));
+    if (f.slide != null) parts.push(t("Landslide risk: {level}.", { level: LEVEL[f.slide] }));
+    parts.push(t("About {n} typhoons a decade pass within 100 km.", { n: f.ty.toFixed(1) }));
+    if (f.fault) parts.push(t("Nearest active fault: {fault}, {km} km away.", { fault: f.fault.name, km: kmText(f.fault.km) }));
+    if (f.volcano) parts.push(t("Nearest active volcano: {name}, {km} km away.", { name: f.volcano.v.name, km: kmText(f.volcano.km) }));
+    if (f.hospitals) {
+      parts.push(t("Hospitals and infirmaries mapped here: {n}.", { n: f.hospitals }));
+      if (f.wet) parts.push(t("Of these, {wet} stand where even a 5-year rain floods the land around them.", { wet: f.wet }));
+    } else parts.push(t("No hospital is mapped here yet."));
+    if (f.l3) parts.push(t("Nearest level 3 hospital: {name}, {km} km away.", { name: f.l3.f.name, km: kmText(f.l3.km) }));
+    if (f.stations.length) parts.push(t("Rail and busway stations: {list}.", { list: f.stations.join(", ") }));
+    const description = t("{town}, {province}. {facts}", { town: plainName(m.name), province, facts: parts.slice(0, 3).join(" ") });
+    const links = [
+      `<p><a href="${href(L, `/health?town=${m.id}`)}">${esc(t("Hospitals and health centres on the map →"))}</a></p>`,
+      f.nearby.length ? `<h2>${esc(t("More towns in {province}", { province }))}</h2><ul>${f.nearby.map((o) =>
+        `<li><a href="${href(L, `/town/${o.slug}`)}">${esc(plainName(o.name))}</a></li>`).join("")}</ul>` : "",
+      `<p><a href="${href(L, "/towns")}">${esc(t("All cities and municipalities →"))}</a></p>`,
+    ].join("");
+    write(`/town/${m.slug}`, {
+      title: t(P.town.title, { town: label }),
+      heading: t("{town}: hazard profile", { town: label }),
+      description,
+      extra: `${parts.length > 3 ? `<p>${esc(parts.slice(3).join(" "))}</p>` : ""}${links}`,
+      data: {
+        "@context": "https://schema.org", "@type": "AdministrativeArea", name: label, url: SITE + sitePath(L, `/town/${m.slug}`), description,
+        geo: { "@type": "GeoCoordinates", latitude: m.lat, longitude: m.lon },
+        containedInPlace: { "@type": "AdministrativeArea", name: province, containedInPlace: { "@type": "Country", name: "Philippines" } },
+      },
+    }, { lastmod: townLastmod });
+  }
+  write("/towns", {
+    ...meta(P.towns),
+    extra: [...byProvince.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([p, ms]) =>
+      `<h2>${esc(p)}</h2><ul>${ms.sort((a, b) => a.name.localeCompare(b.name)).map((m) => `<li><a href="${href(L, `/town/${m.slug}`)}">${esc(plainName(m.name))}</a></li>`).join("")}</ul>`).join(""),
+  }, { lastmod: townLastmod });
 }
 
 writeFileSync(join(dist, "sitemap.xml"),

@@ -1,6 +1,6 @@
 import { useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import * as THREE from "three";
 import { Hud } from "../components/Hud";
 import { SheetHandle, useSheet } from "../components/Sheet";
@@ -138,8 +138,15 @@ function Scramble({ target, resolve }: { target: Target; resolve: number }) {
   return <span ref={el} className="mono" />;
 }
 
-export function PlacePage() {
-  const [params, setParams] = useSearchParams();
+/** The area lookup. On a town's own page (/town/<slug>) `townId` opens that town; choosing anything
+    else from there moves on to /place, so the town address always shows that town. */
+export function PlacePage({ townId }: { townId?: number } = {}) {
+  const [params, setSearch] = useSearchParams();
+  const navigate = useNavigate();
+  const setParams = useCallback((q: Record<string, string>, opts?: { replace?: boolean }) => {
+    if (townId) navigate(`/place${Object.keys(q).length ? `?${new URLSearchParams(q)}` : ""}`, { replace: true });
+    else setSearch(q, opts);
+  }, [townId, navigate, setSearch]);
   const [places, setPlaces] = useState<Place[]>([]);
   const [munis, setMunis] = useState<Map<number, Muni> | null>(null); // null until loaded (empty if unavailable)
   const [q, setQ] = useState("");
@@ -158,6 +165,10 @@ export function PlacePage() {
     loadPlaces().then(setPlaces);
     loadMunis().then(setMunis);
   }, []);
+  useEffect(() => {
+    const m = townId ? munis?.get(townId) : null;
+    if (m) document.title = t(PAGES.town.title, { town: m.name.replace(/^City of (.+)$/, "$1 City") });
+  }, [townId, munis]);
 
   const sugg = useMemo(() => searchPlaces(places, q), [places, q]);
 
@@ -227,7 +238,7 @@ export function PlacePage() {
   useEffect(() => {
     if (!ready || !places.length || !munis) return;
     const lat = Number(params.get("lat")), lon = Number(params.get("lon")), name = params.get("q");
-    const m = munis.get(Number(params.get("muni")));
+    const m = munis.get(townId ?? Number(params.get("muni")));
     if (m && m.lat != null) {
       const p = places.find((x) => x.isMuni && x.muni === m.id);
       acquire(p ? placeTarget(p) : { name: m.name, sub: m.province ?? "", lat: m.lat, lon: m.lon, province: m.province ?? undefined, muni: m.id, scope: "muni", areaKm2: m.areaKm2 }, quickReturn);

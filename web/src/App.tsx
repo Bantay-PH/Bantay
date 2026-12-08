@@ -9,6 +9,7 @@ import { AirPage } from "./pages/AirPage";
 import { FloodsPage } from "./pages/FloodsPage";
 import { HealthPage } from "./pages/HealthPage";
 import { TransportPage } from "./pages/TransportPage";
+import { TownPage, TownsIndex } from "./pages/TownPage";
 import { Home } from "./pages/Home";
 import { Methodology } from "./pages/Methodology";
 import { PlacePage } from "./pages/PlacePage";
@@ -131,11 +132,13 @@ export default function App() {
         <Route path="/health" element={<HealthPage />} />
         <Route path="/transport" element={<TransportPage />} />
         <Route path="/place" element={<PlacePage />} />
+        <Route path="/town/:slug" element={<TownPage />} />
+        <Route path="/towns" element={<TownsIndex />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Home />} />
       </Routes>
-      {loc.pathname !== "/" && loc.pathname !== "/place" && (
+      {loc.pathname !== "/" && loc.pathname !== "/place" && !loc.pathname.startsWith("/town/") && (
         <footer className="site-footer">
           <p>
             {tx("{brand} is an independent project built on public data from DOST-PHIVOLCS, the Smithsonian Global Volcanism Program, USGS, GEM, NOAA IBTrACS, GDACS, UP NOAH (ODbL), Copernicus/JRC, the Dartmouth Flood Observatory, Open-Meteo, NASA, GeoNames, geoBoundaries, EOX Sentinel-2 cloudless and AWS Terrain Tiles. It is not an official warning service. Follow <phivolcs>PHIVOLCS ↗</phivolcs> and <pagasa>PAGASA ↗</pagasa> for official advisories.",
@@ -145,7 +148,7 @@ export default function App() {
                 pagasa: (c) => <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a>,
               })}
           </p>
-          <p className="footer-links"><NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
+          <p className="footer-links"><NavLink to="/towns">{t("All towns")}</NavLink> · <NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
         </footer>
       )}
     </>
