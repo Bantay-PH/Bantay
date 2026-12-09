@@ -139812,7 +139812,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-08 12:24,2026-12-08T04:24:00Z,5.95,126.79,97.0,2.0,111 km S 46° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-08 13:15,2026-12-08T05:15:00Z,14.12,122.67,4.0,1.8,018 km S 77° W of Labo (Camarines Norte),current_2026_12.html.gz
 2026-12-08 14:07,2026-12-08T06:07:00Z,9.05,126.43,23.0,1.9,019 km N 60° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
-2026-12-08 14:42,2026-12-08T06:42:00Z,5.86,124.5,5.0,3.6,019 km S 44° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-08 14:42,2026-12-08T06:42:00Z,5.84,124.46,6.0,3.6,024 km S 47° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-08 15:31,2026-12-08T07:31:00Z,11.63,124.32,9.0,4.1,007 km N 77° W of Almeria (Biliran),current_2026_12.html.gz
 2026-12-08 15:41,2026-12-08T07:41:00Z,11.64,124.36,10.0,2.6,003 km N 41° W of Almeria (Biliran),current_2026_12.html.gz
 2026-12-08 16:12,2026-12-08T08:12:00Z,9.49,123.89,4.0,2.4,015 km S 27° W of Alburquerque (Bohol),current_2026_12.html.gz
@@ -139857,3 +139857,10 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-09 03:38,2026-12-08T19:38:00Z,5.86,124.47,15.0,1.9,022 km S 50° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-09 03:58,2026-12-08T19:58:00Z,5.47,125.34,28.0,1.5,011 km N 56° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-09 04:27,2026-12-08T20:27:00Z,7.67,126.0,33.0,1.8,004 km S 19° E of Montevista (Davao De Oro),current_2026_12.html.gz
+2026-12-09 05:43,2026-12-08T21:43:00Z,8.8,126.59,14.0,1.8,032 km N 89° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-09 06:11,2026-12-08T22:11:00Z,8.2,125.85,33.0,1.6,003 km N 05° W of Loreto (Agusan Del Sur),current_2026_12.html.gz
+2026-12-09 06:14,2026-12-08T22:14:00Z,13.58,120.36,30.0,2.3,020 km S 39° E of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-09 06:22,2026-12-08T22:22:00Z,10.17,123.19,6.0,2.8,011 km N 61° W of City Of Guihulngan (Negros Oriental),current_2026_12.html.gz
+2026-12-09 06:37,2026-12-08T22:37:00Z,19.04,121.21,28.0,2.5,008 km S 02° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-09 06:43,2026-12-08T22:43:00Z,14.56,122.03,5.0,1.8,015 km N 01° W of Balesin Island (Polillo) (Quezon),current_2026_12.html.gz
+2026-12-09 07:35,2026-12-08T23:35:00Z,13.98,120.14,22.0,1.7,014 km N 07° E of Lubang (Occidental Mindoro),current_2026_12.html.gz
