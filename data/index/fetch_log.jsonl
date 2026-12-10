@@ -102791,3 +102791,5 @@
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14543", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-10T00:25:21"}
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14544", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-10T00:25:22"}
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14545", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-10T00:25:22"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15269", "lang": "fil", "status": "ok", "http": 200, "bytes": 11685, "file": "activity-mvo/15269_fil.html.gz", "ts": "2026-12-10T06:11:27"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15269&lang=en", "lang": "en", "status": "ok", "http": 200, "bytes": 11684, "file": "activity-mvo/15269_en.html.gz", "ts": "2026-12-10T06:11:27"}
