@@ -16248,7 +16248,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-10-29T03:17:54.280Z,8.3792,127.376,10.0,5.4,mb,"106 km ENE of Barcelona, Philippines",us7000ttw2
 2026-10-29T03:19:04.825Z,8.4197,127.3958,10.0,5.8,mww,"109 km ENE of Barcelona, Philippines",us7000ttw3
 2026-10-29T07:31:30.384Z,8.4379,127.3621,10.0,5.4,mww,"106 km ENE of Barcelona, Philippines",us7000ttxn
-2026-10-29T09:26:28.091Z,5.4123,125.4467,94.529,4.3,mb,"2 km WNW of Sarangani, Philippines",us7000twip
+2026-10-29T09:26:33.247Z,5.3094,125.1503,133.978,4.3,mb,"36 km WSW of Sarangani, Philippines",us7000twip
 2026-10-29T11:13:51.186Z,5.244,126.119,10.0,4.6,mb,"74 km ESE of Sarangani, Philippines",us7000ttyi
 2026-10-30T06:40:17.561Z,4.8905,125.3139,70.235,4.2,mb,"59 km SSW of Sarangani, Philippines",us7000twlq
 2026-10-30T10:24:11.171Z,8.3984,127.3922,10.0,4.5,mb,"108 km ENE of Barcelona, Philippines",us7000tu7k
@@ -16264,7 +16264,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-03T02:51:36.843Z,5.8592,125.9682,117.22,4.3,mb,"35 km ESE of Mangili, Philippines",us7000txl4
 2026-11-03T09:54:55.376Z,14.0141,120.6847,143.705,4.4,mb,"1 km SSE of Malaruhatan, Philippines",us7000txlf
 2026-11-04T03:22:03.878Z,4.6191,126.3823,48.038,4.3,mb,"133 km SE of Sarangani, Philippines",us7000txu8
-2026-11-04T07:40:13.440Z,4.5954,127.3448,65.248,4.9,mb,"226 km ESE of Sarangani, Philippines",us7000tvwj
+2026-11-04T07:40:11.563Z,4.5255,127.2209,44.06,4.9,mb,"217 km ESE of Sarangani, Philippines",us7000tvwj
 2026-11-04T16:14:33.475Z,11.4748,125.0065,10.0,4.6,mb,"7 km ENE of Santa Rita, Philippines",us7000tw6s
 2026-11-04T21:58:41.944Z,8.4824,127.6216,10.0,4.4,mb,"135 km ENE of Barcelona, Philippines",us7000txur
 2026-11-05T03:48:57.095Z,8.2216,127.1613,10.0,4.3,mb,"80 km E of Barcelona, Philippines",us7000txzj
