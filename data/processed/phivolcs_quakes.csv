@@ -139899,3 +139899,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-10 03:03,2026-12-09T19:03:00Z,5.62,125.26,18.0,1.8,023 km S 15° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-10 03:22,2026-12-09T19:22:00Z,18.18,120.23,32.0,1.5,032 km N 56° W of Currimao (Ilocos Norte),current_2026_12.html.gz
 2026-12-10 03:30,2026-12-09T19:30:00Z,10.79,124.18,15.0,2.6,017 km S 70° E of Borbon (Cebu),current_2026_12.html.gz
+2026-12-10 03:41,2026-12-09T19:41:00Z,5.84,124.83,9.0,2.2,018 km S 83° W of Maasim (Sarangani),current_2026_12.html.gz
+2026-12-10 03:44,2026-12-09T19:44:00Z,13.86,120.53,167.0,1.9,011 km N 75° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-10 03:47,2026-12-09T19:47:00Z,9.19,121.91,33.0,3.6,076 km S 53° W of Hinoba-an (Negros Occidental),current_2026_12.html.gz
+2026-12-10 03:56,2026-12-09T19:56:00Z,19.16,121.14,33.0,1.4,009 km N 48° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-10 04:59,2026-12-09T20:59:00Z,9.68,126.02,19.0,2.3,009 km S 24° W of Dapa (Surigao Del Norte),current_2026_12.html.gz
+2026-12-10 05:14,2026-12-09T21:14:00Z,5.63,126.83,33.0,2.7,135 km S 76° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
+2026-12-10 05:15,2026-12-09T21:15:00Z,7.6,122.31,16.0,2.7,012 km S 89° W of Tungawan (Zamboanga Sibugay),current_2026_12.html.gz
+2026-12-10 05:22,2026-12-09T21:22:00Z,5.16,126.2,42.0,2.8,088 km S 67° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-10 05:59,2026-12-09T21:59:00Z,9.7,126.32,18.0,1.3,021 km S 65° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-10 07:36,2026-12-09T23:36:00Z,5.76,125.08,33.0,1.8,014 km S 38° E of Maasim (Sarangani),current_2026_12.html.gz
+2026-12-10 07:41,2026-12-09T23:41:00Z,12.78,120.98,66.0,1.7,024 km N 11° E of Calintaan (Occidental Mindoro),current_2026_12.html.gz
+2026-12-10 08:02,2026-12-10T00:02:00Z,7.25,125.93,23.0,1.4,010 km S 51° E of Mabini (Davao De Oro),current_2026_12.html.gz
