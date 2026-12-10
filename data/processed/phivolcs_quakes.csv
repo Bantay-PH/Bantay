@@ -139869,9 +139869,9 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-09 10:45,2026-12-09T02:45:00Z,7.09,123.66,10.0,2.5,040 km N 87° W of Datu Blah T. Sinsuat (Maguindanao Del Norte),current_2026_12.html.gz
 2026-12-09 14:57,2026-12-09T06:57:00Z,9.22,126.08,19.0,1.6,003 km S 60° E of Lanuza (Surigao Del Sur),current_2026_12.html.gz
 2026-12-09 16:23,2026-12-09T08:23:00Z,18.05,120.57,18.0,1.9,000 km S 18° E of City Of Batac (Ilocos Norte),current_2026_12.html.gz
-2026-12-09 16:48,2026-12-09T08:48:00Z,11.02,124.02,32.0,1.7,005 km S 59° E of City Of Bogo (Cebu),current_2026_12.html.gz
+2026-12-09 16:48,2026-12-09T08:48:00Z,10.89,123.95,2.0,1.7,018 km S 09° W of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-09 16:50,2026-12-09T08:50:00Z,5.52,125.44,28.0,1.3,006 km N 33° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-09 17:28,2026-12-09T09:28:00Z,19.73,121.3,12.0,2.7,055 km N 20° W of Calayan (Cagayan),current_2026_12.html.gz
+2026-12-09 17:28,2026-12-09T09:28:00Z,19.79,121.17,7.0,3.2,067 km N 29° W of Calayan (Cagayan),current_2026_12.html.gz
 2026-12-09 18:02,2026-12-09T10:02:00Z,13.58,120.55,29.0,1.4,021 km N 27° E of Paluan (Occidental Mindoro),current_2026_12.html.gz
 2026-12-09 19:48,2026-12-09T11:48:00Z,6.14,124.93,32.0,1.1,014 km S 54° E of T'boli (South Cotabato),current_2026_12.html.gz
 2026-12-09 20:40,2026-12-09T12:40:00Z,19.28,121.11,42.0,1.7,022 km N 28° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
@@ -139901,7 +139901,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-10 03:30,2026-12-09T19:30:00Z,10.79,124.18,15.0,2.6,017 km S 70° E of Borbon (Cebu),current_2026_12.html.gz
 2026-12-10 03:41,2026-12-09T19:41:00Z,5.84,124.83,9.0,2.2,018 km S 83° W of Maasim (Sarangani),current_2026_12.html.gz
 2026-12-10 03:44,2026-12-09T19:44:00Z,13.86,120.53,167.0,1.9,011 km N 75° W of Calatagan (Batangas),current_2026_12.html.gz
-2026-12-10 03:47,2026-12-09T19:47:00Z,9.19,121.91,33.0,3.6,076 km S 53° W of Hinoba-an (Negros Occidental),current_2026_12.html.gz
+2026-12-10 03:47,2026-12-09T19:47:00Z,9.25,121.91,33.0,3.6,073 km S 57° W of Hinoba-an (Negros Occidental),current_2026_12.html.gz
 2026-12-10 03:56,2026-12-09T19:56:00Z,19.16,121.14,33.0,1.4,009 km N 48° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-10 04:59,2026-12-09T20:59:00Z,9.68,126.02,19.0,2.3,009 km S 24° W of Dapa (Surigao Del Norte),current_2026_12.html.gz
 2026-12-10 05:14,2026-12-09T21:14:00Z,5.63,126.83,33.0,2.7,135 km S 76° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
