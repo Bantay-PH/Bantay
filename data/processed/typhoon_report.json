@@ -6,11 +6,11 @@
   "test": "2003\u20132026",
   "places": 529,
   "spearman": 0.839,
-  "deviance_place": 2151.0,
-  "deviance_uniform": 2535.1,
-  "yearly_auc": 0.712,
-  "brier_place": 0.1688,
-  "brier_uniform": 0.1862
+  "deviance_place": 2143.5,
+  "deviance_uniform": 2534.7,
+  "yearly_auc": 0.711,
+  "brier_place": 0.1689,
+  "brier_uniform": 0.1863
  },
  "annual": {
   "season": [
@@ -108,7 +108,7 @@
    20,
    13,
    19,
-   22,
+   24,
    16
   ],
   "typhoons": [
@@ -157,7 +157,7 @@
    10,
    8,
    12,
-   12,
+   11,
    8
   ]
  },
@@ -167,10 +167,10 @@
   16,
   25,
   50,
-  84,
+  85,
   158,
   174,
-  163,
+  164,
   140,
   97,
   59
