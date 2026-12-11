@@ -139957,7 +139957,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-11 06:52,2026-12-10T22:52:00Z,5.99,124.84,31.0,1.7,023 km East of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-11 07:26,2026-12-10T23:26:00Z,4.75,125.2,15.0,3.7,077 km S 19° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-11 07:40,2026-12-10T23:40:00Z,16.08,119.79,56.0,2.1,004 km S 08° W of Agno (Pangasinan),current_2026_12.html.gz
-2026-12-11 08:48,2026-12-11T00:48:00Z,7.47,126.63,26.0,2.4,014 km S 33° E of Baganga (Davao Oriental),current_2026_12.html.gz
+2026-12-11 08:48,2026-12-11T00:48:00Z,7.47,126.64,25.0,2.3,014 km S 36° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-11 09:05,2026-12-11T01:05:00Z,12.97,120.65,33.0,1.7,015 km S 32° W of Santa Cruz (Occidental Mindoro),current_2026_12.html.gz
 2026-12-11 10:14,2026-12-11T02:14:00Z,7.02,125.86,2.0,2.2,013 km S 52° E of Island Garden City Of Samal (Davao Del Norte),current_2026_12.html.gz
 2026-12-11 11:01,2026-12-11T03:01:00Z,7.23,123.6,33.0,2.5,033 km S 38° E of Tabina (Zamboanga Del Sur),current_2026_12.html.gz
@@ -139978,3 +139978,9 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-11 19:59,2026-12-11T11:59:00Z,11.64,124.44,20.0,2.8,007 km N 76° E of Almeria (Biliran),current_2026_12.html.gz
 2026-12-11 20:09,2026-12-11T12:09:00Z,8.76,126.51,28.0,1.6,024 km S 78° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
 2026-12-11 20:10,2026-12-11T12:10:00Z,6.48,124.72,8.0,2.8,008 km S 58° E of Norala (South Cotabato),current_2026_12.html.gz
+2026-12-11 20:42,2026-12-11T12:42:00Z,5.42,125.27,31.0,1.4,017 km N 86° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-11 20:50,2026-12-11T12:50:00Z,18.3,120.64,22.0,3.8,004 km S 36° E of Pasuquin (Ilocos Norte),current_2026_12.html.gz
+2026-12-11 21:36,2026-12-11T13:36:00Z,6.03,125.26,24.0,1.5,007 km N 23° W of Malapatan (Sarangani),current_2026_12.html.gz
+2026-12-11 21:43,2026-12-11T13:43:00Z,5.7,125.28,7.0,3.0,016 km S 30° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-11 22:19,2026-12-11T14:19:00Z,13.19,121.0,35.0,1.9,022 km S 29° W of Baco (Oriental Mindoro),current_2026_12.html.gz
+2026-12-11 22:35,2026-12-11T14:35:00Z,9.99,125.24,26.0,2.2,005 km N 13° W of Pintuyan (Southern Leyte),current_2026_12.html.gz
