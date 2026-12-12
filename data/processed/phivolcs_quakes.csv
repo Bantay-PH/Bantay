@@ -139976,8 +139976,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-11 19:24,2026-12-11T11:24:00Z,6.05,124.92,24.0,1.6,021 km S 29° E of T'boli (South Cotabato),current_2026_12.html.gz
 2026-12-11 19:30,2026-12-11T11:30:00Z,9.98,126.09,33.0,1.9,005 km S 27° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
 2026-12-11 19:59,2026-12-11T11:59:00Z,11.65,124.37,13.0,2.8,004 km N 15° W of Almeria (Biliran),current_2026_12.html.gz
-2026-12-11 20:09,2026-12-11T12:09:00Z,8.76,126.51,28.0,1.6,024 km S 78° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
-2026-12-11 20:10,2026-12-11T12:10:00Z,6.48,124.72,8.0,2.8,008 km S 58° E of Norala (South Cotabato),current_2026_12.html.gz
+2026-12-11 20:09,2026-12-11T12:09:00Z,8.75,126.56,30.0,1.8,029 km S 78° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-11 20:10,2026-12-11T12:10:00Z,6.44,124.72,7.0,2.9,005 km N 77° E of Santo Niño (South Cotabato),current_2026_12.html.gz
 2026-12-11 20:42,2026-12-11T12:42:00Z,5.42,125.27,31.0,1.4,017 km N 86° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-11 20:50,2026-12-11T12:50:00Z,18.3,120.64,22.0,3.8,004 km S 37° E of Pasuquin (Ilocos Norte),current_2026_12.html.gz
 2026-12-11 21:36,2026-12-11T13:36:00Z,6.03,125.26,24.0,1.5,007 km N 23° W of Malapatan (Sarangani),current_2026_12.html.gz
@@ -140022,3 +140022,4 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-12 18:41,2026-12-12T10:41:00Z,9.66,126.28,35.0,1.3,019 km S 44° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-12 18:59,2026-12-12T10:59:00Z,9.46,122.66,11.0,2.9,006 km N 27° E of Basay (Negros Oriental),current_2026_12.html.gz
 2026-12-12 19:20,2026-12-12T11:20:00Z,2.79,126.66,10.0,5.7,322 km S 25° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-12 20:29,2026-12-12T12:29:00Z,5.43,125.35,25.0,1.9,008 km N 74° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
