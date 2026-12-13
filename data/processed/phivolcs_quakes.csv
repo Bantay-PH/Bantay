@@ -140013,7 +140013,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-12 15:37,2026-12-12T07:37:00Z,5.35,125.14,27.0,1.8,032 km S 78° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-12 16:21,2026-12-12T08:21:00Z,12.56,123.52,9.0,1.8,010 km N 14° E of Baleno (Masbate),current_2026_12.html.gz
 2026-12-12 16:58,2026-12-12T08:58:00Z,18.77,120.84,19.0,2.9,024 km N 13° E of Pagudpud (Ilocos Norte),current_2026_12.html.gz
-2026-12-12 17:27,2026-12-12T09:27:00Z,5.5,125.6,192.0,5.1,015 km N 77° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-12 17:27,2026-12-12T09:27:00Z,5.49,125.6,193.0,5.1,014 km N 83° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-12 17:33,2026-12-12T09:33:00Z,4.96,125.32,61.0,3.4,051 km S 13° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-12 18:03,2026-12-12T10:03:00Z,9.7,126.36,16.0,2.3,024 km S 68° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-12 18:18,2026-12-12T10:18:00Z,5.67,125.05,29.0,2.7,024 km S 46° W of Glan (Sarangani),current_2026_12.html.gz
@@ -140052,3 +140052,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-13 12:25,2026-12-13T04:25:00Z,17.27,122.21,36.0,2.8,012 km S 57° W of Divilacan (Isabela),current_2026_12.html.gz
 2026-12-13 13:26,2026-12-13T05:26:00Z,7.44,127.56,33.0,3.8,111 km S 82° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-13 13:45,2026-12-13T05:45:00Z,5.83,125.14,10.0,3.3,007 km N 81° W of Glan (Sarangani),current_2026_12.html.gz
+2026-12-13 13:49,2026-12-13T05:49:00Z,7.64,123.61,27.0,1.4,017 km S 83° E of San Pablo (Zamboanga Del Sur),current_2026_12.html.gz
+2026-12-13 13:55,2026-12-13T05:55:00Z,5.79,125.33,10.0,3.1,014 km S 77° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-13 14:27,2026-12-13T06:27:00Z,5.75,125.22,2.0,3.0,008 km S 13° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-13 16:23,2026-12-13T08:23:00Z,10.17,124.9,34.0,1.5,009 km N 58° E of City Of Maasin (Southern Leyte),current_2026_12.html.gz
+2026-12-13 16:39,2026-12-13T08:39:00Z,6.13,126.53,50.0,2.0,077 km S 41° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
