@@ -40,7 +40,7 @@ TARGET_EXCLUDE = {"ash emissions"}  # minor, near-continuous: feature only
 
 # p30 -> 0..100 score; bands are 20 points wide.
 SCORE_KNOTS = [(0.0, 0.0), (0.02, 20.0), (0.10, 40.0), (0.30, 60.0), (0.60, 80.0), (1.0, 100.0)]
-BANDS = ["Low", "Guarded", "Elevated", "High", "Very high"]
+BANDS = ["Very low", "Low", "Moderate", "High", "Very high"]
 
 FEATURES = [
     # key, label, description
@@ -536,10 +536,10 @@ def run() -> None:
             "Average precision": round(metrics["Average precision"], 3),
             "Brier score": round(metrics["Brier score"], 4),
             "Eruption onsets tested": len(det),
-            "Onsets flagged ≥ Elevated within 14 days": f"{hit} of {len(det)}",
+            "Onsets flagged ≥ Moderate within 14 days": f"{hit} of {len(det)}",
             "Median lead time (flagged onsets)": f"{int(np.median(leads))} days" if leads else "n/a",
-            "Eruption followed an Elevated score": f"{precision_at_40:.0%}",
-            "Quiet days scored ≥ Elevated": f"{quiet_flag_rate:.0%}",
+            "Eruption followed a Moderate score": f"{precision_at_40:.0%}",
+            "Quiet days scored ≥ Moderate": f"{quiet_flag_rate:.0%}",
             "Eruption followed a High score": f"{precision_at_60:.0%}",
             "Quiet days scored ≥ High": f"{quiet_flag_rate_60:.0%}",
             "Onsets preceded by a High score (30 days)": f"{sum(e['maxScoreBefore'] >= 60 for e in onsets)} of {len(onsets)}",

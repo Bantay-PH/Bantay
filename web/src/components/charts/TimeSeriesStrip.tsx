@@ -45,7 +45,7 @@ const PER_DAY = t("per day");
 
 export const DEFAULT_ROWS: RowSpec[] = [
   { key: "risk", label: t("Eruption risk index"), unit: "", kind: "line", color: "var(--series-4)", height: 110, domain: [0, 100],
-    refLines: [{ value: 40, label: t("Elevated") }, { value: 60, label: t("High") }, { value: 80, label: t("Very high") }] },
+    refLines: [{ value: 40, label: t("Moderate") }, { value: 60, label: t("High") }, { value: 80, label: t("Very high") }] },
   { key: "alert", label: t("PHIVOLCS alert level"), unit: "", kind: "levels", color: "", height: 26 },
   { key: "veq", label: t("Volcanic earthquakes"), unit: PER_DAY, kind: "bars", color: "var(--series-1)", height: 120 },
   { key: "so2", label: t("Sulfur dioxide flux"), unit: "t/day", kind: "dots", color: "var(--series-2)", height: 110, log: true },

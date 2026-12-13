@@ -38,6 +38,12 @@ const translator = (lang) => (key, vars) => {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+// the eruption risk index band as shown, by its index (the same five steps as the area lookup's ratings)
+const bandWord = (t, i) => [t("Very low"), t("Low"), t("Moderate"), t("High"), t("Very high")][Math.max(0, Math.min(4, i ?? 0))];
+// as the app shows it (isErupting and riskWord in src/lib/data.ts): "Erupting now" while the catalog lists the latest
+// eruption as going on and PHIVOLCS has the volcano at Alert Level 3 or higher (or gives it no level)
+const isErupting = (v) => !!v.lastEruption?.ongoing && (v.alert ? v.alert.level >= 3 : true);
+const riskWordOf = (t, v) => (isErupting(v) ? t("Erupting now") : bandWord(t, v.risk?.bandIndex));
 const ALERT_WORD = ["Normal", "Low-level unrest", "Increased unrest", "Magmatic unrest", "Hazardous eruption imminent", "Hazardous eruption"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
@@ -92,7 +98,8 @@ const faults = readData("faults.geojson").features.filter((f) => f.geometry?.typ
 const tySummary = readData("typhoons/summary.json");
 const storms = readData("typhoons/tracks.json").storms;
 const [tyY0, tyY1] = tySummary.years.split("–").map(Number);
-const typhoonsPerDecade = (lat, lon) => {
+const tyYears = tyY1 - tyY0 + 1;
+const typhoonCount = (lat, lon) => {
   const k = Math.cos((lat * Math.PI) / 180) * 111.32;
   let n = 0;
   for (const st of storms) {
@@ -109,7 +116,47 @@ const typhoonsPerDecade = (lat, lon) => {
     }
     if (best.km <= tySummary.radiusKm && best.wind >= 64) n++;
   }
-  return (n / (tyY1 - tyY0 + 1)) * 10;
+  return n;
+};
+// strong shaking: the area lookup's count (shakingAt in src/lib/hazards.ts, with mmi() from src/lib/shaking.ts):
+// earthquakes since 1901 estimated to have shaken the place at intensity VI or more (5.5 before rounding)
+const quakeHistory = readData("quakes/history.json");
+const IPE = { c1: 12.27, c2: 2.27, c3: 0.1304, c4: -1.3, c5: -0.000707, c6: 1.95, c7: -0.577, h: 14 };
+const THETAS = Array.from({ length: 16 }, (_, i) => ((i + 0.5) / 16) * (Math.PI / 2));
+const effectiveKm = (mag, epiKm) => {
+  const a = 10 ** (-3.22 + 0.69 * mag) / 2;
+  if (a < 1) return epiKm;
+  let s = 0;
+  for (const th of THETAS) {
+    const along = epiKm * Math.cos(th), across = epiKm * Math.sin(th);
+    s += along <= a ? across : Math.hypot(along - a, across);
+  }
+  return s / THETAS.length;
+};
+const mmi = (mag, epiKm, depthKm) => {
+  const r = effectiveKm(mag, epiKm), d = Math.sqrt(r * r + depthKm * depthKm), R = Math.sqrt(d * d + IPE.h * IPE.h);
+  const lr = Math.log10(R), B = Math.max(0, Math.log10(R / 50));
+  const v = IPE.c1 + IPE.c2 * (mag - 6) + IPE.c3 * (mag - 6) ** 2 + IPE.c4 * lr + IPE.c5 * R + IPE.c6 * B + IPE.c7 * mag * lr;
+  return Math.max(1, Math.min(10, v));
+};
+const strongShaking = (lat, lon) => {
+  const h = quakeHistory;
+  let n = 0;
+  for (let i = 0; i < h.mag.length; i++) {
+    const km = kmBetween(lat, lon, h.lat[i], h.lon[i]);
+    if (km <= 600 && mmi(h.mag[i], km, h.depth[i] || 10) >= 5.5) n++;
+  }
+  return n;
+};
+// nearest active fault with no search box, as the area lookup measures it (the town pages only name
+// a fault within about 3 degrees)
+const faultKm = (lat, lon) => {
+  let best = Infinity;
+  for (const f of faults) {
+    const c = f.geometry.coordinates;
+    for (let i = 0; i < c.length - 1; i++) best = Math.min(best, segKm(lat, lon, c[i], c[i + 1]));
+  }
+  return best;
 };
 const health = readData("health/facilities.json");
 const HF = Object.fromEntries(health.fields.map((f, i) => [f, i]));
@@ -131,14 +178,15 @@ const townFacts = new Map(towns.map((m) => {
       if (!fault || d < fault.km) fault = { name: f.properties.name, km: d };
     }
   }
-  const ty = typhoonsPerDecade(m.lat, m.lon);
+  const tyN = typhoonCount(m.lat, m.lon);
+  const ty = (tyN / tyYears) * 10;
   const volcano = volcanoes.map((v) => ({ v, km: kmBetween(m.lat, m.lon, v.lat, v.lon) })).sort((a, b) => a.km - b.km)[0];
   const here = admitting.filter((f) => f.muni === m.id);
   const l3 = admitting.filter((f) => f.kind === "hospital" && f.level === 3).map((f) => ({ f, km: kmBetween(m.lat, m.lon, f.lat, f.lon) })).sort((a, b) => a.km - b.km)[0];
   const stations = net.stations.filter((s) => s.muni === m.id).map((s) => s.name);
   const nearby = towns.filter((o) => o.id !== m.id && o.province === m.province)
     .map((o) => ({ o, km: kmBetween(m.lat, m.lon, o.lat, o.lon) })).sort((a, b) => a.km - b.km).slice(0, 12).map((x) => x.o);
-  return [m.id, { flood, slide, fault, ty, volcano: volcano && volcano.km <= 60 ? volcano : null,
+  return [m.id, { flood, slide, fault, ty, tyN, volcanoKm: volcano?.km ?? null, volcano: volcano && volcano.km <= 60 ? volcano : null,
     hospitals: here.length, wet: here.filter((f) => (f.flood5 ?? 0) >= 3).length, l3, stations, nearby }];
 }));
 
@@ -253,7 +301,7 @@ for (const L of LANGS) {
       [t("Location"), `${where}${v.region && v.region !== v.province ? `, ${v.region}` : ""}, ${t("Philippines")}`],
       [t("Type"), type], [t("Elevation"), `${elevation} m`],
       v.alert && [t("PHIVOLCS alert level"), `${v.alert.level}${v.alert.status ? ` (${v.alert.status})` : ""}, ${fmtDate(v.alert.date)}`],
-      v.risk?.band && v.monitored && [t("30-day eruption risk index"), `${Math.round(v.risk.score)} (${t(v.risk.band)})`],
+      v.risk?.band && v.monitored && [t("30-day eruption risk index"), `${Math.round(v.risk.score)} (${riskWordOf(t, v)})`],
       [t("Last eruption"), v.lastEruption?.year != null ? fmtYear(v.lastEruption.year) : t("none dated")],
     ].filter(Boolean);
     const extra = `<dl>${facts.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join("")}</dl>`;
@@ -270,13 +318,13 @@ for (const L of LANGS) {
       name, where, url: shareUrl(path), lat: v.lat, lon: v.lon,
       alert: v.monitored && v.alert ? v.alert.level : null, alertLabel: t("PHIVOLCS alert level"),
       statusWord: v.alert ? t(ALERT_WORD[v.alert.level] ?? "") : "",
-      risk: v.monitored && v.risk?.band ? v.risk.score : null, riskLabel: t("30-day eruption risk index"), riskWord: v.risk?.band ? t(v.risk.band) : "",
+      risk: v.monitored && v.risk?.band ? v.risk.score : null, riskLabel: t("30-day eruption risk index"), riskWord: v.risk?.band ? riskWordOf(t, v) : "",
       note: `${t("Last eruption")}: ${v.lastEruption?.year != null ? fmtYear(v.lastEruption.year) : t("none dated")}`,
     }) });
   }
 
   // Every city and municipality, and an index of them by province.
-  const LEVEL = [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")];
+  const LEVEL = [t("Very low"), t("Low"), t("Moderate"), t("High"), t("Very high")];
   const pct = (x) => `${Math.round(x * 100)}%`;
   const kmText = (x) => (x < 10 ? x.toFixed(1) : String(Math.round(x)));
   const byProvince = new Map();
@@ -347,10 +395,10 @@ for (const L of LANGS) {
   const t = translator(L.code);
   embedStrings[L.code] = {
     tag: t("Hazard card"), flood: t("Flood risk"), slide: t("Landslide risk"), notMapped: t("not mapped"),
-    levels: [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")],
+    levels: [t("Very low"), t("Low"), t("Moderate"), t("High"), t("Very high")],
     ty: t("typhoons a decade pass within 100 km"), fault: t("to the nearest active fault"),
     hospitals: t("{wet} of {n} hospitals here flood even in a 5-year rain"), profile: t("Full hazard profile →"),
-    volcano: t("{name} Volcano"), alertLabel: t("PHIVOLCS alert level"), riskShort: t("Eruption risk"),
+    volcano: t("{name} Volcano"), alertLabel: t("PHIVOLCS alert level"), riskShort: t("Eruption risk"), erupting: t("Erupting now"),
     alerts: ["Normal", "Low-level unrest", "Increased unrest", "Magmatic unrest", "Hazardous eruption imminent", "Hazardous eruption"].map((w) => t(w)),
     asOf: t("as of {date}"), notMonitored: t("Not monitored by PHIVOLCS with an alert level."), notFound: t("No hazard card at this address."),
     linkTown: t("{town}: flood, landslide, typhoon and earthquake risk"), linkVolcano: t("{name} Volcano: alert level and eruption risk"),
@@ -368,6 +416,28 @@ writeFileSync(join(dist, "data", "embed", "towns.json"), JSON.stringify({
   fields: ["name", "province", "flood", "slide", "typhoonsPerDecade", "faultKm", "fault", "hospitals", "hospitalsFloodOften"], towns: embedTowns }));
 writeFileSync(join(dist, "data", "embed", "strings.json"), JSON.stringify(embedStrings));
 writeFileSync(join(dist, "embed.html"), readFileSync(join(here, "embed.html"), "utf8").replace("__STRINGS__", () => JSON.stringify(embedStrings)));
+
+// ------------------------------------------------------------------ national benchmarks
+// Every town's figure for each hazard, sorted, so the area lookup can say where a place stands among all
+// cities and municipalities ("more typhoons than 90% of Philippine towns"; src/lib/benchmarks.ts). The
+// figures are the area lookup's own: typhoons counted as above, strong shaking as shakingAt counts it, the
+// UP NOAH shares from munis.json (a town without a map is left out of that list), distances in km.
+// Built from slow-changing data, so the file stays the same between data deploys.
+const sortedOf = (xs) => xs.filter((x) => x != null && Number.isFinite(x)).sort((a, b) => a - b);
+const km1 = (x) => Math.round(x * 10) / 10;
+const benchmarks = {
+  note: "sorted per-town values behind the area lookup's national comparison; see scripts/route-pages.mjs",
+  towns: towns.length, typhoonYears: tyYears,
+  typhoons: sortedOf(towns.map((m) => townFacts.get(m.id).tyN)),
+  shaking: sortedOf(towns.map((m) => strongShaking(m.lat, m.lon))),
+  fault: sortedOf(towns.map((m) => km1(faultKm(m.lat, m.lon)))),
+  volcano: sortedOf(towns.map((m) => { const k = townFacts.get(m.id).volcanoKm; return k == null ? null : km1(k); })),
+  flood100: sortedOf(towns.map((m) => m.flood100?.[1])),
+  flood5: sortedOf(towns.map((m) => m.flood5?.[1])),
+  surge: sortedOf(towns.map((m) => m.surge4?.[0])),
+  landslide: sortedOf(towns.map((m) => m.landslide?.[0])),
+};
+writeFileSync(join(dist, "data", "benchmarks.json"), JSON.stringify(benchmarks));
 
 const img = await flushImages();
 writeFileSync(join(dist, "sitemap.xml"),

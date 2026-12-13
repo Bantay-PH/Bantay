@@ -4,8 +4,23 @@ import * as THREE from "three";
    Tiled meshes carry raw elevation + gradient; height and normal are computed
    here so vertical exaggeration can change smoothly with zoom. */
 
+/* Near the scene's edge, heights can ease to sea level (uEdgeTaper), so the map meets the sea drawn beyond it
+   (SeaBeyond) at the same height, with no step: ocean over the whole fade band, land over a narrow strip (uEdgeLand). */
+const taperGlsl = /* glsl */ `
+  uniform vec4 uBounds;
+  uniform float uEdgeFade;
+  uniform float uEdgeLand;
+  uniform float uEdgeTaper;
+  float edgeK(vec2 xz, float e) {
+    if (uEdgeTaper < 0.5 || uEdgeFade <= 0.0) return 1.0;
+    float d = min(min(xz.x - uBounds.x, uBounds.z - xz.x), min(xz.y - uBounds.y, uBounds.w - xz.y));
+    return smoothstep(0.0, e >= 0.0 ? uEdgeFade * uEdgeLand : uEdgeFade, d);
+  }
+`;
+
 const vertexStatic = /* glsl */ `
   attribute float elev;
+  ${taperGlsl}
   varying vec2 vUv;
   varying float vElev;
   varying vec3 vNormalW;
@@ -14,7 +29,9 @@ const vertexStatic = /* glsl */ `
     vElev = elev;
     vUv = uv;
     vNormalW = normalize(mat3(modelMatrix) * normal);
-    vec4 w = modelMatrix * vec4(position, 1.0);
+    vec3 p = position;
+    p.y *= edgeK((modelMatrix * vec4(position.x, 0.0, position.z, 1.0)).xz, elev);
+    vec4 w = modelMatrix * vec4(p, 1.0);
     vWorld = w.xyz;
     gl_Position = projectionMatrix * viewMatrix * w;
   }
@@ -24,6 +41,7 @@ const vertexTiled = /* glsl */ `
   attribute float elev;
   attribute vec2 grad;
   attribute float skirt;
+  ${taperGlsl}
   uniform float uExag;
   uniform float uSeaExag;
   uniform float uUnit;
@@ -36,7 +54,7 @@ const vertexTiled = /* glsl */ `
     vUv = uv;
     float s = elev >= 0.0 ? uExag : uSeaExag;
     vec3 p = position;
-    p.y = elev * s / uUnit - skirt;
+    p.y = elev * s * edgeK((modelMatrix * vec4(position.x, 0.0, position.z, 1.0)).xz, elev) / uUnit - skirt;
     vNormalW = normalize(mat3(modelMatrix) * normalize(vec3(-s * grad.x, 1.0, -s * grad.y)));
     vec4 w = modelMatrix * vec4(p, 1.0);
     vWorld = w.xyz;
@@ -65,6 +83,8 @@ const fragment = /* glsl */ `
   uniform float uTime;
   uniform vec4 uBounds;     // minX, minZ, maxX, maxZ (scene units)
   uniform float uEdgeFade;  // fade distance in scene units (0 = off)
+  uniform float uEdgeLand;  // land fades over this share of it
+  uniform vec3 uEdgeColor;  // what the edge fades to: the sea beyond the map, or the fog
   uniform sampler2D uMap;   // satellite imagery for this tile
   uniform vec4 uMapXform;   // uv offset (xy), scale (z), has-map (w)
   uniform float uImagery;   // 0 = relief style, 1 = satellite
@@ -233,7 +253,7 @@ const fragment = /* glsl */ `
     float dist = length(cameraPosition - vWorld);
     float fog = smoothstep(uFogNear, uFogFar, dist);
     lit = mix(lit, uFogColor, fog);
-    if (uEdgeFade > 0.0) lit = mix(uFogColor, lit, smoothstep(0.0, uEdgeFade, edge));
+    if (uEdgeFade > 0.0) lit = mix(mix(uEdgeColor, uFogColor, fog), lit, smoothstep(0.0, vElev >= 0.0 ? uEdgeFade * uEdgeLand : uEdgeFade, edge));
 
     gl_FragColor = vec4(lit, uOpacity);
     #include <colorspace_fragment>
@@ -265,6 +285,12 @@ export interface TerrainMaterialOptions {
   fogFar: number;
   /** fade-out distance at the scene bounds, in scene units */
   edgeFade?: number;
+  /** colour the edge fades to (default: the fog colour) */
+  edgeColor?: string;
+  /** land fades over this share of edgeFade (default 1: the same band as the sea) */
+  edgeLand?: number;
+  /** ease heights to sea level across the fade band, to meet SeaBeyond without a step */
+  edgeTaper?: boolean;
   bounds?: [number, number, number, number];
   merc?: [number, number, number, number];
   size?: [number, number];
@@ -298,6 +324,9 @@ export function createTerrainMaterial(o: TerrainMaterialOptions, mode: "static" 
       uTime: { value: 0 },
       uBounds: { value: new THREE.Vector4(...(o.bounds ?? [-1e6, -1e6, 1e6, 1e6])) },
       uEdgeFade: { value: o.edgeFade ?? 0 },
+      uEdgeColor: { value: c(o.edgeColor ?? o.fogColor ?? "#07080a") },
+      uEdgeLand: { value: o.edgeLand ?? 1 },
+      uEdgeTaper: { value: o.edgeTaper ? 1 : 0 },
       uExag: { value: 1 },
       uSeaExag: { value: 1 },
       uUnit: { value: 1000 },

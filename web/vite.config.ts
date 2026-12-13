@@ -3,9 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
-/* The hazard card (/embed) and its data are written by the build (scripts/route-pages.mjs), not by the
-   dev server. While developing, serve them from the last build in dist/, so the /widgets preview works;
-   without a build, say how to get one instead of falling through to the app. */
+/* The hazard card (/embed) and its data, and the area lookup's national benchmarks, are written by the
+   build (scripts/route-pages.mjs), not by the dev server. While developing, serve them from the last build
+   in dist/, so the /widgets preview and the national comparison work; without a build, say how to get one
+   instead of falling through to the app. */
 function embedFromLastBuild(): Plugin {
   const dist = join(__dirname, "dist");
   return {
@@ -14,7 +15,7 @@ function embedFromLastBuild(): Plugin {
       server.middlewares.use((req, res, next) => {
         const path = (req.url ?? "").split("?")[0];
         const file = path === "/embed" || path === "/embed.html" ? join(dist, "embed.html")
-          : path.startsWith("/data/embed/") ? join(dist, path.slice(1)) : null;
+          : path.startsWith("/data/embed/") || path === "/data/benchmarks.json" ? join(dist, path.slice(1)) : null;
         if (!file) return next();
         if (!existsSync(file)) {
           res.statusCode = 503;

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
-import { ALERT_LABELS, alertColor, bandColor } from "../lib/data";
+import { ALERT_LABELS, LEVEL_WORDS, alertColor, bandColor } from "../lib/data";
 import { t } from "../lib/i18n";
 
 export function AlertChip({ level, compact = false }: { level: number | null | undefined; compact?: boolean }) {
@@ -14,12 +14,13 @@ export function AlertChip({ level, compact = false }: { level: number | null | u
   );
 }
 
-export function RiskChip({ score, bandIndex, band }: { score: number; bandIndex: number; band: string }) {
+export function RiskChip({ score, bandIndex, erupting }: { score: number; bandIndex: number; erupting?: boolean }) {
+  const band = erupting ? t("Erupting now") : LEVEL_WORDS[Math.max(0, Math.min(4, bandIndex))];
   return (
-    <span className="risk-chip" data-tip-head={t("Risk index {score} · {band}", { score: Math.round(score), band: t(band) })} data-tip={t("Estimated chance of an eruption starting within 30 days, on a 0–100 scale. An independent model, not an official forecast.")}>
+    <span className="risk-chip" data-tip-head={t("Risk index {score} · {band}", { score: Math.round(score), band })} data-tip={t("Estimated chance of an eruption starting within 30 days, on a 0–100 scale. An independent model, not an official forecast.")}>
       <i style={{ background: bandColor(bandIndex) }} />
       <b className="tabular">{Math.round(score)}</b>
-      <span>{t(band)}</span>
+      <span>{band}</span>
     </span>
   );
 }

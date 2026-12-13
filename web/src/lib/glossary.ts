@@ -7,8 +7,8 @@ export interface Gloss { head?: string; tip: string }
 const AUC: Gloss = { head: t("ROC AUC"), tip: t("How well the score ranks days that came before an eruption above quiet days. 0.5 is a coin toss; 1.0 separates them perfectly.") };
 const AP: Gloss = { head: t("Average precision"), tip: t("Across every warning threshold, how often a flagged day really was followed by an eruption. It rewards getting the rare eruption days right; a random guess scores about the share of eruption days.") };
 const BRIER: Gloss = { head: t("Brier score"), tip: t("The average squared gap between the forecast probability and what happened (1 if an eruption followed, 0 if not). Lower is better; 0 is perfect.") };
-const PREC_EL: Gloss = { head: t("Precision at Elevated"), tip: t("Of all days scored 40 or more, the share that were followed by an eruption within 30 days.") };
-const ONSETS_FLAGGED: Gloss = { head: t("Onsets flagged"), tip: t("Eruptions where the index reached the Elevated band (40 or more) at some point in the 14 days before they began.") };
+const PREC_EL: Gloss = { head: t("Precision at Moderate"), tip: t("Of all days scored 40 or more, the share that were followed by an eruption within 30 days.") };
+const ONSETS_FLAGGED: Gloss = { head: t("Onsets flagged"), tip: t("Eruptions where the index reached the Moderate band (40 or more) at some point in the 14 days before they began.") };
 const QUIET_FLAGGED: Gloss = { head: t("False alarms"), tip: t("The share of days with no eruption in the next 30 days that still scored 40 or more.") };
 
 export const GLOSSARY: Record<string, Gloss> = {
@@ -20,12 +20,12 @@ export const GLOSSARY: Record<string, Gloss> = {
   "Brier": BRIER,
   "Log loss": { head: t("Log loss"), tip: t("Like the Brier score, but it punishes confident wrong forecasts far harder. Lower is better.") },
   "Eruption onsets tested": { tip: t("Separate eruption starts in the test period, each forecast by a model that never saw it.") },
-  "Onsets flagged ≥ Elevated within 14 days": ONSETS_FLAGGED,
+  "Onsets flagged ≥ Moderate within 14 days": ONSETS_FLAGGED,
   "Onsets flagged": ONSETS_FLAGGED,
-  "Median lead time (flagged onsets)": { head: t("Lead time"), tip: t("For the eruptions that were flagged, the typical number of days between the index first entering the Elevated band and the eruption starting.") },
-  "Eruption followed an Elevated score": PREC_EL,
-  "Precision @ Elevated": PREC_EL,
-  "Quiet days scored ≥ Elevated": QUIET_FLAGGED,
+  "Median lead time (flagged onsets)": { head: t("Lead time"), tip: t("For the eruptions that were flagged, the typical number of days between the index first entering the Moderate band and the eruption starting.") },
+  "Eruption followed a Moderate score": PREC_EL,
+  "Precision @ Moderate": PREC_EL,
+  "Quiet days scored ≥ Moderate": QUIET_FLAGGED,
   "Quiet days flagged": QUIET_FLAGGED,
   "Eruption followed a High score": { head: t("Precision at High"), tip: t("Of all days scored 60 or more, the share that were followed by an eruption within 30 days.") },
   "Quiet days scored ≥ High": { head: t("False alarms at High"), tip: t("The share of days with no eruption in the next 30 days that still scored 60 or more.") },
@@ -61,8 +61,8 @@ export const GLOSSARY: Record<string, Gloss> = {
   // events table
   "Peak score in prior 30 days": { tip: t("The highest index value in the 30 days before the eruption began.") },
   "Alert level the day before": { tip: t("The PHIVOLCS alert level in force the day before onset, for comparison.") },
-  "Lead time": { tip: t("How many days before an eruption began the index first entered the Elevated band (40 or more) and stayed there.") },
-  "Flagged": { tip: t("Yes if the index reached the Elevated band (40 or more) within the 14 days before onset.") },
+  "Lead time": { tip: t("How many days before an eruption began the index first entered the Moderate band (40 or more) and stayed there.") },
+  "Flagged": { tip: t("Yes if the index reached the Moderate band (40 or more) within the 14 days before onset.") },
   "Effect on odds (per unit)": { head: t("Effect on odds"), tip: t("How the eruption odds change when this signal rises by one unit, with the others held fixed. 1.50× means 50% higher odds; 0.80× means 20% lower.") },
 
   // prose
@@ -71,7 +71,7 @@ export const GLOSSARY: Record<string, Gloss> = {
   "gradient-boosted decision trees": { head: t("Gradient-boosted trees"), tip: t("Many small decision trees, each correcting the errors of the last. They can pick up combinations, such as tremor together with rising sulfur dioxide.") },
   "out-of-sample": { head: t("Out-of-sample"), tip: t("Scored only on data the model was not fitted on, which is how it performs on a new day.") },
   "odds": { head: t("Odds"), tip: t("Probability divided by its complement: a 50% chance is odds of 1 to 1. Doubling those odds gives about a 67% chance.") },
-  "bands": { head: t("Score bands"), tip: t("Low below 20, Guarded 20 to 40, Elevated 40 to 60, High 60 to 80, Very high 80 and above. The band edges correspond to roughly 2%, 10%, 30% and 60% chances of an eruption within 30 days.") },
+  "bands": { head: t("Score bands"), tip: t("Very low below 20, Low 20 to 40, Moderate 40 to 60, High 60 to 80, Very high 80 and above. The band edges correspond to roughly 2%, 10%, 30% and 60% chances of an eruption within 30 days.") },
   "leave-one-out": { head: t("Leave-one-out testing"), tip: t("The model is refitted without one volcano-year, scored on that year, and the process repeated for every year, so no test day was ever seen in training.") },
   "ROC curve": { tip: t("Detection rate against false-alarm rate as the warning threshold moves from 100 down to 0. The more the curve bows toward the top left, the better.") },
   "Calibration": { tip: t("Whether stated probabilities come true at the stated rate: of the days scored at 20%, about one in five should be followed by an eruption.") },

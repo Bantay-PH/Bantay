@@ -29,7 +29,40 @@
   --ember-5: #ffa766;
   --neutral-level: #5b636b;
 
-  --radius: 12px;
+  /* instrument look: squared corners. Each card's top-left and bottom-right corners carry a lit bracket with a
+     45-degree cut and a soft bloom of light behind it (in the spirit of the Batcomputer and Iron Man's JARVIS HUD),
+     in the same phosphor as the map's frame and telemetry. Two opposite corners only, never all four. */
+  --radius: 3px;
+  --glow-line: rgba(196, 242, 228, 0.95);
+  --glow-soft: rgba(130, 225, 200, 0.3);
+  --glow-card: rgba(130, 225, 200, 0.2); /* the bloom behind card corners, a little softer than the screen frame's */
+  --marks:
+    linear-gradient(var(--glow-line), var(--glow-line)) 7px 0 / 16px 1px no-repeat border-box,
+    linear-gradient(var(--glow-line), var(--glow-line)) 0 7px / 1px 16px no-repeat border-box,
+    linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 0 / 7px 7px no-repeat border-box,
+    radial-gradient(circle at 0 0, var(--glow-card), transparent 70%) 0 0 / 48px 48px no-repeat border-box,
+    linear-gradient(var(--glow-line), var(--glow-line)) right 7px bottom 0 / 16px 1px no-repeat border-box,
+    linear-gradient(var(--glow-line), var(--glow-line)) right 0 bottom 7px / 1px 16px no-repeat border-box,
+    linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) right 0 bottom 0 / 7px 7px no-repeat border-box,
+    radial-gradient(circle at 100% 100%, var(--glow-card), transparent 70%) right 0 bottom 0 / 48px 48px no-repeat border-box;
+  /* the selected nav link or language: lit from below, no corners (the corners belong to the bar around them) */
+  --item-glow: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(130, 225, 200, 0.3), transparent 75%);
+  /* the same cut corners, smaller and without the glow, for the nav bar and the language switch around the links */
+  --glow-line-sm: rgba(196, 242, 228, 0.7);
+  --marks-sm:
+    linear-gradient(var(--glow-line-sm), var(--glow-line-sm)) 4px 0 / 9px 1px no-repeat border-box,
+    linear-gradient(var(--glow-line-sm), var(--glow-line-sm)) 0 4px / 1px 9px no-repeat border-box,
+    linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line-sm) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 0 / 4px 4px no-repeat border-box,
+    linear-gradient(var(--glow-line-sm), var(--glow-line-sm)) right 4px bottom 0 / 9px 1px no-repeat border-box,
+    linear-gradient(var(--glow-line-sm), var(--glow-line-sm)) right 0 bottom 4px / 1px 9px no-repeat border-box,
+    linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line-sm) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) right 0 bottom 0 / 4px 4px no-repeat border-box;
+  /* where panels and buttons float over the map: 10 px inside the screen's corner brackets on every side
+     (the brackets sit 74 px from the top and 14 px from the other edges), and one gap between neighbours */
+  --ui-top: 84px;
+  --ui-edge: 24px;
+  --ui-gap: 16px;
+  --phosphor-on: rgba(169, 214, 200, 0.13);
+  --phosphor-edge: rgba(169, 214, 200, 0.4);
   --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -74,28 +107,35 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; }
   background: linear-gradient(to bottom, rgba(5, 6, 7, 0.92) 0%, rgba(5, 6, 7, 0.55) 60%, transparent 100%);
 }
 .topbar > * { pointer-events: auto; }
+/* once the page has scrolled, what passes under the bar is blurred and dimmed, fading out just below it; at the
+   top of a page there is nothing under the bar but the map, which stays sharp (phones have a solid bar instead) */
+.topbar::before { content: ""; position: absolute; inset: 0 0 -18px 0; z-index: -1; pointer-events: none;
+  background: rgba(5, 6, 7, 0.35); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  opacity: 0; transition: opacity .25s var(--ease-out); }
+body.scrolled .topbar::before { opacity: 1; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 22px; height: 22px; color: var(--ember-4); }
 .brand-name { font-family: var(--font-sans); font-weight: 600; font-size: 15px; letter-spacing: 0.32em; }
 .brand-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); padding-left: 12px; border-left: 1px solid var(--hairline-strong); }
 body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too narrow: the tagline gives way first */
-.nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface-glass);
+.nav { display: flex; gap: 2px; padding: 4px; border-radius: var(--radius); background: var(--marks-sm), var(--surface-glass);
   border: 1px solid var(--hairline); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.nav a, .nav span { white-space: nowrap; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--ink-2); transition: color .2s, background .2s; display: inline-flex; align-items: center; gap: 6px; }
+.nav a, .nav span { white-space: nowrap; padding: 6px 14px; border-radius: 2px; font-size: 13px; color: var(--ink-2); transition: color .2s, background .2s; display: inline-flex; align-items: center; gap: 6px; }
 .nav a:hover { color: var(--ink-1); }
-.nav a.active { color: var(--ink-1); background: rgba(255, 255, 255, 0.08); }
+.nav a.active { color: var(--ink-1); background: var(--item-glow), var(--phosphor-on); text-shadow: 0 0 12px rgba(160, 235, 215, 0.5); }
 .nav .soon { color: var(--ink-3); cursor: default; }
 .nav .soon small { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--hairline-strong); border-radius: 4px; padding: 0 4px; }
 
 .glass {
-  background: var(--surface-glass);
+  background: var(--marks), var(--surface-glass);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
 }
 .card {
-  background: var(--surface-1);
+  background: var(--marks), var(--surface-1);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
 }
@@ -106,12 +146,25 @@ body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too 
 .hud-scan { position: absolute; inset: 0;
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px);
   mix-blend-mode: overlay; }
-.hud-corner { position: absolute; width: 22px; height: 22px; border-color: rgba(169, 214, 200, 0.45); border-style: solid; border-width: 0; }
-.hud-corner.tl { top: 74px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
-.hud-corner.tr { top: 74px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
-.hud-corner.bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
-.hud-corner.br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
-.hud-top { position: absolute; top: 78px; left: 50%; transform: translateX(-50%); font-size: 10.5px; letter-spacing: 0.16em; color: var(--hud); opacity: 0.85; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+/* faint lines joining the corner brackets into a frame: brighter by the corners, fading along each side */
+.hud-frame { position: absolute; top: 74px; left: 14px; right: 14px; bottom: 14px; pointer-events: none;
+  background: linear-gradient(to right, rgba(196, 242, 228, 0.2), rgba(196, 242, 228, 0.06) 25%, rgba(196, 242, 228, 0.06) 75%, rgba(196, 242, 228, 0.2)) 24px 0 / calc(100% - 48px) 1px no-repeat, linear-gradient(to right, rgba(196, 242, 228, 0.2), rgba(196, 242, 228, 0.06) 25%, rgba(196, 242, 228, 0.06) 75%, rgba(196, 242, 228, 0.2)) 24px 100% / calc(100% - 48px) 1px no-repeat,
+    linear-gradient(to bottom, rgba(196, 242, 228, 0.2), rgba(196, 242, 228, 0.06) 25%, rgba(196, 242, 228, 0.06) 75%, rgba(196, 242, 228, 0.2)) 0 24px / 1px calc(100% - 48px) no-repeat, linear-gradient(to bottom, rgba(196, 242, 228, 0.2), rgba(196, 242, 228, 0.06) 25%, rgba(196, 242, 228, 0.06) 75%, rgba(196, 242, 228, 0.2)) 100% 24px / 1px calc(100% - 48px) no-repeat; }
+/* the screen's corner brackets, cut at 45 degrees and lit like the cards' corners (--marks) */
+.hud-corner { position: absolute; width: 24px; height: 24px; }
+.hud-corner.tl { top: 74px; left: 14px;
+  background: linear-gradient(var(--glow-line), var(--glow-line)) 6px 0 / 18px 1px no-repeat, linear-gradient(var(--glow-line), var(--glow-line)) 0 6px / 1px 18px no-repeat, linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 0 / 6px 6px no-repeat,
+    radial-gradient(circle at 0 0, var(--glow-soft), transparent 70%) 0 0 / 24px 24px no-repeat; }
+.hud-corner.tr { top: 74px; right: 14px;
+  background: linear-gradient(var(--glow-line), var(--glow-line)) 0 0 / 18px 1px no-repeat, linear-gradient(var(--glow-line), var(--glow-line)) 100% 6px / 1px 18px no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 100% 0 / 6px 6px no-repeat,
+    radial-gradient(circle at 100% 0, var(--glow-soft), transparent 70%) 100% 0 / 24px 24px no-repeat; }
+.hud-corner.bl { bottom: 14px; left: 14px;
+  background: linear-gradient(var(--glow-line), var(--glow-line)) 6px 100% / 18px 1px no-repeat, linear-gradient(var(--glow-line), var(--glow-line)) 0 0 / 1px 18px no-repeat, linear-gradient(to bottom left, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 0 100% / 6px 6px no-repeat,
+    radial-gradient(circle at 0 100%, var(--glow-soft), transparent 70%) 0 100% / 24px 24px no-repeat; }
+.hud-corner.br { bottom: 14px; right: 14px;
+  background: linear-gradient(var(--glow-line), var(--glow-line)) 0 100% / 18px 1px no-repeat, linear-gradient(var(--glow-line), var(--glow-line)) 100% 0 / 1px 18px no-repeat, linear-gradient(to bottom right, transparent calc(50% - 0.7px), var(--glow-line) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.7px)) 100% 100% / 6px 6px no-repeat,
+    radial-gradient(circle at 100% 100%, var(--glow-soft), transparent 70%) 100% 100% / 24px 24px no-repeat; }
+.hud-top { position: absolute; top: 65px; padding: 0 14px; background: rgba(5, 6, 7, 0.92); left: 50%; transform: translateX(-50%); font-size: 10.5px; letter-spacing: 0.16em; color: var(--hud); opacity: 0.85; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .hud-top .sep { color: var(--ink-3); }
 .hud-live { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; display: inline-block; }
 .hud-bottom { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; font-size: 10.5px; letter-spacing: 0.14em; color: var(--hud); opacity: 0.85; white-space: nowrap; }
@@ -119,7 +172,7 @@ body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too 
 /* ------------------------------------------------------------------ badges */
 .level-chip {
   display: inline-flex; align-items: center; gap: 7px;
-  height: 24px; padding: 0 10px 0 4px; border-radius: 999px;
+  height: 24px; padding: 0 10px 0 4px; border-radius: var(--radius);
   font-size: 12px; font-weight: 500; white-space: nowrap;
   background: rgba(255, 255, 255, 0.05); border: 1px solid var(--hairline);
 }
@@ -141,21 +194,22 @@ body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too 
 .tile .value { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; margin-top: 8px; }
 .tile .sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 
-.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--hairline); }
-.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 7px; font-size: 12px; color: var(--ink-2); cursor: pointer; }
-.seg button.on { background: rgba(255, 255, 255, 0.1); color: var(--ink-1); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--hairline); }
+.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 2px; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+.seg button.on { background: var(--phosphor-on); color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--phosphor-edge); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-  padding: 8px 14px; border-radius: 10px; font-size: 13px;
+  padding: 8px 14px; border-radius: var(--radius); font-size: 13px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--hairline); color: var(--ink-1);
-  transition: background .2s;
+  transition: background .2s, border-color .2s;
 }
-.btn:hover { background: rgba(255, 255, 255, 0.1); }
+.btn:hover { background: rgba(169, 214, 200, 0.07); border-color: var(--phosphor-edge); }
+.btn:focus-visible { outline: 1px solid var(--hud); outline-offset: 2px; }
 
 .tooltip {
   position: absolute; pointer-events: none; z-index: 5;
-  padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.45;
+  padding: 8px 10px; border-radius: var(--radius); font-size: 12px; line-height: 1.45;
   background: rgba(16, 19, 23, 0.94); border: 1px solid var(--hairline-strong);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); white-space: nowrap;
 }
@@ -163,7 +217,7 @@ body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too 
 /* site-wide tooltip (components/Tooltips.tsx), same family as the chart .tooltip */
 .tip {
   position: fixed; z-index: 1000; pointer-events: none; max-width: 280px;
-  padding: 8px 11px 9px; border-radius: 10px;
+  padding: 8px 11px 9px; border-radius: var(--radius);
   font-size: 12px; line-height: 1.45; color: var(--ink-2);
   background: rgba(14, 17, 21, 0.96); border: 1px solid var(--hairline-strong);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
@@ -187,7 +241,7 @@ body.no-tagline .brand-tag { display: none; } /* set by App when the bar is too 
 
 @media (max-width: 720px) {
   .brand-tag { display: none; }
-  .hud-top, .hud-bottom, .hud-corner { display: none; }
+  .hud-top, .hud-bottom, .hud-corner, .hud-frame { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }

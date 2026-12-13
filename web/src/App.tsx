@@ -46,6 +46,13 @@ export default function App() {
   const loc = useLocation();
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [loc.pathname, loc.search]);
+  // once the page scrolls, content passes under the top bar: styles.css blurs it there (body.scrolled)
+  useEffect(() => {
+    const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   // The top bar fits itself: the tagline goes first, then the links give way to the menu button.
   // Measured, not guessed from the screen width, because the labels are longer in some languages.
   const bar = useRef<HTMLElement>(null);

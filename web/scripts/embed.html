@@ -67,13 +67,13 @@
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
   const top = card.firstChild;
   top.appendChild(el("span", "", "· " + S.tag));
-  const row = (label, level) => {
+  const row = (label, level, word) => {
     const r = el("div", "row");
     r.appendChild(el("span", "", label));
     const bar = el("span", "bar");
     for (let i = 0; i < 5; i++) { const s = el("i"); if (level != null && i <= level) s.style.background = color(level); bar.appendChild(s); }
     r.appendChild(bar);
-    r.appendChild(el("b", level != null && level >= 3 ? "hi" : "", level == null ? S.notMapped : S.levels[level]));
+    r.appendChild(el("b", level != null && level >= 3 ? "hi" : "", word || (level == null ? S.notMapped : S.levels[level])));
     return r;
   };
   const foot = () => { const f = el("div", "foot"); f.appendChild(el("span", "", S.source)); f.appendChild(el("b", "", S.profile)); return f; };
@@ -118,9 +118,10 @@
         w.appendChild(el("span", "", S.alerts[v.alert.level] || ""));
         a.appendChild(w);
         card.appendChild(a);
-        if (v.risk && v.risk.band) {
-          const idx = ["Low", "Guarded", "Elevated", "High", "Very high"].indexOf(v.risk.band);
-          card.appendChild(row(S.riskShort, idx < 0 ? null : idx));
+        if (v.risk && Number.isInteger(v.risk.bandIndex)) {
+          const idx = v.risk.bandIndex >= 0 && v.risk.bandIndex <= 4 ? v.risk.bandIndex : null;
+          const erupting = v.lastEruption && v.lastEruption.ongoing && (!v.alert || v.alert.level >= 3); // as isErupting in src/lib/data.ts
+          card.appendChild(row(S.riskShort, idx, erupting ? S.erupting : null));
         }
       } else card.appendChild(el("div", "note", S.notMonitored));
       card.appendChild(foot());

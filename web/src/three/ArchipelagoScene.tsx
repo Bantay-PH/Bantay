@@ -21,7 +21,9 @@ import { fitView } from "./fit";
 import { GroundAnchor } from "./GroundAnchor";
 import { HudProbe } from "./HudProbe";
 import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor, type LabelRefs } from "./ScreenLabels";
+import { SeaBeyond } from "./SeaBeyond";
 import { TerrainMesh } from "./TerrainMesh";
+import { overviewEdge } from "./seaEdge";
 import { IMAGERY, TiledTerrain } from "./tiles/TiledTerrain";
 import { t } from "../lib/i18n";
 
@@ -211,17 +213,19 @@ function Scene({ terrain, volcanoes, hovered, focused, onHover, onSelect, refs, 
       <CameraControls ref={controls} minDistance={0.25} maxDistance={IS_PHONE ? PHONE_MAX_DISTANCE : 320} maxPolarAngle={Math.PI * 0.45} dollySpeed={0.8} onStart={wake} />
       {!tilesReady && (
         <TerrainMesh terrain={terrain} frame={frame} segments={700}
-          material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, edgeFade: 0.12 }} />
+          material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, ...overviewEdge(frame),
+            bounds: [-frame.sizeX / 2, -frame.sizeZ / 2, frame.sizeX / 2, frame.sizeZ / 2] }} />
       )}
       <TiledTerrain
         terrain={terrain} sizeX={frame.sizeX} sizeZ={frame.sizeZ} unitM={UNIT_M}
         rootZoom={5} maxZoom={14} exag={exag}
-        material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, edgeFade: frame.sizeX * 0.1 }}
+        material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, ...overviewEdge(frame) }}
         contour={(h) => contourFor(h, UNIT_M)}
         imagery /* the home map is always satellite */
         onReady={() => setTilesReady(true)}
         uniformsOut={terrainUniforms}
       />
+      <SeaBeyond frame={frame} terrainUniforms={terrainUniforms} />
       {layers.quakes && seqPts.map((q) => (
         <group key={q.key}>
           {quakeCatalog && <Aftershocks seq={q.s} catalog={quakeCatalog} place={place} dimmed={!!focused && focused !== q.key} />}

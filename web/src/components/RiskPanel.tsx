@@ -4,12 +4,12 @@ import { IS_PHONE } from "../lib/device";
 import type { Risk, TrackRecord, VolcanoSummary } from "../lib/data";
 import { GLOSSARY } from "../lib/glossary";
 import { Term } from "./bits";
-import { EMBER, bandColor } from "../lib/data";
+import { EMBER, LEVEL_WORDS, bandColor, isErupting, riskWord } from "../lib/data";
 import { fmtDate, fmtPct } from "../lib/format";
 import { useSize } from "../lib/useSize";
 import { t, tx } from "../lib/i18n";
 
-const BANDS = [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")];
+const BANDS = LEVEL_WORDS;
 
 export function RiskGaugeBar({ score, bandIndex }: { score: number; bandIndex: number }) {
   return (
@@ -49,12 +49,16 @@ export function RiskPanel({ risk, monitored, volcano }: { risk: Risk; monitored:
         </div>
         <div className="risk-band">
           <i style={{ background: bandColor(risk.bandIndex) }} />
-          {t(risk.band)}
+          {riskWord(volcano)}
         </div>
+        {isErupting(volcano) && volcano.lastEruption?.date && (
+          <div className="risk-since faint">{t("{kind} since {date}", { kind: t(volcano.lastEruption.kind ?? "Eruption"), date: fmtDate(volcano.lastEruption.date) })}</div>
+        )}
         <RiskGaugeBar score={risk.score} bandIndex={risk.bandIndex} />
         <dl className="risk-facts">
           <div>
-            <dt>{t("Chance of an eruption starting within 30 days")}</dt>
+            {/* the model counts any eruption day in the next 30 days: while one is going on, that is mostly whether it continues */}
+            <dt>{isErupting(volcano) ? t("Chance of eruptive activity in the next 30 days") : t("Chance of an eruption starting within 30 days")}</dt>
             <dd className="tabular">{fmtPct(risk.p30)}</dd>
           </div>
           {recent != null && (

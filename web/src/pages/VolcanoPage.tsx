@@ -5,7 +5,7 @@ import { EruptionTimeline } from "../components/EruptionTimeline";
 import { RiskPanel } from "../components/RiskPanel";
 import { TimeSeriesStrip } from "../components/charts/TimeSeriesStrip";
 import type { VolcanoDetail, VolcanoSummary } from "../lib/data";
-import { ALERT_LABELS, bandColor, loadVolcano, loadVolcanoes } from "../lib/data";
+import { ALERT_LABELS, bandColor, isErupting, loadVolcano, loadVolcanoes, riskWord } from "../lib/data";
 import { fmtDate, fmtNum, relDays } from "../lib/format";
 import { useFocusMemory } from "../lib/navMemory";
 import { IS_PHONE, IS_TOUCH } from "../lib/device";
@@ -61,7 +61,7 @@ export function VolcanoPage() {
           <div className="vhero-top-right">
           <ShareButton kind="volcano" compact get={() => ({ title: document.title, url: viewUrl(`/volcano/${v.slug}`),
             text: v.monitored && v.alert
-              ? t("{name} Volcano: Alert Level {level}, eruption risk index {score} ({band}).", { name: v.name, level: v.alert.level, score: Math.round(v.risk.score), band: t(v.risk.band) })
+              ? t("{name} Volcano: Alert Level {level}, eruption risk index {score} ({band}).", { name: v.name, level: v.alert.level, score: Math.round(v.risk.score), band: riskWord(v) })
               : t("{name} Volcano: its eruption history and long-term eruption risk.", { name: v.name }) })} />
           <label className="vpick">
             <span className="sr-only">{t("Go to volcano")}</span>
@@ -84,7 +84,7 @@ export function VolcanoPage() {
             <span className="sep" />
             <span className="tabular">{v.elevation.toLocaleString()} m</span>
             <span className="sep" />
-            <span>{v.lastEruption?.ongoing ? t("Erupting now") : v.lastEruption?.year ? t("Last eruption {year}", { year: v.lastEruption.year }) : t("No recorded historical eruption")}</span>
+            <span>{isErupting(v) ? t("Erupting now") : v.lastEruption?.year ? t("Last eruption {year}", { year: v.lastEruption.year }) : t("No recorded historical eruption")}</span>
           </div>
         </div>
         <div className="vhero-card glass fade-in">
@@ -105,7 +105,10 @@ export function VolcanoPage() {
           <div className="al-row">
             <span className="al-num" style={{ color: bandColor(v.risk.bandIndex) }}>{Math.round(v.risk.score)}</span>
             <div>
-              <div className="al-label">{t(v.risk.band)}</div>
+              <div className="al-label">{riskWord(v)}</div>
+              {isErupting(v) && v.lastEruption?.date && (
+                <div className="faint mono" style={{ fontSize: 11 }}>{t("{kind} since {date}", { kind: t(v.lastEruption.kind ?? "Eruption"), date: fmtDate(v.lastEruption.date) })}</div>
+              )}
               {v.monitored && <Sparkline values={v.spark} width={120} height={26} />}
             </div>
           </div>

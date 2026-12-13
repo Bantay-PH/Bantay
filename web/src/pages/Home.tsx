@@ -5,7 +5,7 @@ import { Hud } from "../components/Hud";
 import { SheetHandle, useSheet } from "../components/Sheet";
 import { BRAND } from "../lib/brand";
 import type { AftershockOutlook, Manifest, QuakeCatalog, QuakeSummary, VolcanoSummary } from "../lib/data";
-import { EMBER, loadManifest, loadQuakeCatalog, loadQuakeSummary, loadVolcanoes, magColor, probColor } from "../lib/data";
+import { EMBER, isErupting, loadManifest, loadQuakeCatalog, loadQuakeSummary, loadVolcanoes, magColor, probColor } from "../lib/data";
 import { fmtDate, fmtPct, timeAgo } from "../lib/format";
 import { focusKey, takeReturnFrom } from "../lib/navMemory";
 import type { ActiveStorm, FloodWatch, Muni, TyphoonSummary, WatchProvince } from "../lib/hazards";
@@ -260,7 +260,7 @@ export function Home() {
       {/* one line per layer: a swatch for its scale, its name, and what the ends mean; details are in the tips */}
       <div className="map-legend glass">
         {layers.volcanoes && (
-          <div className="lg-row" tabIndex={0} data-tip-head={t("Volcano risk index")} data-tip={t("A beacon's height and colour show the eruption risk index: Low, Guarded, Elevated, High or Very high.")}>
+          <div className="lg-row" tabIndex={0} data-tip-head={t("Volcano risk index")} data-tip={t("A beacon's height and colour show the eruption risk index: Very low, Low, Moderate, High or Very high.")}>
             <i className="lg-ramp" style={{ background: steps(EMBER) }} /><span>{t("Volcano risk index")}</span><small>{t("low to very high")}</small>
           </div>
         )}
@@ -309,7 +309,7 @@ function VolcanoRow({ v, hovered, onHover, onSelect }: {
           {v.monitored ? <AlertChip level={v.alert?.level} compact /> : <span className="faint" style={{ fontSize: 12 }}>{v.lastEruption?.year ? t("Last eruption {year}", { year: v.lastEruption.year }) : t("No historical eruption")}</span>}
           {v.monitored && <Sparkline values={v.spark} width={64} height={22} tipHead={t("Risk index · last {n} days", { n: v.spark.length })}
             label={v.spark.length > 1 ? t("From {from} to {to} over the last {n} days.", { from: Math.round(v.spark[0]), to: Math.round(v.spark[v.spark.length - 1]), n: v.spark.length }) : undefined} />}
-          <RiskChip score={v.risk.score} bandIndex={v.risk.bandIndex} band={v.risk.band} />
+          <RiskChip score={v.risk.score} bandIndex={v.risk.bandIndex} erupting={isErupting(v)} />
         </div>
       </button>
     </li>

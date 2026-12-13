@@ -3,7 +3,7 @@
    calls: AWS terrain tiles (steepness, low-lying land) and Open-Meteo (rainfall). */
 
 import type { FaultCollection, QuakeCatalog, VolcanoSummary } from "./data";
-import { loadFaults, loadQuakeCatalog, loadVolcanoes } from "./data";
+import { LEVEL_WORDS, loadFaults, loadQuakeCatalog, loadVolcanoes } from "./data";
 import { gunzipMaybe } from "./gunzip";
 import { kmBetween, mmi } from "./shaking";
 import { t } from "./i18n";
@@ -142,14 +142,21 @@ export const muniLabel = (m: Muni) => m.name;
 
 /* Shared thresholds so a city and a spot are judged on the same scale.
    Inputs are shares of land (0-1) at >= low / medium / high hazard. */
+/** The rating each flood map gives on its own (-1 where there is no map): 100-year rain, 5-year rain, storm surge. */
+function floodParts(f100: Shares | null, f5: Shares | null, surge: Shares | null): [number, number, number] {
+  return [
+    f100 ? (f100.med >= 0.45 ? 4 : f100.med >= 0.25 ? 3 : f100.med >= 0.15 ? 2 : f100.med >= 0.03 || f100.low >= 0.08 ? 1 : 0) : -1,
+    f5 ? (f5.med >= 0.35 ? 4 : f5.med >= 0.2 ? 3 : f5.med >= 0.08 ? 2 : 0) : -1, // floods even in frequent rain
+    surge ? (surge.med >= 0.4 ? 4 : surge.med >= 0.15 ? 3 : surge.low >= 0.05 ? 2 : surge.low > 0.01 ? 1 : 0) : -1,
+  ];
+}
 export function floodLevelFrom(f100: Shares | null, f5: Shares | null, surge: Shares | null) {
-  let l = 0;
-  if (f100) {
-    l = f100.med >= 0.45 ? 4 : f100.med >= 0.25 ? 3 : f100.med >= 0.15 ? 2 : f100.med >= 0.03 || f100.low >= 0.08 ? 1 : 0;
-  }
-  if (f5) l = Math.max(l, f5.med >= 0.35 ? 4 : f5.med >= 0.2 ? 3 : f5.med >= 0.08 ? 2 : 0); // floods even in frequent rain
-  if (surge) l = Math.max(l, surge.med >= 0.4 ? 4 : surge.med >= 0.15 ? 3 : surge.low >= 0.05 ? 2 : surge.low > 0.01 ? 1 : 0);
-  return l;
+  return Math.max(0, ...floodParts(f100, f5, surge));
+}
+/** The map that set the flood rating (the first in this order on a tie). */
+export function floodDriver(f100: Shares | null, f5: Shares | null, surge: Shares | null): "f100" | "f5" | "surge" {
+  const p = floodParts(f100, f5, surge);
+  return (["f100", "f5", "surge"] as const)[p.indexOf(Math.max(...p))];
 }
 function slideLevelFrom(s: Shares | null) {
   if (!s) return null;
@@ -398,7 +405,7 @@ export async function rainfall(lat: number, lon: number): Promise<Rainfall | nul
 
 /* ------------------------------------------------------------------ the report
    Earthquake: 'strong shaking' = estimated intensity VI+ (USGS 'Strong'). */
-export const LEVELS = [t("Low"), t("Guarded"), t("Elevated"), t("High"), t("Very high")] as const;
+export const LEVELS = LEVEL_WORDS;
 
 export interface PlaceReport {
   lat: number; lon: number;
@@ -408,7 +415,8 @@ export interface PlaceReport {
     strong: Shaking[];
     strongCount: number;
     recentM4: number; recentMax: { mag: number; t: string; km: number } | null;
-    fault: { name: string; km: number; mmax: number; slip: string | null } | null;
+    /** `unnamed`: the fault map gives no name, so `name` is a numbered placeholder */
+    fault: { name: string; km: number; mmax: number; slip: string | null; unnamed: boolean } | null;
   };
   typhoon: {
     level: number; tyCount: number; tsCount: number; perDecade: number; pYear: number; years: string;
@@ -441,10 +449,10 @@ export interface PlaceReport {
 const clamp4 = (x: number) => Math.max(0, Math.min(4, x));
 
 function faultIndex(f: FaultCollection) {
-  const by = new Map<string, { name: string; slip: string | null; pts: [number, number][]; len: number }>();
+  const by = new Map<string, { name: string; unnamed: boolean; slip: string | null; pts: [number, number][]; len: number }>();
   f.features.forEach((ft, i) => {
     const name = ft.properties.name || t("Unnamed fault {i}", { i });
-    const e = by.get(name) ?? { name, slip: ft.properties.slip_type, pts: [], len: 0 };
+    const e = by.get(name) ?? { name, unnamed: !ft.properties.name, slip: ft.properties.slip_type, pts: [], len: 0 };
     const c = ft.geometry.coordinates;
     for (let k = 0; k < c.length; k++) {
       e.pts.push([c[k][1], c[k][0]]);
@@ -535,7 +543,7 @@ export async function analyze(lat: number, lon: number, placeName?: string, prov
     for (const f of faultIndex(faults)) {
       for (let k = 0; k < f.pts.length - 1; k++) {
         const d = segDist(lat, lon, f.pts[k], f.pts[k + 1]).km;
-        if (!fault || d < fault.km) fault = { name: f.name, km: d, mmax: Math.round((5.08 + 1.16 * Math.log10(Math.max(f.len, 5))) * 10) / 10, slip: f.slip };
+        if (!fault || d < fault.km) fault = { name: f.name, km: d, mmax: Math.round((5.08 + 1.16 * Math.log10(Math.max(f.len, 5))) * 10) / 10, slip: f.slip, unnamed: f.unnamed };
       }
     }
   }
@@ -553,7 +561,9 @@ export async function analyze(lat: number, lon: number, placeName?: string, prov
   const perDecade = (tyPass.length / years) * 10;
   const months = Array(12).fill(0);
   tyPass.forEach((p) => months[new Date(p.storm.start).getUTCMonth()]++);
-  const tlevel = perDecade >= 4 ? 4 : perDecade >= 2.5 ? 3 : perDecade >= 1 ? 2 : perDecade >= 0.3 ? 1 : 0;
+  // set against the national spread (1,646 towns): about 28% Very low (mostly Mindanao and Palawan), 20% Low,
+  // 25% Moderate, 12% High and 15% Very high, the most-hit (northern Luzon, Bicol, Eastern Visayas)
+  const tlevel = perDecade >= 5.5 ? 4 : perDecade >= 4.5 ? 3 : perDecade >= 3 ? 2 : perDecade >= 1 ? 1 : 0;
 
   // --- floods (river) + coastal low-lying
   let share10 = 0, share100 = 0, depth100 = 0;

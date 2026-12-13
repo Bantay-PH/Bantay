@@ -47,7 +47,7 @@ def _score(df: pd.DataFrame, p: np.ndarray, events: pd.DataFrame) -> dict:
         "Log loss": round(float(log_loss(y, q)), 4),
         "Onsets flagged": f"{sum(e['detected'] for e in ons)}/{len(ons)}",
         "Quiet days flagged": round(float((d.loc[ok & (d['y'] == 0), 'score_oos'] >= 40).mean()), 3),
-        "Precision @ Elevated": round(float(d.loc[ok & flagged.reindex(d.index, fill_value=False), "y"].mean()), 3) if flagged.any() else None,
+        "Precision @ Moderate": round(float(d.loc[ok & flagged.reindex(d.index, fill_value=False), "y"].mean()), 3) if flagged.any() else None,
     }
 
 

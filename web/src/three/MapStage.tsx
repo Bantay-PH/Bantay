@@ -9,7 +9,9 @@ import { DynamicClip } from "./DynamicClip";
 import { fitView } from "./fit";
 import { ExagContext, contourFor, overviewExag, type Exag } from "./exag";
 import { HudProbe } from "./HudProbe";
+import { SeaBeyond } from "./SeaBeyond";
 import { TerrainMesh } from "./TerrainMesh";
+import { overviewEdge } from "./seaEdge";
 import { TiledTerrain } from "./tiles/TiledTerrain";
 
 /* Reusable country-scale satellite map: streaming terrain + imagery, HUD probe,
@@ -166,17 +168,19 @@ function Inner({ terrain, children, apiRef, idleOrbit, onReady }: {
         <CameraControls ref={controls} minDistance={0.2} maxDistance={MAX_DISTANCE} maxPolarAngle={Math.PI * 0.45} dollySpeed={0.8} />
         {!tilesReady && (
           <TerrainMesh terrain={terrain} frame={frame} segments={700}
-            material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, edgeFade: 0.12 }} />
+            material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, ...overviewEdge(frame),
+            bounds: [-frame.sizeX / 2, -frame.sizeZ / 2, frame.sizeX / 2, frame.sizeZ / 2] }} />
         )}
         <TiledTerrain
           terrain={terrain} sizeX={frame.sizeX} sizeZ={frame.sizeZ} unitM={UNIT_M}
           rootZoom={5} maxZoom={14} exag={exag}
-          material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, edgeFade: frame.sizeX * 0.1 }}
+          material={{ waterLevel: 0, contour: 1000, fogNear: 170, fogFar: 380, ...overviewEdge(frame) }}
           contour={(h) => contourFor(h, UNIT_M)}
           imagery /* satellite everywhere */
           onReady={() => setTilesReady(true)}
           uniformsOut={terrainUniforms}
         />
+        <SeaBeyond frame={frame} terrainUniforms={terrainUniforms} />
         <HudProbe terrain={terrain} frame={frame} />
         <DynamicClip />
         {children}

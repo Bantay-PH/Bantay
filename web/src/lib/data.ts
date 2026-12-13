@@ -1,7 +1,18 @@
 import { t } from "./i18n";
 /* Data contract shared with pipeline/export_web.py. */
 
-export type RiskBand = "Low" | "Guarded" | "Elevated" | "High" | "Very high";
+export type RiskBand = "Very low" | "Low" | "Moderate" | "High" | "Very high";
+/** The five steps, as shown: the eruption risk index bands (by `bandIndex`) and the area lookup's hazard ratings. */
+export const LEVEL_WORDS = [t("Very low"), t("Low"), t("Moderate"), t("High"), t("Very high")] as const;
+/** Erupting now: the eruption catalog lists the latest eruption as still going on and, for a volcano PHIVOLCS gives
+    an alert level, that level is 3 or higher. The catalog can lag: it still listed Mayon's 2026 eruption as ongoing
+    on the day PHIVOLCS lowered Mayon to Alert Level 2 (decreased unrest), so PHIVOLCS's level has the last word. */
+export const isErupting = (v: { lastEruption?: { ongoing: boolean } | null; alert?: { level: number } | null }) =>
+  !!v.lastEruption?.ongoing && (v.alert ? v.alert.level >= 3 : true);
+/** The risk band as shown. While a volcano is erupting it says "Erupting now": the index estimates the chance of
+    eruptive activity, so a band such as "Very high" only confuses then. */
+export const riskWord = (v: { risk: { bandIndex: number }; lastEruption?: { ongoing: boolean } | null; alert?: { level: number } | null }) =>
+  isErupting(v) ? t("Erupting now") : LEVEL_WORDS[Math.max(0, Math.min(4, v.risk.bandIndex))];
 
 export interface RiskDriver {
   key: string;

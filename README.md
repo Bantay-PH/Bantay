@@ -350,25 +350,42 @@ see which pages it indexes.
 
 Search a town (GeoNames places plus every official city/municipality name) or
 double-click the map. The camera runs a satellite "acquisition" sequence down to the
-target, then a dossier rates five hazards from Low to Very high and shows the evidence.
+target, then a dossier rates five hazards on one plain scale (Very low, Low, Moderate, High, Very
+high; the eruption risk index uses the same five words). The ratings are the card: each one opens
+to its evidence in place, and air, nearest care and news open the same way below them; the open rows
+are remembered for the place while the tab is open.
 
 **Scope.** A search for a city or municipality is judged across the whole municipality
 (its boundary is drawn on the map): flood and landslide ratings use the share of the
 municipality's land in each NOAH hazard class. A clicked point or a barangay is judged
 within 1 km. This matters: GeoNames puts Antipolo on its western lowland edge beside the
 Marikina River, where land floods, while 88% of the city sits above the 100-year flood
-zone. City-wide, Antipolo rates Guarded for flooding and Marikina Very high.
+zone. City-wide, Antipolo rates Low for flooding and Marikina Very high.
 
 | Hazard | Evidence |
 |---|---|
 | Flooding | NOAH flood hazard within 2 km for 5- and 100-year rain, storm-surge zone, DFO historical floods over the area, ERA5 rainfall extremes (JRC fallback outside NOAH coverage) |
 | Landslide | NOAH landslide and debris-flow zones, slope from 3×3 z13 terrain tiles, NASA recorded slides within 25 km |
-| Typhoon | storms within 100 km since 1980, by month, strongest and most recent |
+| Typhoon | typhoons within 100 km since 1980, by month, strongest and most recent; rated against the national spread (under 1 a decade Very low, 1 Low, 3 Moderate, 4.5 High, 5.5 or more Very high) |
 | Earthquake | estimated intensity VI+ events since 1901 (Atkinson & Wald 2007, with a finite-rupture distance correction), nearest GEM fault |
 | Volcanic | nearest volcanoes, Permanent Danger Zones, current risk index |
 
 The levels are transparent indicator thresholds (in `web/src/lib/hazards.ts`), not
 probabilities. Official assessments: PHIVOLCS HazardHunterPH, MGB geohazard maps, PAGASA.
+
+**National comparison.** Under each rating, one short label says where the place stands among
+all 1,646 cities and municipalities: "Top 4% nationwide" (among the most exposed quarter of towns),
+"Lowest 12% nationwide" (the least exposed quarter) or "Typical nationwide"; its tooltip gives the
+place's figure, its exact standing and the national median. The build writes every town's figure,
+sorted, to `/data/benchmarks.json` (`route-pages.mjs`, about 7 kB compressed);
+`web/src/lib/benchmarks.ts` ranks against it. Each label compares the figure the rating rests on, so
+the two never point opposite ways: typhoons a decade, strong-shaking events (fault distance only
+nudges the earthquake rating, so it gets its own label in the Earthquakes section), the flood map
+that set the flood rating (100-year rain, 5-year rain or storm surge, the last against towns with
+surge maps only), mapped landslide-prone land, and distance to the nearest volcano. A label that
+would still contradict the rating (Low in the top quarter, High in the lowest) is left out. A
+clicked point is ranked on its own typhoon, shaking and volcano figures, and shown its whole town's
+flood and landslide standing. Towns without a UP NOAH map get no flood label.
 
 ## The risk index
 

@@ -125,7 +125,7 @@ def run() -> dict:
                 n += 1
                 det_el += bool((w.loc[d - timedelta(days=14):] >= 40).any())
                 det_hi += bool((w >= 60).any())
-        row["new episodes"] = {"tested": n, "Elevated within 14 days before": det_el, "High within 30 days before": det_hi}
+        row["new episodes"] = {"tested": n, "Moderate within 14 days before": det_el, "High within 30 days before": det_hi}
         latest = df[df["slug"] == "taal"].sort_values("obs").iloc[-1]
         row["taal latest"] = {"day": str(latest["obs"].date()), "score": None if pd.isna(latest["score"]) else round(float(latest["score"]), 1),
                               "active (erupted in last 30 days)": bool(active[latest.name])}

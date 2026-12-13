@@ -36,7 +36,7 @@ export function Hud({ label, fixed = false }: { label?: string; fixed?: boolean 
   return (
     <div className={`hud ${fixed ? "fixed" : ""}`} aria-hidden>
       <div className="hud-scan" />
-      <i className="hud-corner tl" /><i className="hud-corner tr" /><i className="hud-corner bl" /><i className="hud-corner br" />
+      <i className="hud-frame" /><i className="hud-corner tl" /><i className="hud-corner tr" /><i className="hud-corner bl" /><i className="hud-corner br" />
       {label && <div className="hud-top mono"><span className="hud-live" /> {label} <span className="sep">/</span> <span ref={clock} /></div>}
       <div className="hud-bottom mono"><span ref={coords} /><span ref={alt} /></div>
     </div>

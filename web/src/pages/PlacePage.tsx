@@ -6,7 +6,7 @@ import { Hud } from "../components/Hud";
 import { SheetHandle, useSheet } from "../components/Sheet";
 import { IS_PHONE, safeTop } from "../lib/device";
 import { hasNavigated } from "../lib/navMemory";
-import { EMBER, NEUTRAL } from "../lib/data";
+import { EMBER, NEUTRAL, isErupting } from "../lib/data";
 import { fmtPct } from "../lib/format";
 import type { Muni, Place, PlaceReport, Shares } from "../lib/hazards";
 import { LEVELS, analyze, ktToKmh, loadMunis, loadMuniShape, loadPlaces, searchPlaces, stormLabel } from "../lib/hazards";
@@ -26,6 +26,8 @@ import { AIR_CLASS, AIR_TINT, airAt, firesByTown, freshAir, gasNear, loadAirBack
 import type { HealthData } from "../lib/health";
 import { facilityType, hazardFlags, loadHealth, nearestCare } from "../lib/health";
 import { loadTownSlugs } from "../lib/towns";
+import type { BenchLine } from "../lib/benchmarks";
+import { nationalLines, useBenchmarks } from "../lib/benchmarks";
 
 type Phase = "idle" | "acquiring" | "descending" | "locked";
 interface Target {
@@ -349,13 +351,76 @@ export function PlacePage({ townId }: { townId?: number } = {}) {
   );
 }
 
-function Level({ label, level, why }: { label: string; level: number; why: string }) {
+/* Which rows of a dossier are open, kept for the place while the tab lives, so coming back from a page
+   the dossier linked to (typhoon tracks, the flood map) shows the same rows open. */
+function useOpenRows(place: string) {
+  const key = `bantay.dz-open:${place}`;
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => {
+    try { return new Set(JSON.parse(sessionStorage.getItem(key) ?? "[]") as string[]); } catch { return new Set(); }
+  });
+  const toggle = useCallback((id: string) => setOpen((s) => {
+    const n = new Set(s);
+    if (n.has(id)) n.delete(id); else n.add(id);
+    try { sessionStorage.setItem(key, JSON.stringify([...n])); } catch { /* private mode: not kept */ }
+    return n;
+  }), [key]);
+  return { open, toggle };
+}
+
+/* One rating in the hazard profile: the whole row opens its detail underneath. */
+function Level({ id, label, level, why, bench, open, onToggle, children }: {
+  id: string; label: string; level: number; why: string; bench?: BenchLine | null; open: boolean; onToggle: (id: string) => void; children: React.ReactNode;
+}) {
   return (
-    <div className="lvl">
-      <div className="lvl-top"><span>{label}</span><b style={{ color: level >= 3 ? "var(--ember-5)" : "var(--ink-1)" }}>{LEVELS[level]}</b></div>
-      <div className="lvl-bar">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ background: i <= level ? levelColor(level) : "rgba(255,255,255,0.07)" }} />)}</div>
-      <div className="lvl-why">{why}</div>
+    <div className={`lvl${open ? " open" : ""}`}>
+      <button type="button" className="lvl-btn" aria-expanded={open} aria-controls={`dz-${id}`} onClick={() => onToggle(id)}>
+        <span className="lvl-top">
+          <span>{label}</span>
+          <span className="lvl-rate"><b style={{ color: level >= 3 ? "var(--ember-5)" : "var(--ink-1)" }}>{LEVELS[level]}</b><i className="chev" aria-hidden /></span>
+        </span>
+        <span className="lvl-bar">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ background: i <= level ? levelColor(level) : "rgba(255,255,255,0.07)" }} />)}</span>
+        <span className="lvl-why">{why}</span>
+        {bench && <National b={bench} inButton />}
+      </button>
+      {open && (
+        <div id={`dz-${id}`} className="lvl-detail">
+          {bench && <p className="dz-nat">{bench.tipHead} · {bench.tip}</p>}
+          {children}
+        </div>
+      )}
     </div>
+  );
+}
+
+/* A row below the profile that opens on demand (air, nearest care, news), built like a rating row:
+   a name, a value on the right and one short line under it. */
+function Fold({ id, label, value, why, open, onToggle, children }: {
+  id: string; label: string; value?: React.ReactNode; why?: string; open: boolean; onToggle: (id: string) => void; children: React.ReactNode;
+}) {
+  return (
+    <div className={`lvl dz-fold${open ? " open" : ""}`}>
+      <button type="button" className="lvl-btn" aria-expanded={open} aria-controls={`dz-${id}`} onClick={() => onToggle(id)}>
+        <span className="lvl-top">
+          <span>{label}</span>
+          <span className="lvl-rate">{value != null && <b>{value}</b>}<i className="chev" aria-hidden /></span>
+        </span>
+        {why && <span className="lvl-why">{why}</span>}
+      </button>
+      {open && <div id={`dz-${id}`} className="lvl-detail">{children}</div>}
+    </div>
+  );
+}
+
+/* Where the place stands among all towns: one short label, the detail in its tooltip (and, in a rating
+   row, at the top of the row's detail, since a label inside a button can't take keyboard focus). */
+function National({ b, prefix, inButton }: { b: BenchLine; prefix?: string; inButton?: boolean }) {
+  const lead = [prefix, b.scope].filter(Boolean).join(" · ");
+  return (
+    <span className="lvl-bench">
+      <span className={`nat-label ${b.tone}`} tabIndex={inButton ? undefined : 0} data-tip-head={b.tipHead} data-tip={b.tip}>
+        {lead && <>{lead} · </>}{b.label}
+      </span>
+    </span>
   );
 }
 
@@ -370,29 +435,34 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
   const fz = cityWide && f.city?.f100 ? f.city : { f100: f.noah100, f5: f.noah5, surge: f.surge };
   const lz: Shares | null = cityWide && l.city ? l.city : l.noah;
   // each reason is a whole sentence per case; separate facts are joined with " · "
+  // One short line under each rating: what it means, in plain words. The definitions (0.5 m of water,
+  // 100- and 5-year rain, intensity VI) and the rest of the figures are in the sections below, and the
+  // scope note above says whether this is the whole town or 1 km around a spot.
   const floodWhy = fz.f100
-    ? (cityWide
-        ? fz.f5
-          ? t("Across {place}: {p100} of land floods 0.5 m+ in a 100-year rain, {p5} in a 5-year rain", { place: r.muni!.name, p100: pct(fz.f100.med), p5: pct(fz.f5.med) })
-          : t("Across {place}: {p100} of land floods 0.5 m+ in a 100-year rain", { place: r.muni!.name, p100: pct(fz.f100.med) })
-        : fz.f5
-          ? t("Within 1 km: {p100} of land floods 0.5 m+ in a 100-year rain, {p5} in a 5-year rain", { p100: pct(fz.f100.med), p5: pct(fz.f5.med) })
-          : t("Within 1 km: {p100} of land floods 0.5 m+ in a 100-year rain", { p100: pct(fz.f100.med) }))
+    ? (fz.f5 && pct(fz.f5.med) !== "0%"
+        ? t("{p100} of land can flood, {p5} every few years", { p100: pct(fz.f100.med), p5: pct(fz.f5.med) })
+        : t("{p100} of land can flood", { p100: pct(fz.f100.med) }))
       + (fz.surge && fz.surge.low > 0.02 ? ` · ${t("{pct} in the storm-surge zone", { pct: pct(fz.surge.low) })}` : "")
-    : f.share100 > 0.005 ? t("{pct} of nearby land floods in a 100-year river flood", { pct: pct(f.share100) }) : f.coastal && f.lowShare > 0.3 ? t("Low-lying coastal land, exposed to storm surge") : t("Little mapped flood area nearby");
+    : f.share100 > 0.005 ? t("{pct} of nearby land can flood", { pct: pct(f.share100) }) : f.coastal && f.lowShare > 0.3 ? t("Low-lying coastal land, exposed to storm surge") : t("Little mapped flood area nearby");
   const slideWhy = (lz && (lz.low > 0.01 || cityWide)
-    ? cityWide
-      ? t("Across {place}: {pct} of land is mapped landslide-prone ({high} high)", { place: r.muni!.name, pct: pct(lz.low), high: pct(lz.high) })
-      : t("Within 1 km: {pct} of land is mapped landslide-prone ({high} high)", { pct: pct(lz.low), high: pct(lz.high) })
-    : t("{pct} of land within 2 km steeper than 30°", { pct: pct(l.steepShare) }))
-    + (l.events.length ? ` · ${t("{n} recorded slides within 25 km", { n: l.events.length })}` : "");
-  const quakeWhy = q.fault
-    ? t("{n} strong-shaking events (est. intensity VI+) since 1901 · {fault} {km} km away", { n: q.strongCount, fault: q.fault.name, km: q.fault.km.toFixed(0) })
-    : t("{n} strong-shaking events (est. intensity VI+) since 1901", { n: q.strongCount });
+    ? t("{pct} of land is landslide-prone", { pct: pct(lz.low) })
+    : pct(l.steepShare) === "0%" ? t("No steep slopes nearby") : t("{pct} of land within 2 km steeper than 30°", { pct: pct(l.steepShare) }))
+    + (l.events.length ? ` · ${l.events.length === 1 ? t("1 slide recorded nearby") : t("{n} slides recorded nearby", { n: l.events.length })}` : "");
+  const shaking = q.strongCount === 0 ? t("No strong shaking since 1901")
+    : q.strongCount === 1 ? t("Strong shaking once since 1901")
+    : t("Strong shaking {n} times since 1901", { n: q.strongCount });
+  const quakeWhy = q.fault ? `${shaking} · ${t("{name} {km} km away", { name: q.fault.unnamed ? t("Nearest active fault") : q.fault.name, km: q.fault.km.toFixed(0) })}` : shaking;
+  const typhoonWhy = ty.tyCount === 0 ? t("No typhoon within 100 km since {year}", { year: ty.years.slice(0, 4) })
+    : ty.tyCount === 1 ? t("1 typhoon within 100 km since {year}", { year: ty.years.slice(0, 4) })
+    : t("{n} typhoons within 100 km since {year}", { n: ty.tyCount, year: ty.years.slice(0, 4) });
   const volcanoWhy = !v0 ? t("No active volcano nearby")
     : v0.inPdz ? t("{name} {km} km away, inside its Permanent Danger Zone", { name: v0.v.name, km: v0.km.toFixed(0) })
     : t("{name} {km} km away", { name: v0.v.name, km: v0.km.toFixed(0) });
   const floodDeaths = f.events.reduce((s, e) => s + (e.dead ?? 0), 0);
+  // where this place stands among all Philippine towns, under each rating
+  const bench = useBenchmarks();
+  const nat = useMemo(() => (bench ? nationalLines(bench, r, name) : null), [bench, r, name]);
+  const { open, toggle } = useOpenRows(`${r.lat.toFixed(4)},${r.lon.toFixed(4)}`);
   return (
     <div className="dz-body">
       <div className="dz-coords mono">
@@ -405,124 +475,109 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
             : tx("Ratings are for this spot (within 1 km). Part of <b>{place}</b>.", { place: r.muni.name })}
         </div>
       )}
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 0 }}>
+      <section className="dz-sec dz-profile stagger" style={{ ["--i" as string]: 0 }}>
         <div className="eyebrow">{t("Hazard profile")}</div>
-        <Level label={t("Typhoon @hazard")} level={ty.level} why={t("{n} typhoons passed within 100 km since {year} · {pct} chance in any year", { n: ty.tyCount, year: ty.years.slice(0, 4), pct: fmtPct(ty.pYear) })} />
-        <Level label={t("Flooding")} level={f.level} why={floodWhy} />
-        <Level label={t("Landslide")} level={l.level} why={slideWhy} />
-        <Level label={t("Earthquake")} level={q.level} why={quakeWhy} />
-        <Level label={t("Volcanic")} level={r.volcano.level} why={volcanoWhy} />
+        <Level id="typhoon" label={t("Typhoon @hazard")} level={ty.level} why={typhoonWhy} bench={nat?.typhoon} open={open.has("typhoon")} onToggle={toggle}>
+            <div className="dz-stats">
+              <div><b>{ty.tyCount}</b><span>{t("typhoons within 100 km")}</span></div>
+              <div><b>{ty.perDecade.toFixed(1)}</b><span>{t("per decade")}</span></div>
+              <div><b>{fmtPct(ty.pYear)}</b><span>{t("chance in any year")}</span></div>
+            </div>
+            {ty.strongest && <p>{tx("Strongest: <b>{storm}</b>, {season}, about {kmh} km/h, {km} km away.", { storm: stormLabel(ty.strongest.storm), season: ty.strongest.storm.season, kmh: ktToKmh(ty.strongest.wind), km: ty.strongest.km.toFixed(0) })}</p>}
+            {ty.months.some((m) => m > 0) && <MonthStrip months={ty.months} />}
+            {ty.recent.length > 0 && <p className="faint">{t("Most recent: {storms}", { storms: ty.recent.map((p) => `${stormLabel(p.storm)} ${p.storm.season}`).join(" · ") })}</p>}
+            <Link to={`/typhoons?${near}`} className="dz-link">{t("Typhoon tracks near {name} →", { name })}</Link>
+        </Level>
+        <Level id="flood" label={t("Flooding")} level={f.level} why={floodWhy} bench={nat?.flood} open={open.has("flood")} onToggle={toggle}>
+            {fz.f100 ? (
+              <div className="dz-stats">
+                <div><b>{fz.f5 ? pct(fz.f5.med) : "n/a"}</b><span>{t("floods 0.5 m+ in a 5-year rain (frequent)")}</span></div>
+                <div><b>{pct(fz.f100.med)}</b><span>{t("in a 100-year rain · {pct} deeper than 1.5 m", { pct: pct(fz.f100.high) })}</span></div>
+                <div><b>{fz.surge ? pct(fz.surge.low) : "n/a"}</b><span>{t("in the worst-case storm-surge zone (> 4 m)")}</span></div>
+              </div>
+            ) : (
+              <div className="dz-stats">
+                <div><b>{pct(f.share10)}</b><span>{t("floods in a 10-year river flood")}</span></div>
+                <div><b>{pct(f.share100)}</b><span>{f.depth100 ? t("in a 100-year flood · up to {depth} m", { depth: f.depth100.toFixed(1) }) : t("in a 100-year flood")}</span></div>
+                <div><b>{r.terrain ? pct(f.lowShare) : "n/a"}</b><span>{t("below 5 m elevation")}</span></div>
+              </div>
+            )}
+            {!cityWide && r.muni && f.city?.f100 && (
+              <p>{t("Across {place} as a whole, {pct} of land floods 0.5 m+ in a 100-year rain.", { place: r.muni.name, pct: pct(f.city.f100.med) })}</p>
+            )}
+            <p className="faint" style={{ fontSize: 11 }}>{f.source === "NOAH" ? t("UP NOAH flood & storm-surge hazard maps (LiDAR/IfSAR, ODbL).") : t("Copernicus/JRC global river-flood maps (NOAH data not available here).")}</p>
+            {f.coastal && <p>{f.lowShare > 0.3 ? t("Coastal and low-lying: exposed to storm surge in strong typhoons (Tacloban, 2013).") : t("Coastal location; most nearby land sits above typical surge levels.")}</p>}
+            {f.rain && (
+              <p>{tx("Heaviest rain on record here: <b>{mm} mm</b> in a day ({date}). About {days} days a year bring 100 mm or more; {annual} mm falls in a typical year.", { mm: Math.round(f.rain.maxDay.mm), date: f.rain.maxDay.date, days: f.rain.heavyDaysPerYear.toFixed(1), annual: Math.round(f.rain.annualMm).toLocaleString() })}</p>
+            )}
+            {f.events.length > 0 && (
+              <>
+                <p>{f.eventYears
+                  ? floodDeaths
+                    ? tx("<b>{n}</b> large regional floods recorded over this area ({years}), {deaths} deaths across those events:", { n: f.events.length, years: f.eventYears, deaths: floodDeaths.toLocaleString() })
+                    : tx("<b>{n}</b> large regional floods recorded over this area ({years}):", { n: f.events.length, years: f.eventYears })
+                  : floodDeaths
+                    ? tx("<b>{n}</b> large regional floods recorded over this area, {deaths} deaths across those events:", { n: f.events.length, deaths: floodDeaths.toLocaleString() })
+                    : tx("<b>{n}</b> large regional floods recorded over this area:", { n: f.events.length })}</p>
+                <ul className="dz-events">
+                  {f.events.slice(0, 5).map((e) => (
+                    <li key={e.id}>
+                      <span className="mono">{e.began.slice(0, 7)}</span>
+                      <span>{causeText(e.cause)}</span>
+                      <span className="faint">{[e.dead ? t("{n} dead", { n: e.dead.toLocaleString() }) : null, e.displaced ? t("{n} displaced", { n: fmtCount(e.displaced) }) : null].filter(Boolean).join(" · ")}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="faint" style={{ fontSize: 11 }}>{t("Dartmouth Flood Observatory archive. Outlines show the wider region affected, not street-level inundation.")}</p>
+              </>
+            )}
+            <Link to={r.muni ? `/floods?town=${r.muni.id}` : "/floods"} className="dz-link">{r.muni ? t("{place} on the flood map and rain watch →", { place: r.muni.name }) : t("Flood maps and rain watch →")}</Link>
+        </Level>
+        <Level id="landslide" label={t("Landslide")} level={l.level} why={slideWhy} bench={nat?.landslide} open={open.has("landslide")} onToggle={toggle}>
+            <div className="dz-stats">
+              <div><b>{lz ? pct(lz.low) : `${Math.round(l.steepShare * 100)}%`}</b><span>{!lz ? t("steeper than 30° (within 2 km)")
+                : cityWide ? t("mapped landslide-prone across {place} · {pct} high", { place: r.muni!.name, pct: pct(lz.high) })
+                : t("mapped landslide-prone within 1 km · {pct} high", { pct: pct(lz.high) })}</span></div>
+              <div><b>{Math.round(l.maxSlope)}°</b><span>{t("steepest slope · {pct} over 30°", { pct: pct(l.steepShare) })}</span></div>
+              <div><b>{l.events.length}</b><span>{l.deaths ? t("recorded slides within 25 km · {n} deaths", { n: l.deaths }) : t("recorded slides within 25 km")}</span></div>
+            </div>
+            {((cityWide ? l.cityDebris : l.debris) ?? 0) > 0.01 && <p>{tx("Part of this area sits on a mapped <b>debris-flow or alluvial-fan</b> zone, where mudflows can run out from the mountains.")}</p>}
+            {l.events.slice(0, 3).map((e, i) => (
+              <p key={i} className="faint">{e.date} · {e.title}{e.fatalities ? ` · ${t("{n} deaths", { n: e.fatalities })}` : ""}{e.trigger ? ` · ${t(e.trigger.replace(/_/g, " "))}` : ""}</p>
+            ))}
+        </Level>
+        <Level id="quake" label={t("Earthquake")} level={q.level} why={quakeWhy} bench={nat?.quake} open={open.has("quake")} onToggle={toggle}>
+            <div className="dz-stats">
+              <div><b>{q.strongCount}</b><span>{t("strong shaking (VI+) since 1901")}</span></div>
+              <div><b>{q.recentM4}</b><span>{t("M4+ within 50 km since 2018")}</span></div>
+              <div><b>{q.fault ? `${q.fault.km.toFixed(0)} km` : "n/a"}</b><span>{q.fault ? t("to {fault} (~M{mag})", { fault: q.fault.name, mag: q.fault.mmax }) : t("no mapped fault")}</span></div>
+            </div>
+            {nat?.fault && <National b={nat.fault} prefix={t("Nearest active fault")} />}
+            {q.strong.slice(0, 3).map((e, i) => (
+              <p key={i} className="faint">{t("{year} · M{mag} {place} · est. intensity {mmi} ({label})", { year: e.time.slice(0, 4), mag: e.mag.toFixed(1), place: e.place.replace(/, Philippines$/, ""), mmi: roman(e.mmi), label: MMI_LABEL[Math.round(e.mmi)] ?? "" })}</p>
+            ))}
+            <Link to={`/earthquakes?${near}`} className="dz-link">{t("Earthquakes near {name} →", { name })}</Link>
+        </Level>
+        <Level id="volcano" label={t("Volcanic")} level={r.volcano.level} why={volcanoWhy} bench={nat?.volcano} open={open.has("volcano")} onToggle={toggle}>
+            {r.volcano.nearest.map((n) => (
+              <p key={n.v.slug}><Link to={`/volcano/${n.v.slug}`} className="dz-link inline">{n.v.name}</Link> · {n.km.toFixed(0)} km
+                {isErupting(n.v) ? ` · ${t("Erupting now")}` : n.v.monitored ? ` · ${t("risk index {score} ({band})", { score: Math.round(n.v.risk.score), band: LEVELS[n.v.risk.bandIndex] })}` : ""}{n.inPdz ? ` · ${t("inside the danger zone")}` : ""}</p>
+            ))}
+        </Level>
       </section>
 
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 1 }}>
-        <div className="eyebrow">{t("Typhoons · {years}", { years: ty.years })}</div>
-        <div className="dz-stats">
-          <div><b>{ty.tyCount}</b><span>{t("typhoons within 100 km")}</span></div>
-          <div><b>{ty.perDecade.toFixed(1)}</b><span>{t("per decade")}</span></div>
-          <div><b>{fmtPct(ty.pYear)}</b><span>{t("chance in any year")}</span></div>
-        </div>
-        {ty.strongest && <p>{tx("Strongest: <b>{storm}</b>, {season}, about {kmh} km/h, {km} km away.", { storm: stormLabel(ty.strongest.storm), season: ty.strongest.storm.season, kmh: ktToKmh(ty.strongest.wind), km: ty.strongest.km.toFixed(0) })}</p>}
-        {ty.months.some((m) => m > 0) && <MonthStrip months={ty.months} />}
-        {ty.recent.length > 0 && <p className="faint">{t("Most recent: {storms}", { storms: ty.recent.map((p) => `${stormLabel(p.storm)} ${p.storm.season}`).join(" · ") })}</p>}
-        <Link to={`/typhoons?${near}`} className="dz-link">{t("Typhoon tracks near {name} →", { name })}</Link>
-      </section>
-
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 2 }}>
-        <div className="eyebrow">{cityWide ? t("Flooding · all of {place}", { place: r.muni!.name }) : t("Flooding · land within 1 km")}</div>
-        {fz.f100 ? (
-          <div className="dz-stats">
-            <div><b>{fz.f5 ? pct(fz.f5.med) : "n/a"}</b><span>{t("floods 0.5 m+ in a 5-year rain (frequent)")}</span></div>
-            <div><b>{pct(fz.f100.med)}</b><span>{t("in a 100-year rain · {pct} deeper than 1.5 m", { pct: pct(fz.f100.high) })}</span></div>
-            <div><b>{fz.surge ? pct(fz.surge.low) : "n/a"}</b><span>{t("in the worst-case storm-surge zone (> 4 m)")}</span></div>
-          </div>
-        ) : (
-          <div className="dz-stats">
-            <div><b>{pct(f.share10)}</b><span>{t("floods in a 10-year river flood")}</span></div>
-            <div><b>{pct(f.share100)}</b><span>{f.depth100 ? t("in a 100-year flood · up to {depth} m", { depth: f.depth100.toFixed(1) }) : t("in a 100-year flood")}</span></div>
-            <div><b>{r.terrain ? pct(f.lowShare) : "n/a"}</b><span>{t("below 5 m elevation")}</span></div>
-          </div>
+      <section className="dz-sec dz-more stagger" style={{ ["--i" as string]: 1 }}>
+        <AirSection r={r} open={open.has("air")} onToggle={toggle} />
+        <CareSection r={r} open={open.has("care")} onToggle={toggle} />
+        {r.news.length > 0 && (
+          <Fold id="news" label={t("In the news")} value={r.news.length} why="GMA News Online" open={open.has("news")} onToggle={toggle}>
+            {r.news.map((n) => <p key={n.link}><a href={n.link} target="_blank" rel="noreferrer" className="dz-link inline">{n.title} ↗</a></p>)}
+            <p className="faint" style={{ fontSize: 11 }}>{t("Headlines © GMA Network, linked to the original.")}</p>
+          </Fold>
         )}
-        {!cityWide && r.muni && f.city?.f100 && (
-          <p>{t("Across {place} as a whole, {pct} of land floods 0.5 m+ in a 100-year rain.", { place: r.muni.name, pct: pct(f.city.f100.med) })}</p>
-        )}
-        <p className="faint" style={{ fontSize: 11 }}>{f.source === "NOAH" ? t("UP NOAH flood & storm-surge hazard maps (LiDAR/IfSAR, ODbL).") : t("Copernicus/JRC global river-flood maps (NOAH data not available here).")}</p>
-        {f.coastal && <p>{f.lowShare > 0.3 ? t("Coastal and low-lying: exposed to storm surge in strong typhoons (Tacloban, 2013).") : t("Coastal location; most nearby land sits above typical surge levels.")}</p>}
-        {f.rain && (
-          <p>{tx("Heaviest rain on record here: <b>{mm} mm</b> in a day ({date}). About {days} days a year bring 100 mm or more; {annual} mm falls in a typical year.", { mm: Math.round(f.rain.maxDay.mm), date: f.rain.maxDay.date, days: f.rain.heavyDaysPerYear.toFixed(1), annual: Math.round(f.rain.annualMm).toLocaleString() })}</p>
-        )}
-        {f.events.length > 0 && (
-          <>
-            <p>{f.eventYears
-              ? floodDeaths
-                ? tx("<b>{n}</b> large regional floods recorded over this area ({years}), {deaths} deaths across those events:", { n: f.events.length, years: f.eventYears, deaths: floodDeaths.toLocaleString() })
-                : tx("<b>{n}</b> large regional floods recorded over this area ({years}):", { n: f.events.length, years: f.eventYears })
-              : floodDeaths
-                ? tx("<b>{n}</b> large regional floods recorded over this area, {deaths} deaths across those events:", { n: f.events.length, deaths: floodDeaths.toLocaleString() })
-                : tx("<b>{n}</b> large regional floods recorded over this area:", { n: f.events.length })}</p>
-            <ul className="dz-events">
-              {f.events.slice(0, 5).map((e) => (
-                <li key={e.id}>
-                  <span className="mono">{e.began.slice(0, 7)}</span>
-                  <span>{causeText(e.cause)}</span>
-                  <span className="faint">{[e.dead ? t("{n} dead", { n: e.dead.toLocaleString() }) : null, e.displaced ? t("{n} displaced", { n: fmtCount(e.displaced) }) : null].filter(Boolean).join(" · ")}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="faint" style={{ fontSize: 11 }}>{t("Dartmouth Flood Observatory archive. Outlines show the wider region affected, not street-level inundation.")}</p>
-          </>
-        )}
-        <Link to={r.muni ? `/floods?town=${r.muni.id}` : "/floods"} className="dz-link">{r.muni ? t("{place} on the flood map and rain watch →", { place: r.muni.name }) : t("Flood maps and rain watch →")}</Link>
       </section>
-
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 3 }}>
-        <div className="eyebrow">{t("Landslides & mudslides")}</div>
-        <div className="dz-stats">
-          <div><b>{lz ? pct(lz.low) : `${Math.round(l.steepShare * 100)}%`}</b><span>{!lz ? t("steeper than 30° (within 2 km)")
-            : cityWide ? t("mapped landslide-prone across {place} · {pct} high", { place: r.muni!.name, pct: pct(lz.high) })
-            : t("mapped landslide-prone within 1 km · {pct} high", { pct: pct(lz.high) })}</span></div>
-          <div><b>{Math.round(l.maxSlope)}°</b><span>{t("steepest slope · {pct} over 30°", { pct: pct(l.steepShare) })}</span></div>
-          <div><b>{l.events.length}</b><span>{l.deaths ? t("recorded slides within 25 km · {n} deaths", { n: l.deaths }) : t("recorded slides within 25 km")}</span></div>
-        </div>
-        {((cityWide ? l.cityDebris : l.debris) ?? 0) > 0.01 && <p>{tx("Part of this area sits on a mapped <b>debris-flow or alluvial-fan</b> zone, where mudflows can run out from the mountains.")}</p>}
-        {l.events.slice(0, 3).map((e, i) => (
-          <p key={i} className="faint">{e.date} · {e.title}{e.fatalities ? ` · ${t("{n} deaths", { n: e.fatalities })}` : ""}{e.trigger ? ` · ${t(e.trigger.replace(/_/g, " "))}` : ""}</p>
-        ))}
-      </section>
-
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 4 }}>
-        <div className="eyebrow">{t("Earthquakes")}</div>
-        <div className="dz-stats">
-          <div><b>{q.strongCount}</b><span>{t("strong shaking (VI+) since 1901")}</span></div>
-          <div><b>{q.recentM4}</b><span>{t("M4+ within 50 km since 2018")}</span></div>
-          <div><b>{q.fault ? `${q.fault.km.toFixed(0)} km` : "n/a"}</b><span>{q.fault ? t("to {fault} (~M{mag})", { fault: q.fault.name, mag: q.fault.mmax }) : t("no mapped fault")}</span></div>
-        </div>
-        {q.strong.slice(0, 3).map((e, i) => (
-          <p key={i} className="faint">{t("{year} · M{mag} {place} · est. intensity {mmi} ({label})", { year: e.time.slice(0, 4), mag: e.mag.toFixed(1), place: e.place.replace(/, Philippines$/, ""), mmi: roman(e.mmi), label: MMI_LABEL[Math.round(e.mmi)] ?? "" })}</p>
-        ))}
-        <Link to={`/earthquakes?${near}`} className="dz-link">{t("Earthquakes near {name} →", { name })}</Link>
-      </section>
-
-      <section className="dz-sec stagger" style={{ ["--i" as string]: 5 }}>
-        <div className="eyebrow">{t("Volcanoes")}</div>
-        {r.volcano.nearest.map((n) => (
-          <p key={n.v.slug}><Link to={`/volcano/${n.v.slug}`} className="dz-link inline">{n.v.name}</Link> · {n.km.toFixed(0)} km
-            {n.v.monitored ? ` · ${t("risk index {score} ({band})", { score: Math.round(n.v.risk.score), band: t(n.v.risk.band) })}` : ""}{n.inPdz ? ` · ${t("inside the danger zone")}` : ""}</p>
-        ))}
-      </section>
-
-      <AirSection r={r} />
-
-      <CareSection r={r} />
 
       {r.muni && r.scope === "muni" && <EmbedLink muni={r.muni.id} name={r.muni.name} />}
-
-      {r.news.length > 0 && (
-        <section className="dz-sec stagger" style={{ ["--i" as string]: 7 }}>
-          <div className="eyebrow">{t("In the news · GMA News Online")}</div>
-          {r.news.map((n) => <p key={n.link}><a href={n.link} target="_blank" rel="noreferrer" className="dz-link inline">{n.title} ↗</a></p>)}
-          <p className="faint" style={{ fontSize: 11 }}>{t("Headlines © GMA Network, linked to the original.")}</p>
-        </section>
-      )}
 
       <p className="dz-note">{t("Indicators from public data. Flood, storm-surge and landslide hazard: UP NOAH / DOST (ODbL), with Copernicus/JRC as fallback. Typhoons: IBTrACS. Rainfall: Open-Meteo / ERA5. Landslides: NASA Global Landslide Catalog. Earthquakes: USGS, PHIVOLCS, GEM. Terrain: AWS. For official assessments use PHIVOLCS HazardHunterPH, MGB geohazard maps and PAGASA.")}</p>
     </div>
@@ -545,7 +600,7 @@ function MonthStrip({ months }: { months: number[] }) {
 
 /* Air at the place: the model's fine-particle outlook, fires seen in the town, and any volcano close
    enough for its gas to matter. Unlike the ratings above, this is today's conditions, not a long-term level. */
-function AirSection({ r }: { r: PlaceReport }) {
+function AirSection({ r, open, onToggle }: { r: PlaceReport; open: boolean; onToggle: (id: string) => void }) {
   const [watch, setWatch] = useState<AirWatch | null>(null);
   const [test, setTest] = useState<AirBacktest | null>(null);
   const [munis, setMunis] = useState<Map<number, Muni> | null>(null);
@@ -560,8 +615,7 @@ function AirSection({ r }: { r: PlaceReport }) {
   const near = gas ? gasNear(gas, test, r.lat, r.lon) : [];
   if (!watch || (!now && !near.length && !fires)) return null;
   return (
-    <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
-      <div className="eyebrow">{t("Air · today and the days ahead")}</div>
+    <Fold id="air" label={t("Air")} value={now ? AIR_CLASS[now.cls] : null} why={t("Haze, fires and volcanic gas")} open={open} onToggle={onToggle}>
       {air && now && (
         <>
           <p><i className="air-chip" style={{ background: AIR_TINT[now.cls] }} />{tx("Fine particles (PM2.5) today: <b>{pm} µg/m³</b>, {level}.", { pm: now.mean, level: AIR_CLASS[now.cls] })}
@@ -582,13 +636,13 @@ function AirSection({ r }: { r: PlaceReport }) {
           : t("No fires were detected from space in {place} in the last 7 days.", { place: r.muni.name })}</p>
       )}
       <Link to={r.muni ? `/air?town=${r.muni.id}` : "/air"} className="dz-link">{t("Haze map, fires and volcanic gas →")}</Link>
-    </section>
+    </Fold>
   );
 }
 
 /* The nearest care from the place: hospitals by level and the nearest government hospital, in a straight
    line, with any hazard the hospital itself sits in. Road travel can be much longer. */
-function CareSection({ r }: { r: PlaceReport }) {
+function CareSection({ r, open, onToggle }: { r: PlaceReport; open: boolean; onToggle: (id: string) => void }) {
   const [data, setData] = useState<HealthData | null>(null);
   useEffect(() => { loadHealth().then(setData).catch(() => null); }, []);
   const care = useMemo(() => (data ? nearestCare(data.facilities, r.lat, r.lon) : null), [data, r.lat, r.lon]);
@@ -601,8 +655,8 @@ function CareSection({ r }: { r: PlaceReport }) {
   ] as const;
   const seen = new Set<number>();
   return (
-    <section className="dz-sec stagger" style={{ ["--i" as string]: 6 }}>
-      <div className="eyebrow">{t("Nearest care · straight-line distance")}</div>
+    <Fold id="care" label={t("Nearest hospital or infirmary")} why={care.anyHospital.f.name} open={open} onToggle={onToggle}
+      value={`${care.anyHospital.km < 10 ? care.anyHospital.km.toFixed(1) : Math.round(care.anyHospital.km)} km`}>
       {rows.map(([label, x]) => {
         if (!x) return null;
         const again = seen.has(x.f.i);
@@ -623,7 +677,7 @@ function CareSection({ r }: { r: PlaceReport }) {
       })}
       <p className="faint" style={{ fontSize: 11 }}>{t("Road distance is longer, and a hospital's level says what care it can give, not whether it has room. Hospital positions © OpenStreetMap contributors; levels from PhilHealth.")}</p>
       <Link to={r.muni ? `/health?town=${r.muni.id}` : "/health"} className="dz-link">{t("Hospitals and health centres on the map →")}</Link>
-    </section>
+    </Fold>
   );
 }
 

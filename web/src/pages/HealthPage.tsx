@@ -26,7 +26,7 @@ import { LabelProjector, labelRef, useLabelRefs, type LabelAnchor, type LabelRef
 
 const R = 6378137;
 type Selection = { kind: "facility"; f: Facility } | { kind: "town"; muni: Muni } | null;
-type ListKey = "flood" | "danger" | "find";
+type ListKey = "flood" | "danger";
 type Group = "admit" | "centres" | "other";
 const GROUP_OF: Record<Kind, Group> = { hospital: "admit", infirmary: "admit", health_centre: "centres", bhs: "centres", birthing: "other", clinic: "other" };
 const levelColor = (l: number | null) => (l == null ? "#3c434a" : l <= 0 ? NEUTRAL : EMBER[Math.min(4, l)]);
@@ -103,6 +103,8 @@ export function HealthPage() {
   const [list, setList] = useState<ListKey>("flood");
   const [sel, setSel] = useState<Selection>(null);
   const [q, setQ] = useState("");
+  const [searching, setSearching] = useState(false);
+  const searchBox = useRef<HTMLInputElement>(null);
   const [more, setMore] = useState(false);
   const [ready, setReady] = useState(false);
   const [params] = useSearchParams();
@@ -177,7 +179,8 @@ export function HealthPage() {
     if (linked.current || !ready || !munis || !data) return;
     linked.current = true;
     const fid = params.get("facility"), townId = Number(params.get("town")), showList = params.get("show");
-    if (showList === "flood" || showList === "danger" || showList === "find") setList(showList);
+    if (showList === "flood" || showList === "danger") setList(showList);
+    if (showList === "find") searchBox.current?.focus();
     if (fid) {
       const f = data.facilities.find((x) => x.osm === fid) ?? data.facilities[Number(fid)];
       if (f) pickFacility(f);
@@ -227,6 +230,33 @@ export function HealthPage() {
         <div className="vhero-shade" />
         <Hud label={`HEALTH · ${data ? `${hospitals.length.toLocaleString()} HOSPITALS AND INFIRMARIES · ${all.length.toLocaleString()} FACILITIES` : "LOADING"}`} />
 
+        {/* Find a facility or town: over the map, so it is the first thing to reach for */}
+        <div className="h-search fade-in" role="search">
+          <div className="search-wrap">
+            <svg className="h-search-icon" viewBox="0 0 16 16" aria-hidden><circle cx="7" cy="7" r="4.6" /><path d="M10.4 10.4 14 14" /></svg>
+            <input ref={searchBox} className="search" value={q} placeholder={t("A hospital, clinic or town…")} aria-label={t("Find a facility or town")}
+              onChange={(e) => { setQ(e.target.value); setSearching(true); }} onFocus={() => setSearching(true)} onBlur={() => setTimeout(() => setSearching(false), 150)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") { setQ(""); e.currentTarget.blur(); }
+                if (e.key === "Enter") {
+                  const m = found.towns[0], f = found.facilities[0];
+                  if (m || f) { setQ(""); e.currentTarget.blur(); if (m) pickTown(m); else pickFacility(f); }
+                }
+              }} />
+            {searching && q.trim().length >= 2 && (
+              <ul className="sugg">
+                {found.towns.map((m) => (
+                  <li key={`t${m.id}`}><button onMouseDown={() => { setQ(""); pickTown(m); }}><b>{m.name}</b><span>{t("town")} · {provinceOf(m)}</span></button></li>
+                ))}
+                {found.facilities.map((f) => (
+                  <li key={f.i}><button onMouseDown={() => { setQ(""); pickFacility(f); }}><b>{f.name}</b><span>{[KIND_LABEL[f.kind], where(f)].filter(Boolean).join(" · ")}</span></button></li>
+                ))}
+                {!found.facilities.length && !found.towns.length && <li className="sugg-none">{t("Nothing found by that name.")}</li>}
+              </ul>
+            )}
+          </div>
+        </div>
+
         <aside className="fl-panel ty-panel glass fade-in">
           <div className="eyebrow">{t("Health · hospitals and hazards")}</div>
           <h1 className="ty-title">{t("Health")}</h1>
@@ -270,7 +300,7 @@ export function HealthPage() {
           )}
 
           <div className="seg fl-tabs" role="tablist">
-            {([["flood", t("Flood-prone")], ["danger", t("Other hazards")], ["find", t("Find")]] as [ListKey, string][]).map(([k, label]) => (
+            {([["flood", t("Flood-prone")], ["danger", t("Other hazards")]] as [ListKey, string][]).map(([k, label]) => (
               <button key={k} role="tab" aria-selected={list === k} className={list === k ? "on" : ""} onClick={() => { setList(k); setMore(false); }}>{label}</button>
             ))}
           </div>
@@ -289,21 +319,6 @@ export function HealthPage() {
               <FacilityList items={dangerList.slice(0, more ? 60 : 8)} sel={sel} onPick={pickFacility} where={where}
                 note={(f) => (f.pdz ? t("{name} danger zone", { name: pdzName(f.pdz) }) : hazardFlags(f).filter((x) => !x.includes("flood"))[0] ?? "")} />
               {dangerList.length > 8 && !more && <button className="btn more-list" onClick={() => setMore(true)}>{t("Show the top 60 of {n}", { n: dangerList.length.toLocaleString() })}</button>}
-            </>
-          )}
-          {list === "find" && (
-            <>
-              <input className="search" style={{ marginTop: 10, width: "100%", minWidth: 0 }} value={q} onChange={(e) => setQ(e.target.value)}
-                placeholder={t("A hospital, clinic or town…")} aria-label={t("Find a facility or town")} />
-              {found.towns.length > 0 && (
-                <ul className="fl-towns">
-                  {found.towns.map((m) => (
-                    <li key={m.id}><button onClick={() => pickTown(m)}><i style={{ background: "var(--ink-3)" }} /><span>{m.name}<small className="faint"> · {provinceOf(m)}</small></span><span className="mono faint">{t("town")}</span></button></li>
-                  ))}
-                </ul>
-              )}
-              <FacilityList items={found.facilities} sel={sel} onPick={pickFacility} where={where} note={(f) => KIND_LABEL[f.kind]} />
-              {q.trim().length >= 2 && !found.facilities.length && !found.towns.length && <p className="fl-note">{t("Nothing found by that name.")}</p>}
             </>
           )}
         </aside>

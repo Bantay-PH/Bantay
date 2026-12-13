@@ -182,7 +182,7 @@ export function Methodology() {
               <div>
                 <div className="eyebrow">{t("Event by event")}</div>
                 <h2>{t("Every eruption onset in the test period")}</h2>
-                <p>{tx("<lead>Lead time</lead> is how many days before onset the index first entered the Elevated band (score ≥ 40) and stayed there.", {}, { lead: (c) => <G k="Lead time">{c}</G> })}</p>
+                <p>{tx("<lead>Lead time</lead> is how many days before onset the index first entered the Moderate band (score ≥ 40) and stayed there.", {}, { lead: (c) => <G k="Lead time">{c}</G> })}</p>
               </div>
             </div>
             <div className="card" style={{ padding: 6, overflowX: "auto" }}>
