@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LANGS = ["tl", "ceb"];
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.(ts|tsx|mjs)$/.test(p) ? [p] : []; });
-const files = [...walk(join(root, "src")), join(root, "scripts", "route-pages.mjs")];
+const files = [...walk(join(root, "src")), join(root, "scripts", "route-pages.mjs"), join(root, "scripts", "articles.mjs")];
 
 const keys = new Map(); // phrase -> first file that uses it
 const problems = [];

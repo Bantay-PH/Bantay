@@ -10,8 +10,11 @@
 // Text is written in English here and looked up in src/i18n/<lang>.json, exactly as in the app;
 // scripts/i18n-check.mjs extracts the phrases passed to t() in this file too.
 // Titles and descriptions live in src/lib/pages.json, shared with the app's document.title.
+// The reading pages (provinces, faults, storms, earthquakes) and the extra text on each town's page
+// are written by scripts/articles.mjs; the app shows that same HTML (src/components/Article.tsx).
 // Canonical URLs assume the site is served from the root of P.site (BASE_PATH "/").
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { prepareArticles, writeArticles, writeOutline } from "./articles.mjs";
 import { flushImages, renderPng, sectionSvg, townSvg, volcanoSvg } from "./og-images.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,8 +34,16 @@ const LANGS = [
 ];
 const DICT = Object.fromEntries(LANGS.filter((l) => l.code !== "en")
   .map((l) => [l.code, JSON.parse(readFileSync(join(here, "..", "src", "i18n", `${l.code}.json`), "utf8"))]));
+// as lookup() in src/lib/i18n.tsx: a key may end in a note for translators (" @shaking") that is never shown
+const lookup = (lang, key) => {
+  const hit = DICT[lang]?.[key];
+  if (hit !== undefined) return hit;
+  const at = key.lastIndexOf(" @");
+  if (at < 0 || !/^\w+$/.test(key.slice(at + 2))) return key;
+  return DICT[lang]?.[key.slice(0, at)] ?? key.slice(0, at);
+};
 const translator = (lang) => (key, vars) => {
-  const s = DICT[lang]?.[key] ?? key;
+  const s = lookup(lang, key);
   return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
 };
 
@@ -119,7 +130,8 @@ const typhoonCount = (lat, lon) => {
   return n;
 };
 // strong shaking: the area lookup's count (shakingAt in src/lib/hazards.ts, with mmi() from src/lib/shaking.ts):
-// earthquakes since 1901 estimated to have shaken the place at intensity VI or more (5.5 before rounding)
+// earthquakes since 1901 estimated to have shaken the place at intensity VI or more (5.5 before rounding).
+// prepareArticles() counts them for each town while it lists the earthquakes that shook the town hardest.
 const quakeHistory = readData("quakes/history.json");
 const IPE = { c1: 12.27, c2: 2.27, c3: 0.1304, c4: -1.3, c5: -0.000707, c6: 1.95, c7: -0.577, h: 14 };
 const THETAS = Array.from({ length: 16 }, (_, i) => ((i + 0.5) / 16) * (Math.PI / 2));
@@ -138,15 +150,6 @@ const mmi = (mag, epiKm, depthKm) => {
   const lr = Math.log10(R), B = Math.max(0, Math.log10(R / 50));
   const v = IPE.c1 + IPE.c2 * (mag - 6) + IPE.c3 * (mag - 6) ** 2 + IPE.c4 * lr + IPE.c5 * R + IPE.c6 * B + IPE.c7 * mag * lr;
   return Math.max(1, Math.min(10, v));
-};
-const strongShaking = (lat, lon) => {
-  const h = quakeHistory;
-  let n = 0;
-  for (let i = 0; i < h.mag.length; i++) {
-    const km = kmBetween(lat, lon, h.lat[i], h.lon[i]);
-    if (km <= 600 && mmi(h.mag[i], km, h.depth[i] || 10) >= 5.5) n++;
-  }
-  return n;
 };
 // nearest active fault with no search box, as the area lookup measures it (the town pages only name
 // a fault within about 3 degrees)
@@ -184,11 +187,17 @@ const townFacts = new Map(towns.map((m) => {
   const here = admitting.filter((f) => f.muni === m.id);
   const l3 = admitting.filter((f) => f.kind === "hospital" && f.level === 3).map((f) => ({ f, km: kmBetween(m.lat, m.lon, f.lat, f.lon) })).sort((a, b) => a.km - b.km)[0];
   const stations = net.stations.filter((s) => s.muni === m.id).map((s) => s.name);
-  const nearby = towns.filter((o) => o.id !== m.id && o.province === m.province)
+  const nearby = towns.filter((o) => o.id !== m.id && provinceName(o.province) === provinceName(m.province)) // Metro Manila's districts count as one
     .map((o) => ({ o, km: kmBetween(m.lat, m.lon, o.lat, o.lon) })).sort((a, b) => a.km - b.km).slice(0, 12).map((x) => x.o);
   return [m.id, { flood, slide, fault, ty, tyN, volcanoKm: volcano?.km ?? null, volcano: volcano && volcano.km <= 60 ? volcano : null,
     hospitals: here.length, wet: here.filter((f) => (f.flood5 ?? 0) >= 3).length, l3, stations, nearby }];
 }));
+
+const A = prepareArticles({ readData, towns, townFacts, faults, storms, quakeHistory, volcanoes, kmBetween, segKm, mmi, provinceName, plainName,
+  outline: JSON.parse(readFileSync(join(here, "og-outline.json"), "utf8")) });
+A.townFacts = townFacts;
+writeOutline(A, dist);
+const articleCounts = {};
 
 const sitemap = [];
 let written = 0;
@@ -196,21 +205,24 @@ let written = 0;
 for (const L of LANGS) {
   const t = translator(L.code);
   const SECTIONS = [["/", t("Overview")], ["/earthquakes", t("Earthquakes")], ["/typhoons", t("Typhoons")], ["/floods", t("Floods")], ["/air", t("Air")], ["/health", t("Health")], ["/transport", t("Transport")],
-    ["/place", t("Area lookup")], ["/towns", t("All towns")], ["/methodology", t("Methodology")], ["/privacy", t("Privacy")]];
+    ["/place", t("Area lookup")], ["/towns", t("All towns")], ["/provinces", t("All provinces")], ["/latest-earthquakes", t("Latest earthquakes")],
+    ["/strong-earthquakes", t("Strong earthquakes")], ["/faults", t("Active faults")], ["/storms", t("Storms by year")], ["/methodology", t("Methodology")], ["/privacy", t("Privacy")]];
   const fmtYear = (y) => (y < 0 ? t("around {y} BCE", { y: -y }) : y < 1000 ? t("around {y} CE", { y }) : String(y));
 
   // Readable copy for crawlers and link previews that do not run JavaScript. React replaces the
   // contents of #root when it starts; the block is visually hidden so it never flashes first.
-  const prerender = (heading, description, extra) => {
+  // The part in <article data-article> is the page's own text: the app keeps it and shows it on the
+  // reading pages and in a town's dossier (src/lib/article.ts), so it is not lost when React starts.
+  const prerender = (heading, description, extra, article, lede) => {
     const nav = SECTIONS.map(([p, l]) => `<a href="${href(L, p)}">${esc(l)}</a>`).join(" · ");
     const list = [...monitored, ...others].map((v) =>
       `<li><a href="${href(L, `/volcano/${v.slug}`)}">${esc(t("{name} Volcano", { name: v.name }))}</a>${v.alert ? ` (${esc(t("Alert Level {level}", { level: v.alert.level }))})` : ""}</li>`).join("");
     return `<main style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">` +
-      `<h1>${esc(heading)}</h1><p>${esc(description)}</p>${extra ?? ""}<nav>${nav}</nav>` +
+      `<article data-article>${article ?? `<header data-head><h1>${esc(heading)}</h1><p>${esc(lede ?? description)}</p></header><div data-more>${extra ?? ""}</div>`}</article><nav>${nav}</nav>` +
       `<h2>${esc(t("Philippine volcanoes"))}</h2><ul>${list}</ul></main>`;
   };
 
-  const page = ({ path, title, heading, description, extra, data, noindex, image }) => {
+  const page = ({ path, title, heading, description, lede, extra, article, data, noindex, image }) => {
     const url = SITE + sitePath(L, path);
     const tags = [
       `<meta name="description" content="${esc(description)}" />`,
@@ -235,7 +247,7 @@ for (const L of LANGS) {
       .replace(/<html lang="[^"]*">/, () => `<html lang="${L.code}">`)
       .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
       .replace(/<meta name="description"[^>]*\/>/, () => tags)
-      .replace(`<div id="root"></div>`, () => `<div id="root">${prerender(heading, description, extra)}</div>`);
+      .replace(`<div id="root"></div>`, () => `<div id="root">${prerender(heading, description, extra, article, lede)}</div>`);
     if (!out.includes(`<link rel="canonical"`) && !noindex) throw new Error(`route-pages: head not rewritten for ${path}`);
     if (!out.includes(`<div id="root"><main`)) throw new Error(`route-pages: #root not found for ${path}`);
     if (!out.includes(`<html lang="${L.code}">`)) throw new Error(`route-pages: <html lang> not set for ${path}`);
@@ -323,10 +335,15 @@ for (const L of LANGS) {
     }) });
   }
 
-  // Every city and municipality, and an index of them by province.
+  // The reading pages: provinces, active faults, storms and strong earthquakes (scripts/articles.mjs).
   const LEVEL = [t("Very low"), t("Low"), t("Moderate"), t("High"), t("Very high")];
   const pct = (x) => `${Math.round(x * 100)}%`;
   const kmText = (x) => (x < 10 ? x.toFixed(1) : String(Math.round(x)));
+  const art = writeArticles(A, { L, t, esc, href, asset: (p) => BASE.replace(/\/$/, "") + p, write, P, SITE, sitePath, LEVEL, kmText, pct, fmtDate, today, townLastmod,
+    shareUrl, sectionSvg, firstSentence, listJoin });
+  Object.assign(articleCounts, art.counts);
+
+  // Every city and municipality, and an index of them by province.
   const byProvince = new Map();
   for (const m of towns) {
     const p = provinceName(m.province);
@@ -343,26 +360,30 @@ for (const L of LANGS) {
     } else parts.push(t("Flood risk: not mapped."));
     if (f.slide != null) parts.push(t("Landslide risk: {level}.", { level: LEVEL[f.slide] }));
     parts.push(t("About {n} typhoons a decade pass within 100 km.", { n: f.ty.toFixed(1) }));
-    if (f.fault) parts.push(t("Nearest active fault: {fault}, {km} km away.", { fault: f.fault.name, km: kmText(f.fault.km) }));
+    if (f.fault) parts.push(f.fault.name ? t("Nearest active fault: {fault}, {km} km away.", { fault: f.fault.name, km: kmText(f.fault.km) })
+      : t("Nearest active fault: {km} km away.", { km: kmText(f.fault.km) })); // the fault map names most faults, not all
     if (f.volcano) parts.push(t("Nearest active volcano: {name}, {km} km away.", { name: f.volcano.v.name, km: kmText(f.volcano.km) }));
+    // what the dossier's ratings do not already say: these stay on the page, under the ratings
+    const local = [];
     if (f.hospitals) {
-      parts.push(t("Hospitals and infirmaries mapped here: {n}.", { n: f.hospitals }));
-      if (f.wet) parts.push(t("Of these, {wet} stand where even a 5-year rain floods the land around them.", { wet: f.wet }));
-    } else parts.push(t("No hospital is mapped here yet."));
-    if (f.l3) parts.push(t("Nearest level 3 hospital: {name}, {km} km away.", { name: f.l3.f.name, km: kmText(f.l3.km) }));
-    if (f.stations.length) parts.push(t("Rail and busway stations: {list}.", { list: f.stations.join(", ") }));
+      local.push(t("Hospitals and infirmaries mapped here: {n}.", { n: f.hospitals }));
+      if (f.wet) local.push(t("Of these, {wet} stand where even a 5-year rain floods the land around them.", { wet: f.wet }));
+    } else local.push(t("No hospital is mapped here yet."));
+    if (f.l3) local.push(t("Nearest level 3 hospital: {name}, {km} km away.", { name: f.l3.f.name, km: kmText(f.l3.km) }));
+    if (f.stations.length) local.push(t("Rail and busway stations: {list}.", { list: f.stations.join(", ") }));
     const description = t("{town}, {province}. {facts}", { town: plainName(m.name), province, facts: parts.slice(0, 3).join(" ") });
     const links = [
-      `<p><a href="${href(L, `/health?town=${m.id}`)}">${esc(t("Hospitals and health centres on the map →"))}</a></p>`,
-      f.nearby.length ? `<h2>${esc(t("More towns in {province}", { province }))}</h2><ul>${f.nearby.map((o) =>
-        `<li><a href="${href(L, `/town/${o.slug}`)}">${esc(plainName(o.name))}</a></li>`).join("")}</ul>` : "",
-      `<p><a href="${href(L, "/towns")}">${esc(t("All cities and municipalities →"))}</a></p>`,
+      f.nearby.length ? `<section><h2>${esc(t("More towns in {province}", { province }))}</h2><ul class="art-list towns">${f.nearby.map((o) =>
+        `<li><a href="${href(L, `/town/${o.slug}`)}">${esc(plainName(o.name))}</a></li>`).join("")}</ul></section>` : "",
+      `<nav class="art-more"><a href="${href(L, `/health?town=${m.id}`)}">${esc(t("Hospitals and health centres on the map →"))}</a>` +
+        `<a href="${href(L, "/towns")}">${esc(t("All cities and municipalities →"))}</a></nav>`,
     ].join("");
     write(`/town/${m.slug}`, {
       title: t(P.town.title, { town: label }),
       heading: t("{town}: hazard profile", { town: label }),
       description,
-      extra: `${parts.length > 3 ? `<p>${esc(parts.slice(3).join(" "))}</p>` : ""}${links}`,
+      lede: t("{town}, {province}. {facts}", { town: plainName(m.name), province, facts: parts.join(" ") }),
+      extra: `<p>${esc(local.join(" "))}</p>${art.townMore(m, f, province)}${links}`,
       data: {
         "@context": "https://schema.org", "@type": "AdministrativeArea", name: label, url: SITE + sitePath(L, `/town/${m.slug}`), description,
         geo: { "@type": "GeoCoordinates", latitude: m.lat, longitude: m.lon },
@@ -375,14 +396,14 @@ for (const L of LANGS) {
       labels: { flood: t("Flooding"), slide: t("Landslide"), notMapped: t("not mapped") },
       stats: [
         { value: f.ty.toFixed(1), label: t("typhoons a decade pass within 100 km") },
-        f.fault ? { value: `${kmText(f.fault.km)} km`, label: t("to the nearest active fault, {fault}", { fault: f.fault.name }) } : null,
+        f.fault ? { value: `${kmText(f.fault.km)} km`, label: f.fault.name ? t("to the nearest active fault, {fault}", { fault: f.fault.name }) : t("to the nearest active fault") } : null,
       ].filter(Boolean),
     }) });
   }
   write("/towns", {
     ...meta(P.towns),
     extra: [...byProvince.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([p, ms]) =>
-      `<h2>${esc(p)}</h2><ul>${ms.sort((a, b) => a.name.localeCompare(b.name)).map((m) => `<li><a href="${href(L, `/town/${m.slug}`)}">${esc(plainName(m.name))}</a></li>`).join("")}</ul>`).join(""),
+      `<h2>${A.provSlug.has(p) ? `<a href="${href(L, `/province/${A.provSlug.get(p)}`)}">${esc(p)}</a>` : esc(p)}</h2><ul>${ms.sort((a, b) => a.name.localeCompare(b.name)).map((m) => `<li><a href="${href(L, `/town/${m.slug}`)}">${esc(plainName(m.name))}</a></li>`).join("")}</ul>`).join(""),
   }, { lastmod: townLastmod, svg: sectionSvg({ eyebrow: t("Cities and municipalities"), title: t(P.towns.heading), line: firstSentence(t(P.towns.description)), url: shareUrl("/towns") }) });
 }
 
@@ -429,7 +450,7 @@ const benchmarks = {
   note: "sorted per-town values behind the area lookup's national comparison; see scripts/route-pages.mjs",
   towns: towns.length, typhoonYears: tyYears,
   typhoons: sortedOf(towns.map((m) => townFacts.get(m.id).tyN)),
-  shaking: sortedOf(towns.map((m) => strongShaking(m.lat, m.lon))),
+  shaking: sortedOf(towns.map((m) => A.town.get(m.id).strong)),
   fault: sortedOf(towns.map((m) => km1(faultKm(m.lat, m.lon)))),
   volcano: sortedOf(towns.map((m) => { const k = townFacts.get(m.id).volcanoKm; return k == null ? null : km1(k); })),
   flood100: sortedOf(towns.map((m) => m.flood100?.[1])),
@@ -445,4 +466,5 @@ writeFileSync(join(dist, "sitemap.xml"),
   sitemap.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n") +
   "\n</urlset>\n");
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`reading pages per language: ${Object.entries(articleCounts).map(([k, n]) => `${n} ${k}`).join(", ")}`);
 console.log(`route pages: ${written} written in ${LANGS.length} languages (+ 404.html, sitemap.xml, robots.txt); share images: ${img.made} drawn, ${img.copied} from the cache, ${img.pruned} old ones dropped`);

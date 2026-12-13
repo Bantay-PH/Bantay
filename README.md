@@ -323,6 +323,43 @@ within 100 km, the nearest active fault and volcano, hospitals and how many floo
 rail stations. Only slow-changing data goes in, so the pages stay the same between data
 deploys. `/towns` lists them all by province, and every page links to it.
 
+A town's page also carries what its dossier's ratings do not say: the strongest typhoons to pass
+within 100 km, the earthquakes that shook it hardest, the large floods on record that reached it,
+and links to its province, its nearest fault and its neighbours.
+
+## Reading pages: provinces, faults, storms and earthquakes
+
+Pages people search for by name, each in the three languages, written by `web/scripts/articles.mjs`
+(called from `route-pages.mjs`):
+
+| Address | What it is | How many |
+|---|---|---|
+| `/province/<slug>`, `/provinces` | every town of a province ranked by flood-prone land, with its faults, strongest storms and earthquakes | 84 |
+| `/fault/<slug>`, `/faults` | a named active fault: length, how it moves, the towns nearest its trace, earthquakes near it | 115 |
+| `/typhoon/<slug>`, `/storms` | a named storm whose centre came within 200 km of a town at tropical-storm strength: track, peak winds, the towns and provinces it passed | 335 |
+| `/earthquake/<slug>`, `/strong-earthquakes` | an earthquake of magnitude 5 or more since 2018 (PHIVOLCS), or 6.5 or more since 1901 (USGS): estimated shaking by town, the earthquakes that followed, the nearest fault | 891 |
+| `/latest-earthquakes` | PHIVOLCS's list for the last 7 days, refreshed with every data update | 1 |
+
+**One text, shown twice.** Each page's text is plain HTML inside `<article data-article>` in the page
+file, where search engines and link previews read it without running the app. The app keeps that
+HTML before React starts (`web/src/lib/article.ts`) and shows it as it is
+(`web/src/components/Article.tsx`), on these pages and under the ratings in a town's dossier. So a
+visitor and a search engine read the same words and follow the same links, and nothing is written
+twice. Moving between these pages inside the app fetches the next page's file and takes the text
+from it. The small maps are one shared outline (`/ph-outline.svg`) that each page zooms into.
+
+**Addresses never change once published.** A province's and a fault's come from its name, a storm's
+from its name and season (`haiyan-2013`). An earthquake's is its Philippine date and time and the
+nearest town's province (`2023-12-02-2237-surigao-del-sur`; the magnitude is left out because it is
+the figure most often revised). `pipeline/quake_pages.py` keeps the register in
+`web/public/data/quakes/events.json`, which is committed: each run keeps the address of every
+earthquake it can still find, even if PHIVOLCS has revised its time, place or size, and an
+earthquake with a page keeps it while the catalogue still lists it at magnitude 4.5 or more. It
+runs at the end of the earthquake export, so the data update adds new earthquakes by itself.
+
+The site is at about 16,400 files of the 20,000 Cloudflare Pages allows on the free plan. Each new
+earthquake or storm page is three files (one per language); they share their section's share image.
+
 Each page also gets its own share image (1200 x 630) in its language, so a link posted to Facebook
 or Messenger shows that town, volcano or section: `web/scripts/og-images.mjs` draws it as SVG
 (Geist fonts under the SIL Open Font License, in `web/scripts/fonts/`; the island outline is

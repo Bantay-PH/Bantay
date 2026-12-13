@@ -3,6 +3,10 @@
 /** A town as people write and search it: "City of Marikina" -> "Marikina City" (as in scripts/route-pages.mjs). */
 export const plainName = (n: string) => n.replace(/^City of (.+)$/, "$1 City");
 
+/** The address of a province's page, /province/<slug>, from its name (as slugify in scripts/articles.mjs). */
+export const provinceSlug = (name: string) => name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 let slugsP: Promise<Record<string, number>> | null = null;
 export function loadTownSlugs(): Promise<Record<string, number>> {
   if (!slugsP) {

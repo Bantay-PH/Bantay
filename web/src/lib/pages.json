@@ -68,5 +68,43 @@
   "volcano": {
     "title": "{name} Volcano: alert level and eruption risk · BANTAY",
     "titleOther": "{name} Volcano: eruption history and risk · BANTAY"
+  },
+  "province": {
+    "title": "{province}: flood-prone towns, landslide, typhoon and earthquake risk · BANTAY"
+  },
+  "provinces": {
+    "title": "Hazard profiles for every province in the Philippines · BANTAY",
+    "heading": "Every province",
+    "description": "Flood, landslide, typhoon and earthquake risk for every province in the Philippines, town by town: which towns flood most, the active faults nearby and the strongest storms and earthquakes on record."
+  },
+  "fault": {
+    "title": "{fault}: map, nearby towns and past earthquakes · BANTAY"
+  },
+  "faults": {
+    "title": "Active faults in the Philippines: list, map and nearby towns · BANTAY",
+    "heading": "Active faults in the Philippines",
+    "description": "Every named active fault on the map of the Philippines, with its length, the towns closest to it and the earthquakes recorded near it. Choose a fault."
+  },
+  "storm": {
+    "title": "{category} {name}, {year}: track and the towns it passed · BANTAY"
+  },
+  "storms": {
+    "title": "Philippine typhoons by year since 1980: every named storm · BANTAY",
+    "heading": "Typhoons and storms by year",
+    "description": "Every named storm that came near the Philippines since 1980, year by year, with its track, peak winds and the towns its centre passed."
+  },
+  "quake": {
+    "titleNear": "Magnitude {mag} earthquake near {town}, {province}, {date} · BANTAY",
+    "titleOff": "Magnitude {mag} earthquake off {province}, {date} · BANTAY"
+  },
+  "latestQuakes": {
+    "title": "Earthquake today in the Philippines: the latest earthquakes · BANTAY",
+    "heading": "Latest earthquakes in the Philippines",
+    "description": "The latest earthquakes in the Philippines located by PHIVOLCS, with time, magnitude, depth and the nearest town."
+  },
+  "strongQuakes": {
+    "title": "Strong earthquakes in the Philippines since 1901: full list · BANTAY",
+    "heading": "Strong Philippine earthquakes",
+    "description": "Every earthquake of magnitude 5 or more located by PHIVOLCS since 2018, and every magnitude 6.5 or more since 1901, each with the towns it shook and the earthquakes that followed."
   }
 }

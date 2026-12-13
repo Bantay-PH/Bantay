@@ -100,3 +100,11 @@ def export(min_mag: float = 2.5) -> None:
     })
     shutil.copy(PROCESSED / "faults_ph.geojson", WEB_DATA / "faults.geojson")
     print(f"quake web data: {len(cat):,} hypocentres (M≥{min_mag}), {len(city_rows)} cities")
+    # The earthquakes with their own page, and their fixed addresses. If this fails the site keeps the
+    # register it has, so it must not stop the rest of the data update: report it and carry on.
+    try:
+        from .quake_pages import build as quake_pages
+        quake_pages()
+    except Exception as e:
+        print(f"!!! earthquake pages failed: {e!r}")
+        print(f"::warning title=earthquake pages::{e!r}")  # GitHub Actions annotation

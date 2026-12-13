@@ -256,7 +256,7 @@ body.nav-compact .mnav-note a { color: var(--ink-2); border-bottom: 1px solid va
   }
   .dossier.sheet.full { height: calc(100svh - 62px - env(safe-area-inset-top)); }
   .dz-head { padding: 4px 16px 10px; }
-  .dz-head h2 { font-size: 24px; }
+  .dz-head h2, .dz-head h1 { font-size: 24px; }
   .dz-body { padding: 4px 16px 16px; }
   .dossier .lvl.open { margin: 0 -16px; padding: 0 16px; }
   .dz-stats { gap: 8px; }

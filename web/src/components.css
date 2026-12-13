@@ -735,3 +735,83 @@ a.more { display: inline-block; text-decoration: none; }
 /* the area lookup's report sits over a busy satellite map: a near-solid panel keeps its text readable */
 .dossier.glass { background: var(--marks), rgba(9, 11, 14, 0.94); backdrop-filter: blur(24px) saturate(1.05); -webkit-backdrop-filter: blur(24px) saturate(1.05); }
 .dossier .lvl-why { color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- reading pages
+   A province, an active fault, a storm, an earthquake and their lists. The HTML is written at build
+   time by scripts/articles.mjs and shown as it is (src/components/Article.tsx), so these rules style
+   plain elements: header, dl, table, ul, figure. */
+.art-page { min-height: 100vh; }
+.art { max-width: 1080px; margin: 0 auto; padding: 124px 28px 56px; }
+.art header h1 { font-size: clamp(32px, 4.4vw, 56px); letter-spacing: -0.04em; line-height: 1.04; margin: 12px 0 18px; font-weight: 500; max-width: 24ch; text-wrap: balance; }
+.art .lede { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 70ch; margin: 0; }
+.art a { color: var(--ink-1); border-bottom: 1px solid var(--hairline-strong); transition: border-color .2s; }
+.art a:hover { border-bottom-color: var(--hud); }
+.art-top { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; margin-top: 36px; align-items: start; }
+.art > .art-facts { margin-top: 36px; max-width: 560px; }
+.art-map { margin: 0; }
+.art-map svg { display: block; width: 100%; aspect-ratio: 1; background: #0a0e11; border: 1px solid var(--hairline); border-radius: var(--radius); }
+.art-map figcaption { font-size: 12px; color: var(--ink-3); margin-top: 8px; line-height: 1.45; }
+.art-map .grat { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.art-map .pts { fill: none; stroke: #7d848b; stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.art-map .pts.big { stroke-width: 7px; }
+.art-map .pts.lvx { stroke: #3c434a; }
+.art-map .pts.lv0 { stroke: var(--neutral-level); }
+.art-map .pts.lv1 { stroke: var(--ember-1); }
+.art-map .pts.lv2 { stroke: var(--ember-3); }
+.art-map .pts.lv3 { stroke: var(--ember-4); }
+.art-map .pts.lv4 { stroke: var(--ember-5); }
+.art-map .trace { fill: none; stroke: var(--ember-4); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.art-map .ring { fill: none; stroke: var(--ember-4); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; opacity: 0.6; }
+.art-map .epi { fill: var(--ember-5); }
+.art-map .trk { fill: none; stroke: var(--hud); stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: 0.7; }
+.art-map .trk.ty { stroke: var(--ember-4); stroke-width: 2.6px; opacity: 1; }
+.art-facts { margin: 0; padding: 6px 20px; background: var(--marks), var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.art-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+.art-facts > div:first-child { border-top: 0; }
+.art-facts dt { color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+.art-facts dd { margin: 0; text-align: right; font-size: 15px; font-weight: 500; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.art section { margin-top: 44px; }
+.art h2 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; margin: 0 0 14px; }
+.art-scroll { overflow-x: auto; }
+.art-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.art-table th { text-align: left; vertical-align: bottom; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--hairline-strong); }
+.art-table td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.art-table td:first-child { color: var(--ink-1); }
+.art-table small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+.art .nw { white-space: nowrap; }
+.art .lv3, .art .lv4 { color: var(--ember-5); }
+.art-list { list-style: none; margin: 0; padding: 0; }
+.art-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 7px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+.art-list li span { color: var(--ink-3); font-size: 12.5px; }
+.art-list.cols { columns: 3 280px; column-gap: 36px; }
+.art-list.cols li { break-inside: avoid; }
+.art-inline { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+.art-note { margin: 12px 0 0; max-width: 82ch; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+.art-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 44px 0 0; }
+.art a.btn { border: 1px solid var(--hairline); }
+.art a.btn.cta { border-color: transparent; }
+.art-more { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 13px; }
+@media (max-width: 820px) {
+  .art { padding: 92px 16px 36px; }
+  .art .lede { font-size: 15.5px; }
+  .art-top { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 24px; }
+  .art-map { max-width: 440px; }
+  .art-facts { padding: 4px 14px; }
+  .art section { margin-top: 34px; }
+  .art-table { font-size: 13px; }
+  .art-table .opt { display: none; }
+  .art-table th, .art-table td { padding-right: 10px; }
+}
+/* the same text in a town's dossier, under the ratings */
+.dz-head h1 { margin: 6px 0 2px; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 600; }
+.dz-art > p, .dz-art section > p { font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 0; padding: 12px 0; }
+.dz-art section { padding: 14px 0; border-top: 1px solid var(--hairline); }
+.dz-art section > p { padding: 0 0 8px; }
+.dz-art h2 { font-family: var(--font-mono); font-size: 10.5px; font-weight: 450; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+.dz-art ul { list-style: none; margin: 0; padding: 0; }
+.dz-art li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px; padding: 4px 0; font-size: 13px; border: 0; }
+.dz-art li span { color: var(--ink-3); font-size: 12px; }
+.dz-art ul.towns { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.dz-art ul.towns li { padding: 0; }
+.dz-art a { color: var(--ink-1); border-bottom: 1px solid var(--hairline-strong); }
+.dz-art .art-more { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 14px 0; border-top: 1px solid var(--hairline); font-size: 12px; }

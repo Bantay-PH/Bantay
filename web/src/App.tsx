@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { ArticlePage } from "./components/Article";
 import { LangSwitch } from "./components/LangSwitch";
 import { TooltipLayer } from "./components/Tooltips";
 import { BRAND } from "./lib/brand";
@@ -142,6 +143,9 @@ export default function App() {
         <Route path="/place" element={<PlacePage />} />
         <Route path="/town/:slug" element={<TownPage />} />
         <Route path="/towns" element={<TownsIndex />} />
+        {/* reading pages: their text is written at build time (scripts/articles.mjs) and shown as it is */}
+        {["/provinces", "/province/:slug", "/faults", "/fault/:slug", "/storms", "/typhoon/:slug", "/latest-earthquakes", "/strong-earthquakes", "/earthquake/:slug"]
+          .map((p) => <Route key={p} path={p} element={<ArticlePage />} />)}
         <Route path="/widgets" element={<WidgetsPage />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/privacy" element={<Privacy />} />
@@ -157,6 +161,7 @@ export default function App() {
                 pagasa: (c) => <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noreferrer">{c}</a>,
               })}
           </p>
+          <p className="footer-links"><NavLink to="/latest-earthquakes">{t("Latest earthquakes")}</NavLink> · <NavLink to="/strong-earthquakes">{t("Strong earthquakes")}</NavLink> · <NavLink to="/faults">{t("Active faults")}</NavLink> · <NavLink to="/storms">{t("Storms by year")}</NavLink> · <NavLink to="/provinces">{t("All provinces")}</NavLink></p>
           <p className="footer-links"><NavLink to="/towns">{t("All towns")}</NavLink> · <NavLink to="/widgets">{t("Hazard cards for your website")}</NavLink> · <NavLink to="/methodology">{t("Methodology")}</NavLink> · <NavLink to="/privacy">{t("Privacy")}</NavLink></p>
         </footer>
       )}

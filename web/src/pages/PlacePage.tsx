@@ -2,7 +2,9 @@ import { useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import * as THREE from "three";
+import { ArticleHtml } from "../components/Article";
 import { Hud } from "../components/Hud";
+import { splitArticle, useArticle } from "../lib/article";
 import { SheetHandle, useSheet } from "../components/Sheet";
 import { IS_PHONE, safeTop } from "../lib/device";
 import { hasNavigated } from "../lib/navMemory";
@@ -142,8 +144,13 @@ function Scramble({ target, resolve }: { target: Target; resolve: number }) {
 }
 
 /** The area lookup. On a town's own page (/town/<slug>) `townId` opens that town; choosing anything
-    else from there moves on to /place, so the town address always shows that town. */
-export function PlacePage({ townId }: { townId?: number } = {}) {
+    else from there moves on to /place, so the town address always shows that town.
+    A town's page also has prewritten text (its past storms, earthquakes and floods, and links to its
+    province and neighbours: src/lib/article.ts). The dossier shows it under the ratings; until the
+    dossier is up it stays in the page for screen readers and search engines, so it is never missing. */
+export function PlacePage({ townId, townSlug }: { townId?: number; townSlug?: string } = {}) {
+  const { art } = useArticle(townSlug ? `/town/${townSlug}` : null);
+  const townText = useMemo(() => (art ? splitArticle(art.html) : null), [art]);
   const [params, setSearch] = useSearchParams();
   const navigate = useNavigate();
   const setParams = useCallback((q: Record<string, string>, opts?: { replace?: boolean }) => {
@@ -331,7 +338,7 @@ export function PlacePage({ townId }: { townId?: number } = {}) {
           <div className="dz-head">
             <div>
               <div className="eyebrow">{t("Hazard dossier")}</div>
-              <h2>{target.name}</h2>
+              {townId ? <h1>{target.name}</h1> : <h2>{target.name}</h2>}
               <div className="faint" style={{ fontSize: 12 }}>{target.sub}</div>
             </div>
             <div className="dz-actions">
@@ -343,10 +350,11 @@ export function PlacePage({ townId }: { townId?: number } = {}) {
           {!report ? (
             <div className="dz-loading mono"><span>{t("ANALYZING HAZARD RECORDS…")}</span><i /></div>
           ) : (
-            <Dossier r={report} name={target.name} />
+            <Dossier r={report} name={target.name} more={townText?.more} />
           )}
         </aside>
       )}
+      {art && !(target && phase === "locked" && report) && <ArticleHtml className="sr-only" html={art.html} />}
     </div>
   );
 }
@@ -424,7 +432,7 @@ function National({ b, prefix, inButton }: { b: BenchLine; prefix?: string; inBu
   );
 }
 
-function Dossier({ r, name }: { r: PlaceReport; name: string }) {
+function Dossier({ r, name, more }: { r: PlaceReport; name: string; more?: string }) {
   // links keep the place in view on the next page instead of resetting to the whole country,
   // and carry this lookup's address so that page can link straight back to it
   const loc = useLocation();
@@ -576,6 +584,8 @@ function Dossier({ r, name }: { r: PlaceReport; name: string }) {
           </Fold>
         )}
       </section>
+
+      {more && <ArticleHtml className="dz-art stagger" html={more} />}
 
       {r.muni && r.scope === "muni" && <EmbedLink muni={r.muni.id} name={r.muni.name} />}
 
