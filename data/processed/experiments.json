@@ -8,7 +8,7 @@
    "Log loss": 0.6,
    "Onsets flagged": "29/29",
    "Quiet days flagged": 0.984,
-   "Precision @ Elevated": 0.292
+   "Precision @ Moderate": 0.292
   },
   "Alert level only": {
    "C": 0.003,
@@ -18,7 +18,7 @@
    "Log loss": 0.5735,
    "Onsets flagged": "29/29",
    "Quiet days flagged": 0.984,
-   "Precision @ Elevated": 0.292
+   "Precision @ Moderate": 0.292
   },
   "Persistence (recent eruptions)": {
    "C": 0.1,
@@ -28,7 +28,7 @@
    "Log loss": 0.453,
    "Onsets flagged": "29/29",
    "Quiet days flagged": 0.952,
-   "Precision @ Elevated": 0.299
+   "Precision @ Moderate": 0.299
   },
   "Alert level + persistence": {
    "C": 0.03,
@@ -38,7 +38,7 @@
    "Log loss": 0.4582,
    "Onsets flagged": "29/29",
    "Quiet days flagged": 0.979,
-   "Precision @ Elevated": 0.293
+   "Precision @ Moderate": 0.293
   },
   "Instrument signals only (no alert level, no eruption history)": {
    "C": 0.003,
@@ -48,7 +48,7 @@
    "Log loss": 0.5665,
    "Onsets flagged": "29/29",
    "Quiet days flagged": 0.781,
-   "Precision @ Elevated": 0.335
+   "Precision @ Moderate": 0.335
   },
   "Full model without regional earthquakes": {
    "C": 0.003,
@@ -58,7 +58,7 @@
    "Log loss": 0.4442,
    "Onsets flagged": "28/29",
    "Quiet days flagged": 0.672,
-   "Precision @ Elevated": 0.372
+   "Precision @ Moderate": 0.372
   },
   "Full model": {
    "C": 0.003,
@@ -68,7 +68,7 @@
    "Log loss": 0.4423,
    "Onsets flagged": "28/29",
    "Quiet days flagged": 0.68,
-   "Precision @ Elevated": 0.366
+   "Precision @ Moderate": 0.366
   }
  },
  "modelFamilies": {
@@ -80,7 +80,7 @@
    "Log loss": 0.4423,
    "Onsets flagged": "28/29",
    "Quiet days flagged": 0.68,
-   "Precision @ Elevated": 0.366
+   "Precision @ Moderate": 0.366
   },
   "Logistic + per-volcano baselines": {
    "ROC AUC": 0.857,
@@ -89,7 +89,7 @@
    "Log loss": 0.4027,
    "Onsets flagged": "26/29",
    "Quiet days flagged": 0.457,
-   "Precision @ Elevated": 0.456
+   "Precision @ Moderate": 0.456
   },
   "Gradient-boosted trees": {
    "ROC AUC": 0.862,
@@ -98,7 +98,7 @@
    "Log loss": 0.4143,
    "Onsets flagged": "26/29",
    "Quiet days flagged": 0.382,
-   "Precision @ Elevated": 0.494
+   "Precision @ Moderate": 0.494
   },
   "Gradient-boosted trees + per-volcano baselines": {
    "ROC AUC": 0.858,
@@ -107,7 +107,7 @@
    "Log loss": 0.4183,
    "Onsets flagged": "25/29",
    "Quiet days flagged": 0.367,
-   "Precision @ Elevated": 0.504
+   "Precision @ Moderate": 0.504
   },
   "Blend of both (chosen)": {
    "ROC AUC": 0.866,
@@ -116,7 +116,7 @@
    "Log loss": 0.3957,
    "Onsets flagged": "26/29",
    "Quiet days flagged": 0.393,
-   "Precision @ Elevated": 0.488
+   "Precision @ Moderate": 0.488
   }
  },
  "horizons": {
