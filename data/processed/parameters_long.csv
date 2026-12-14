@@ -1,4 +1,44 @@
 volcano,date,type,lang,bid,endpoint,label,sublabel,value
+Bulusan,2026-12-14,bulletin,en,15287,activity-bvo,Seismicity,,4 volcanic earthquakes
+Bulusan,2026-12-14,bulletin,en,15287,activity-bvo,Sulfur Dioxide Flux,,98 tonnes / day (09 December 2026)
+Bulusan,2026-12-14,bulletin,en,15287,activity-bvo,Plume,,Weak emission
+Bulusan,2026-12-14,bulletin,en,15287,activity-bvo,Ground Deformation,,Short-term inflation of the edifice
+Bulusan,2026-12-14,bulletin,fil,15287,activity-bvo,Seismicity,,4 volcanic earthquakes
+Bulusan,2026-12-14,bulletin,fil,15287,activity-bvo,Sulfur Dioxide Flux,,98 tonelada / araw (09 Disyembre 2026)
+Bulusan,2026-12-14,bulletin,fil,15287,activity-bvo,Plume,,Mahinang pagsingaw
+Bulusan,2026-12-14,bulletin,fil,15287,activity-bvo,Ground Deformation,,Panandaliang pamamaga ng bulkan
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Eruption,,2 Moderately Explosive eruption (1-10 minutes long)
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Activity,,1 ash emission event (290 minutes long)
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Seismicity,,19 volcanic earthquakes including 3 volcanic tremors (2-290 minutes long)
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Sulfur Dioxide Flux,,7211 tonnes / day (13 December 2026)
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Plume,,3000 meters tall; Voluminous emission; west-southwest drift
+Kanlaon,2026-12-14,bulletin,en,15285,activity-kvo,Ground Deformation,,Inflation of the edifice with short-term deflation
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Eruption,,2 Moderately Explosive eruption (1-10 minuto ang haba)
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Activity,,1 pagbuga ng abo (290 minuto ang haba)
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Seismicity,,19 volcanic earthquakes kabilang ang 3 volcanic tremors (2-290 minuto ang haba)
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Sulfur Dioxide Flux,,7211 tonelada / araw (13 Disyembre 2026)
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Plume,,3000 metrong taas; Malakas na pagsingaw; napadpad sa kanluran-timog-kanluran
+Kanlaon,2026-12-14,bulletin,fil,15285,activity-kvo,Ground Deformation,,Pamamaga ng bulkan na may panandaliang pag-impis
+Mayon,2026-12-14,bulletin,en,15286,activity-mvo,Seismicity,,8 volcanic earthquakes
+Mayon,2026-12-14,bulletin,en,15286,activity-mvo,Sulfur Dioxide Flux,,1953 tonnes / day (13 December 2026)
+Mayon,2026-12-14,bulletin,en,15286,activity-mvo,Plume,,"Moderate emission; southwest,west-southwest and west-northwest drift"
+Mayon,2026-12-14,bulletin,en,15286,activity-mvo,Ground Deformation,,Inflation of the edifice with short-term deflation on the northeastern sector
+Mayon,2026-12-14,bulletin,fil,15286,activity-mvo,Seismicity,,8 volcanic earthquakes
+Mayon,2026-12-14,bulletin,fil,15286,activity-mvo,Sulfur Dioxide Flux,,1953 tonelada / araw (13 Disyembre 2026)
+Mayon,2026-12-14,bulletin,fil,15286,activity-mvo,Plume,,"Katamtamang pagsingaw; napadpad sa timog-kanluran, kanluran-timog-kanluran at kanluran-hilagang kanluran"
+Mayon,2026-12-14,bulletin,fil,15286,activity-mvo,Ground Deformation,,Pamamaga ng bulkan na may panandaliang pag-impis sa hilagang-silangan
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Seismicity,,6 volcanic earthquakes
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Temperature,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Sulfur Dioxide Flux,,288 tonnes / day (08 December 2026)
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Plume,,Weak emission
+Taal,2026-12-14,bulletin,en,15284,activity-tvo,Ground Deformation,,Short-term inflation of Taal Volcano Island
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Seismicity,,6 volcanic earthquakes
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Temperatura,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Sulfur Dioxide Flux,,288 tonelada / araw (08 Disyembre 2026)
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Plume,,Mahinang pagsingaw
+Taal,2026-12-14,bulletin,fil,15284,activity-tvo,Ground Deformation,,Panandaliang pamamaga ng Taal Volcano Island
 Bulusan,2026-12-13,bulletin,en,15283,activity-bvo,Seismicity,,5 volcanic earthquakes
 Bulusan,2026-12-13,bulletin,en,15283,activity-bvo,Sulfur Dioxide Flux,,98 tonnes / day (09 December 2026)
 Bulusan,2026-12-13,bulletin,en,15283,activity-bvo,Plume,,Obscured

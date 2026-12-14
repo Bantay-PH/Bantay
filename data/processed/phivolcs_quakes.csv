@@ -140045,8 +140045,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-13 08:13,2026-12-13T00:13:00Z,17.16,122.62,15.0,2.4,023 km N 61° E of Palanan (Isabela),current_2026_12.html.gz
 2026-12-13 09:10,2026-12-13T01:10:00Z,13.83,120.24,30.0,1.6,013 km N 04° W of Looc (Occidental Mindoro),current_2026_12.html.gz
 2026-12-13 09:40,2026-12-13T01:40:00Z,13.63,119.9,61.0,1.7,035 km S 44° W of Lubang (Occidental Mindoro),current_2026_12.html.gz
-2026-12-13 10:06,2026-12-13T02:06:00Z,9.68,126.18,33.0,1.4,012 km S 18° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-13 10:07,2026-12-13T02:07:00Z,16.75,120.17,17.0,2.5,020 km N 81° W of Bacnotan (La Union),current_2026_12.html.gz
+2026-12-13 10:06,2026-12-13T02:06:00Z,9.71,126.21,33.0,1.6,010 km S 40° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-13 10:07,2026-12-13T02:07:00Z,16.7,120.29,1.0,2.7,006 km N 63° W of San Juan (La Union),current_2026_12.html.gz
 2026-12-13 10:13,2026-12-13T02:13:00Z,16.67,120.25,10.0,2.8,008 km S 81° W of San Juan (La Union),current_2026_12.html.gz
 2026-12-13 12:15,2026-12-13T04:15:00Z,8.61,127.66,36.0,3.9,148 km N 80° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
 2026-12-13 12:25,2026-12-13T04:25:00Z,17.27,122.21,36.0,2.8,012 km S 57° W of Divilacan (Isabela),current_2026_12.html.gz
@@ -140057,7 +140057,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-13 14:27,2026-12-13T06:27:00Z,5.75,125.22,2.0,3.0,008 km S 13° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-13 16:23,2026-12-13T08:23:00Z,10.17,124.9,34.0,1.5,009 km N 58° E of City Of Maasin (Southern Leyte),current_2026_12.html.gz
 2026-12-13 16:39,2026-12-13T08:39:00Z,6.13,126.53,50.0,2.0,077 km S 41° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
-2026-12-13 17:13,2026-12-13T09:13:00Z,5.1,126.32,30.0,2.3,103 km S 66° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-13 17:13,2026-12-13T09:13:00Z,5.11,126.2,23.0,2.6,090 km S 63° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-13 17:50,2026-12-13T09:50:00Z,14.17,120.42,111.0,1.7,026 km N 65° W of Nasugbu (Batangas),current_2026_12.html.gz
 2026-12-13 18:05,2026-12-13T10:05:00Z,13.23,122.17,10.0,1.8,013 km S 45° E of Torrijos (Marinduque),current_2026_12.html.gz
 2026-12-13 18:10,2026-12-13T10:10:00Z,12.99,121.13,27.0,2.1,026 km S 38° W of Victoria (Oriental Mindoro),current_2026_12.html.gz
@@ -140080,3 +140080,19 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-14 01:44,2026-12-13T17:44:00Z,11.3,124.57,8.0,2.1,008 km N 87° W of Capoocan (Leyte),current_2026_12.html.gz
 2026-12-14 03:13,2026-12-13T19:13:00Z,17.39,120.18,20.0,1.9,028 km S 51° W of Caoayan (Ilocos Sur),current_2026_12.html.gz
 2026-12-14 03:17,2026-12-13T19:17:00Z,3.86,125.55,48.0,2.8,173 km S 05° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-14 04:19,2026-12-13T20:19:00Z,5.61,125.36,26.0,2.0,023 km N 16° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-14 04:40,2026-12-13T20:40:00Z,9.56,126.57,34.0,1.8,052 km S 61° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-14 04:46,2026-12-13T20:46:00Z,8.96,126.2,62.0,1.8,008 km S 28° W of Tago (Surigao Del Sur),current_2026_12.html.gz
+2026-12-14 04:46,2026-12-13T20:46:00Z,5.66,125.11,27.0,1.5,020 km S 29° W of Glan (Sarangani),current_2026_12.html.gz
+2026-12-14 05:28,2026-12-13T21:28:00Z,11.3,124.56,17.0,2.0,009 km N 86° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-14 05:33,2026-12-13T21:33:00Z,15.05,119.98,38.0,1.7,010 km S 82° W of San Felipe (Zambales),current_2026_12.html.gz
+2026-12-14 06:03,2026-12-13T22:03:00Z,13.17,124.31,75.0,4.5,019 km N 42° E of Prieto Diaz (Sorsogon),current_2026_12.html.gz
+2026-12-14 06:10,2026-12-13T22:10:00Z,9.29,126.53,9.0,1.8,037 km N 88° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-14 06:22,2026-12-13T22:22:00Z,13.81,121.61,40.0,1.8,019 km S 24° W of Pagbilao (Quezon),current_2026_12.html.gz
+2026-12-14 07:03,2026-12-13T23:03:00Z,9.32,125.68,57.0,1.8,015 km N 67° E of Santiago (Agusan Del Norte),current_2026_12.html.gz
+2026-12-14 08:13,2026-12-14T00:13:00Z,10.15,126.18,31.0,1.7,018 km N 39° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
+2026-12-14 08:17,2026-12-14T00:17:00Z,18.21,120.69,27.0,2.0,005 km N 26° W of Piddig (Ilocos Norte),current_2026_12.html.gz
+2026-12-14 09:07,2026-12-14T01:07:00Z,6.29,126.43,45.0,1.7,057 km S 45° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-14 10:23,2026-12-14T02:23:00Z,5.73,125.45,26.0,1.5,028 km N 04° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-14 10:45,2026-12-14T02:45:00Z,5.85,125.04,19.0,1.4,012 km S 34° E of Maasim (Sarangani),current_2026_12.html.gz
+2026-12-14 10:48,2026-12-14T02:48:00Z,9.99,126.16,32.0,1.4,010 km S 73° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
