@@ -140105,12 +140105,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-14 14:07,2026-12-14T06:07:00Z,9.59,126.23,30.0,1.5,022 km S 21° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-14 17:52,2026-12-14T09:52:00Z,12.88,126.0,23.0,3.0,093 km N 61° E of Mapanas (Northern Samar),current_2026_12.html.gz
 2026-12-14 17:53,2026-12-14T09:53:00Z,9.59,126.34,33.0,1.5,029 km S 43° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-14 18:12,2026-12-14T10:12:00Z,17.11,121.48,34.0,1.6,011 km S 47° E of Paracelis (Mountain Province),current_2026_12.html.gz
+2026-12-14 18:12,2026-12-14T10:12:00Z,16.95,121.51,4.0,1.6,004 km N 39° E of Alfonso Lista (Ifugao),current_2026_12.html.gz
 2026-12-14 18:13,2026-12-14T10:13:00Z,16.98,121.45,22.0,2.3,008 km N 35° W of Alfonso Lista (Ifugao),current_2026_12.html.gz
 2026-12-14 18:16,2026-12-14T10:16:00Z,5.49,125.23,27.0,2.5,022 km N 67° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-14 18:30,2026-12-14T10:30:00Z,20.4,121.88,18.0,3.1,005 km N 49° W of Ivana (Batanes),current_2026_12.html.gz
-2026-12-14 20:12,2026-12-14T12:12:00Z,6.71,124.84,32.0,3.4,005 km S 86° E of Buluan (Maguindanao Del Sur),current_2026_12.html.gz
-2026-12-14 20:46,2026-12-14T12:46:00Z,5.38,125.39,21.0,2.6,005 km S 50° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-14 18:30,2026-12-14T10:30:00Z,20.43,121.81,16.0,3.0,012 km N 33° W of Sabtang (Batanes),current_2026_12.html.gz
+2026-12-14 20:12,2026-12-14T12:12:00Z,5.96,126.35,105.0,3.3,077 km S 70° E of Don Marcelino (Davao Occidental),current_2026_12.html.gz
+2026-12-14 20:45,2026-12-14T12:45:00Z,5.32,125.36,10.0,2.7,013 km S 34° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-14 20:48,2026-12-14T12:48:00Z,5.63,125.27,35.0,2.1,023 km S 19° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-14 21:23,2026-12-14T13:23:00Z,8.12,125.93,58.0,2.3,007 km N 29° W of Veruela (Agusan Del Sur),current_2026_12.html.gz
 2026-12-14 21:38,2026-12-14T13:38:00Z,7.24,126.53,6.0,2.6,003 km N 17° W of Manay (Davao Oriental),current_2026_12.html.gz
@@ -140153,3 +140153,9 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-15 15:42,2026-12-15T07:42:00Z,18.05,121.78,20.0,1.5,015 km S 84° E of Gattaran (Cagayan),current_2026_12.html.gz
 2026-12-15 16:04,2026-12-15T08:04:00Z,17.68,120.56,28.0,1.6,011 km N 34° W of Bangued (Abra),current_2026_12.html.gz
 2026-12-15 16:56,2026-12-15T08:56:00Z,10.84,126.1,38.0,1.8,043 km N 76° E of Homonhon Island (Guiuan) (Eastern Samar),current_2026_12.html.gz
+2026-12-15 17:26,2026-12-15T09:26:00Z,12.42,124.9,27.0,1.4,012 km N 30° E of Silvino Lobos (Northern Samar),current_2026_12.html.gz
+2026-12-15 17:31,2026-12-15T09:31:00Z,8.16,125.95,7.0,2.5,005 km S 61° W of Bunawan (Agusan Del Sur),current_2026_12.html.gz
+2026-12-15 17:41,2026-12-15T09:41:00Z,12.91,123.11,7.0,1.9,015 km N 86° W of Claveria (Masbate),current_2026_12.html.gz
+2026-12-15 18:22,2026-12-15T10:22:00Z,7.57,123.62,28.0,2.6,020 km S 63° E of San Pablo (Zamboanga Del Sur),current_2026_12.html.gz
+2026-12-15 19:17,2026-12-15T11:17:00Z,9.57,126.23,33.0,1.4,025 km S 18° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-15 19:21,2026-12-15T11:21:00Z,11.31,124.55,10.0,2.6,010 km N 78° W of Capoocan (Leyte),current_2026_12.html.gz
