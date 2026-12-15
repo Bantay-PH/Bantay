@@ -1,4 +1,8 @@
 volcano,type,date,fil_url,en_url,endpoint,bid,list_page
+Taal,bulletin,2026-12-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15292,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15292&lang=en,activity-tvo,15292,2026-12:1
+Mayon,bulletin,2026-12-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15294,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15294&lang=en,activity-mvo,15294,2026-12:1
+Kanlaon,bulletin,2026-12-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15293,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15293&lang=en,activity-kvo,15293,2026-12:1
+Bulusan,bulletin,2026-12-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15295,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15295&lang=en,activity-bvo,15295,2026-12:1
 Taal,bulletin,2026-12-15,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15288,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15288&lang=en,activity-tvo,15288,2026-12:1
 Mayon,bulletin,2026-12-15,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15290,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15290&lang=en,activity-mvo,15290,2026-12:1
 Kanlaon,bulletin,2026-12-15,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15289,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15289&lang=en,activity-kvo,15289,2026-12:1
@@ -24,10 +28,10 @@ Mayon,lowering,2026-12-10,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity
 Mayon,bulletin,2026-12-10,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15267,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15267&lang=en,activity-mvo,15267,2026-12:1
 Kanlaon,bulletin,2026-12-10,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15266,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15266&lang=en,activity-kvo,15266,2026-12:1
 Bulusan,bulletin,2026-12-10,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15268,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15268&lang=en,activity-bvo,15268,2026-12:1
-Taal,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15261,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15261&lang=en,activity-tvo,15261,2026-12:1
-Mayon,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15263,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15263&lang=en,activity-mvo,15263,2026-12:1
+Taal,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15261,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15261&lang=en,activity-tvo,15261,2026-12:2
+Mayon,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15263,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15263&lang=en,activity-mvo,15263,2026-12:2
 Kanlaon,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15262,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15262&lang=en,activity-kvo,15262,2026-12:1
-Bulusan,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15264,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15264&lang=en,activity-bvo,15264,2026-12:1
+Bulusan,bulletin,2026-12-09,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15264,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15264&lang=en,activity-bvo,15264,2026-12:2
 Taal,bulletin,2026-12-08,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15257,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15257&lang=en,activity-tvo,15257,2026-12:2
 Mayon,bulletin,2026-12-08,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15259,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15259&lang=en,activity-mvo,15259,2026-12:2
 Kanlaon,bulletin,2026-12-08,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15258,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15258&lang=en,activity-kvo,15258,2026-12:2
@@ -54,12 +58,12 @@ Kanlaon,bulletin,2026-12-03,https://wovodat.phivolcs.dost.gov.ph/bulletin/activi
 Bulusan,bulletin,2026-12-03,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15222,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15222&lang=en,activity-bvo,15222,2026-12:2
 Taal,bulletin,2026-12-02,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15215,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15215&lang=en,activity-tvo,15215,2026-12:2
 Mayon,bulletin,2026-12-02,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15217,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15217&lang=en,activity-mvo,15217,2026-12:2
-Kanlaon,bulletin,2026-12-02,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15216,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15216&lang=en,activity-kvo,15216,2026-12:2
+Kanlaon,bulletin,2026-12-02,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15216,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15216&lang=en,activity-kvo,15216,2026-12:3
 Bulusan,bulletin,2026-12-02,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15218,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15218&lang=en,activity-bvo,15218,2026-12:2
-Taal,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15211,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15211&lang=en,activity-tvo,15211,2026-12:2
+Taal,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15211,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15211&lang=en,activity-tvo,15211,2026-12:3
 Mayon,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15213,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15213&lang=en,activity-mvo,15213,2026-12:3
 Kanlaon,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15212,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15212&lang=en,activity-kvo,15212,2026-12:3
-Bulusan,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15214,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15214&lang=en,activity-bvo,15214,2026-12:2
+Bulusan,bulletin,2026-12-01,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15214,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15214&lang=en,activity-bvo,15214,2026-12:3
 Taal,bulletin,2026-11-30,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15206,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15206&lang=en,activity-tvo,15206,2026-11:1
 Mayon,bulletin,2026-11-30,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15208,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15208&lang=en,activity-mvo,15208,2026-11:1
 Mayon,advisory,2026-11-30,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15242,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15242&lang=en,activity-mvo,15242,2026-11:1
@@ -120,7 +124,7 @@ Kanlaon,bulletin,2026-11-17,https://wovodat.phivolcs.dost.gov.ph/bulletin/activi
 Bulusan,bulletin,2026-11-17,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15157,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15157&lang=en,activity-bvo,15157,2026-11:2
 Taal,bulletin,2026-11-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15150,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15150&lang=en,activity-tvo,15150,2026-11:2
 Mayon,bulletin,2026-11-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15152,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15152&lang=en,activity-mvo,15152,2026-11:2
-Kanlaon,bulletin,2026-11-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15151,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15151&lang=en,activity-kvo,15151,2026-11:2
+Kanlaon,bulletin,2026-11-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15151,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15151&lang=en,activity-kvo,15151,2026-11:3
 Bulusan,bulletin,2026-11-16,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15153,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15153&lang=en,activity-bvo,15153,2026-11:3
 Taal,bulletin,2026-11-15,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15146,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15146&lang=en,activity-tvo,15146,2026-11:3
 Mayon,bulletin,2026-11-15,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15148,https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15148&lang=en,activity-mvo,15148,2026-11:3
