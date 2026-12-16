@@ -140150,7 +140150,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-15 13:55,2026-12-15T05:55:00Z,20.16,121.38,32.0,2.4,055 km S 70° W of Sabtang (Batanes),current_2026_12.html.gz
 2026-12-15 14:55,2026-12-15T06:55:00Z,9.22,122.54,29.0,3.6,023 km S 27° W of Basay (Negros Oriental),current_2026_12.html.gz
 2026-12-15 15:05,2026-12-15T07:05:00Z,13.87,120.52,91.0,2.4,013 km N 71° W of Calatagan (Batangas),current_2026_12.html.gz
-2026-12-15 15:42,2026-12-15T07:42:00Z,18.05,121.78,20.0,1.5,015 km S 84° E of Gattaran (Cagayan),current_2026_12.html.gz
+2026-12-15 15:42,2026-12-15T07:42:00Z,18.22,121.17,85.0,1.7,012 km East of Calanasan (Apayao),current_2026_12.html.gz
 2026-12-15 16:04,2026-12-15T08:04:00Z,17.68,120.56,28.0,1.6,011 km N 34° W of Bangued (Abra),current_2026_12.html.gz
 2026-12-15 16:56,2026-12-15T08:56:00Z,10.84,126.31,27.0,2.5,065 km N 80° E of Homonhon Island (Guiuan) (Eastern Samar),current_2026_12.html.gz
 2026-12-15 17:26,2026-12-15T09:26:00Z,12.42,124.9,27.0,1.4,012 km N 30° E of Silvino Lobos (Northern Samar),current_2026_12.html.gz
@@ -140227,3 +140227,6 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-16 11:54,2026-12-16T03:54:00Z,6.0,126.58,20.0,2.0,091 km S 38° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-16 12:08,2026-12-16T04:08:00Z,8.98,126.57,12.0,2.3,030 km N 77° E of Cagwait (Surigao Del Sur),current_2026_12.html.gz
 2026-12-16 12:25,2026-12-16T04:25:00Z,11.18,124.18,9.0,2.5,026 km N 56° E of City Of Bogo (Cebu),current_2026_12.html.gz
+2026-12-16 14:23,2026-12-16T06:23:00Z,17.58,122.41,29.0,1.6,029 km N 41° E of Maconacon (Isabela),current_2026_12.html.gz
+2026-12-16 15:05,2026-12-16T07:05:00Z,6.24,127.11,97.0,2.5,115 km S 39° E of Tarragona (Davao Oriental),current_2026_12.html.gz
+2026-12-16 15:25,2026-12-16T07:25:00Z,13.7,120.88,20.0,1.6,005 km N 09° E of Tingloy (Batangas),current_2026_12.html.gz
