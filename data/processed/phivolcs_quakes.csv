@@ -140223,14 +140223,14 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-16 10:22,2026-12-16T02:22:00Z,7.72,126.87,28.0,2.3,038 km N 65° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-16 10:28,2026-12-16T02:28:00Z,5.67,125.32,22.0,1.6,021 km S 36° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-16 10:29,2026-12-16T02:29:00Z,8.5,126.56,21.0,2.1,029 km N 58° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
-2026-12-16 11:34,2026-12-16T03:34:00Z,9.46,122.51,19.0,1.8,016 km S 16° E of Hinoba-an (Negros Occidental),current_2026_12.html.gz
+2026-12-16 11:34,2026-12-16T03:34:00Z,9.33,122.56,20.0,1.8,012 km S 48° W of Basay (Negros Oriental),current_2026_12.html.gz
 2026-12-16 11:54,2026-12-16T03:54:00Z,6.0,126.58,20.0,2.0,091 km S 38° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-16 12:08,2026-12-16T04:08:00Z,8.98,126.57,12.0,2.3,030 km N 77° E of Cagwait (Surigao Del Sur),current_2026_12.html.gz
-2026-12-16 12:25,2026-12-16T04:25:00Z,11.18,124.18,9.0,2.5,026 km N 56° E of City Of Bogo (Cebu),current_2026_12.html.gz
+2026-12-16 12:25,2026-12-16T04:25:00Z,11.18,124.16,10.0,2.5,025 km N 53° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-16 14:23,2026-12-16T06:23:00Z,17.58,122.41,29.0,1.6,029 km N 41° E of Maconacon (Isabela),current_2026_12.html.gz
 2026-12-16 15:05,2026-12-16T07:05:00Z,6.3,127.02,66.0,2.6,104 km S 37° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-16 15:25,2026-12-16T07:25:00Z,13.7,120.88,20.0,1.6,005 km N 09° E of Tingloy (Batangas),current_2026_12.html.gz
-2026-12-16 17:02,2026-12-16T09:02:00Z,9.64,125.92,151.0,2.3,005 km N 60° W of Socorro (Surigao Del Norte),current_2026_12.html.gz
+2026-12-16 17:02,2026-12-16T09:02:00Z,9.65,125.74,138.0,2.3,007 km N 39° E of Gigaquit (Surigao Del Norte),current_2026_12.html.gz
 2026-12-16 17:48,2026-12-16T09:48:00Z,9.32,125.6,11.0,2.2,008 km N 39° E of Santiago (Agusan Del Norte),current_2026_12.html.gz
 2026-12-16 18:14,2026-12-16T10:14:00Z,12.35,123.77,8.0,2.4,016 km S 83° E of City Of Masbate (Masbate),current_2026_12.html.gz
 2026-12-16 18:24,2026-12-16T10:24:00Z,5.68,125.28,33.0,2.5,018 km S 26° E of Glan (Sarangani),current_2026_12.html.gz
@@ -140265,3 +140265,4 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-17 09:19,2026-12-17T01:19:00Z,15.34,119.92,39.0,1.4,006 km N 76° W of Iba (Zambales),current_2026_12.html.gz
 2026-12-17 09:44,2026-12-17T01:44:00Z,5.72,126.96,15.0,2.6,143 km S 44° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-17 11:00,2026-12-17T03:00:00Z,5.91,126.02,136.0,2.3,042 km East of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
+2026-12-17 11:34,2026-12-17T03:34:00Z,9.23,125.84,27.0,1.5,014 km S 77° W of Madrid (Surigao Del Sur),current_2026_12.html.gz
