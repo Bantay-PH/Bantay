@@ -140292,7 +140292,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-18 00:34,2026-12-17T16:34:00Z,13.2,120.49,31.0,1.9,012 km S 77° W of Mamburao (Occidental Mindoro),current_2026_12.html.gz
 2026-12-18 00:39,2026-12-17T16:39:00Z,10.21,125.88,35.0,1.8,028 km N 39° W of Santa Monica (Surigao Del Norte),current_2026_12.html.gz
 2026-12-18 01:07,2026-12-17T17:07:00Z,9.57,124.48,32.0,1.4,015 km S 53° E of Jagna (Bohol),current_2026_12.html.gz
-2026-12-18 01:08,2026-12-17T17:08:00Z,16.38,122.04,44.0,3.4,015 km N 39° W of Casiguran (Aurora),current_2026_12.html.gz
+2026-12-18 01:08,2026-12-17T17:08:00Z,16.39,122.04,49.0,3.3,016 km N 35° W of Casiguran (Aurora),current_2026_12.html.gz
 2026-12-18 01:48,2026-12-17T17:48:00Z,5.38,125.25,36.0,1.7,019 km S 81° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-18 02:01,2026-12-17T18:01:00Z,18.78,120.7,29.0,1.5,026 km N 21° W of Pagudpud (Ilocos Norte),current_2026_12.html.gz
 2026-12-18 02:08,2026-12-17T18:08:00Z,19.76,121.34,15.0,1.9,057 km N 14° W of Calayan (Cagayan),current_2026_12.html.gz
@@ -140310,9 +140310,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-18 05:23,2026-12-17T21:23:00Z,8.75,126.69,37.0,1.7,043 km S 82° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
 2026-12-18 05:35,2026-12-17T21:35:00Z,8.75,126.29,7.0,1.9,005 km S 05° W of Marihatag (Surigao Del Sur),current_2026_12.html.gz
 2026-12-18 05:36,2026-12-17T21:36:00Z,8.4,125.85,19.0,2.0,009 km S 51° E of Talacogon (Agusan Del Sur),current_2026_12.html.gz
-2026-12-18 05:43,2026-12-17T21:43:00Z,11.3,124.6,2.0,2.9,005 km N 87° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-18 05:43,2026-12-17T21:43:00Z,11.29,124.61,2.0,2.9,004 km West of Capoocan (Leyte),current_2026_12.html.gz
 2026-12-18 06:48,2026-12-17T22:48:00Z,18.57,121.03,35.0,1.4,004 km N 83° E of Santa Praxedes (Cagayan),current_2026_12.html.gz
 2026-12-18 08:15,2026-12-18T00:15:00Z,5.4,125.0,19.0,2.9,046 km S 88° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-18 08:32,2026-12-18T00:32:00Z,18.05,121.68,16.0,1.5,004 km S 76° E of Gattaran (Cagayan),current_2026_12.html.gz
 2026-12-18 09:42,2026-12-18T01:42:00Z,13.71,120.57,78.0,1.8,015 km S 25° W of Calatagan (Batangas),current_2026_12.html.gz
 2026-12-18 10:02,2026-12-18T02:02:00Z,13.09,124.6,9.0,2.3,045 km N 83° E of Prieto Diaz (Sorsogon),current_2026_12.html.gz
+2026-12-18 11:14,2026-12-18T03:14:00Z,8.77,126.44,29.0,2.0,016 km S 77° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-18 11:39,2026-12-18T03:39:00Z,6.02,124.83,12.0,3.9,021 km S 02° E of T'boli (South Cotabato),current_2026_12.html.gz
+2026-12-18 11:58,2026-12-18T03:58:00Z,13.58,120.35,13.0,3.1,018 km S 34° E of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-18 12:52,2026-12-18T04:52:00Z,5.42,125.35,29.0,1.9,008 km N 83° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-18 13:39,2026-12-18T05:39:00Z,18.56,120.94,32.0,1.4,005 km S 81° W of Santa Praxedes (Cagayan),current_2026_12.html.gz
+2026-12-18 13:41,2026-12-18T05:41:00Z,13.05,123.14,3.0,1.9,020 km N 36° W of Claveria (Masbate),current_2026_12.html.gz
