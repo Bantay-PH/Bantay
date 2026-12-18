@@ -16287,9 +16287,9 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-14T01:26:58.072Z,7.5651,126.4686,91.567,4.3,mb,"2 km WNW of Batiano, Philippines",us6000ucby
 2026-11-14T16:04:22.200Z,8.3992,126.2106,154.066,5.0,mww,"7 km SE of Tagbina, Philippines",us7000ty9l
 2026-11-14T16:56:38.981Z,5.6328,126.59,57.591,4.6,mb,"92 km SSE of Pondaguitan, Philippines",us7000ty9v
-2026-11-15T13:41:39.470Z,9.8669,126.2599,35.0,5.5,mb,"17 km E of Pilar, Philippines",us7000tyek
-2026-11-15T13:42:15.042Z,9.6799,126.11,35.0,5.5,mb,"8 km S of Union, Philippines",us6000ud0r
-2026-11-15T14:17:55.575Z,9.7806,126.2461,35.0,4.6,mb,"15 km E of Union, Philippines",us7000tyes
+2026-11-15T13:41:35.646Z,9.789,126.2363,10.0,5.5,mww,"14 km ENE of Union, Philippines",us7000tyek
+2026-11-15T13:42:11.307Z,9.6829,126.1063,10.0,5.4,mww,"8 km S of Union, Philippines",us6000ud0r
+2026-11-15T14:17:51.985Z,9.7627,126.1725,10.0,4.6,mb,"6 km E of Union, Philippines",us7000tyes
 2026-11-15T19:38:38.931Z,4.8602,126.2344,85.512,4.4,mb,"104 km SE of Sarangani, Philippines",us7000tyg0
 2026-11-16T07:14:14.143Z,4.8852,125.4503,10.0,4.9,mb,"57 km S of Sarangani, Philippines",us7000tyil
 2026-11-16T15:06:00.866Z,7.2502,127.1963,10.0,4.1,mb,"68 km E of Santiago, Philippines",us6000ud8m
