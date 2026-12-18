@@ -140299,6 +140299,16 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-18 02:14,2026-12-17T18:14:00Z,13.26,123.88,9.0,2.0,010 km S 70° E of Bacacay (Albay),current_2026_12.html.gz
 2026-12-18 02:16,2026-12-17T18:16:00Z,5.54,125.35,23.0,1.9,015 km N 62° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-18 02:25,2026-12-17T18:25:00Z,7.44,127.09,12.0,3.4,060 km S 76° E of Baganga (Davao Oriental),current_2026_12.html.gz
-2026-12-18 02:32,2026-12-17T18:32:00Z,10.34,123.13,11.0,1.6,010 km N 38° E of Moises Padilla (Negros Occidental),current_2026_12.html.gz
+2026-12-18 02:32,2026-12-17T18:32:00Z,10.29,123.11,9.0,2.3,010 km N 38° E of Moises Padilla (Negros Occidental),current_2026_12.html.gz
 2026-12-18 02:35,2026-12-17T18:35:00Z,19.27,121.11,32.0,1.8,020 km N 31° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-18 02:52,2026-12-17T18:52:00Z,14.34,120.23,87.0,1.4,030 km S 69° W of Mariveles (Bataan),current_2026_12.html.gz
+2026-12-18 03:24,2026-12-17T19:24:00Z,17.25,120.79,44.0,1.5,007 km S 85° E of Tubo (Abra),current_2026_12.html.gz
+2026-12-18 03:35,2026-12-17T19:35:00Z,5.39,125.37,33.0,2.6,006 km S 67° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-18 03:54,2026-12-17T19:54:00Z,13.05,124.53,20.0,3.3,037 km N 89° E of Prieto Diaz (Sorsogon),current_2026_12.html.gz
+2026-12-18 04:13,2026-12-17T20:13:00Z,3.21,126.33,95.0,3.9,264 km S 23° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-18 05:05,2026-12-17T21:05:00Z,12.35,125.33,5.0,2.2,004 km N 47° E of Lapinig (Northern Samar),current_2026_12.html.gz
+2026-12-18 05:23,2026-12-17T21:23:00Z,8.75,126.69,37.0,1.7,043 km S 82° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-18 05:35,2026-12-17T21:35:00Z,8.75,126.29,7.0,1.9,005 km S 05° W of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-18 05:36,2026-12-17T21:36:00Z,8.4,125.85,19.0,2.0,009 km S 51° E of Talacogon (Agusan Del Sur),current_2026_12.html.gz
+2026-12-18 05:43,2026-12-17T21:43:00Z,11.3,124.6,2.0,2.9,005 km N 87° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-18 06:48,2026-12-17T22:48:00Z,18.57,121.03,35.0,1.4,004 km N 83° E of Santa Praxedes (Cagayan),current_2026_12.html.gz
