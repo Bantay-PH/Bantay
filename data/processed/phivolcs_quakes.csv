@@ -140386,9 +140386,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 00:43,2026-12-19T16:43:00Z,15.73,120.09,34.0,1.5,020 km S 80° E of Santa Cruz (Zambales),current_2026_12.html.gz
 2026-12-20 00:50,2026-12-19T16:50:00Z,12.13,124.84,109.0,1.4,006 km S 75° W of Matuguinao (Samar),current_2026_12.html.gz
 2026-12-20 01:02,2026-12-19T17:02:00Z,5.28,125.77,22.0,2.8,039 km S 56° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-20 01:28,2026-12-19T17:28:00Z,15.04,120.45,33.0,1.4,010 km S 69° W of Porac (Pampanga),current_2026_12.html.gz
+2026-12-20 01:28,2026-12-19T17:28:00Z,15.03,120.44,5.0,1.8,012 km N 58° W of Floridablanca (Pampanga),current_2026_12.html.gz
 2026-12-20 01:31,2026-12-19T17:31:00Z,9.62,126.49,8.0,1.5,041 km S 63° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-20 01:36,2026-12-19T17:36:00Z,9.32,126.33,26.0,1.7,016 km N 73° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-20 01:36,2026-12-19T17:36:00Z,15.73,120.53,141.0,2.0,005 km S 80° W of Moncada (Tarlac),current_2026_12.html.gz
 2026-12-20 01:45,2026-12-19T17:45:00Z,11.26,123.01,28.0,2.3,001 km West of Sara (Iloilo),current_2026_12.html.gz
 2026-12-20 01:48,2026-12-19T17:48:00Z,18.54,121.1,20.0,1.9,007 km S 11° E of Claveria (Cagayan),current_2026_12.html.gz
+2026-12-20 02:06,2026-12-19T18:06:00Z,15.47,120.06,33.0,1.4,013 km S 58° E of Masinloc (Zambales),current_2026_12.html.gz
+2026-12-20 02:25,2026-12-19T18:25:00Z,15.93,119.97,22.0,1.4,011 km S 53° E of Dasol (Pangasinan),current_2026_12.html.gz
+2026-12-20 02:57,2026-12-19T18:57:00Z,5.73,126.28,131.0,2.8,073 km S 74° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
