@@ -140395,3 +140395,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 02:06,2026-12-19T18:06:00Z,15.47,120.06,33.0,1.4,013 km S 58° E of Masinloc (Zambales),current_2026_12.html.gz
 2026-12-20 02:25,2026-12-19T18:25:00Z,15.93,119.97,22.0,1.4,011 km S 53° E of Dasol (Pangasinan),current_2026_12.html.gz
 2026-12-20 02:57,2026-12-19T18:57:00Z,5.73,126.28,131.0,2.8,073 km S 74° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
+2026-12-20 03:10,2026-12-19T19:10:00Z,6.76,123.75,14.0,2.8,039 km N 64° W of Lebak (Sultan Kudarat),current_2026_12.html.gz
+2026-12-20 04:21,2026-12-19T20:21:00Z,11.3,124.58,14.0,1.8,007 km N 80° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-20 04:40,2026-12-19T20:40:00Z,7.26,126.04,21.0,1.6,011 km S 55° W of Maragusan (Davao De Oro),current_2026_12.html.gz
+2026-12-20 04:53,2026-12-19T20:53:00Z,16.95,120.19,22.0,2.4,023 km N 63° W of Luna (La Union),current_2026_12.html.gz
+2026-12-20 04:59,2026-12-19T20:59:00Z,11.78,124.23,4.0,2.7,013 km S 89° W of Maripipi (Biliran),current_2026_12.html.gz
+2026-12-20 05:25,2026-12-19T21:25:00Z,11.24,126.15,12.0,2.6,050 km N 72° E of Mercedes (Eastern Samar),current_2026_12.html.gz
+2026-12-20 05:43,2026-12-19T21:43:00Z,14.22,124.72,9.0,3.0,071 km N 66° E of Bagamanoc (Catanduanes),current_2026_12.html.gz
+2026-12-20 05:57,2026-12-19T21:57:00Z,9.67,126.2,7.0,1.9,013 km S 23° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 05:59,2026-12-19T21:59:00Z,5.65,125.4,31.0,2.1,021 km N 24° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-20 06:05,2026-12-19T22:05:00Z,9.68,126.49,33.0,1.4,038 km S 72° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 06:19,2026-12-19T22:19:00Z,9.98,125.96,13.0,3.5,006 km N 64° W of San Benito (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 06:56,2026-12-19T22:56:00Z,11.12,124.78,3.0,2.0,008 km S 01° W of Jaro (Leyte),current_2026_12.html.gz

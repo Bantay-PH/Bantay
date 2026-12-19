@@ -16285,7 +16285,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-13T12:12:52.291Z,7.5634,126.9552,35.0,4.5,mb,"42 km ENE of Baculin, Philippines",us7000ty0g
 2026-11-13T23:58:23.725Z,7.9024,126.6488,10.0,4.5,mb,"24 km ESE of Santa Maria, Philippines",us7000ty5b
 2026-11-14T01:26:49.109Z,7.8516,126.7734,10.0,4.4,mb,"30 km NE of Kinablangan, Philippines",us6000ucby
-2026-11-14T16:04:22.200Z,8.3992,126.2106,154.066,5.0,mww,"7 km SE of Tagbina, Philippines",us7000ty9l
+2026-11-14T16:04:22.273Z,8.3995,126.19,155.12,5.0,mww,"6 km SSE of Tagbina, Philippines",us7000ty9l
 2026-11-14T16:56:38.981Z,5.6328,126.59,57.591,4.6,mb,"92 km SSE of Pondaguitan, Philippines",us7000ty9v
 2026-11-15T13:41:35.646Z,9.789,126.2363,10.0,5.5,mww,"14 km ENE of Union, Philippines",us7000tyek
 2026-11-15T13:42:11.307Z,9.6829,126.1063,10.0,5.4,mww,"8 km S of Union, Philippines",us6000ud0r
@@ -16316,6 +16316,7 @@ time,latitude,longitude,depth,mag,magType,place,id
 2026-11-30T00:51:35.553Z,8.1067,127.0083,35.0,4.4,mb,"63 km ENE of Santa Maria, Philippines",us6000ugr6
 2026-12-04T18:54:13.277Z,6.3753,125.0554,273.878,4.2,mb,"6 km S of Lampitak, Philippines",us6000ufq1
 2026-12-05T09:03:26.855Z,6.3273,126.2271,70.06,4.5,mb,"6 km SE of Pondaguitan, Philippines",us6000ufwh
+2026-12-06T16:21:20.775Z,9.3132,127.6426,10.0,4.4,mb,"153 km ENE of Aras-asan, Philippines",us7000u5nr
 2026-12-06T22:22:30.576Z,13.5785,125.6555,10.0,4.6,mb,"120 km NNE of Cabodiongan, Philippines",us6000ug6b
 2026-12-07T12:22:31.761Z,7.0329,126.5007,149.764,4.5,mb,"6 km SE of Jovellar, Philippines",us6000ug9i
 2026-12-11T16:24:55.582Z,4.3731,125.8271,88.826,4.9,mb,"120 km SSE of Sarangani, Philippines",us7000u5m4
