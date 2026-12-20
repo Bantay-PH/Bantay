@@ -140384,7 +140384,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 00:14,2026-12-19T16:14:00Z,17.55,122.39,45.0,2.1,025 km N 42° E of Maconacon (Isabela),current_2026_12.html.gz
 2026-12-20 00:28,2026-12-19T16:28:00Z,13.57,120.16,34.0,1.5,019 km S 29° W of Looc (Occidental Mindoro),current_2026_12.html.gz
 2026-12-20 00:43,2026-12-19T16:43:00Z,15.73,120.09,34.0,1.5,020 km S 80° E of Santa Cruz (Zambales),current_2026_12.html.gz
-2026-12-20 00:50,2026-12-19T16:50:00Z,12.13,124.84,109.0,1.4,006 km S 75° W of Matuguinao (Samar),current_2026_12.html.gz
+2026-12-20 00:50,2026-12-19T16:50:00Z,12.13,124.82,111.0,2.2,007 km S 80° W of Matuguinao (Samar),current_2026_12.html.gz
 2026-12-20 01:02,2026-12-19T17:02:00Z,5.28,125.77,22.0,2.8,039 km S 56° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-20 01:28,2026-12-19T17:28:00Z,15.03,120.44,5.0,1.8,012 km N 58° W of Floridablanca (Pampanga),current_2026_12.html.gz
 2026-12-20 01:31,2026-12-19T17:31:00Z,9.62,126.49,8.0,1.5,041 km S 63° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
@@ -140435,3 +140435,11 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 19:40,2026-12-20T11:40:00Z,6.82,125.75,3.0,2.2,029 km S 09° E of Island Garden City Of Samal (Davao Del Norte),current_2026_12.html.gz
 2026-12-20 19:43,2026-12-20T11:43:00Z,13.75,124.22,15.0,1.8,015 km N 36° W of San Miguel (Catanduanes),current_2026_12.html.gz
 2026-12-20 19:56,2026-12-20T11:56:00Z,5.37,125.2,31.0,2.4,025 km S 80° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-20 20:43,2026-12-20T12:43:00Z,7.84,125.17,18.0,2.3,011 km S 53° E of City Of Valencia (Bukidnon),current_2026_12.html.gz
+2026-12-20 20:50,2026-12-20T12:50:00Z,11.88,124.86,29.0,1.4,012 km N 12° W of City Of Catbalogan (Samar),current_2026_12.html.gz
+2026-12-20 21:09,2026-12-20T13:09:00Z,17.47,120.27,37.0,3.3,015 km S 55° W of Caoayan (Ilocos Sur),current_2026_12.html.gz
+2026-12-20 21:19,2026-12-20T13:19:00Z,13.66,120.54,87.0,2.8,022 km S 27° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-20 21:44,2026-12-20T13:44:00Z,5.73,125.25,29.0,2.3,011 km S 25° E of Glan (Sarangani),current_2026_12.html.gz
+2026-12-20 21:48,2026-12-20T13:48:00Z,8.77,126.43,28.0,1.8,015 km S 78° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-20 21:55,2026-12-20T13:55:00Z,9.97,122.2,10.0,3.2,034 km N 49° W of City Of Sipalay (Negros Occidental),current_2026_12.html.gz
+2026-12-20 22:16,2026-12-20T14:16:00Z,5.81,125.25,10.0,2.1,006 km S 75° E of Glan (Sarangani),current_2026_12.html.gz
