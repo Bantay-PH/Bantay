@@ -140361,8 +140361,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-19 09:49,2026-12-19T01:49:00Z,5.84,124.52,5.0,2.2,020 km S 35° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-19 10:04,2026-12-19T02:04:00Z,15.53,121.58,7.0,1.9,022 km S 17° E of San Luis (Aurora),current_2026_12.html.gz
 2026-12-19 10:06,2026-12-19T02:06:00Z,11.26,125.26,70.0,2.2,014 km N 19° W of Lawaan (Eastern Samar),current_2026_12.html.gz
-2026-12-19 13:23,2026-12-19T05:23:00Z,15.52,120.11,69.0,1.7,016 km S 85° E of Masinloc (Zambales),current_2026_12.html.gz
-2026-12-19 14:35,2026-12-19T06:35:00Z,18.18,120.66,23.0,1.6,004 km N 35° E of Sarrat (Ilocos Norte),current_2026_12.html.gz
+2026-12-19 14:35,2026-12-19T06:35:00Z,18.31,120.67,44.0,1.6,006 km S 65° E of Pasuquin (Ilocos Norte),current_2026_12.html.gz
 2026-12-19 15:19,2026-12-19T07:19:00Z,9.86,124.06,23.0,2.1,006 km S 87° E of Catigbian (Bohol),current_2026_12.html.gz
 2026-12-19 15:34,2026-12-19T07:34:00Z,11.85,125.46,8.0,2.6,004 km N 05° E of Sulat (Eastern Samar),current_2026_12.html.gz
 2026-12-19 17:14,2026-12-19T09:14:00Z,19.28,121.18,32.0,1.7,019 km N 09° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
@@ -140405,5 +140404,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 05:57,2026-12-19T21:57:00Z,9.67,126.2,7.0,1.9,013 km S 23° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-20 05:59,2026-12-19T21:59:00Z,5.65,125.4,31.0,2.1,021 km N 24° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-20 06:05,2026-12-19T22:05:00Z,9.68,126.49,33.0,1.4,038 km S 72° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-20 06:19,2026-12-19T22:19:00Z,9.98,125.96,13.0,3.5,006 km N 64° W of San Benito (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 06:19,2026-12-19T22:19:00Z,10.03,126.09,16.0,3.5,002 km N 40° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
 2026-12-20 06:56,2026-12-19T22:56:00Z,11.12,124.78,3.0,2.0,008 km S 01° W of Jaro (Leyte),current_2026_12.html.gz
+2026-12-20 08:16,2026-12-20T00:16:00Z,10.1,126.1,40.0,1.6,009 km N 19° E of Burgos (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 08:47,2026-12-20T00:47:00Z,11.2,124.63,15.0,1.9,008 km N 76° E of Kananga (Leyte),current_2026_12.html.gz
+2026-12-20 08:52,2026-12-20T00:52:00Z,11.21,124.69,2.0,2.7,007 km S 59° W of Tunga (Leyte),current_2026_12.html.gz
+2026-12-20 09:30,2026-12-20T01:30:00Z,12.8,124.52,25.0,1.6,021 km N 51° E of Biri (Northern Samar),current_2026_12.html.gz
+2026-12-20 09:38,2026-12-20T01:38:00Z,11.29,124.58,4.0,2.0,007 km S 83° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-20 09:39,2026-12-20T01:39:00Z,11.02,124.67,25.0,1.4,012 km N 12° W of Albuera (Leyte),current_2026_12.html.gz
+2026-12-20 09:40,2026-12-20T01:40:00Z,11.23,124.63,9.0,2.0,008 km S 11° W of Capoocan (Leyte),current_2026_12.html.gz
+2026-12-20 09:48,2026-12-20T01:48:00Z,9.65,126.16,32.0,1.5,014 km S 03° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
