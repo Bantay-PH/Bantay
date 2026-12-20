@@ -140359,14 +140359,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-19 08:44,2026-12-19T00:44:00Z,16.31,121.62,23.0,2.0,008 km S 64° W of Maddela (Quirino),current_2026_12.html.gz
 2026-12-19 09:19,2026-12-19T01:19:00Z,5.58,125.14,24.0,1.5,027 km S 15° W of Glan (Sarangani),current_2026_12.html.gz
 2026-12-19 09:49,2026-12-19T01:49:00Z,5.84,124.52,5.0,2.2,020 km S 35° W of Kiamba (Sarangani),current_2026_12.html.gz
-2026-12-19 10:04,2026-12-19T02:04:00Z,15.53,121.58,7.0,1.9,022 km S 17° E of San Luis (Aurora),current_2026_12.html.gz
-2026-12-19 10:06,2026-12-19T02:06:00Z,11.26,125.26,70.0,2.2,014 km N 19° W of Lawaan (Eastern Samar),current_2026_12.html.gz
+2026-12-19 10:04,2026-12-19T02:04:00Z,15.39,121.78,9.0,2.0,046 km S 37° E of San Luis (Aurora),current_2026_12.html.gz
+2026-12-19 10:06,2026-12-19T02:06:00Z,11.23,125.39,64.0,2.3,013 km N 43° E of Lawaan (Eastern Samar),current_2026_12.html.gz
+2026-12-19 13:23,2026-12-19T05:23:00Z,15.51,120.08,18.0,1.8,013 km S 80° E of Masinloc (Zambales),current_2026_12.html.gz
 2026-12-19 14:35,2026-12-19T06:35:00Z,18.31,120.67,44.0,1.6,006 km S 65° E of Pasuquin (Ilocos Norte),current_2026_12.html.gz
 2026-12-19 15:19,2026-12-19T07:19:00Z,9.86,124.06,23.0,2.1,006 km S 87° E of Catigbian (Bohol),current_2026_12.html.gz
-2026-12-19 15:34,2026-12-19T07:34:00Z,11.85,125.46,8.0,2.6,004 km N 05° E of Sulat (Eastern Samar),current_2026_12.html.gz
-2026-12-19 17:14,2026-12-19T09:14:00Z,19.28,121.18,32.0,1.7,019 km N 09° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
-2026-12-19 17:33,2026-12-19T09:33:00Z,11.17,124.11,10.0,1.9,020 km N 46° E of City Of Bogo (Cebu),current_2026_12.html.gz
-2026-12-19 17:34,2026-12-19T09:34:00Z,9.61,126.16,18.0,2.8,020 km S 35° E of Dapa (Surigao Del Norte),current_2026_12.html.gz
+2026-12-19 15:46,2026-12-19T07:46:00Z,11.85,125.46,8.0,2.6,004 km N 05° E of Sulat (Eastern Samar),current_2026_12.html.gz
+2026-12-19 17:14,2026-12-19T09:14:00Z,19.19,121.28,24.0,2.2,012 km N 37° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-19 17:33,2026-12-19T09:33:00Z,11.17,124.17,7.0,2.1,025 km N 58° E of City Of Bogo (Cebu),current_2026_12.html.gz
+2026-12-19 17:34,2026-12-19T09:34:00Z,9.63,126.25,18.0,3.3,020 km S 30° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-19 17:40,2026-12-19T09:40:00Z,12.9,123.03,2.0,1.4,024 km S 89° W of Claveria (Masbate),current_2026_12.html.gz
 2026-12-19 17:45,2026-12-19T09:45:00Z,9.57,126.24,32.0,1.5,025 km S 22° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-19 18:55,2026-12-19T10:55:00Z,17.02,120.14,26.0,1.6,032 km N 54° W of Luna (La Union),current_2026_12.html.gz
@@ -140414,3 +140415,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 09:39,2026-12-20T01:39:00Z,11.02,124.67,25.0,1.4,012 km N 12° W of Albuera (Leyte),current_2026_12.html.gz
 2026-12-20 09:40,2026-12-20T01:40:00Z,11.23,124.63,9.0,2.0,008 km S 11° W of Capoocan (Leyte),current_2026_12.html.gz
 2026-12-20 09:48,2026-12-20T01:48:00Z,9.65,126.16,32.0,1.5,014 km S 03° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 10:23,2026-12-20T02:23:00Z,9.64,125.13,50.0,1.9,029 km N 86° W of Malimono (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 10:25,2026-12-20T02:25:00Z,5.65,127.57,3.0,3.7,198 km S 39° E of Tarragona (Davao Oriental),current_2026_12.html.gz
+2026-12-20 10:27,2026-12-20T02:27:00Z,19.21,121.24,26.0,2.8,012 km N 17° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-20 11:00,2026-12-20T03:00:00Z,16.4,119.76,22.0,2.7,014 km N 83° W of Bolinao (Pangasinan),current_2026_12.html.gz
+2026-12-20 11:09,2026-12-20T03:09:00Z,9.68,126.58,33.0,1.8,048 km S 76° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 11:18,2026-12-20T03:18:00Z,17.19,121.96,29.0,1.9,009 km N 59° E of City Of Ilagan (Isabela),current_2026_12.html.gz
+2026-12-20 11:54,2026-12-20T03:54:00Z,8.11,126.76,27.0,2.4,039 km N 78° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
+2026-12-20 13:17,2026-12-20T05:17:00Z,6.65,124.0,4.0,2.2,008 km N 76° W of Lebak (Sultan Kudarat),current_2026_12.html.gz
+2026-12-20 13:54,2026-12-20T05:54:00Z,11.24,126.12,3.0,2.0,047 km N 70° E of Mercedes (Eastern Samar),current_2026_12.html.gz
