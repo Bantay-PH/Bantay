@@ -140415,19 +140415,19 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-20 09:39,2026-12-20T01:39:00Z,11.15,124.63,12.0,1.4,008 km S 63° E of Kananga (Leyte),current_2026_12.html.gz
 2026-12-20 09:40,2026-12-20T01:40:00Z,11.22,124.64,3.0,2.0,008 km S 04° W of Capoocan (Leyte),current_2026_12.html.gz
 2026-12-20 09:48,2026-12-20T01:48:00Z,9.67,126.22,32.0,1.5,015 km S 29° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-20 10:23,2026-12-20T02:23:00Z,9.64,125.13,50.0,1.9,029 km N 86° W of Malimono (Surigao Del Norte),current_2026_12.html.gz
-2026-12-20 10:25,2026-12-20T02:25:00Z,5.65,127.57,3.0,3.7,198 km S 39° E of Tarragona (Davao Oriental),current_2026_12.html.gz
-2026-12-20 10:27,2026-12-20T02:27:00Z,19.21,121.24,26.0,2.8,012 km N 17° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
-2026-12-20 11:00,2026-12-20T03:00:00Z,16.4,119.76,22.0,2.7,014 km N 83° W of Bolinao (Pangasinan),current_2026_12.html.gz
+2026-12-20 10:23,2026-12-20T02:23:00Z,9.87,125.45,157.0,2.0,010 km N 26° W of City Of Surigao (Surigao Del Norte),current_2026_12.html.gz
+2026-12-20 10:25,2026-12-20T02:25:00Z,5.63,127.57,13.0,4.0,200 km S 38° E of Tarragona (Davao Oriental),current_2026_12.html.gz
+2026-12-20 10:27,2026-12-20T02:27:00Z,19.06,121.31,14.0,3.0,012 km S 67° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-20 11:00,2026-12-20T03:00:00Z,16.36,119.78,22.0,2.7,012 km S 73° W of Bolinao (Pangasinan),current_2026_12.html.gz
 2026-12-20 11:09,2026-12-20T03:09:00Z,9.68,126.58,33.0,1.8,048 km S 76° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-20 11:18,2026-12-20T03:18:00Z,17.19,121.96,29.0,1.9,009 km N 59° E of City Of Ilagan (Isabela),current_2026_12.html.gz
-2026-12-20 11:54,2026-12-20T03:54:00Z,8.11,126.76,27.0,2.4,039 km N 78° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
+2026-12-20 11:18,2026-12-20T03:18:00Z,17.19,122.0,31.0,1.9,013 km N 67° E of City Of Ilagan (Isabela),current_2026_12.html.gz
+2026-12-20 11:54,2026-12-20T03:54:00Z,8.16,126.99,9.0,2.4,065 km N 78° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
 2026-12-20 13:17,2026-12-20T05:17:00Z,6.67,123.92,7.0,2.6,016 km N 75° W of Lebak (Sultan Kudarat),current_2026_12.html.gz
-2026-12-20 13:54,2026-12-20T05:54:00Z,11.24,126.12,3.0,2.0,047 km N 70° E of Mercedes (Eastern Samar),current_2026_12.html.gz
-2026-12-20 14:33,2026-12-20T06:33:00Z,19.21,121.25,30.0,1.9,013 km N 23° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
-2026-12-20 14:54,2026-12-20T06:54:00Z,8.09,126.35,77.0,1.6,009 km N 53° W of Lingig (Surigao Del Sur),current_2026_12.html.gz
+2026-12-20 13:54,2026-12-20T05:54:00Z,11.22,126.17,3.0,2.2,052 km N 75° E of Mercedes (Eastern Samar),current_2026_12.html.gz
+2026-12-20 14:33,2026-12-20T06:33:00Z,19.07,121.37,11.0,1.9,018 km S 75° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-20 14:54,2026-12-20T06:54:00Z,8.18,126.17,27.0,1.7,016 km S 78° W of City Of Bislig (Surigao Del Sur),current_2026_12.html.gz
 2026-12-20 15:31,2026-12-20T07:31:00Z,12.98,120.97,30.0,1.8,025 km N 54° E of Sablayan (Occidental Mindoro),current_2026_12.html.gz
-2026-12-20 17:17,2026-12-20T09:17:00Z,5.61,125.39,23.0,1.8,018 km N 29° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-20 17:17,2026-12-20T09:17:00Z,5.64,125.27,2.0,2.4,021 km S 22° E of Glan (Sarangani),current_2026_12.html.gz
 2026-12-20 17:18,2026-12-20T09:18:00Z,7.71,121.74,14.0,2.3,043 km N 89° W of Siocon (Zamboanga Del Norte),current_2026_12.html.gz
 2026-12-20 17:30,2026-12-20T09:30:00Z,6.04,125.45,33.0,1.6,019 km S 69° E of Alabel (Sarangani),current_2026_12.html.gz
 2026-12-20 19:07,2026-12-20T11:07:00Z,11.17,126.09,2.0,2.2,042 km N 80° E of Mercedes (Eastern Samar),current_2026_12.html.gz
@@ -140463,3 +140463,4 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-21 06:19,2026-12-20T22:19:00Z,4.69,125.73,16.0,2.8,087 km S 23° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-21 06:28,2026-12-20T22:28:00Z,6.88,126.77,146.0,2.0,040 km S 62° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-21 06:59,2026-12-20T22:59:00Z,6.68,126.27,28.0,3.8,021 km N 84° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-21 10:50,2026-12-21T02:50:00Z,19.24,121.16,31.0,2.0,015 km N 17° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
