@@ -8,73 +8,73 @@
   {
    "key": "al",
    "label": "Alert level",
-   "coef": 0.37177091168743864,
+   "coef": 0.37177091168743853,
    "description": "PHIVOLCS alert level on the latest bulletin (0-5)."
   },
   {
    "key": "veq_anom",
    "label": "Earthquake rate vs normal",
-   "coef": 0.08845868966252847,
+   "coef": 0.08845868966252848,
    "description": "log of 7-day mean volcanic-earthquake count relative to the trailing 6-month median."
   },
   {
    "key": "veq_trend",
    "label": "Earthquake trend",
-   "coef": -0.007565941897520644,
+   "coef": -0.00756594189752054,
    "description": "log change of the 3-day mean versus the prior 14 days."
   },
   {
    "key": "tremor7",
    "label": "Volcanic tremor",
-   "coef": 0.012585865681969347,
+   "coef": 0.012585865681969356,
    "description": "log(1 + tremor events in the past 7 days)."
   },
   {
    "key": "so2_anom",
    "label": "SO2 vs normal",
-   "coef": 0.4914988703566421,
+   "coef": 0.49149887035664236,
    "description": "log10 of the latest SO2 flux relative to the trailing 6-month median."
   },
   {
    "key": "so2_drop",
    "label": "SO2 drop",
-   "coef": 0.7261185799399293,
+   "coef": 0.7261185799399291,
    "description": "log10 fall from the 30-day SO2 peak to the latest value (possible sealing of the vent)."
   },
   {
    "key": "plume_anom",
    "label": "Plume height vs normal",
-   "coef": 0.013736703447646164,
+   "coef": 0.013736703447646149,
    "description": "log of the 7-day max plume height relative to the trailing 6-month median."
   },
   {
    "key": "inflation",
    "label": "Short-term inflation",
-   "coef": 0.6041673627611682,
+   "coef": 0.6041673627611683,
    "description": "Share of the past 7 bulletins reporting short-term inflation."
   },
   {
    "key": "rockfall_anom",
    "label": "Rockfalls vs normal",
-   "coef": 0.16413038997419868,
+   "coef": 0.16413038997419865,
    "description": "log of the 7-day mean rockfall count relative to the trailing median."
   },
   {
    "key": "glow",
    "label": "Crater glow",
-   "coef": 0.272171300808326,
+   "coef": 0.2721713008083261,
    "description": "Crater glow intensity (0 none - 3 intense)."
   },
   {
    "key": "ash30",
    "label": "Recent ash emissions",
-   "coef": 0.3818414680870263,
+   "coef": 0.38184146808702646,
    "description": "log(1 + ash-emission events in the past 30 days)."
   },
   {
    "key": "erupt30",
    "label": "Recent eruptions",
-   "coef": 0.5114415077858393,
+   "coef": 0.5114415077858392,
    "description": "log(1 + eruption days in the past 30 days)."
   },
   {
@@ -86,7 +86,7 @@
   {
    "key": "tecto30",
    "label": "Large regional earthquake",
-   "coef": -0.7855325905930541,
+   "coef": -0.7855325905930542,
    "description": "1 if a M>=5.5 earthquake occurred within 150 km in the past 30 days (USGS)."
   },
   {
@@ -99,22 +99,22 @@
  "metrics": {
   "ROC AUC": 0.868,
   "Average precision": 0.746,
-  "Brier score": 0.1302,
+  "Brier score": 0.1298,
   "Eruption onsets tested": 30,
   "Onsets flagged \u2265 Moderate within 14 days": "29 of 30",
   "Median lead time (flagged onsets)": "30 days",
   "Eruption followed a Moderate score": "46%",
-  "Quiet days scored \u2265 Moderate": "45%",
+  "Quiet days scored \u2265 Moderate": "46%",
   "Eruption followed a High score": "59%",
   "Quiet days scored \u2265 High": "22%",
-  "Onsets preceded by a High score (30 days)": "25 of 30"
+  "Onsets preceded by a High score (30 days)": "26 of 30"
  },
  "baselines": {
   "Full model": {
    "ROC AUC": 0.868,
    "Average precision": 0.746,
    "Brier score": 0.13,
-   "Log loss": 0.394
+   "Log loss": 0.392
   },
   "Long-term background only": {
    "ROC AUC": 0.557,
@@ -141,7 +141,7 @@
    "date": "2021-11-22",
    "kind": "Eruption (bulletin)",
    "leadDays": 30,
-   "maxScoreBefore": 69.01795116262346,
+   "maxScoreBefore": 69.93650016948972,
    "alertBefore": 2,
    "detected": true
   },
@@ -150,7 +150,7 @@
    "date": "2022-01-29",
    "kind": "Phreatomagmatic",
    "leadDays": 20,
-   "maxScoreBefore": 71.17513976231287,
+   "maxScoreBefore": 71.32843705062952,
    "alertBefore": 2,
    "detected": true
   },
@@ -159,7 +159,7 @@
    "date": "2022-03-26",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 73.61049731433066,
+   "maxScoreBefore": 75.01216214540376,
    "alertBefore": 2,
    "detected": true
   },
@@ -168,7 +168,7 @@
    "date": "2022-09-07",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 72.9984100217741,
+   "maxScoreBefore": 73.09222666021964,
    "alertBefore": 1,
    "detected": true
   },
@@ -177,7 +177,7 @@
    "date": "2022-12-06",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 71.13981260202704,
+   "maxScoreBefore": 69.06400897603169,
    "alertBefore": 1,
    "detected": true
   },
@@ -186,7 +186,7 @@
    "date": "2023-06-08",
    "kind": "Effusive Eruption",
    "leadDays": 28,
-   "maxScoreBefore": 58.44727377675591,
+   "maxScoreBefore": 60.59258682281324,
    "alertBefore": 2,
    "detected": true
   },
@@ -195,7 +195,7 @@
    "date": "2024-02-04",
    "kind": "Ash Emission",
    "leadDays": 1,
-   "maxScoreBefore": 70.86156862550712,
+   "maxScoreBefore": 70.95385092905563,
    "alertBefore": 2,
    "detected": true
   },
@@ -204,7 +204,7 @@
    "date": "2024-04-12",
    "kind": "Phreatic",
    "leadDays": 30,
-   "maxScoreBefore": 63.91420249516524,
+   "maxScoreBefore": 64.36175406356979,
    "alertBefore": 1,
    "detected": true
   },
@@ -213,7 +213,7 @@
    "date": "2024-05-30",
    "kind": "Ash Emission",
    "leadDays": null,
-   "maxScoreBefore": 51.24690461682167,
+   "maxScoreBefore": 48.54959726628222,
    "alertBefore": 1,
    "detected": true
   },
@@ -222,7 +222,7 @@
    "date": "2024-06-03",
    "kind": "Explosive/Vulcanian",
    "leadDays": null,
-   "maxScoreBefore": 30.67438297186372,
+   "maxScoreBefore": 30.352864036432145,
    "alertBefore": 1,
    "detected": false
   },
@@ -231,7 +231,7 @@
    "date": "2024-07-18",
    "kind": "Ash Emission",
    "leadDays": 8,
-   "maxScoreBefore": 44.09378293369734,
+   "maxScoreBefore": 44.198376593011716,
    "alertBefore": 1,
    "detected": true
   },
@@ -240,7 +240,7 @@
    "date": "2024-08-25",
    "kind": "Ash Emission",
    "leadDays": null,
-   "maxScoreBefore": 46.352681730802054,
+   "maxScoreBefore": 46.594002255831576,
    "alertBefore": 1,
    "detected": true
   },
@@ -249,7 +249,7 @@
    "date": "2024-09-22",
    "kind": "Phreatic",
    "leadDays": 30,
-   "maxScoreBefore": 81.34298361792138,
+   "maxScoreBefore": 81.53495271173975,
    "alertBefore": 1,
    "detected": true
   },
@@ -258,7 +258,7 @@
    "date": "2024-11-28",
    "kind": "Phreatic",
    "leadDays": 29,
-   "maxScoreBefore": 80.84836145273151,
+   "maxScoreBefore": 81.42033135211645,
    "alertBefore": 1,
    "detected": true
   },
@@ -267,7 +267,7 @@
    "date": "2024-12-09",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 73.43112006288756,
+   "maxScoreBefore": 72.88951678008986,
    "alertBefore": 2,
    "detected": true
   },
@@ -276,7 +276,7 @@
    "date": "2025-01-06",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 84.31734792695572,
+   "maxScoreBefore": 84.37119504539679,
    "alertBefore": 1,
    "detected": true
   },
@@ -285,7 +285,7 @@
    "date": "2025-02-06",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 62.743318826957,
+   "maxScoreBefore": 64.7030437929929,
    "alertBefore": 3,
    "detected": true
   },
@@ -294,7 +294,7 @@
    "date": "2025-04-08",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 66.15491776562195,
+   "maxScoreBefore": 67.62343147651552,
    "alertBefore": 3,
    "detected": true
   },
@@ -303,7 +303,7 @@
    "date": "2025-05-13",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 66.64608097650614,
+   "maxScoreBefore": 67.65720527848303,
    "alertBefore": 3,
    "detected": true
   },
@@ -312,7 +312,7 @@
    "date": "2025-05-29",
    "kind": "Phreatic",
    "leadDays": 29,
-   "maxScoreBefore": 76.28148708434311,
+   "maxScoreBefore": 77.71928077969196,
    "alertBefore": 1,
    "detected": true
   },
@@ -321,7 +321,7 @@
    "date": "2025-07-17",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 87.08798604685366,
+   "maxScoreBefore": 86.80898609646619,
    "alertBefore": 1,
    "detected": true
   },
@@ -330,7 +330,7 @@
    "date": "2025-09-11",
    "kind": "Phreatic",
    "leadDays": 30,
-   "maxScoreBefore": 75.71953841914717,
+   "maxScoreBefore": 76.9287516317959,
    "alertBefore": 1,
    "detected": true
   },
@@ -339,7 +339,7 @@
    "date": "2025-10-24",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 67.54250496577933,
+   "maxScoreBefore": 68.12154590159987,
    "alertBefore": 2,
    "detected": true
   },
@@ -348,7 +348,7 @@
    "date": "2026-01-06",
    "kind": "Effusive Eruption",
    "leadDays": 30,
-   "maxScoreBefore": 76.5828189091394,
+   "maxScoreBefore": 76.94375939328526,
    "alertBefore": 2,
    "detected": true
   },
@@ -357,7 +357,7 @@
    "date": "2026-02-19",
    "kind": "Eruption (bulletin)",
    "leadDays": 30,
-   "maxScoreBefore": 81.64176870450265,
+   "maxScoreBefore": 81.3909150234768,
    "alertBefore": 2,
    "detected": true
   },
@@ -366,7 +366,7 @@
    "date": "2026-04-06",
    "kind": "Phreatic",
    "leadDays": 30,
-   "maxScoreBefore": 76.91021387202493,
+   "maxScoreBefore": 75.38098617477277,
    "alertBefore": 1,
    "detected": true
   },
@@ -375,7 +375,7 @@
    "date": "2026-07-09",
    "kind": "Explosive/Vulcanian",
    "leadDays": 30,
-   "maxScoreBefore": 89.23902404736768,
+   "maxScoreBefore": 89.31182357099865,
    "alertBefore": 2,
    "detected": true
   },
@@ -384,7 +384,7 @@
    "date": "2026-10-08",
    "kind": "Phreatomagmatic",
    "leadDays": 30,
-   "maxScoreBefore": 63.0002717919637,
+   "maxScoreBefore": 64.71672353472268,
    "alertBefore": 1,
    "detected": true
   },
@@ -393,7 +393,7 @@
    "date": "2026-10-10",
    "kind": "Eruption (bulletin)",
    "leadDays": 30,
-   "maxScoreBefore": 81.38169609232465,
+   "maxScoreBefore": 81.25486277748345,
    "alertBefore": 2,
    "detected": true
   },
@@ -402,7 +402,7 @@
    "date": "2026-12-13",
    "kind": "Eruption (bulletin)",
    "leadDays": 29,
-   "maxScoreBefore": 81.63935086834391,
+   "maxScoreBefore": 81.39398928022513,
    "alertBefore": 2,
    "detected": true
   }
@@ -414,7 +414,7 @@
    "positiveRate": 0.007,
    "onsets": 0,
    "onsetsFlagged": 0,
-   "auc": 0.728,
+   "auc": 0.725,
    "highDays": 0,
    "highFollowed": null,
    "from": "2021-06-05",
@@ -426,9 +426,9 @@
    "positiveRate": 0.152,
    "onsets": 10,
    "onsetsFlagged": 9,
-   "auc": 0.824,
-   "highDays": 459,
-   "highFollowed": 0.414,
+   "auc": 0.821,
+   "highDays": 467,
+   "highFollowed": 0.409,
    "from": "2021-06-05",
    "to": "2026-11-21"
   },
@@ -438,9 +438,9 @@
    "positiveRate": 0.432,
    "onsets": 6,
    "onsetsFlagged": 6,
-   "auc": 0.891,
-   "highDays": 609,
-   "highFollowed": 0.882,
+   "auc": 0.894,
+   "highDays": 613,
+   "highFollowed": 0.884,
    "from": "2021-05-03",
    "to": "2026-11-21"
   },
@@ -463,72 +463,72 @@
    "onsets": 14,
    "onsetsFlagged": 14,
    "auc": 0.585,
-   "highDays": 1524,
-   "highFollowed": 0.52,
+   "highDays": 1527,
+   "highFollowed": 0.521,
    "from": "2021-06-05",
    "to": "2026-11-21"
   }
  },
  "calibration": [
   {
-   "bin": "0.009-0.023",
-   "predicted": 0.018394994753792106,
+   "bin": "0.009-0.022",
+   "predicted": 0.01842244591477144,
    "observed": 0.0,
    "n": 680
   },
   {
-   "bin": "0.023-0.052",
-   "predicted": 0.03919326929732242,
+   "bin": "0.022-0.052",
+   "predicted": 0.038927276450961355,
    "observed": 0.013254786450662739,
    "n": 679
   },
   {
-   "bin": "0.052-0.073",
-   "predicted": 0.06055446379164339,
-   "observed": 0.05154639175257732,
+   "bin": "0.052-0.074",
+   "predicted": 0.0607409189190748,
+   "observed": 0.048600883652430045,
    "n": 679
   },
   {
-   "bin": "0.073-0.101",
-   "predicted": 0.08584928949373483,
-   "observed": 0.050073637702503684,
+   "bin": "0.074-0.101",
+   "predicted": 0.086566331521151,
+   "observed": 0.053019145802650956,
    "n": 679
   },
   {
-   "bin": "0.101-0.168",
-   "predicted": 0.1276898432767219,
-   "observed": 0.15463917525773196,
+   "bin": "0.101-0.167",
+   "predicted": 0.1278958098266249,
+   "observed": 0.15169366715758467,
    "n": 679
   },
   {
-   "bin": "0.168-0.282",
-   "predicted": 0.2270215113896319,
-   "observed": 0.3122238586156112,
+   "bin": "0.167-0.283",
+   "predicted": 0.2298190286429371,
+   "observed": 0.3019145802650957,
    "n": 679
   },
   {
-   "bin": "0.282-0.394",
-   "predicted": 0.3353000244864822,
-   "observed": 0.45066273932253315,
+   "bin": "0.283-0.397",
+   "predicted": 0.33839526102729195,
+   "observed": 0.46097201767304863,
    "n": 679
   },
   {
-   "bin": "0.394-0.537",
-   "predicted": 0.4649083172882196,
-   "observed": 0.44329896907216493,
+   "bin": "0.397-0.538",
+   "predicted": 0.46575123259969675,
+   "observed": 0.4477172312223859,
    "n": 679
   },
   {
-   "bin": "0.537-0.698",
-   "predicted": 0.6140737852285247,
-   "observed": 0.5331369661266568,
-   "n": 679
-  },
-  {
-   "bin": "0.698-0.987",
-   "predicted": 0.8820875460260772,
-   "observed": 0.888235294117647,
+   "bin": "0.538-0.699",
+   "predicted": 0.6146292457250233,
+   "observed": 0.5235294117647059,
    "n": 680
+  },
+  {
+   "bin": "0.699-0.987",
+   "predicted": 0.8812699328225965,
+   "observed": 0.8942731277533039,
+   "n": 681
   }
  ],
  "roc": [
@@ -537,248 +537,248 @@
    "tpr": 0.0
   },
   {
-   "fpr": 0.004353233830845771,
-   "tpr": 0.2698170731707317
+   "fpr": 0.003938640132669984,
+   "tpr": 0.2621951219512195
   },
   {
-   "fpr": 0.007877280265339967,
-   "tpr": 0.2921747967479675
+   "fpr": 0.007048092868988391,
+   "tpr": 0.2926829268292683
   },
   {
-   "fpr": 0.016376451077943614,
-   "tpr": 0.3119918699186992
+   "fpr": 0.014303482587064677,
+   "tpr": 0.304369918699187
   },
   {
-   "fpr": 0.021766169154228857,
-   "tpr": 0.3252032520325203
+   "fpr": 0.019485903814262025,
+   "tpr": 0.3196138211382114
   },
   {
-   "fpr": 0.027570480928689883,
-   "tpr": 0.34146341463414637
+   "fpr": 0.02570480928689884,
+   "tpr": 0.33485772357723576
   },
   {
    "fpr": 0.03296019900497513,
-   "tpr": 0.35772357723577236
+   "tpr": 0.34959349593495936
   },
   {
-   "fpr": 0.03752072968490879,
-   "tpr": 0.3744918699186992
+   "fpr": 0.03731343283582089,
+   "tpr": 0.36839430894308944
   },
   {
-   "fpr": 0.04125207296849088,
-   "tpr": 0.3902439024390244
+   "fpr": 0.04291044776119403,
+   "tpr": 0.391260162601626
   },
   {
-   "fpr": 0.04664179104477612,
-   "tpr": 0.41209349593495936
+   "fpr": 0.0472636815920398,
+   "tpr": 0.4146341463414634
   },
   {
-   "fpr": 0.052653399668325045,
-   "tpr": 0.42784552845528456
+   "fpr": 0.0538971807628524,
+   "tpr": 0.4298780487804878
   },
   {
-   "fpr": 0.06115257048092869,
-   "tpr": 0.4415650406504065
+   "fpr": 0.059908789386401325,
+   "tpr": 0.4446138211382114
   },
   {
-   "fpr": 0.06882255389718077,
-   "tpr": 0.45426829268292684
+   "fpr": 0.06820066334991708,
+   "tpr": 0.45934959349593496
   },
   {
    "fpr": 0.074212271973466,
-   "tpr": 0.4720528455284553
+   "tpr": 0.47510162601626016
   },
   {
    "fpr": 0.08084577114427861,
-   "tpr": 0.4883130081300813
+   "tpr": 0.4888211382113821
   },
   {
-   "fpr": 0.08685737976782752,
-   "tpr": 0.5015243902439024
+   "fpr": 0.08644278606965174,
+   "tpr": 0.5
   },
   {
    "fpr": 0.09349087893864014,
-   "tpr": 0.5137195121951219
+   "tpr": 0.5127032520325203
   },
   {
-   "fpr": 0.09991708126036485,
-   "tpr": 0.5248983739837398
+   "fpr": 0.10157545605306799,
+   "tpr": 0.5269308943089431
   },
   {
-   "fpr": 0.10655058043117745,
-   "tpr": 0.5360772357723578
+   "fpr": 0.10696517412935323,
+   "tpr": 0.5411585365853658
   },
   {
-   "fpr": 0.1111111111111111,
-   "tpr": 0.5548780487804879
+   "fpr": 0.11380597014925373,
+   "tpr": 0.5553861788617886
   },
   {
-   "fpr": 0.12064676616915423,
-   "tpr": 0.5660569105691057
+   "fpr": 0.12458540630182421,
+   "tpr": 0.5655487804878049
   },
   {
-   "fpr": 0.12956053067993367,
-   "tpr": 0.5777439024390244
+   "fpr": 0.13038971807628524,
+   "tpr": 0.5772357723577236
   },
   {
-   "fpr": 0.13453565505804313,
-   "tpr": 0.5970528455284553
+   "fpr": 0.13681592039800994,
+   "tpr": 0.5960365853658537
   },
   {
-   "fpr": 0.14075456053067995,
-   "tpr": 0.6077235772357723
+   "fpr": 0.14158374792703152,
+   "tpr": 0.6153455284552846
   },
   {
-   "fpr": 0.14572968490878938,
-   "tpr": 0.6158536585365854
+   "fpr": 0.14738805970149255,
+   "tpr": 0.6285569105691057
   },
   {
-   "fpr": 0.15070480928689883,
-   "tpr": 0.6295731707317073
+   "fpr": 0.1558872305140962,
+   "tpr": 0.6392276422764228
   },
   {
-   "fpr": 0.15920398009950248,
-   "tpr": 0.6422764227642277
+   "fpr": 0.16355721393034825,
+   "tpr": 0.6524390243902439
   },
   {
-   "fpr": 0.16791044776119404,
-   "tpr": 0.6514227642276422
+   "fpr": 0.17330016583747926,
+   "tpr": 0.6641260162601627
   },
   {
-   "fpr": 0.17392205638474295,
-   "tpr": 0.6651422764227642
+   "fpr": 0.18117744610281925,
+   "tpr": 0.6763211382113821
   },
   {
-   "fpr": 0.18159203980099503,
-   "tpr": 0.6814024390243902
+   "fpr": 0.1865671641791045,
+   "tpr": 0.6900406504065041
   },
   {
-   "fpr": 0.19092039800995025,
-   "tpr": 0.6915650406504065
+   "fpr": 0.19299336650082918,
+   "tpr": 0.7012195121951219
   },
   {
-   "fpr": 0.19817578772802655,
-   "tpr": 0.7134146341463414
+   "fpr": 0.1994195688225539,
+   "tpr": 0.7169715447154471
   },
   {
-   "fpr": 0.20149253731343283,
-   "tpr": 0.7286585365853658
+   "fpr": 0.20356550580431176,
+   "tpr": 0.7327235772357723
   },
   {
-   "fpr": 0.20999170812603649,
-   "tpr": 0.7413617886178862
+   "fpr": 0.21061359867330018,
+   "tpr": 0.7423780487804879
   },
   {
-   "fpr": 0.21849087893864014,
-   "tpr": 0.7571138211382114
+   "fpr": 0.2166252072968491,
+   "tpr": 0.7550813008130082
   },
   {
-   "fpr": 0.22242951907131012,
-   "tpr": 0.771849593495935
+   "fpr": 0.22139303482587064,
+   "tpr": 0.7682926829268293
   },
   {
-   "fpr": 0.2269900497512438,
-   "tpr": 0.7850609756097561
+   "fpr": 0.22616086235489222,
+   "tpr": 0.7845528455284553
   },
   {
-   "fpr": 0.23237976782752903,
-   "tpr": 0.7931910569105691
+   "fpr": 0.23196517412935325,
+   "tpr": 0.7992886178861789
   },
   {
-   "fpr": 0.2398424543946932,
-   "tpr": 0.8038617886178862
+   "fpr": 0.23776948590381425,
+   "tpr": 0.8094512195121951
   },
   {
-   "fpr": 0.24419568822553897,
-   "tpr": 0.8201219512195121
+   "fpr": 0.24233001658374792,
+   "tpr": 0.8267276422764228
   },
   {
-   "fpr": 0.25290215588723053,
-   "tpr": 0.8307926829268293
+   "fpr": 0.24854892205638474,
+   "tpr": 0.8399390243902439
   },
   {
-   "fpr": 0.25870646766169153,
-   "tpr": 0.8429878048780488
+   "fpr": 0.2543532338308458,
+   "tpr": 0.8501016260162602
   },
   {
-   "fpr": 0.267620232172471,
-   "tpr": 0.8546747967479674
+   "fpr": 0.263681592039801,
+   "tpr": 0.8592479674796748
   },
   {
-   "fpr": 0.27176616915422885,
-   "tpr": 0.8658536585365854
+   "fpr": 0.2725953565505804,
+   "tpr": 0.8673780487804879
   },
   {
-   "fpr": 0.2815091210613599,
-   "tpr": 0.8739837398373984
+   "fpr": 0.28130182421227196,
+   "tpr": 0.8785569105691057
   },
   {
-   "fpr": 0.2966417910447761,
-   "tpr": 0.8816056910569106
+   "fpr": 0.296849087893864,
+   "tpr": 0.8877032520325203
   },
   {
-   "fpr": 0.31281094527363185,
-   "tpr": 0.8902439024390244
+   "fpr": 0.31550580431177444,
+   "tpr": 0.8953252032520326
   },
   {
-   "fpr": 0.3225538971807628,
-   "tpr": 0.899390243902439
+   "fpr": 0.32669983416252074,
+   "tpr": 0.9024390243902439
   },
   {
-   "fpr": 0.33955223880597013,
-   "tpr": 0.9070121951219512
+   "fpr": 0.33872305140961856,
+   "tpr": 0.9090447154471545
   },
   {
-   "fpr": 0.34950248756218905,
-   "tpr": 0.913109756097561
+   "fpr": 0.3517827529021559,
+   "tpr": 0.9136178861788617
   },
   {
-   "fpr": 0.3623548922056385,
-   "tpr": 0.9207317073170732
+   "fpr": 0.3646351575456053,
+   "tpr": 0.9227642276422764
   },
   {
-   "fpr": 0.37582918739635157,
+   "fpr": 0.37665837479270314,
    "tpr": 0.9288617886178862
   },
   {
-   "fpr": 0.39303482587064675,
-   "tpr": 0.9364837398373984
+   "fpr": 0.3922056384742952,
+   "tpr": 0.9369918699186992
   },
   {
-   "fpr": 0.4191542288557214,
-   "tpr": 0.9451219512195121
+   "fpr": 0.41645936981757875,
+   "tpr": 0.9441056910569106
   },
   {
-   "fpr": 0.43345771144278605,
+   "fpr": 0.4311774461028192,
    "tpr": 0.9522357723577236
   },
   {
-   "fpr": 0.45232172470978443,
-   "tpr": 0.9598577235772358
+   "fpr": 0.45418739635157546,
+   "tpr": 0.9603658536585366
   },
   {
-   "fpr": 0.4736733001658375,
-   "tpr": 0.9705284552845529
+   "fpr": 0.47699004975124376,
+   "tpr": 0.9690040650406504
   },
   {
-   "fpr": 0.5362769485903814,
-   "tpr": 0.9761178861788617
+   "fpr": 0.5306799336650083,
+   "tpr": 0.9745934959349594
   },
   {
-   "fpr": 0.6013681592039801,
-   "tpr": 0.9786585365853658
+   "fpr": 0.5578358208955224,
+   "tpr": 0.978150406504065
   },
   {
-   "fpr": 0.6583747927031509,
-   "tpr": 0.9857723577235772
+   "fpr": 0.6531923714759535,
+   "tpr": 0.9847560975609756
   },
   {
-   "fpr": 0.6847014925373134,
-   "tpr": 0.9933943089430894
+   "fpr": 0.6948590381426202,
+   "tpr": 0.991869918699187
   },
   {
-   "fpr": 0.8704394693200663,
-   "tpr": 1.0
+   "fpr": 0.818200663349917,
+   "tpr": 0.9979674796747967
   },
   {
    "fpr": 1.0,
