@@ -140464,18 +140464,18 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-21 06:28,2026-12-20T22:28:00Z,6.92,126.69,149.0,2.0,031 km S 63° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-21 06:59,2026-12-20T22:59:00Z,6.67,126.3,31.0,3.8,031 km S 88° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-21 10:50,2026-12-21T02:50:00Z,19.24,121.16,31.0,2.0,015 km N 17° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
-2026-12-21 12:06,2026-12-21T04:06:00Z,15.26,120.15,87.0,3.2,014 km S 78° E of Botolan (Zambales),current_2026_12.html.gz
+2026-12-21 12:06,2026-12-21T04:06:00Z,15.25,120.12,86.0,3.2,011 km S 69° E of Botolan (Zambales),current_2026_12.html.gz
 2026-12-21 12:09,2026-12-21T04:09:00Z,9.89,126.12,35.0,1.7,004 km N 33° E of Pilar (Surigao Del Norte),current_2026_12.html.gz
 2026-12-21 12:18,2026-12-21T04:18:00Z,15.25,122.54,16.0,2.4,065 km N 20° E of Jomalig (Quezon),current_2026_12.html.gz
 2026-12-21 12:27,2026-12-21T04:27:00Z,6.32,124.57,5.0,2.2,017 km S 44° W of Santo Niño (South Cotabato),current_2026_12.html.gz
-2026-12-21 12:43,2026-12-21T04:43:00Z,3.57,127.21,164.0,3.7,285 km S 44° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-21 13:29,2026-12-21T05:29:00Z,11.68,124.24,18.0,2.4,012 km West of Kawayan (Biliran),current_2026_12.html.gz
+2026-12-21 12:43,2026-12-21T04:43:00Z,3.2,127.32,179.0,3.8,323 km S 41° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-21 13:29,2026-12-21T05:29:00Z,11.64,124.4,16.0,2.5,007 km S 47° E of Kawayan (Biliran),current_2026_12.html.gz
 2026-12-21 15:13,2026-12-21T07:13:00Z,17.05,120.48,55.0,1.7,005 km S 48° E of Santa Cruz (Ilocos Sur),current_2026_12.html.gz
 2026-12-21 15:16,2026-12-21T07:16:00Z,6.56,126.77,33.0,2.1,065 km S 33° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-21 15:46,2026-12-21T07:46:00Z,8.53,127.52,33.0,2.2,132 km N 82° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
 2026-12-21 16:07,2026-12-21T08:07:00Z,9.82,122.24,23.0,2.0,022 km N 75° W of City Of Sipalay (Negros Occidental),current_2026_12.html.gz
 2026-12-21 16:36,2026-12-21T08:36:00Z,15.4,119.92,33.0,1.5,003 km S 09° E of Palauig (Zambales),current_2026_12.html.gz
-2026-12-21 17:34,2026-12-21T09:34:00Z,9.63,126.14,33.0,1.7,017 km S 36° E of Dapa (Surigao Del Norte),current_2026_12.html.gz
+2026-12-21 17:34,2026-12-21T09:34:00Z,9.63,126.14,35.0,1.7,017 km S 33° E of Dapa (Surigao Del Norte),current_2026_12.html.gz
 2026-12-21 17:58,2026-12-21T09:58:00Z,5.56,126.05,59.0,1.9,060 km S 49° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
 2026-12-21 18:53,2026-12-21T10:53:00Z,9.22,126.21,23.0,1.4,007 km S 27° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-21 20:32,2026-12-21T12:32:00Z,11.78,125.28,36.0,1.5,019 km N 80° W of San Julian (Eastern Samar),current_2026_12.html.gz
@@ -140502,3 +140502,5 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-22 07:24,2026-12-21T23:24:00Z,18.4,120.56,28.0,2.2,009 km N 39° W of Pasuquin (Ilocos Norte),current_2026_12.html.gz
 2026-12-22 08:02,2026-12-22T00:02:00Z,9.34,126.66,44.0,1.7,052 km N 82° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-22 08:15,2026-12-22T00:15:00Z,8.78,126.14,21.0,1.5,010 km N 66° W of San Agustin (Surigao Del Sur),current_2026_12.html.gz
+2026-12-22 08:19,2026-12-22T00:19:00Z,5.8,124.58,5.0,2.0,021 km S 15° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-22 08:38,2026-12-22T00:38:00Z,12.8,122.86,6.0,2.0,044 km S 75° W of Claveria (Masbate),current_2026_12.html.gz
