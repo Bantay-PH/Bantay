@@ -140508,3 +140508,5 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-22 11:04,2026-12-22T03:04:00Z,11.14,124.14,11.0,3.6,020 km N 59° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-22 11:59,2026-12-22T03:59:00Z,9.59,126.36,11.0,2.7,031 km S 47° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-22 13:50,2026-12-22T05:50:00Z,9.29,122.63,14.0,2.1,019 km S 70° W of Basay (Negros Oriental),current_2026_12.html.gz
+2026-12-22 14:16,2026-12-22T06:16:00Z,12.51,123.54,4.0,2.4,007 km N 51° E of Baleno (Masbate),current_2026_12.html.gz
+2026-12-22 15:46,2026-12-22T07:46:00Z,13.48,120.37,27.0,1.6,012 km N 56° W of Paluan (Occidental Mindoro),current_2026_12.html.gz
