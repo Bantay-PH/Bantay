@@ -140504,8 +140504,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-22 08:15,2026-12-22T00:15:00Z,8.61,126.26,31.0,1.6,015 km S 14° E of San Agustin (Surigao Del Sur),current_2026_12.html.gz
 2026-12-22 08:19,2026-12-22T00:19:00Z,5.8,124.58,5.0,2.0,021 km S 15° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-22 08:38,2026-12-22T00:38:00Z,12.8,122.86,6.0,2.0,044 km S 75° W of Claveria (Masbate),current_2026_12.html.gz
-2026-12-22 10:45,2026-12-22T02:45:00Z,9.11,126.8,7.0,1.6,058 km N 74° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
-2026-12-22 11:04,2026-12-22T03:04:00Z,11.14,124.14,11.0,3.6,020 km N 59° E of City Of Bogo (Cebu),current_2026_12.html.gz
+2026-12-22 10:45,2026-12-22T02:45:00Z,9.12,126.63,14.0,1.8,042 km N 66° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
+2026-12-22 11:04,2026-12-22T03:04:00Z,11.14,124.14,9.0,3.6,021 km N 60° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-22 11:59,2026-12-22T03:59:00Z,9.58,126.41,16.0,2.8,036 km S 51° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-22 13:50,2026-12-22T05:50:00Z,9.3,122.63,20.0,2.3,011 km S 02° W of Basay (Negros Oriental),current_2026_12.html.gz
 2026-12-22 14:16,2026-12-22T06:16:00Z,12.54,123.57,8.0,3.2,011 km N 45° E of Baleno (Masbate),current_2026_12.html.gz
@@ -140611,3 +140611,10 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-23 12:43,2026-12-23T04:43:00Z,10.39,123.05,25.0,2.3,008 km N 29° E of La Castellana (Negros Occidental),current_2026_12.html.gz
 2026-12-23 13:10,2026-12-23T05:10:00Z,12.46,123.57,35.0,1.6,008 km S 77° E of Baleno (Masbate),current_2026_12.html.gz
 2026-12-23 14:09,2026-12-23T06:09:00Z,10.5,123.09,29.0,1.7,019 km N 48° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 14:24,2026-12-23T06:24:00Z,12.14,124.44,5.0,2.3,019 km N 65° W of City Of Calbayog (Samar),current_2026_12.html.gz
+2026-12-23 14:47,2026-12-23T06:47:00Z,10.43,123.28,29.0,1.7,008 km N 55° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 15:26,2026-12-23T07:26:00Z,6.46,126.33,131.0,4.2,035 km S 52° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-23 15:34,2026-12-23T07:34:00Z,13.53,120.05,21.0,2.0,020 km S 44° W of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-23 16:18,2026-12-23T08:18:00Z,10.41,123.18,4.0,1.4,005 km N 53° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 16:31,2026-12-23T08:31:00Z,15.26,121.41,11.0,1.9,015 km S 06° E of Dingalan (Aurora),current_2026_12.html.gz
+2026-12-23 16:50,2026-12-23T08:50:00Z,9.04,125.92,80.0,1.4,017 km N 50° W of San Miguel (Surigao Del Sur),current_2026_12.html.gz
