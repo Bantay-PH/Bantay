@@ -140581,18 +140581,18 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-23 03:12,2026-12-22T19:12:00Z,10.4,123.16,5.0,2.1,006 km N 79° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 03:19,2026-12-22T19:19:00Z,10.42,123.15,4.0,1.7,008 km N 66° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 03:33,2026-12-22T19:33:00Z,20.09,120.87,5.0,2.8,108 km S 75° W of Sabtang (Batanes),current_2026_12.html.gz
-2026-12-23 03:45,2026-12-22T19:45:00Z,10.41,123.12,5.0,2.6,011 km N 79° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 03:45,2026-12-22T19:45:00Z,10.43,123.16,1.0,2.5,008 km N 56° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 03:53,2026-12-22T19:53:00Z,8.25,123.33,10.0,2.4,011 km N 08° W of Dumingag (Zamboanga Del Sur),current_2026_12.html.gz
 2026-12-23 03:55,2026-12-22T19:55:00Z,5.55,125.07,11.0,1.9,033 km S 27° W of Glan (Sarangani),current_2026_12.html.gz
-2026-12-23 04:05,2026-12-22T20:05:00Z,2.58,122.29,12.0,3.5,351 km S 35° E of South Ubian (Tawi-tawi),current_2026_12.html.gz
-2026-12-23 04:13,2026-12-22T20:13:00Z,10.42,123.18,3.0,1.8,006 km N 45° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-23 04:46,2026-12-22T20:46:00Z,10.41,123.13,6.0,3.0,009 km N 74° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 04:05,2026-12-22T20:05:00Z,2.72,122.24,2.0,3.5,336 km S 35° E of South Ubian (Tawi-tawi),current_2026_12.html.gz
+2026-12-23 04:13,2026-12-22T20:13:00Z,10.43,123.16,3.0,2.1,008 km N 56° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 04:46,2026-12-22T20:46:00Z,10.42,123.17,6.0,2.7,008 km N 56° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 04:47,2026-12-22T20:47:00Z,12.56,125.07,10.0,1.5,005 km N 75° W of Palapag (Northern Samar),current_2026_12.html.gz
 2026-12-23 04:54,2026-12-22T20:54:00Z,10.32,123.15,11.0,1.7,011 km N 56° E of Moises Padilla (Negros Occidental),current_2026_12.html.gz
 2026-12-23 05:04,2026-12-22T21:04:00Z,10.38,123.24,2.0,1.6,004 km S 74° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-23 05:10,2026-12-22T21:10:00Z,10.4,123.12,10.0,2.9,010 km N 81° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 05:10,2026-12-22T21:10:00Z,10.42,123.15,1.0,3.0,008 km N 64° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 05:11,2026-12-22T21:11:00Z,7.32,126.79,5.0,2.9,025 km S 89° E of Caraga (Davao Oriental),current_2026_12.html.gz
-2026-12-23 05:20,2026-12-22T21:20:00Z,9.78,126.68,33.0,2.0,057 km S 90° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-23 05:20,2026-12-22T21:20:00Z,9.89,126.66,21.0,2.2,056 km N 78° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-23 05:26,2026-12-22T21:26:00Z,10.55,122.98,5.0,2.2,009 km S 51° W of Murcia (Negros Occidental),current_2026_12.html.gz
 2026-12-23 06:03,2026-12-22T22:03:00Z,10.4,123.11,8.0,2.0,012 km N 84° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 06:14,2026-12-22T22:14:00Z,10.44,123.25,3.0,1.7,006 km N 32° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
@@ -140602,7 +140602,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-23 08:32,2026-12-23T00:32:00Z,17.59,122.6,32.0,2.2,044 km N 59° E of Maconacon (Isabela),current_2026_12.html.gz
 2026-12-23 08:39,2026-12-23T00:39:00Z,10.28,123.2,12.0,2.2,011 km S 07° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 09:10,2026-12-23T01:10:00Z,15.98,121.94,18.0,1.6,018 km S 05° W of Dinalungan (Aurora),current_2026_12.html.gz
-2026-12-23 09:17,2026-12-23T01:17:00Z,18.81,120.75,2.0,2.0,027 km N 06° W of Pagudpud (Ilocos Norte),current_2026_12.html.gz
+2026-12-23 09:17,2026-12-23T01:17:00Z,18.95,120.76,2.0,2.0,043 km N 04° W of Pagudpud (Ilocos Norte),current_2026_12.html.gz
 2026-12-23 10:01,2026-12-23T02:01:00Z,10.48,122.97,4.0,1.8,008 km N 42° E of City Of La Carlota (Negros Occidental),current_2026_12.html.gz
 2026-12-23 11:46,2026-12-23T03:46:00Z,15.0,122.45,5.0,1.9,035 km N 20° E of Jomalig (Quezon),current_2026_12.html.gz
 2026-12-23 12:25,2026-12-23T04:25:00Z,5.72,125.16,15.0,2.4,012 km S 24° W of Glan (Sarangani),current_2026_12.html.gz
@@ -140630,3 +140630,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-23 22:40,2026-12-23T14:40:00Z,10.39,123.2,8.0,2.2,002 km West of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-23 22:44,2026-12-23T14:44:00Z,18.37,119.33,98.0,3.7,128 km N 73° W of Currimao (Ilocos Norte),current_2026_12.html.gz
 2026-12-23 23:04,2026-12-23T15:04:00Z,10.41,123.21,4.0,2.7,003 km N 19° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 23:18,2026-12-23T15:18:00Z,10.32,123.16,10.0,1.6,009 km S 39° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 23:34,2026-12-23T15:34:00Z,10.41,123.21,7.0,1.7,003 km N 07° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 23:38,2026-12-23T15:38:00Z,10.27,123.22,13.0,1.6,013 km S 03° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-23 23:46,2026-12-23T15:46:00Z,5.96,126.8,54.0,3.8,111 km S 46° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-23 23:57,2026-12-23T15:57:00Z,5.41,125.09,36.0,2.0,037 km N 90° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-24 00:47,2026-12-23T16:47:00Z,17.12,119.85,4.0,2.3,064 km S 85° W of City Of Candon (Ilocos Sur),current_2026_12.html.gz
+2026-12-24 01:19,2026-12-23T17:19:00Z,12.61,123.44,44.0,2.0,011 km N 21° E of Aroroy (Masbate),current_2026_12.html.gz
+2026-12-24 01:20,2026-12-23T17:20:00Z,10.3,123.18,10.0,2.3,010 km S 24° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-24 01:35,2026-12-23T17:35:00Z,9.8,122.25,11.0,1.8,020 km N 80° W of City Of Sipalay (Negros Occidental),current_2026_12.html.gz
