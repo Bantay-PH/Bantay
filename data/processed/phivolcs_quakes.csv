@@ -140727,6 +140727,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-25 09:17,2026-12-25T01:17:00Z,9.37,126.59,20.0,1.7,045 km N 77° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-25 09:35,2026-12-25T01:35:00Z,13.61,120.57,109.0,3.4,024 km N 28° E of Paluan (Occidental Mindoro),current_2026_12.html.gz
 2026-12-25 09:44,2026-12-25T01:44:00Z,13.83,120.5,94.0,2.3,014 km S 87° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-25 10:33,2026-12-25T02:33:00Z,10.43,123.19,5.0,2.6,006 km N 36° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-25 10:51,2026-12-25T02:51:00Z,19.01,121.17,13.0,1.9,012 km S 20° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-25 11:03,2026-12-25T03:03:00Z,8.62,125.76,16.0,2.0,010 km S 02° E of City Of Bayugan (Agusan Del Sur),current_2026_12.html.gz
 2026-12-25 11:12,2026-12-25T03:12:00Z,10.42,123.18,7.0,3.0,005 km N 45° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
@@ -140745,3 +140746,4 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-25 15:09,2026-12-25T07:09:00Z,14.01,120.33,106.0,1.4,028 km N 53° E of Lubang (Occidental Mindoro),current_2026_12.html.gz
 2026-12-25 16:07,2026-12-25T08:07:00Z,10.43,123.14,1.0,2.5,009 km N 60° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-25 16:55,2026-12-25T08:55:00Z,10.4,123.17,4.0,2.6,006 km N 74° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-25 17:28,2026-12-25T09:28:00Z,10.28,122.29,11.0,1.9,038 km S 45° W of Nueva Valencia (Guimaras),current_2026_12.html.gz
