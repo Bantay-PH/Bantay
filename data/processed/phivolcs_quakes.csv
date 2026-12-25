@@ -140731,6 +140731,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-25 10:51,2026-12-25T02:51:00Z,19.01,121.17,13.0,1.9,012 km S 20° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-25 11:03,2026-12-25T03:03:00Z,8.62,125.76,16.0,2.0,010 km S 02° E of City Of Bayugan (Agusan Del Sur),current_2026_12.html.gz
 2026-12-25 11:12,2026-12-25T03:12:00Z,10.42,123.18,7.0,3.0,005 km N 45° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-25 12:00,2026-12-25T04:00:00Z,10.42,123.19,6.0,2.5,005 km N 41° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-25 12:26,2026-12-25T04:26:00Z,5.63,125.05,28.0,1.9,027 km S 12° E of Maasim (Sarangani),current_2026_12.html.gz
 2026-12-25 12:35,2026-12-25T04:35:00Z,18.98,121.27,20.0,1.6,016 km S 25° E of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-25 12:54,2026-12-25T04:54:00Z,10.42,123.16,5.0,2.4,007 km N 56° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
@@ -140747,3 +140748,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-25 16:07,2026-12-25T08:07:00Z,10.43,123.14,1.0,2.5,009 km N 60° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-25 16:55,2026-12-25T08:55:00Z,10.4,123.17,4.0,2.6,006 km N 74° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-25 17:28,2026-12-25T09:28:00Z,10.28,122.29,11.0,1.9,038 km S 45° W of Nueva Valencia (Guimaras),current_2026_12.html.gz
+2026-12-25 17:48,2026-12-25T09:48:00Z,5.94,126.25,137.0,2.2,068 km S 66° E of Don Marcelino (Davao Occidental),current_2026_12.html.gz
+2026-12-25 18:08,2026-12-25T10:08:00Z,10.4,123.17,5.0,2.8,005 km N 74° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-25 18:14,2026-12-25T10:14:00Z,10.41,123.16,2.0,3.1,006 km N 67° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-25 18:37,2026-12-25T10:37:00Z,10.62,123.07,34.0,2.1,004 km N 70° E of Murcia (Negros Occidental),current_2026_12.html.gz
+2026-12-25 19:18,2026-12-25T11:18:00Z,17.55,122.68,20.0,3.5,047 km N 59° E of Divilacan (Isabela),current_2026_12.html.gz
