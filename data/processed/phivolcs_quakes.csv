@@ -140721,3 +140721,6 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-25 07:15,2026-12-24T23:15:00Z,15.22,123.05,3.0,2.4,096 km N 52° E of Jomalig (Quezon),current_2026_12.html.gz
 2026-12-25 07:15,2026-12-24T23:15:00Z,15.17,122.79,17.0,3.2,072 km N 43° E of Jomalig (Quezon),current_2026_12.html.gz
 2026-12-25 08:02,2026-12-25T00:02:00Z,13.65,119.93,36.0,2.3,031 km S 42° W of Lubang (Occidental Mindoro),current_2026_12.html.gz
+2026-12-25 08:20,2026-12-25T00:20:00Z,18.92,120.69,12.0,2.4,041 km N 14° W of Pagudpud (Ilocos Norte),current_2026_12.html.gz
+2026-12-25 08:37,2026-12-25T00:37:00Z,15.57,121.19,34.0,1.6,003 km S 85° E of Laur (Nueva Ecija),current_2026_12.html.gz
+2026-12-25 08:50,2026-12-25T00:50:00Z,9.63,126.71,33.0,1.7,063 km S 74° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
