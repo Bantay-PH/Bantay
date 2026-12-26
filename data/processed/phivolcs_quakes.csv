@@ -140777,7 +140777,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-26 03:49,2026-12-25T19:49:00Z,19.12,121.17,10.0,2.5,004 km N 75° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
 2026-12-26 03:52,2026-12-25T19:52:00Z,18.38,121.0,17.0,3.1,014 km N 18° W of Calanasan (Apayao),current_2026_12.html.gz
 2026-12-26 04:28,2026-12-25T20:28:00Z,6.75,123.83,19.0,2.3,029 km N 63° W of Lebak (Sultan Kudarat),current_2026_12.html.gz
-2026-12-26 04:33,2026-12-25T20:33:00Z,5.87,125.3,17.0,2.6,011 km S 06° E of Malapatan (Sarangani),current_2026_12.html.gz
+2026-12-26 04:33,2026-12-25T20:33:00Z,5.58,125.4,29.0,2.6,015 km N 33° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-26 04:48,2026-12-25T20:48:00Z,6.09,124.57,26.0,2.5,008 km N 69° E of Maitum (Sarangani),current_2026_12.html.gz
 2026-12-26 05:13,2026-12-25T21:13:00Z,9.34,126.14,26.0,1.9,009 km N 37° W of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-26 05:20,2026-12-25T21:20:00Z,5.54,124.75,45.0,1.6,045 km S 37° W of Maasim (Sarangani),current_2026_12.html.gz
@@ -140830,3 +140830,11 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-27 00:27,2026-12-26T16:27:00Z,10.43,123.18,5.0,2.5,006 km N 45° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-27 00:38,2026-12-26T16:38:00Z,5.5,125.38,27.0,2.6,010 km N 27° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 00:58,2026-12-26T16:58:00Z,10.57,123.13,33.0,1.5,022 km N 25° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 01:12,2026-12-26T17:12:00Z,10.43,123.2,7.0,1.6,005 km N 25° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 01:42,2026-12-26T17:42:00Z,9.2,126.23,26.0,2.3,009 km S 29° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-27 02:00,2026-12-26T18:00:00Z,15.8,119.44,17.0,2.8,050 km S 86° W of Infanta (Pangasinan),current_2026_12.html.gz
+2026-12-27 02:45,2026-12-26T18:45:00Z,10.42,123.19,7.0,1.4,005 km N 40° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 03:06,2026-12-26T19:06:00Z,13.83,120.32,48.0,2.0,014 km N 30° E of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-27 03:56,2026-12-26T19:56:00Z,12.89,120.37,25.0,1.8,043 km S 61° W of Santa Cruz (Occidental Mindoro),current_2026_12.html.gz
+2026-12-27 04:16,2026-12-26T20:16:00Z,10.94,121.91,33.0,2.1,010 km N 70° W of Patnongon (Antique),current_2026_12.html.gz
+2026-12-27 04:23,2026-12-26T20:23:00Z,13.43,124.03,33.0,2.1,020 km S 22° W of San Andres (Catanduanes),current_2026_12.html.gz
