@@ -140794,15 +140794,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-26 10:48,2026-12-26T02:48:00Z,7.64,127.37,24.0,4.0,090 km N 85° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-26 11:02,2026-12-26T03:02:00Z,11.08,124.78,3.0,1.6,012 km S 01° E of Jaro (Leyte),current_2026_12.html.gz
 2026-12-26 11:03,2026-12-26T03:03:00Z,7.56,127.41,37.0,2.4,094 km S 89° E of Baganga (Davao Oriental),current_2026_12.html.gz
-2026-12-26 12:48,2026-12-26T04:48:00Z,6.78,124.82,9.0,3.2,004 km S 84° E of Paglat (Maguindanao Del Sur),current_2026_12.html.gz
+2026-12-26 12:48,2026-12-26T04:48:00Z,6.79,124.82,6.0,3.4,004 km N 76° E of Paglat (Maguindanao Del Sur),current_2026_12.html.gz
 2026-12-26 12:57,2026-12-26T04:57:00Z,10.43,123.17,1.0,2.5,006 km N 47° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-26 13:00,2026-12-26T05:00:00Z,10.43,123.17,2.0,2.6,006 km N 48° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-26 13:05,2026-12-26T05:05:00Z,10.42,123.17,1.0,2.9,007 km N 50° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-26 13:10,2026-12-26T05:10:00Z,9.38,126.23,27.0,2.2,012 km N 21° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
-2026-12-26 13:11,2026-12-26T05:11:00Z,16.92,120.0,26.0,2.0,041 km N 79° W of Luna (La Union),current_2026_12.html.gz
-2026-12-26 13:19,2026-12-26T05:19:00Z,7.69,126.05,35.0,1.9,005 km N 61° W of Compostela (Davao De Oro),current_2026_12.html.gz
+2026-12-26 13:10,2026-12-26T05:10:00Z,9.31,126.21,19.0,2.4,005 km N 26° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-26 13:11,2026-12-26T05:11:00Z,17.0,120.02,13.0,2.2,041 km N 67° W of Luna (La Union),current_2026_12.html.gz
+2026-12-26 13:19,2026-12-26T05:19:00Z,7.69,126.07,4.0,2.0,003 km N 28° W of Compostela (Davao De Oro),current_2026_12.html.gz
 2026-12-26 13:34,2026-12-26T05:34:00Z,7.82,126.71,33.0,1.7,028 km N 84° E of Cateel (Davao Oriental),current_2026_12.html.gz
-2026-12-26 14:20,2026-12-26T06:20:00Z,5.47,126.49,26.0,2.2,106 km S 63° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
+2026-12-26 14:20,2026-12-26T06:20:00Z,5.49,126.63,35.0,2.2,118 km S 67° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
 2026-12-26 14:28,2026-12-26T06:28:00Z,9.64,126.17,39.0,1.6,016 km S 04° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-26 14:59,2026-12-26T06:59:00Z,10.42,123.18,5.0,2.7,006 km N 46° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-26 15:42,2026-12-26T07:42:00Z,12.43,124.64,32.0,1.4,008 km S 02° E of Catarman (Northern Samar),current_2026_12.html.gz
@@ -140843,6 +140843,11 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-27 08:35,2026-12-27T00:35:00Z,5.74,125.04,29.0,1.6,014 km S 19° E of Maasim (Sarangani),current_2026_12.html.gz
 2026-12-27 09:43,2026-12-27T01:43:00Z,4.63,125.75,95.0,2.4,094 km S 23° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 10:00,2026-12-27T02:00:00Z,9.81,126.12,28.0,1.9,005 km N 56° W of General Luna (Surigao Del Norte),current_2026_12.html.gz
-2026-12-27 10:30,2026-12-27T02:30:00Z,5.37,126.35,10.0,5.5,097 km S 83° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-27 10:30,2026-12-27T02:30:00Z,5.1,126.65,88.0,5.2,136 km S 73° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 10:33,2026-12-27T02:33:00Z,13.23,119.95,23.0,1.5,059 km S 70° W of Paluan (Occidental Mindoro),current_2026_12.html.gz
 2026-12-27 10:39,2026-12-27T02:39:00Z,15.39,120.07,21.0,1.5,013 km N 55° E of Iba (Zambales),current_2026_12.html.gz
+2026-12-27 11:14,2026-12-27T03:14:00Z,9.61,126.57,10.0,2.3,049 km S 67° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-27 11:31,2026-12-27T03:31:00Z,12.73,123.27,24.0,2.0,019 km S 09° E of Claveria (Masbate),current_2026_12.html.gz
+2026-12-27 12:58,2026-12-27T04:58:00Z,10.4,123.18,10.0,3.7,004 km N 69° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 13:12,2026-12-27T05:12:00Z,5.88,126.36,88.0,1.6,080 km S 87° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
+2026-12-27 13:57,2026-12-27T05:57:00Z,10.41,123.17,69.0,2.1,006 km N 60° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
