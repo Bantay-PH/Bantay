@@ -140817,16 +140817,16 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-26 20:00,2026-12-26T12:00:00Z,10.42,123.18,5.0,2.1,005 km N 42° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-26 20:05,2026-12-26T12:05:00Z,5.36,125.25,33.0,3.2,020 km S 74° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-26 20:20,2026-12-26T12:20:00Z,10.5,125.01,2.0,2.1,012 km S 21° E of Mahaplag (Leyte),current_2026_12.html.gz
-2026-12-26 20:32,2026-12-26T12:32:00Z,11.12,126.23,15.0,4.0,056 km N 81° E of Guiuan (Eastern Samar),current_2026_12.html.gz
+2026-12-26 20:32,2026-12-26T12:32:00Z,11.16,126.33,20.0,4.0,068 km N 78° E of Guiuan (Eastern Samar),current_2026_12.html.gz
 2026-12-26 21:36,2026-12-26T13:36:00Z,10.1,125.78,7.0,2.6,021 km N 80° E of Basilisa (Dinagat Islands),current_2026_12.html.gz
-2026-12-26 22:11,2026-12-26T14:11:00Z,5.3,125.36,3.0,2.3,014 km S 29° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
-2026-12-26 22:33,2026-12-26T14:33:00Z,10.27,124.91,23.0,2.6,008 km S 64° W of Tomas Oppus (Southern Leyte),current_2026_12.html.gz
+2026-12-26 22:11,2026-12-26T14:11:00Z,5.48,125.41,2.0,2.5,007 km N 10° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-26 22:33,2026-12-26T14:33:00Z,10.21,124.95,8.0,2.6,008 km N 47° W of Malitbog (Southern Leyte),current_2026_12.html.gz
 2026-12-26 22:52,2026-12-26T14:52:00Z,10.42,123.16,5.0,2.4,007 km N 62° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-26 23:00,2026-12-26T15:00:00Z,10.97,123.98,30.0,2.5,008 km S 03° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-26 23:27,2026-12-26T15:27:00Z,10.04,126.06,9.0,2.7,003 km N 22° W of Burgos (Surigao Del Norte),current_2026_12.html.gz
 2026-12-26 23:28,2026-12-26T15:28:00Z,10.42,123.17,3.0,2.6,006 km N 52° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-26 23:33,2026-12-26T15:33:00Z,18.74,121.03,5.0,2.4,016 km N 20° W of Claveria (Cagayan),current_2026_12.html.gz
-2026-12-26 23:43,2026-12-26T15:43:00Z,13.92,125.21,48.0,3.0,090 km N 80° E of Gigmoto (Catanduanes),current_2026_12.html.gz
+2026-12-26 23:33,2026-12-26T15:33:00Z,18.72,121.03,23.0,2.4,014 km N 23° W of Claveria (Cagayan),current_2026_12.html.gz
+2026-12-26 23:43,2026-12-26T15:43:00Z,13.84,125.09,27.0,3.0,076 km N 85° E of Gigmoto (Catanduanes),current_2026_12.html.gz
 2026-12-27 00:27,2026-12-26T16:27:00Z,10.43,123.18,5.0,2.5,006 km N 45° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-27 00:38,2026-12-26T16:38:00Z,5.48,125.33,30.0,2.8,012 km N 54° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 00:58,2026-12-26T16:58:00Z,10.43,123.19,5.0,2.0,006 km N 34° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
@@ -140834,14 +140834,14 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-27 01:42,2026-12-26T17:42:00Z,9.16,126.19,26.0,2.2,010 km N 13° E of City Of Tandag (Surigao Del Sur),current_2026_12.html.gz
 2026-12-27 02:00,2026-12-26T18:00:00Z,15.8,119.44,17.0,2.8,050 km S 86° W of Infanta (Pangasinan),current_2026_12.html.gz
 2026-12-27 02:45,2026-12-26T18:45:00Z,10.42,123.17,5.0,1.4,007 km N 57° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-27 03:06,2026-12-26T19:06:00Z,13.83,120.32,48.0,2.0,014 km N 30° E of Looc (Occidental Mindoro),current_2026_12.html.gz
+2026-12-27 03:06,2026-12-26T19:06:00Z,13.86,120.21,46.0,2.2,009 km N 86° E of Lubang (Occidental Mindoro),current_2026_12.html.gz
 2026-12-27 03:56,2026-12-26T19:56:00Z,13.06,120.19,24.0,1.8,047 km S 67° W of Mamburao (Occidental Mindoro),current_2026_12.html.gz
 2026-12-27 04:16,2026-12-26T20:16:00Z,10.8,121.75,30.0,2.1,021 km N 74° W of San Jose De Buenavista (Antique),current_2026_12.html.gz
 2026-12-27 04:23,2026-12-26T20:23:00Z,13.43,124.03,33.0,2.1,020 km S 22° W of San Andres (Catanduanes),current_2026_12.html.gz
-2026-12-27 07:01,2026-12-26T23:01:00Z,13.23,119.92,40.0,2.7,063 km S 70° W of Paluan (Occidental Mindoro),current_2026_12.html.gz
+2026-12-27 07:01,2026-12-26T23:01:00Z,13.19,119.58,22.0,2.7,093 km S 51° W of Looc (Occidental Mindoro),current_2026_12.html.gz
 2026-12-27 08:33,2026-12-27T00:33:00Z,5.61,125.33,29.0,1.5,022 km N 47° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 08:35,2026-12-27T00:35:00Z,5.64,124.77,33.0,2.1,035 km S 45° W of Maasim (Sarangani),current_2026_12.html.gz
-2026-12-27 09:43,2026-12-27T01:43:00Z,4.63,125.75,95.0,2.4,094 km S 23° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-27 09:43,2026-12-27T01:43:00Z,4.6,125.78,99.0,2.6,098 km S 24° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 10:00,2026-12-27T02:00:00Z,9.81,126.12,28.0,1.9,005 km N 56° W of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-27 10:30,2026-12-27T02:30:00Z,5.1,126.65,88.0,5.2,136 km S 73° E of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-27 10:33,2026-12-27T02:33:00Z,13.23,119.95,23.0,1.5,059 km S 70° W of Paluan (Occidental Mindoro),current_2026_12.html.gz
@@ -140874,3 +140874,9 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-27 18:32,2026-12-27T10:32:00Z,13.2,122.93,3.0,1.4,010 km N 35° W of San Pascual (Masbate),current_2026_12.html.gz
 2026-12-27 18:49,2026-12-27T10:49:00Z,5.84,124.53,13.0,1.8,019 km S 34° W of Kiamba (Sarangani),current_2026_12.html.gz
 2026-12-27 19:16,2026-12-27T11:16:00Z,19.87,121.28,17.0,2.4,070 km N 17° W of Calayan (Cagayan),current_2026_12.html.gz
+2026-12-27 21:09,2026-12-27T13:09:00Z,11.1,126.19,9.0,3.7,052 km N 82° E of Guiuan (Eastern Samar),current_2026_12.html.gz
+2026-12-27 21:20,2026-12-27T13:20:00Z,13.59,120.58,126.0,2.2,022 km N 45° W of Abra De Ilog (Occidental Mindoro),current_2026_12.html.gz
+2026-12-27 21:21,2026-12-27T13:21:00Z,11.82,124.93,30.0,1.4,007 km N 48° E of City Of Catbalogan (Samar),current_2026_12.html.gz
+2026-12-27 21:33,2026-12-27T13:33:00Z,12.18,121.47,14.0,3.2,021 km S 40° E of Bulalacao (Oriental Mindoro),current_2026_12.html.gz
+2026-12-27 22:27,2026-12-27T14:27:00Z,7.29,125.49,31.0,2.1,020 km N 87° W of City Of Panabo (Davao Del Norte),current_2026_12.html.gz
+2026-12-27 22:57,2026-12-27T14:57:00Z,9.29,125.98,34.0,1.4,003 km N 24° E of Madrid (Surigao Del Sur),current_2026_12.html.gz
