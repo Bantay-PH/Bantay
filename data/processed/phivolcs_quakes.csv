@@ -140848,6 +140848,14 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-27 10:39,2026-12-27T02:39:00Z,15.39,120.07,21.0,1.5,013 km N 55° E of Iba (Zambales),current_2026_12.html.gz
 2026-12-27 11:14,2026-12-27T03:14:00Z,9.61,126.57,10.0,2.3,049 km S 67° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-27 11:31,2026-12-27T03:31:00Z,12.73,123.27,24.0,2.0,019 km S 09° E of Claveria (Masbate),current_2026_12.html.gz
-2026-12-27 12:58,2026-12-27T04:58:00Z,10.4,123.18,10.0,3.7,004 km N 69° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 12:58,2026-12-27T04:58:00Z,10.41,123.17,1.0,4.1,006 km N 66° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-27 13:12,2026-12-27T05:12:00Z,5.88,126.36,88.0,1.6,080 km S 87° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
-2026-12-27 13:57,2026-12-27T05:57:00Z,10.41,123.17,69.0,2.1,006 km N 60° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 13:57,2026-12-27T05:57:00Z,10.42,123.17,5.0,2.5,006 km N 48° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-27 14:19,2026-12-27T06:19:00Z,5.66,124.4,6.0,3.1,044 km S 35° W of Kiamba (Sarangani),current_2026_12.html.gz
+2026-12-27 14:52,2026-12-27T06:52:00Z,7.41,126.64,23.0,2.0,012 km N 44° E of Caraga (Davao Oriental),current_2026_12.html.gz
+2026-12-27 14:57,2026-12-27T06:57:00Z,6.18,125.41,49.0,1.8,015 km N 58° E of Alabel (Sarangani),current_2026_12.html.gz
+2026-12-27 15:22,2026-12-27T07:22:00Z,11.22,125.53,22.0,2.3,002 km S 08° W of General Macarthur (Eastern Samar),current_2026_12.html.gz
+2026-12-27 16:18,2026-12-27T08:18:00Z,14.12,120.49,111.0,1.6,016 km N 71° W of Nasugbu (Batangas),current_2026_12.html.gz
+2026-12-27 16:23,2026-12-27T08:23:00Z,9.57,126.64,33.0,1.5,058 km S 66° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
+2026-12-27 16:36,2026-12-27T08:36:00Z,15.86,120.56,65.0,1.2,003 km S 41° W of Santo Tomas (Pangasinan),current_2026_12.html.gz
+2026-12-27 16:59,2026-12-27T08:59:00Z,5.79,124.19,72.0,2.4,046 km S 48° W of Maitum (Sarangani),current_2026_12.html.gz
