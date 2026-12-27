@@ -29,36 +29,36 @@
   "bulusan": {
    "fresh": true,
    "asOf": "2026-12-27",
-   "p30": 0.018270881073124984,
+   "p30": 0.017946576238018718,
    "drivers": [
     {
      "key": "al",
      "label": "Alert level",
-     "contribution": 0.348,
+     "contribution": 0.354,
      "value": 1.0
     },
     {
      "key": "veq_anom",
      "label": "Earthquake rate vs normal",
-     "contribution": -0.021,
+     "contribution": -0.028,
      "value": -0.30368241379822214
     },
     {
      "key": "veq_trend",
      "label": "Earthquake trend",
-     "contribution": -0.147,
+     "contribution": -0.095,
      "value": -0.8433654919694824
     },
     {
      "key": "so2_anom",
      "label": "SO2 vs normal",
-     "contribution": 0.214,
+     "contribution": 0.206,
      "value": 0.2280721137814532
     },
     {
      "key": "inflation",
      "label": "Short-term inflation",
-     "contribution": 0.473,
+     "contribution": 0.489,
      "value": 1.0
     }
    ],
@@ -87,54 +87,54 @@
   "kanlaon": {
    "fresh": true,
    "asOf": "2026-12-27",
-   "p30": 0.4914024440559622,
+   "p30": 0.4605755746479199,
    "drivers": [
     {
      "key": "al",
      "label": "Alert level",
-     "contribution": 0.602,
+     "contribution": 0.547,
      "value": 3.0
     },
     {
      "key": "veq_anom",
      "label": "Earthquake rate vs normal",
-     "contribution": 0.189,
+     "contribution": 0.109,
      "value": 2.8055225439110303
     },
     {
      "key": "veq_trend",
      "label": "Earthquake trend",
-     "contribution": 0.048,
+     "contribution": 0.043,
      "value": 1.620633702061797
     },
     {
      "key": "so2_anom",
      "label": "SO2 vs normal",
-     "contribution": -0.093,
+     "contribution": -0.118,
      "value": -0.13874455523939844
     },
     {
      "key": "so2_drop",
      "label": "SO2 drop",
-     "contribution": 0.81,
+     "contribution": 0.765,
      "value": 0.7931632758223501
     },
     {
      "key": "plume_anom",
      "label": "Plume height vs normal",
-     "contribution": -0.083,
+     "contribution": -0.081,
      "value": -0.28602507124415144
     },
     {
      "key": "ash30",
      "label": "Recent ash emissions",
-     "contribution": 1.473,
+     "contribution": 1.436,
      "value": 2.1972245773362196
     },
     {
      "key": "erupt30",
      "label": "Recent eruptions",
-     "contribution": -0.385,
+     "contribution": -0.484,
      "value": 0.6931471805599453
     }
    ],
@@ -163,18 +163,18 @@
   "mayon": {
    "fresh": true,
    "asOf": "2026-12-27",
-   "p30": 0.9739035247665024,
+   "p30": 0.9737852117464487,
    "drivers": [
     {
      "key": "al",
      "label": "Alert level",
-     "contribution": 0.742,
+     "contribution": 0.74,
      "value": 2.0
     },
     {
      "key": "veq_anom",
      "label": "Earthquake rate vs normal",
-     "contribution": -0.077,
+     "contribution": -0.076,
      "value": -0.7328875092094596
     },
     {
@@ -186,7 +186,7 @@
     {
      "key": "so2_drop",
      "label": "SO2 drop",
-     "contribution": 0.245,
+     "contribution": 0.242,
      "value": 0.25417441480425396
     },
     {
@@ -198,25 +198,25 @@
     {
      "key": "rockfall_anom",
      "label": "Rockfalls vs normal",
-     "contribution": 0.105,
+     "contribution": 0.102,
      "value": 0.35667494393873234
     },
     {
      "key": "glow",
      "label": "Crater glow",
-     "contribution": 1.063,
+     "contribution": 1.08,
      "value": 2.0
     },
     {
      "key": "erupt30",
      "label": "Recent eruptions",
-     "contribution": 2.208,
+     "contribution": 2.226,
      "value": 3.4339872044851463
     },
     {
      "key": "ongoing",
      "label": "Eruption in progress",
-     "contribution": 3.407,
+     "contribution": 3.395,
      "value": 1.0
     }
    ],
@@ -245,24 +245,24 @@
   "pinatubo": {
    "fresh": false,
    "asOf": "2021-08-11",
-   "p30": 0.00822648372807291,
+   "p30": 0.008005271113486078,
    "drivers": [
     {
      "key": "al",
      "label": "Alert level",
-     "contribution": 0.269,
+     "contribution": 0.277,
      "value": 1.0
     },
     {
      "key": "veq_anom",
      "label": "Earthquake rate vs normal",
-     "contribution": -0.032,
+     "contribution": -0.05,
      "value": -0.377294231141468
     },
     {
      "key": "veq_trend",
      "label": "Earthquake trend",
-     "contribution": -0.252,
+     "contribution": -0.17,
      "value": 0.44183275227903906
     }
    ],
@@ -291,42 +291,42 @@
   "taal": {
    "fresh": true,
    "asOf": "2026-12-27",
-   "p30": 0.25394686864505106,
+   "p30": 0.2589837372571196,
    "drivers": [
     {
      "key": "al",
      "label": "Alert level",
-     "contribution": 0.255,
+     "contribution": 0.25,
      "value": 1.0
     },
     {
      "key": "tremor7",
      "label": "Volcanic tremor",
-     "contribution": 0.101,
+     "contribution": 0.109,
      "value": 1.3862943611198906
     },
     {
      "key": "so2_anom",
      "label": "SO2 vs normal",
-     "contribution": -0.073,
+     "contribution": -0.055,
      "value": -0.13180310840471243
     },
     {
      "key": "so2_drop",
      "label": "SO2 drop",
-     "contribution": 0.085,
+     "contribution": 0.077,
      "value": 0.030152417230099093
     },
     {
      "key": "plume_anom",
      "label": "Plume height vs normal",
-     "contribution": 0.033,
+     "contribution": 0.025,
      "value": 0.40479955067926987
     },
     {
      "key": "inflation",
      "label": "Short-term inflation",
-     "contribution": 0.368,
+     "contribution": 0.357,
      "value": 1.0
     }
    ],
