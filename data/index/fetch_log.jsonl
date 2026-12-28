@@ -310439,3 +310439,11 @@
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14543", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-28T18:25:25"}
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14544", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-28T18:25:25"}
 {"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/old-bulletin?bid=14545", "lang": "en", "status": "not_found", "http": 200, "bytes": 20376, "file": "", "ts": "2026-12-28T18:25:25"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15352", "lang": "fil", "status": "ok", "http": 200, "bytes": 12514, "file": "activity-bvo/15352_fil.html.gz", "ts": "2026-12-28T21:11:35"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15350", "lang": "fil", "status": "ok", "http": 200, "bytes": 12792, "file": "activity-kvo/15350_fil.html.gz", "ts": "2026-12-28T21:11:35"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-kvo?bid=15350&lang=en", "lang": "en", "status": "ok", "http": 200, "bytes": 12706, "file": "activity-kvo/15350_en.html.gz", "ts": "2026-12-28T21:11:36"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15351", "lang": "fil", "status": "ok", "http": 200, "bytes": 13416, "file": "activity-mvo/15351_fil.html.gz", "ts": "2026-12-28T21:11:36"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-bvo?bid=15352&lang=en", "lang": "en", "status": "ok", "http": 200, "bytes": 12333, "file": "activity-bvo/15352_en.html.gz", "ts": "2026-12-28T21:11:36"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-mvo?bid=15351&lang=en", "lang": "en", "status": "ok", "http": 200, "bytes": 13223, "file": "activity-mvo/15351_en.html.gz", "ts": "2026-12-28T21:11:36"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15349", "lang": "fil", "status": "ok", "http": 200, "bytes": 14714, "file": "activity-tvo/15349_fil.html.gz", "ts": "2026-12-28T21:11:37"}
+{"url": "https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15349&lang=en", "lang": "en", "status": "ok", "http": 200, "bytes": 14631, "file": "activity-tvo/15349_en.html.gz", "ts": "2026-12-28T21:11:37"}
