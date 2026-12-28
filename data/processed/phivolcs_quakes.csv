@@ -140941,8 +140941,10 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-29 02:30,2026-12-28T18:30:00Z,12.56,122.27,4.0,1.8,001 km S 22° W of Romblon (Romblon),current_2026_12.html.gz
 2026-12-29 03:13,2026-12-28T19:13:00Z,6.36,126.65,29.0,2.7,071 km S 63° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-29 03:32,2026-12-28T19:32:00Z,10.4,123.22,10.0,1.6,001 km N 06° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-29 03:52,2026-12-28T19:52:00Z,10.55,123.08,35.0,1.4,008 km S 33° E of Murcia (Negros Occidental),current_2026_12.html.gz
+2026-12-29 03:52,2026-12-28T19:52:00Z,10.42,123.17,5.0,2.4,006 km N 58° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-29 03:58,2026-12-28T19:58:00Z,6.54,126.44,24.0,3.1,042 km S 73° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-29 04:34,2026-12-28T20:34:00Z,10.41,123.15,11.0,1.9,008 km N 67° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-29 04:36,2026-12-28T20:36:00Z,9.28,123.19,8.0,2.8,006 km N 89° W of Valencia (Negros Oriental),current_2026_12.html.gz
-2026-12-29 04:42,2026-12-28T20:42:00Z,10.41,123.15,5.0,2.3,008 km N 71° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-29 04:42,2026-12-28T20:42:00Z,10.41,123.17,5.0,2.9,006 km N 63° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-29 05:23,2026-12-28T21:23:00Z,8.23,127.42,28.0,2.7,113 km N 79° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
+2026-12-29 05:38,2026-12-28T21:38:00Z,9.0,126.29,24.0,1.6,003 km N 08° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
