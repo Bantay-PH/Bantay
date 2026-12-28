@@ -140926,3 +140926,15 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-28 21:54,2026-12-28T13:54:00Z,12.48,124.92,20.0,2.3,009 km S 37° E of San Roque (Northern Samar),current_2026_12.html.gz
 2026-12-28 22:13,2026-12-28T14:13:00Z,13.71,120.81,32.0,1.4,009 km N 47° W of Tingloy (Batangas),current_2026_12.html.gz
 2026-12-28 23:10,2026-12-28T15:10:00Z,7.69,126.11,39.0,1.8,004 km N 53° E of Compostela (Davao De Oro),current_2026_12.html.gz
+2026-12-28 23:33,2026-12-28T15:33:00Z,10.4,123.16,5.0,2.3,006 km N 78° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-29 00:11,2026-12-28T16:11:00Z,10.42,123.18,6.0,3.2,006 km N 52° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
+2026-12-29 00:36,2026-12-28T16:36:00Z,18.59,121.01,32.0,1.5,004 km N 39° E of Santa Praxedes (Cagayan),current_2026_12.html.gz
+2026-12-29 01:08,2026-12-28T17:08:00Z,15.57,121.69,6.0,1.5,025 km S 34° E of Baler (Aurora),current_2026_12.html.gz
+2026-12-29 01:18,2026-12-28T17:18:00Z,19.28,121.15,27.0,2.5,020 km N 16° W of Dalupiri Island (Calayan) (Cagayan),current_2026_12.html.gz
+2026-12-29 01:26,2026-12-28T17:26:00Z,6.45,126.58,25.0,2.2,061 km S 68° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-29 01:26,2026-12-28T17:26:00Z,4.15,125.45,35.0,2.5,139 km S 01° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-29 01:30,2026-12-28T17:30:00Z,7.89,127.01,8.0,2.8,061 km N 55° E of Baganga (Davao Oriental),current_2026_12.html.gz
+2026-12-29 01:35,2026-12-28T17:35:00Z,17.71,120.27,37.0,2.2,017 km N 36° W of Santa Catalina (Ilocos Sur),current_2026_12.html.gz
+2026-12-29 01:50,2026-12-28T17:50:00Z,20.53,121.39,32.0,2.0,055 km S 58° W of Itbayat (Batanes),current_2026_12.html.gz
+2026-12-29 01:55,2026-12-28T17:55:00Z,13.7,120.52,122.0,2.1,020 km S 39° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-29 02:06,2026-12-28T18:06:00Z,8.32,126.46,60.0,2.6,015 km S 68° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
