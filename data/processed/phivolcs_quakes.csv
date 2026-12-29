@@ -140935,18 +140935,18 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-29 01:26,2026-12-28T17:26:00Z,4.27,125.51,33.0,2.6,126 km S 04° E of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-29 01:30,2026-12-28T17:30:00Z,7.83,127.1,7.0,2.9,065 km N 65° E of Baganga (Davao Oriental),current_2026_12.html.gz
 2026-12-29 01:35,2026-12-28T17:35:00Z,17.72,120.25,36.0,2.2,019 km N 40° W of Santa Catalina (Ilocos Sur),current_2026_12.html.gz
-2026-12-29 01:50,2026-12-28T17:50:00Z,20.53,121.39,32.0,2.0,055 km S 58° W of Itbayat (Batanes),current_2026_12.html.gz
-2026-12-29 01:55,2026-12-28T17:55:00Z,13.7,120.52,122.0,2.1,020 km S 39° W of Calatagan (Batangas),current_2026_12.html.gz
-2026-12-29 02:06,2026-12-28T18:06:00Z,8.32,126.46,60.0,2.6,015 km S 68° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
-2026-12-29 02:30,2026-12-28T18:30:00Z,12.56,122.27,4.0,1.8,001 km S 22° W of Romblon (Romblon),current_2026_12.html.gz
-2026-12-29 03:13,2026-12-28T19:13:00Z,6.36,126.65,29.0,2.7,071 km S 63° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-29 01:50,2026-12-28T17:50:00Z,20.5,121.43,33.0,2.1,050 km N 68° W of Sabtang (Batanes),current_2026_12.html.gz
+2026-12-29 01:55,2026-12-28T17:55:00Z,13.68,120.57,123.0,2.6,019 km S 22° W of Calatagan (Batangas),current_2026_12.html.gz
+2026-12-29 02:06,2026-12-28T18:06:00Z,8.33,126.35,53.0,2.6,004 km S 12° E of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
+2026-12-29 02:30,2026-12-28T18:30:00Z,12.35,122.27,11.0,1.9,020 km S 76° E of Santa Maria (Romblon),current_2026_12.html.gz
+2026-12-29 03:13,2026-12-28T19:13:00Z,6.45,126.53,24.0,2.9,055 km S 67° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-29 03:32,2026-12-28T19:32:00Z,10.42,123.16,2.0,2.8,007 km N 63° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-29 03:52,2026-12-28T19:52:00Z,10.42,123.17,5.0,2.4,006 km N 58° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-29 03:58,2026-12-28T19:58:00Z,6.54,126.44,24.0,3.1,042 km S 73° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-29 03:58,2026-12-28T19:58:00Z,6.53,126.44,34.0,3.5,043 km S 71° E of Governor Generoso (Davao Oriental),current_2026_12.html.gz
 2026-12-29 04:34,2026-12-28T20:34:00Z,10.43,123.17,2.0,2.7,007 km N 50° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-29 04:36,2026-12-28T20:36:00Z,9.29,123.23,2.0,2.8,002 km N 74° W of Valencia (Negros Oriental),current_2026_12.html.gz
 2026-12-29 04:42,2026-12-28T20:42:00Z,10.41,123.17,5.0,2.9,006 km N 63° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
-2026-12-29 05:23,2026-12-28T21:23:00Z,8.23,127.42,28.0,2.7,113 km N 79° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
+2026-12-29 05:23,2026-12-28T21:23:00Z,8.28,127.37,34.0,2.8,109 km N 76° E of Lingig (Surigao Del Sur),current_2026_12.html.gz
 2026-12-29 05:38,2026-12-28T21:38:00Z,9.0,126.29,24.0,1.6,003 km N 08° E of Bayabas (Surigao Del Sur),current_2026_12.html.gz
 2026-12-29 05:53,2026-12-28T21:53:00Z,11.05,124.07,3.0,1.7,010 km N 87° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-29 05:55,2026-12-28T21:55:00Z,12.24,123.95,18.0,2.0,011 km N 63° E of Dimasalang (Masbate),current_2026_12.html.gz
@@ -140981,3 +140981,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-29 19:31,2026-12-29T11:31:00Z,10.97,124.11,6.0,1.5,009 km N 66° E of Tabogon (Cebu),current_2026_12.html.gz
 2026-12-29 19:35,2026-12-29T11:35:00Z,13.81,120.54,110.0,2.4,010 km S 75° W of Calatagan (Batangas),current_2026_12.html.gz
 2026-12-29 19:50,2026-12-29T11:50:00Z,9.7,126.12,29.0,1.4,010 km S 53° E of Dapa (Surigao Del Norte),current_2026_12.html.gz
+2026-12-29 20:54,2026-12-29T12:54:00Z,13.4,120.14,7.0,2.3,035 km S 88° W of Paluan (Occidental Mindoro),current_2026_12.html.gz
+2026-12-29 20:55,2026-12-29T12:55:00Z,20.08,121.62,35.0,1.9,039 km S 43° W of Sabtang (Batanes),current_2026_12.html.gz
+2026-12-29 21:01,2026-12-29T13:01:00Z,5.47,125.31,31.0,2.4,014 km N 62° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
+2026-12-29 21:32,2026-12-29T13:32:00Z,18.34,121.0,35.0,1.6,011 km N 27° W of Calanasan (Apayao),current_2026_12.html.gz
+2026-12-29 21:45,2026-12-29T13:45:00Z,5.38,127.09,6.0,2.6,170 km S 70° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
