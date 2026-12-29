@@ -140917,7 +140917,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-28 10:42,2026-12-28T02:42:00Z,8.53,126.26,26.0,2.1,020 km N 25° W of Hinatuan (Surigao Del Sur),current_2026_12.html.gz
 2026-12-28 12:08,2026-12-28T04:08:00Z,10.43,123.16,1.0,2.4,008 km N 51° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-28 13:32,2026-12-28T05:32:00Z,11.93,122.19,30.0,2.1,012 km N 17° E of Ibajay (Aklan),current_2026_12.html.gz
-2026-12-28 15:37,2026-12-28T07:37:00Z,9.64,123.52,34.0,1.9,005 km N 76° E of Boljoon (Cebu),current_2026_12.html.gz
+2026-12-28 15:37,2026-12-28T07:37:00Z,9.63,123.62,20.0,2.0,015 km N 50° W of Panglao (Bohol),current_2026_12.html.gz
 2026-12-28 16:30,2026-12-28T08:30:00Z,5.63,125.35,28.0,1.9,022 km N 38° W of Sarangani Island (Municipality Of Sarangani) (Davao Occidental),current_2026_12.html.gz
 2026-12-28 18:06,2026-12-28T10:06:00Z,12.93,123.08,21.0,2.1,019 km N 79° W of Claveria (Masbate),current_2026_12.html.gz
 2026-12-28 18:31,2026-12-28T10:31:00Z,5.61,125.11,28.0,2.1,026 km S 24° W of Glan (Sarangani),current_2026_12.html.gz
@@ -140959,3 +140959,5 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-29 11:10,2026-12-29T03:10:00Z,12.23,123.88,11.0,1.7,004 km N 34° E of Dimasalang (Masbate),current_2026_12.html.gz
 2026-12-29 11:12,2026-12-29T03:12:00Z,7.37,124.16,25.0,2.2,012 km S 87° W of Parang (Maguindanao Del Norte),current_2026_12.html.gz
 2026-12-29 11:18,2026-12-29T03:18:00Z,9.26,126.38,33.0,2.1,021 km S 84° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-29 11:38,2026-12-29T03:38:00Z,7.32,126.74,16.0,3.0,019 km S 86° E of Caraga (Davao Oriental),current_2026_12.html.gz
+2026-12-29 12:44,2026-12-29T04:44:00Z,13.99,120.4,67.0,1.5,027 km S 70° W of Nasugbu (Batangas),current_2026_12.html.gz
