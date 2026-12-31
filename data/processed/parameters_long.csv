@@ -1,4 +1,40 @@
 volcano,date,type,lang,bid,endpoint,label,sublabel,value
+Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Seismicity,,7 volcanic earthquakes
+Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Sulfur Dioxide Flux,,130 tonnes / day (30 December 2026)
+Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Plume,,70 meters tall; Weak emission; southwest drift
+Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Ground Deformation,,Short-term inflation of the edifice
+Bulusan,2027-01-01,bulletin,fil,15364,activity-bvo,Seismicity,,7 volcanic earthquakes
+Bulusan,2027-01-01,bulletin,fil,15364,activity-bvo,Sulfur Dioxide Flux,,130 tonelada / araw (30 Disyembre 2026)
+Bulusan,2027-01-01,bulletin,fil,15364,activity-bvo,Plume,,70 metrong taas; Mahinang pagsingaw; napadpad sa timog-kanluran
+Bulusan,2027-01-01,bulletin,fil,15364,activity-bvo,Ground Deformation,,Panandaliang pamamaga ng bulkan
+Kanlaon,2027-01-01,bulletin,en,15362,activity-kvo,Seismicity,,88 volcanic earthquakes
+Kanlaon,2027-01-01,bulletin,en,15362,activity-kvo,Sulfur Dioxide Flux,,748 tonnes / day (31 December 2026)
+Kanlaon,2027-01-01,bulletin,en,15362,activity-kvo,Plume,,150 meters tall; Weak emission; southwest and northeast drift
+Kanlaon,2027-01-01,bulletin,en,15362,activity-kvo,Ground Deformation,,Short-term inflation of the edifice
+Kanlaon,2027-01-01,bulletin,fil,15362,activity-kvo,Seismicity,,88 volcanic earthquakes
+Kanlaon,2027-01-01,bulletin,fil,15362,activity-kvo,Sulfur Dioxide Flux,,748 tonelada / araw (31 Disyembre 2026)
+Kanlaon,2027-01-01,bulletin,fil,15362,activity-kvo,Plume,,150 metrong taas; Mahinang pagsingaw; napadpad sa timog-kanluran at hilagang-silangan
+Kanlaon,2027-01-01,bulletin,fil,15362,activity-kvo,Ground Deformation,,Panandaliang pamamaga ng bulkan
+Mayon,2027-01-01,bulletin,en,15363,activity-mvo,Seismicity,,8 volcanic earthquakes
+Mayon,2027-01-01,bulletin,en,15363,activity-mvo,Sulfur Dioxide Flux,,861 tonnes / day (31 December 2026)
+Mayon,2027-01-01,bulletin,en,15363,activity-mvo,Plume,,Moderate emission; west-southwest and west-northwest drift
+Mayon,2027-01-01,bulletin,en,15363,activity-mvo,Ground Deformation,,Short-term deflation of the edifice
+Mayon,2027-01-01,bulletin,fil,15363,activity-mvo,Seismicity,,8 volcanic earthquakes
+Mayon,2027-01-01,bulletin,fil,15363,activity-mvo,Sulfur Dioxide Flux,,861 tonnes / day (31 December 2026)
+Mayon,2027-01-01,bulletin,fil,15363,activity-mvo,Plume,,Katamtamang pagsingaw; napadpad sa kanluran-timog-kanluran at kanluran-hilagang kanluran
+Mayon,2027-01-01,bulletin,fil,15363,activity-mvo,Ground Deformation,,Panandaliang pag-impis ng bulkan
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Seismicity,,13 volcanic earthquakes
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Temperature,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Sulfur Dioxide Flux,,169 tonnes / day (31 December 2026)
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Plume,,1000 meters tall; Weak emission; southwest drift
+Taal,2027-01-01,bulletin,en,15361,activity-tvo,Ground Deformation,,Short-term inflation of Taal Volcano Island
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Seismicity,,13 volcanic earthquakes
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Temperatura,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Sulfur Dioxide Flux,,169 tonelada / araw (31 Disyembre 2026)
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Plume,,1000 metrong taas; Mahinang pagsingaw; napadpad sa timog-kanluran
+Taal,2027-01-01,bulletin,fil,15361,activity-tvo,Ground Deformation,,Panandaliang pamamaga ng Taal Volcano Island
 Bulusan,2026-12-31,bulletin,en,15360,activity-bvo,Seismicity,,5 volcanic earthquakes
 Bulusan,2026-12-31,bulletin,en,15360,activity-bvo,Sulfur Dioxide Flux,,130 tonnes / day (30 December 2026)
 Bulusan,2026-12-31,bulletin,en,15360,activity-bvo,Plume,,80 meters tall; Weak emission; west drift
