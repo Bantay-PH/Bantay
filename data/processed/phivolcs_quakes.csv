@@ -141017,22 +141017,22 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-30 10:50,2026-12-30T02:50:00Z,6.86,125.57,24.0,2.4,018 km N 82° E of Santa Cruz (Davao Del Sur),current_2026_12.html.gz
 2026-12-30 11:34,2026-12-30T03:34:00Z,11.8,121.91,8.0,1.3,003 km N 20° W of Libertad (Antique),current_2026_12.html.gz
 2026-12-30 11:34,2026-12-30T03:34:00Z,9.91,122.65,4.0,1.7,008 km N 08° E of Candoni (Negros Occidental),current_2026_12.html.gz
-2026-12-30 11:40,2026-12-30T03:40:00Z,6.56,126.0,22.0,1.8,013 km S 39° W of Governor Generoso (Davao Oriental),current_2026_12.html.gz
-2026-12-30 12:34,2026-12-30T04:34:00Z,6.61,126.59,27.0,2.7,051 km S 18° E of Tarragona (Davao Oriental),current_2026_12.html.gz
+2026-12-30 11:40,2026-12-30T03:40:00Z,6.63,125.93,15.0,1.8,015 km S 82° W of Governor Generoso (Davao Oriental),current_2026_12.html.gz
+2026-12-30 12:34,2026-12-30T04:34:00Z,6.63,126.61,33.0,2.7,049 km S 21° E of Tarragona (Davao Oriental),current_2026_12.html.gz
 2026-12-30 12:34,2026-12-30T04:34:00Z,9.3,123.16,4.0,1.8,009 km N 78° W of Valencia (Negros Oriental),current_2026_12.html.gz
 2026-12-30 13:02,2026-12-30T05:02:00Z,17.75,121.08,12.0,3.1,017 km N 56° E of Lacub (Abra),current_2026_12.html.gz
 2026-12-30 13:19,2026-12-30T05:19:00Z,14.39,121.8,33.0,1.3,014 km N 11° W of Cagbalete Island (Mauban) (Quezon),current_2026_12.html.gz
 2026-12-30 13:29,2026-12-30T05:29:00Z,16.22,120.03,11.0,2.6,009 km N 36° E of City Of Alaminos (Pangasinan),current_2026_12.html.gz
-2026-12-30 13:43,2026-12-30T05:43:00Z,8.79,126.53,10.0,2.6,025 km S 87° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
+2026-12-30 13:43,2026-12-30T05:43:00Z,8.83,126.44,12.0,2.6,016 km N 77° E of Marihatag (Surigao Del Sur),current_2026_12.html.gz
 2026-12-30 14:07,2026-12-30T06:07:00Z,8.08,125.9,19.0,2.5,006 km N 84° W of Veruela (Agusan Del Sur),current_2026_12.html.gz
 2026-12-30 14:39,2026-12-30T06:39:00Z,10.4,123.18,4.0,2.3,005 km N 75° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-30 14:43,2026-12-30T06:43:00Z,9.5,126.23,32.0,1.5,026 km N 10° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-30 15:01,2026-12-30T07:01:00Z,12.23,124.83,61.0,1.6,010 km S 08° W of Silvino Lobos (Northern Samar),current_2026_12.html.gz
-2026-12-30 15:20,2026-12-30T07:20:00Z,8.64,122.84,33.0,1.4,031 km N 43° W of Jose Dalman (Zamboanga Del Norte),current_2026_12.html.gz
+2026-12-30 15:20,2026-12-30T07:20:00Z,8.57,122.85,41.0,1.5,024 km N 53° W of Jose Dalman (Zamboanga Del Norte),current_2026_12.html.gz
 2026-12-30 15:24,2026-12-30T07:24:00Z,7.83,122.19,9.0,1.6,005 km N 59° E of Baliguian (Zamboanga Del Norte),current_2026_12.html.gz
 2026-12-30 15:27,2026-12-30T07:27:00Z,7.71,122.2,13.0,1.3,007 km N 83° E of Siocon (Zamboanga Del Norte),current_2026_12.html.gz
 2026-12-30 15:47,2026-12-30T07:47:00Z,11.91,122.11,7.0,1.4,009 km N 10° E of Nabas (Aklan),current_2026_12.html.gz
-2026-12-30 16:12,2026-12-30T08:12:00Z,11.82,124.13,6.0,2.5,012 km S 53° E of Pio V. Corpus (Masbate),current_2026_12.html.gz
+2026-12-30 16:12,2026-12-30T08:12:00Z,11.83,124.14,3.0,2.5,011 km S 60° E of Pio V. Corpus (Masbate),current_2026_12.html.gz
 2026-12-30 17:46,2026-12-30T09:46:00Z,10.41,123.17,5.0,2.3,006 km N 57° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-30 18:02,2026-12-30T10:02:00Z,6.93,123.78,24.0,1.8,031 km S 61° W of Datu Blah T. Sinsuat (Maguindanao Del Norte),current_2026_12.html.gz
 2026-12-30 18:16,2026-12-30T10:16:00Z,15.46,119.99,35.0,1.7,009 km S 23° E of Masinloc (Zambales),current_2026_12.html.gz
@@ -141086,3 +141086,4 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-31 10:53,2026-12-31T02:53:00Z,10.44,123.22,4.0,1.5,005 km N 09° E of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-31 11:08,2026-12-31T03:08:00Z,9.42,125.39,2.0,2.6,016 km N 60° W of Jabonga (Agusan Del Norte),current_2026_12.html.gz
 2026-12-31 11:12,2026-12-31T03:12:00Z,11.54,125.63,8.0,2.3,015 km N 59° E of Balangkayan (Eastern Samar),current_2026_12.html.gz
+2026-12-31 11:18,2026-12-31T03:18:00Z,5.59,126.53,18.0,4.0,105 km S 70° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
