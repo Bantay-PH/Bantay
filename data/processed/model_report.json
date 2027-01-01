@@ -1,6 +1,6 @@
 {
  "horizonDays": 30,
- "trainedOn": "6,836 volcano-days of bulletins (Apr 2021 \u2013 Dec 2026), 5 volcanoes",
+ "trainedOn": "6,836 volcano-days of bulletins (Apr 2021 \u2013 Jan 2027), 5 volcanoes",
  "C": 0.003,
  "intercept": -0.8218772884943844,
  "model": "Average of a regularised logistic regression (with per-volcano baselines) and gradient-boosted trees",

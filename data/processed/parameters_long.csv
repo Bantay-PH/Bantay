@@ -1,4 +1,40 @@
 volcano,date,type,lang,bid,endpoint,label,sublabel,value
+Bulusan,2027-01-02,bulletin,en,15368,activity-bvo,Seismicity,,3 volcanic earthquakes
+Bulusan,2027-01-02,bulletin,en,15368,activity-bvo,Sulfur Dioxide Flux,,130 tonnes / day (30 December 2026)
+Bulusan,2027-01-02,bulletin,en,15368,activity-bvo,Plume,,Weak emission; southwest drift
+Bulusan,2027-01-02,bulletin,en,15368,activity-bvo,Ground Deformation,,Short-term inflation of the edifice
+Bulusan,2027-01-02,bulletin,fil,15368,activity-bvo,Seismicity,,3 volcanic earthquakes
+Bulusan,2027-01-02,bulletin,fil,15368,activity-bvo,Sulfur Dioxide Flux,,130 tonelada / araw (30 Disyembre 2026)
+Bulusan,2027-01-02,bulletin,fil,15368,activity-bvo,Plume,,Mahinang pagsingaw; napadpad sa timog-kanluran
+Bulusan,2027-01-02,bulletin,fil,15368,activity-bvo,Ground Deformation,,Panandaliang pamamaga ng bulkan
+Kanlaon,2027-01-02,bulletin,en,15366,activity-kvo,Seismicity,,94 volcanic earthquakes
+Kanlaon,2027-01-02,bulletin,en,15366,activity-kvo,Sulfur Dioxide Flux,,1476 tonnes / day (01 January 2027)
+Kanlaon,2027-01-02,bulletin,en,15366,activity-kvo,Plume,,150 meters tall; Voluminous emission; southwest drift
+Kanlaon,2027-01-02,bulletin,en,15366,activity-kvo,Ground Deformation,,Short-term inflation of the edifice
+Kanlaon,2027-01-02,bulletin,fil,15366,activity-kvo,Seismicity,,94 volcanic earthquakes
+Kanlaon,2027-01-02,bulletin,fil,15366,activity-kvo,Sulfur Dioxide Flux,,1476 tonelada / araw (01 Enero 2027)
+Kanlaon,2027-01-02,bulletin,fil,15366,activity-kvo,Plume,,150 metrong taas; Malakas na pagsingaw; napadpad sa timog-kanluran
+Kanlaon,2027-01-02,bulletin,fil,15366,activity-kvo,Ground Deformation,,Panandaliang pamamaga ng bulkan
+Mayon,2027-01-02,bulletin,en,15367,activity-mvo,Seismicity,,11 volcanic earthquakes
+Mayon,2027-01-02,bulletin,en,15367,activity-mvo,Sulfur Dioxide Flux,,1425 tonnes / day (1 January 2027)
+Mayon,2027-01-02,bulletin,en,15367,activity-mvo,Plume,,Moderate emission; west-northwest and west-southwest drift
+Mayon,2027-01-02,bulletin,en,15367,activity-mvo,Ground Deformation,,Short-term deflation of the edifice
+Mayon,2027-01-02,bulletin,fil,15367,activity-mvo,Seismicity,,11 volcanic earthquakes
+Mayon,2027-01-02,bulletin,fil,15367,activity-mvo,Sulfur Dioxide Flux,,1425 tonelada / araw (1 Enero 2027)
+Mayon,2027-01-02,bulletin,fil,15367,activity-mvo,Plume,,Katamtamang pagsingaw; napadpad sa kanluran-hilagang kanluran at kanluran-timog-kanluran
+Mayon,2027-01-02,bulletin,fil,15367,activity-mvo,Ground Deformation,,Panandaliang pag-impis ng bulkan
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Seismicity,,20 volcanic earthquakes
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Temperature,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Sulfur Dioxide Flux,,169 tonnes / day (31 December 2026)
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Plume,,900 meters tall; Weak emission; southwest drift
+Taal,2027-01-02,bulletin,en,15365,activity-tvo,Ground Deformation,,Short-term inflation of Taal Volcano Island
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Seismicity,,20 volcanic earthquakes
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Acidity,Main Crater Lake,0.48 (23 October 2026)
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Temperatura,Main Crater Lake,63.7 ℃ (23 October 2026)
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Sulfur Dioxide Flux,,169 tonelada / araw (31 Disyembre 2026)
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Plume,,900 metrong taas; Mahinang pagsingaw; napadpad sa timog-kanluran
+Taal,2027-01-02,bulletin,fil,15365,activity-tvo,Ground Deformation,,Panandaliang pamamaga ng Taal Volcano Island
 Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Seismicity,,7 volcanic earthquakes
 Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Sulfur Dioxide Flux,,130 tonnes / day (30 December 2026)
 Bulusan,2027-01-01,bulletin,en,15364,activity-bvo,Plume,,70 meters tall; Weak emission; southwest drift

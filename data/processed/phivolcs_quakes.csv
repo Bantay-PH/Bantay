@@ -141198,3 +141198,6 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 00:31,2027-01-01T16:31:00Z,5.78,125.46,18.0,1.8,025 km S 53° W of Jose Abad Santos (Davao Occidental),current_2027_01.html.gz
 2027-01-02 00:35,2027-01-01T16:35:00Z,10.45,125.12,33.0,1.8,010 km N 55° W of Hinunangan (Southern Leyte),current_2027_01.html.gz
 2027-01-02 02:03,2027-01-01T18:03:00Z,7.4,124.5,28.0,2.1,007 km N 74° W of Alamada (Cotabato),current_2027_01.html.gz
+2027-01-02 02:19,2027-01-01T18:19:00Z,7.28,126.11,27.0,1.7,005 km S 24° W of Maragusan (Davao De Oro),current_2027_01.html.gz
+2027-01-02 03:19,2027-01-01T19:19:00Z,10.39,123.19,5.0,1.7,002 km N 77° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
+2027-01-02 03:19,2027-01-01T19:19:00Z,10.4,123.22,4.0,1.8,001 km N 05° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
