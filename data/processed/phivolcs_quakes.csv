@@ -141087,6 +141087,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-31 10:43,2026-12-31T02:43:00Z,17.36,120.31,29.0,1.6,015 km N 77° W of San Esteban (Ilocos Sur),current_2026_12.html.gz
 2026-12-31 10:53,2026-12-31T02:53:00Z,10.42,123.16,1.0,2.2,007 km N 59° W of City Of Canlaon (Negros Oriental),current_2026_12.html.gz
 2026-12-31 11:08,2026-12-31T03:08:00Z,9.42,125.39,2.0,2.6,016 km N 60° W of Jabonga (Agusan Del Norte),current_2026_12.html.gz
+2026-12-31 11:08,2026-12-31T03:08:00Z,9.35,125.38,1.0,3.0,014 km N 85° W of Jabonga (Agusan Del Norte),current_2027_01.html.gz
 2026-12-31 11:12,2026-12-31T03:12:00Z,11.54,125.63,8.0,2.3,015 km N 59° E of Balangkayan (Eastern Samar),current_2026_12.html.gz
 2026-12-31 11:18,2026-12-31T03:18:00Z,5.59,126.53,18.0,4.0,105 km S 70° E of Jose Abad Santos (Davao Occidental),current_2026_12.html.gz
 2026-12-31 12:39,2026-12-31T04:39:00Z,5.98,124.88,35.0,1.5,018 km N 44° W of Maasim (Sarangani),current_2026_12.html.gz
@@ -141094,6 +141095,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-31 13:06,2026-12-31T05:06:00Z,9.63,126.82,32.0,1.5,075 km S 77° E of General Luna (Surigao Del Norte),current_2026_12.html.gz
 2026-12-31 14:03,2026-12-31T06:03:00Z,17.48,120.53,29.0,2.6,004 km N 07° E of Nagbukel (Ilocos Sur),current_2026_12.html.gz
 2026-12-31 14:11,2026-12-31T06:11:00Z,9.39,126.24,25.0,2.3,014 km N 25° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
+2026-12-31 14:11,2026-12-31T06:11:00Z,9.34,126.27,18.0,2.5,011 km N 49° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
 2026-12-31 14:40,2026-12-31T06:40:00Z,13.6,120.57,104.0,2.4,023 km N 29° E of Paluan (Occidental Mindoro),current_2026_12.html.gz
 2026-12-31 15:02,2026-12-31T07:02:00Z,11.03,123.99,7.0,1.6,002 km S 45° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-31 17:09,2026-12-31T09:09:00Z,12.61,123.57,10.0,1.8,011 km S 72° W of Monreal (Masbate),current_2026_12.html.gz
@@ -141132,3 +141134,9 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 07:30,2026-12-31T23:30:00Z,7.25,126.72,27.0,2.0,021 km N 77° E of Manay (Davao Oriental),current_2027_01.html.gz
 2027-01-01 07:51,2026-12-31T23:51:00Z,9.6,126.27,30.0,1.9,024 km S 32° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
 2027-01-01 07:59,2026-12-31T23:59:00Z,5.51,125.28,9.0,2.3,019 km N 57° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2027_01.html.gz
+2027-01-01 08:25,2027-01-01T00:25:00Z,12.86,122.51,33.0,2.0,041 km N 01° W of Magdiwang (Romblon),current_2027_01.html.gz
+2027-01-01 08:33,2027-01-01T00:33:00Z,7.5,123.33,33.0,1.9,001 km N 81° W of Dimataling (Zamboanga Del Sur),current_2027_01.html.gz
+2027-01-01 08:45,2027-01-01T00:45:00Z,9.63,126.17,43.0,1.4,017 km S 06° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
+2027-01-01 09:41,2027-01-01T01:41:00Z,17.17,121.97,30.0,1.4,007 km N 77° E of Quirino (Isabela),current_2027_01.html.gz
+2027-01-01 09:53,2027-01-01T01:53:00Z,8.71,124.85,9.0,2.8,009 km S 64° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
+2027-01-01 10:05,2027-01-01T02:05:00Z,8.54,124.84,23.0,2.3,005 km N 77° W of Malitbog (Bukidnon),current_2027_01.html.gz
