@@ -141097,6 +141097,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-31 14:11,2026-12-31T06:11:00Z,9.39,126.24,25.0,2.3,014 km N 25° E of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-31 14:11,2026-12-31T06:11:00Z,9.34,126.27,18.0,2.5,011 km N 49° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
 2026-12-31 14:40,2026-12-31T06:40:00Z,13.6,120.57,104.0,2.4,023 km N 29° E of Paluan (Occidental Mindoro),current_2026_12.html.gz
+2026-12-31 14:40,2026-12-31T06:40:00Z,13.57,120.57,111.0,2.5,020 km N 34° E of Paluan (Occidental Mindoro),current_2027_01.html.gz
 2026-12-31 15:02,2026-12-31T07:02:00Z,11.03,123.99,7.0,1.6,002 km S 45° E of City Of Bogo (Cebu),current_2026_12.html.gz
 2026-12-31 17:09,2026-12-31T09:09:00Z,12.61,123.57,10.0,1.8,011 km S 72° W of Monreal (Masbate),current_2026_12.html.gz
 2026-12-31 17:43,2026-12-31T09:43:00Z,12.85,122.9,2.0,1.9,032 km S 15° W of San Pascual (Masbate),current_2026_12.html.gz
@@ -141140,3 +141141,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 09:41,2027-01-01T01:41:00Z,17.17,121.97,30.0,1.4,007 km N 77° E of Quirino (Isabela),current_2027_01.html.gz
 2027-01-01 09:53,2027-01-01T01:53:00Z,8.71,124.85,9.0,2.8,009 km S 64° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
 2027-01-01 10:05,2027-01-01T02:05:00Z,8.54,124.84,23.0,2.3,005 km N 77° W of Malitbog (Bukidnon),current_2027_01.html.gz
+2027-01-01 11:18,2027-01-01T03:18:00Z,8.68,124.84,23.0,2.5,010 km S 47° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
+2027-01-01 11:36,2027-01-01T03:36:00Z,9.51,126.5,33.0,1.6,042 km N 52° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
+2027-01-01 11:36,2027-01-01T03:36:00Z,13.72,120.57,30.0,2.0,014 km S 27° W of Calatagan (Batangas),current_2027_01.html.gz
+2027-01-01 11:52,2027-01-01T03:52:00Z,6.36,124.79,12.0,1.4,005 km S 76° E of Surallah (South Cotabato),current_2027_01.html.gz
+2027-01-01 12:04,2027-01-01T04:04:00Z,5.58,125.21,1.0,1.7,026 km S 01° E of Glan (Sarangani),current_2027_01.html.gz
