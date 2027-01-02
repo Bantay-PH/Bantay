@@ -141162,13 +141162,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 08:45,2027-01-01T00:45:00Z,9.63,126.17,43.0,1.4,017 km S 06° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
 2027-01-01 09:41,2027-01-01T01:41:00Z,17.17,121.97,30.0,1.4,007 km N 77° E of Quirino (Isabela),current_2027_01.html.gz
 2027-01-01 09:53,2027-01-01T01:53:00Z,8.68,124.83,29.0,2.9,008 km N 67° E of Jasaan (Misamis Oriental),current_2027_01.html.gz
-2027-01-01 10:05,2027-01-01T02:05:00Z,8.54,124.84,23.0,2.3,005 km N 77° W of Malitbog (Bukidnon),current_2027_01.html.gz
-2027-01-01 11:18,2027-01-01T03:18:00Z,8.68,124.84,23.0,2.5,010 km S 47° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
-2027-01-01 11:36,2027-01-01T03:36:00Z,9.51,126.5,33.0,1.6,042 km N 52° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
-2027-01-01 11:36,2027-01-01T03:36:00Z,13.72,120.57,30.0,2.0,014 km S 27° W of Calatagan (Batangas),current_2027_01.html.gz
-2027-01-01 11:52,2027-01-01T03:52:00Z,6.36,124.79,12.0,1.4,005 km S 76° E of Surallah (South Cotabato),current_2027_01.html.gz
-2027-01-01 12:04,2027-01-01T04:04:00Z,5.58,125.21,1.0,1.7,026 km S 01° E of Glan (Sarangani),current_2027_01.html.gz
-2027-01-01 12:11,2027-01-01T04:11:00Z,14.85,121.48,3.0,1.5,018 km N 56° W of General Nakar (Quezon),current_2027_01.html.gz
+2027-01-01 10:05,2027-01-01T02:05:00Z,8.69,124.82,2.0,2.6,008 km S 37° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
+2027-01-01 11:18,2027-01-01T03:18:00Z,8.61,124.79,8.0,2.3,004 km N 39° E of Villanueva (Misamis Oriental),current_2027_01.html.gz
+2027-01-01 11:36,2027-01-01T03:36:00Z,9.52,126.34,22.0,1.9,032 km N 31° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
+2027-01-01 11:36,2027-01-01T03:36:00Z,13.75,120.43,64.0,2.0,020 km N 79° E of Looc (Occidental Mindoro),current_2027_01.html.gz
+2027-01-01 11:51,2027-01-01T03:51:00Z,5.89,124.45,45.0,1.8,020 km S 15° W of Maitum (Sarangani),current_2027_01.html.gz
+2027-01-01 12:04,2027-01-01T04:04:00Z,5.78,125.33,23.0,2.2,015 km S 71° E of Glan (Sarangani),current_2027_01.html.gz
+2027-01-01 12:11,2027-01-01T04:11:00Z,14.86,121.53,21.0,1.4,015 km N 41° W of General Nakar (Quezon),current_2027_01.html.gz
 2027-01-01 13:37,2027-01-01T05:37:00Z,9.6,126.13,18.0,2.0,019 km S 85° E of Socorro (Surigao Del Norte),current_2027_01.html.gz
 2027-01-01 15:24,2027-01-01T07:24:00Z,7.35,126.67,18.0,1.7,012 km N 78° E of Caraga (Davao Oriental),current_2027_01.html.gz
 2027-01-01 15:27,2027-01-01T07:27:00Z,13.21,123.99,18.0,1.8,015 km N 82° W of Rapu-rapu (Albay),current_2027_01.html.gz
@@ -141208,6 +141208,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 06:40,2027-01-01T22:40:00Z,9.39,125.99,30.0,1.5,005 km N 67° E of Carrascal (Surigao Del Sur),current_2027_01.html.gz
 2027-01-02 06:44,2027-01-01T22:44:00Z,8.02,125.37,20.0,1.5,010 km S 49° E of Cabanglasan (Bukidnon),current_2027_01.html.gz
 2027-01-02 07:01,2027-01-01T23:01:00Z,15.52,121.26,4.0,2.0,011 km N 51° W of Gabaldon (Nueva Ecija),current_2027_01.html.gz
-2027-01-02 07:01,2027-01-01T23:01:00Z,7.73,127.2,10.0,4.8,072 km N 76° E of Baganga (Davao Oriental),current_2027_01.html.gz
-2027-01-02 08:11,2027-01-02T00:11:00Z,7.77,127.03,14.0,2.4,056 km N 67° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 07:01,2027-01-01T23:01:00Z,7.59,126.86,6.0,4.9,033 km N 87° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 08:11,2027-01-02T00:11:00Z,7.74,127.05,18.0,2.4,057 km N 72° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 08:19,2027-01-02T00:19:00Z,7.71,127.26,10.0,3.6,079 km N 79° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 08:37,2027-01-02T00:37:00Z,18.65,120.79,6.0,1.5,010 km N 01° E of Pagudpud (Ilocos Norte),current_2027_01.html.gz
+2027-01-02 08:48,2027-01-02T00:48:00Z,7.43,127.74,17.0,2.7,132 km S 83° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 09:17,2027-01-02T01:17:00Z,5.4,125.23,34.0,3.1,022 km S 86° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2027_01.html.gz
+2027-01-02 09:21,2027-01-02T01:21:00Z,7.73,124.75,29.0,1.9,001 km S 34° E of Kalilangan (Bukidnon),current_2027_01.html.gz
+2027-01-02 10:11,2027-01-02T02:11:00Z,15.08,119.71,7.0,2.5,038 km S 76° W of Cabangan (Zambales),current_2027_01.html.gz
+2027-01-02 10:18,2027-01-02T02:18:00Z,7.79,126.92,14.0,3.1,046 km N 58° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 10:39,2027-01-02T02:39:00Z,7.8,126.92,12.0,2.5,046 km N 58° E of Baganga (Davao Oriental),current_2027_01.html.gz
