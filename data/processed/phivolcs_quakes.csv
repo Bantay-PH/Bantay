@@ -141111,7 +141111,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2026-12-31 18:50,2026-12-31T10:50:00Z,9.49,126.17,34.0,1.8,024 km N 07° W of Cortes (Surigao Del Sur),current_2026_12.html.gz
 2026-12-31 18:50,2026-12-31T10:50:00Z,9.52,126.15,30.0,2.1,023 km S 61° E of Socorro (Surigao Del Norte),current_2027_01.html.gz
 2026-12-31 21:00,2026-12-31T13:00:00Z,11.17,126.72,32.0,3.5,110 km N 82° E of Guiuan (Eastern Samar),current_2026_12.html.gz
-2026-12-31 21:00,2026-12-31T13:00:00Z,11.1,126.6,22.0,3.5,096 km N 86° E of Guiuan (Eastern Samar),current_2027_01.html.gz
+2026-12-31 21:00,2026-12-31T13:00:00Z,11.18,126.4,16.0,3.5,075 km N 78° E of Guiuan (Eastern Samar),current_2027_01.html.gz
 2026-12-31 21:22,2026-12-31T13:22:00Z,11.15,126.53,10.0,4.3,089 km N 86° E of Mercedes (Eastern Samar),current_2026_12.html.gz
 2026-12-31 21:22,2026-12-31T13:22:00Z,11.15,126.44,21.0,4.3,079 km N 81° E of Guiuan (Eastern Samar),current_2027_01.html.gz
 2026-12-31 21:50,2026-12-31T13:50:00Z,16.13,120.07,11.0,2.3,008 km N 24° W of Sual (Pangasinan),current_2026_12.html.gz
@@ -141161,7 +141161,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 08:33,2027-01-01T00:33:00Z,7.48,123.58,17.0,1.8,019 km N 84° E of Tabina (Zamboanga Del Sur),current_2027_01.html.gz
 2027-01-01 08:45,2027-01-01T00:45:00Z,9.63,126.17,43.0,1.4,017 km S 06° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
 2027-01-01 09:41,2027-01-01T01:41:00Z,17.17,121.97,30.0,1.4,007 km N 77° E of Quirino (Isabela),current_2027_01.html.gz
-2027-01-01 09:53,2027-01-01T01:53:00Z,8.71,124.85,9.0,2.8,009 km S 64° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
+2027-01-01 09:53,2027-01-01T01:53:00Z,8.68,124.83,29.0,2.9,008 km N 67° E of Jasaan (Misamis Oriental),current_2027_01.html.gz
 2027-01-01 10:05,2027-01-01T02:05:00Z,8.54,124.84,23.0,2.3,005 km N 77° W of Malitbog (Bukidnon),current_2027_01.html.gz
 2027-01-01 11:18,2027-01-01T03:18:00Z,8.68,124.84,23.0,2.5,010 km S 47° E of Balingasag (Misamis Oriental),current_2027_01.html.gz
 2027-01-01 11:36,2027-01-01T03:36:00Z,9.51,126.5,33.0,1.6,042 km N 52° E of Cortes (Surigao Del Sur),current_2027_01.html.gz
@@ -141201,3 +141201,13 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 02:19,2027-01-01T18:19:00Z,7.28,126.11,27.0,1.7,005 km S 24° W of Maragusan (Davao De Oro),current_2027_01.html.gz
 2027-01-02 03:19,2027-01-01T19:19:00Z,10.39,123.19,5.0,1.7,002 km N 77° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
 2027-01-02 03:19,2027-01-01T19:19:00Z,10.4,123.22,4.0,1.8,001 km N 05° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
+2027-01-02 05:06,2027-01-01T21:06:00Z,5.5,125.95,121.0,2.2,057 km S 37° E of Jose Abad Santos (Davao Occidental),current_2027_01.html.gz
+2027-01-02 05:32,2027-01-01T21:32:00Z,7.58,124.79,34.0,1.8,009 km S 47° E of Wao (Lanao Del Sur),current_2027_01.html.gz
+2027-01-02 05:36,2027-01-01T21:36:00Z,7.34,126.65,20.0,1.7,010 km N 84° E of Caraga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 05:41,2027-01-01T21:41:00Z,7.62,126.6,30.0,1.8,007 km N 46° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 06:40,2027-01-01T22:40:00Z,9.39,125.99,30.0,1.5,005 km N 67° E of Carrascal (Surigao Del Sur),current_2027_01.html.gz
+2027-01-02 06:44,2027-01-01T22:44:00Z,8.02,125.37,20.0,1.5,010 km S 49° E of Cabanglasan (Bukidnon),current_2027_01.html.gz
+2027-01-02 07:01,2027-01-01T23:01:00Z,15.52,121.26,4.0,2.0,011 km N 51° W of Gabaldon (Nueva Ecija),current_2027_01.html.gz
+2027-01-02 07:01,2027-01-01T23:01:00Z,7.73,127.2,10.0,4.8,072 km N 76° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 08:11,2027-01-02T00:11:00Z,7.77,127.03,14.0,2.4,056 km N 67° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 08:11,2027-01-02T00:11:00Z,7.74,127.05,18.0,2.4,057 km N 72° E of Baganga (Davao Oriental),current_2027_01.html.gz
