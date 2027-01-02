@@ -141179,8 +141179,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 17:45,2027-01-01T09:45:00Z,5.53,126.14,72.0,2.4,069 km S 52° E of Jose Abad Santos (Davao Occidental),current_2027_01.html.gz
 2027-01-01 18:09,2027-01-01T10:09:00Z,12.79,123.09,5.0,1.9,021 km S 53° W of Claveria (Masbate),current_2027_01.html.gz
 2027-01-01 18:17,2027-01-01T10:17:00Z,10.42,123.19,6.0,3.0,005 km N 30° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
-2027-01-01 19:36,2027-01-01T11:36:00Z,13.75,120.64,101.0,1.8,010 km S 06° E of Calatagan (Batangas),current_2027_01.html.gz
-2027-01-01 19:43,2027-01-01T11:43:00Z,8.96,126.51,27.0,2.0,023 km N 78° E of Cagwait (Surigao Del Sur),current_2027_01.html.gz
+2027-01-01 19:36,2027-01-01T11:36:00Z,13.75,120.65,100.0,1.8,009 km S 10° E of Calatagan (Batangas),current_2027_01.html.gz
+2027-01-01 19:43,2027-01-01T11:43:00Z,8.95,126.54,34.0,2.1,027 km N 82° E of Cagwait (Surigao Del Sur),current_2027_01.html.gz
 2027-01-01 19:52,2027-01-01T11:52:00Z,9.87,126.11,28.0,1.6,001 km N 32° E of Pilar (Surigao Del Norte),current_2027_01.html.gz
 2027-01-01 19:57,2027-01-01T11:57:00Z,13.28,120.14,4.0,2.1,038 km S 67° W of Paluan (Occidental Mindoro),current_2027_01.html.gz
 2027-01-01 21:11,2027-01-01T13:11:00Z,9.27,123.16,10.0,1.7,010 km S 80° W of Valencia (Negros Oriental),current_2027_01.html.gz
@@ -141219,3 +141219,12 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 10:18,2027-01-02T02:18:00Z,7.79,126.92,14.0,3.1,046 km N 58° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 10:39,2027-01-02T02:39:00Z,7.8,126.92,12.0,2.5,046 km N 58° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 11:27,2027-01-02T03:27:00Z,10.33,125.79,23.0,2.1,023 km S 82° E of Loreto (Dinagat Islands),current_2027_01.html.gz
+2027-01-02 12:48,2027-01-02T04:48:00Z,11.17,124.02,17.0,1.8,014 km N 20° E of City Of Bogo (Cebu),current_2027_01.html.gz
+2027-01-02 13:36,2027-01-02T05:36:00Z,8.96,123.25,10.0,2.5,016 km S 18° E of Zamboanguita (Negros Oriental),current_2027_01.html.gz
+2027-01-02 13:49,2027-01-02T05:49:00Z,6.17,124.43,33.0,1.8,014 km N 32° W of Maitum (Sarangani),current_2027_01.html.gz
+2027-01-02 13:56,2027-01-02T05:56:00Z,17.06,120.63,11.0,1.3,003 km S 51° E of Sigay (Ilocos Sur),current_2027_01.html.gz
+2027-01-02 14:29,2027-01-02T06:29:00Z,7.87,126.72,18.0,1.8,030 km N 72° E of Cateel (Davao Oriental),current_2027_01.html.gz
+2027-01-02 14:46,2027-01-02T06:46:00Z,18.57,121.01,33.0,1.3,002 km N 83° E of Santa Praxedes (Cagayan),current_2027_01.html.gz
+2027-01-02 14:54,2027-01-02T06:54:00Z,8.66,126.16,29.0,1.5,008 km N 67° E of Lianga (Surigao Del Sur),current_2027_01.html.gz
+2027-01-02 16:37,2027-01-02T08:37:00Z,11.88,125.15,23.0,2.4,018 km N 50° E of Paranas (Samar),current_2027_01.html.gz
+2027-01-02 16:55,2027-01-02T08:55:00Z,9.65,126.23,32.0,1.7,017 km S 30° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
