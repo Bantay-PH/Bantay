@@ -141187,11 +141187,11 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-01 21:12,2027-01-01T13:12:00Z,9.28,123.18,2.0,3.4,007 km S 88° W of Valencia (Negros Oriental),current_2027_01.html.gz
 2027-01-01 21:15,2027-01-01T13:15:00Z,9.25,123.18,12.0,2.0,008 km S 65° W of Valencia (Negros Oriental),current_2027_01.html.gz
 2027-01-01 21:17,2027-01-01T13:17:00Z,15.6,120.0,30.0,1.8,009 km N 29° E of Masinloc (Zambales),current_2027_01.html.gz
-2027-01-01 21:48,2027-01-01T13:48:00Z,11.36,124.61,25.0,1.9,008 km N 26° W of Capoocan (Leyte),current_2027_01.html.gz
+2027-01-01 21:48,2027-01-01T13:48:00Z,11.39,124.64,22.0,1.9,010 km N 04° W of Capoocan (Leyte),current_2027_01.html.gz
 2027-01-01 22:18,2027-01-01T14:18:00Z,9.26,123.19,7.0,2.1,006 km S 69° W of Valencia (Negros Oriental),current_2027_01.html.gz
 2027-01-01 22:45,2027-01-01T14:45:00Z,12.86,122.98,4.0,1.4,029 km S 01° W of San Pascual (Masbate),current_2027_01.html.gz
 2027-01-01 22:47,2027-01-01T14:47:00Z,12.58,123.56,3.0,2.7,013 km S 57° W of Monreal (Masbate),current_2027_01.html.gz
-2027-01-01 23:09,2027-01-01T15:09:00Z,9.07,126.17,41.0,1.8,000 km West of City Of Tandag (Surigao Del Sur),current_2027_01.html.gz
+2027-01-01 23:09,2027-01-01T15:09:00Z,9.02,126.35,29.0,1.8,009 km N 52° E of Bayabas (Surigao Del Sur),current_2027_01.html.gz
 2027-01-01 23:56,2027-01-01T15:56:00Z,15.11,119.33,6.0,1.9,072 km S 60° W of Palauig (Zambales),current_2027_01.html.gz
 2027-01-02 00:12,2027-01-01T16:12:00Z,13.65,120.66,67.0,1.8,020 km S 10° E of Calatagan (Batangas),current_2027_01.html.gz
 2027-01-02 00:18,2027-01-01T16:18:00Z,9.41,125.5,24.0,2.6,010 km S 55° W of Alegria (Surigao Del Norte),current_2027_01.html.gz
@@ -141201,7 +141201,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 02:19,2027-01-01T18:19:00Z,7.25,126.01,47.0,1.9,015 km S 61° W of Maragusan (Davao De Oro),current_2027_01.html.gz
 2027-01-02 03:19,2027-01-01T19:19:00Z,10.39,123.18,5.0,2.6,004 km N 90° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
 2027-01-02 03:19,2027-01-01T19:19:00Z,10.4,123.22,4.0,1.8,001 km N 05° W of City Of Canlaon (Negros Oriental),current_2027_01.html.gz
-2027-01-02 05:06,2027-01-01T21:06:00Z,5.5,125.95,121.0,2.2,057 km S 37° E of Jose Abad Santos (Davao Occidental),current_2027_01.html.gz
+2027-01-02 05:06,2027-01-01T21:06:00Z,5.69,126.04,111.0,2.2,050 km S 60° E of Jose Abad Santos (Davao Occidental),current_2027_01.html.gz
 2027-01-02 05:32,2027-01-01T21:32:00Z,7.7,124.66,31.0,1.9,009 km N 46° W of Wao (Lanao Del Sur),current_2027_01.html.gz
 2027-01-02 05:36,2027-01-01T21:36:00Z,7.34,126.65,20.0,1.7,010 km N 84° E of Caraga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 05:41,2027-01-01T21:41:00Z,7.62,126.6,30.0,1.8,007 km N 46° E of Baganga (Davao Oriental),current_2027_01.html.gz
@@ -141210,7 +141210,7 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 07:01,2027-01-01T23:01:00Z,15.52,121.26,4.0,2.0,011 km N 51° W of Gabaldon (Nueva Ecija),current_2027_01.html.gz
 2027-01-02 07:01,2027-01-01T23:01:00Z,7.59,126.86,6.0,4.9,033 km N 87° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 08:11,2027-01-02T00:11:00Z,7.73,127.11,18.0,2.7,063 km N 74° E of Baganga (Davao Oriental),current_2027_01.html.gz
-2027-01-02 08:19,2027-01-02T00:19:00Z,7.71,127.26,10.0,3.6,079 km N 79° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 08:19,2027-01-02T00:19:00Z,7.71,127.21,3.0,3.4,073 km N 78° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 08:37,2027-01-02T00:37:00Z,18.65,120.79,6.0,1.5,010 km N 01° E of Pagudpud (Ilocos Norte),current_2027_01.html.gz
 2027-01-02 08:48,2027-01-02T00:48:00Z,7.43,127.74,17.0,2.7,132 km S 83° E of Baganga (Davao Oriental),current_2027_01.html.gz
 2027-01-02 09:17,2027-01-02T01:17:00Z,5.4,125.23,34.0,3.1,022 km S 86° W of Balut Island (Municipality Of Sarangani) (Davao Occidental),current_2027_01.html.gz
@@ -141234,3 +141234,8 @@ time_pht,time_utc,lat,lon,depth_km,mag,location,source_page
 2027-01-02 19:48,2027-01-02T11:48:00Z,9.38,125.92,26.0,1.4,003 km N 61° W of Carrascal (Surigao Del Sur),current_2027_01.html.gz
 2027-01-02 19:52,2027-01-02T11:52:00Z,9.6,126.49,8.0,2.1,042 km S 61° E of General Luna (Surigao Del Norte),current_2027_01.html.gz
 2027-01-02 20:14,2027-01-02T12:14:00Z,9.32,125.7,26.0,2.2,017 km N 70° E of Santiago (Agusan Del Norte),current_2027_01.html.gz
+2027-01-02 20:50,2027-01-02T12:50:00Z,12.61,123.58,10.0,4.0,009 km S 68° W of Monreal (Masbate),current_2027_01.html.gz
+2027-01-02 21:20,2027-01-02T13:20:00Z,5.61,124.96,165.0,1.8,029 km S 09° W of Maasim (Sarangani),current_2027_01.html.gz
+2027-01-02 22:39,2027-01-02T14:39:00Z,5.9,124.95,44.0,1.6,007 km N 51° W of Maasim (Sarangani),current_2027_01.html.gz
+2027-01-02 22:59,2027-01-02T14:59:00Z,7.87,127.06,21.0,2.8,064 km N 59° E of Baganga (Davao Oriental),current_2027_01.html.gz
+2027-01-02 23:04,2027-01-02T15:04:00Z,16.41,122.19,32.0,2.0,003 km N 50° W of Dilasag (Aurora),current_2027_01.html.gz
